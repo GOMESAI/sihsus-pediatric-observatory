@@ -34,10 +34,10 @@
         },
         {
           id: 'overview/public-plain',
-          en: 'For Families & Public (Plain Language)',
-          pt: 'Para Famílias e Público (Linguagem Simples)',
-          descEn: 'Jargon-free explanation of findings, limits, and responsible help resources (CVV 188, CAPS, UBS).',
-          descPt: 'Explicação sem jargão técnico, limites claros e onde buscar ajuda responsável (CVV 188, CAPS, UBS).',
+          en: 'For Families & Public',
+          pt: 'Para Famílias e Público',
+          descEn: 'Accessible overview of findings, limits, and free public support channels (CVV 188, CAPS, UBS, SAMU 192).',
+          descPt: 'Visão acessível dos achados, limites e canais públicos gratuitos de apoio (CVV 188, CAPS, UBS, SAMU 192).',
           lens: 'executive',
           renderer: { type: 'custom', key: 'public-plain' },
           keywords: 'families public familias linguagem simples plain language help ajuda cvv 188 caps ubs'

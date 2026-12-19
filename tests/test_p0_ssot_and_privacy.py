@@ -11,7 +11,7 @@ from src.audit_inventory import VERSION as INVENTORY_VERSION
 def test_single_source_of_truth_version_across_all_active_files() -> None:
     meta = json.loads(Path("PROJECT_METADATA.json").read_text(encoding="utf-8"))
     ver = meta["version"]
-    assert ver == "5.6.0"
+    assert ver == "5.6.1"
     assert PIPELINE_RELEASE_VERSION == ver
     assert INVENTORY_VERSION == ver
 

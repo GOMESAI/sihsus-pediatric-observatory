@@ -43,8 +43,15 @@ def test_raca_cor_in_bronze_and_p1_routes_present() -> None:
         assert rid in nav_js
         assert rid in shell_js
 
-    assert "188 (CVV)" in shell_js
-    assert "192 (SAMU)" in shell_js
+    assert "188 · CVV" in shell_js
+    assert "192 · SAMU" in shell_js
+    assert "Para Famílias e Público (Linguagem Simples)" not in nav_js
+    assert "For Families & Public (Plain Language)" not in nav_js
+    assert "O que estes números NÃO significam" not in shell_js
+    assert "What these numbers do NOT mean" not in shell_js
+    assert "pub-hero" in shell_js and "pub-help-grid" in shell_js
+    css = Path("assets/css/workspace.css").read_text(encoding="utf-8")
+    assert ".pub-card.is-cyan" in css and ".pub-help-tile" in css
     assert 'id="govPrintBtn"' in shell_js
     assert "govPrintEl.addEventListener('click', () => window.print())" in shell_js
     assert Path("docs/SCIENTIFIC_REVALIDATION_P1.md").exists()

@@ -1,6 +1,6 @@
 # SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)
 
-*Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025)* · **Author:** Gabriel Gomes da Silva (`GOMESAI`) · **Release:** `v5.6.0`  
+*Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025)* · **Author:** Gabriel Gomes da Silva (`GOMESAI`) · **Release:** `v5.6.1`  
 
 > A reproducible, privacy-preserving data engineering pipeline and descriptive epidemiological observatory for SIH/SUS pediatric hospitalization records (ages 0–17, 2015–2025), integrating neutral Bronze ingestion, automated quality gates, IBGE 2022 denominators (Garwood 95% CI), and LGPD/ECA small-cell suppression (`<5`).
 
