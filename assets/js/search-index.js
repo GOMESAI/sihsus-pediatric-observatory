@@ -210,31 +210,41 @@
     return docs;
   }
 
+  function foldText(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
   function buildExcerpt(text, qLower) {
     const clean = String(text || '');
-    const idx = clean.toLowerCase().indexOf(qLower);
+    const qFold = foldText(qLower);
+    const idx = foldText(clean).indexOf(qFold);
     if (idx === -1) return clean.slice(0, 140);
     const start = Math.max(0, idx - 48);
-    const end = Math.min(clean.length, idx + qLower.length + 88);
+    const end = Math.min(clean.length, idx + qFold.length + 88);
     return (start > 0 ? '...' : '') + clean.slice(start, end) + (end < clean.length ? '...' : '');
   }
 
   function highlightEscaped(str, query, esc) {
     const raw = String(str || '');
     if (!query) return esc(raw);
-    const qLower = query.toLowerCase();
-    const rawLower = raw.toLowerCase();
+    const qFold = foldText(query);
+    const rawFold = foldText(raw);
+    if (!qFold || rawFold.length !== raw.length) {
+      const idx = rawFold.indexOf(qFold);
+      if (idx === -1) return esc(raw);
+      return esc(raw.slice(0, idx)) + `<mark>${esc(raw.slice(idx, idx + query.length))}</mark>` + esc(raw.slice(idx + query.length));
+    }
     const out = [];
     let pos = 0;
     while (pos < raw.length) {
-      const hit = rawLower.indexOf(qLower, pos);
+      const hit = rawFold.indexOf(qFold, pos);
       if (hit === -1) {
         out.push(esc(raw.slice(pos)));
         break;
       }
       if (hit > pos) out.push(esc(raw.slice(pos, hit)));
-      out.push(`<mark>${esc(raw.slice(hit, hit + query.length))}</mark>`);
-      pos = hit + query.length;
+      out.push(`<mark>${esc(raw.slice(hit, hit + qFold.length))}</mark>`);
+      pos = hit + qFold.length;
     }
     return out.join('');
   }
@@ -250,13 +260,13 @@
       return { query: '', groups: [{ catLabel: ctx.isEn ? 'Suggested Destinations' : 'Destinos Sugeridos', items: suggested.map(d => ({ ...d, excerpt: d.text.slice(0, 110) })) }], total: suggested.length };
     }
 
-    const qLower = q.toLowerCase();
+    const qFold = foldText(q);
     const seenRoutes = new Set();
     const grouped = {};
 
     docs.forEach(doc => {
-      const hay = `${doc.title} ${doc.text}`.toLowerCase();
-      if (!hay.includes(qLower)) return;
+      const hay = foldText(`${doc.title} ${doc.text}`);
+      if (!hay.includes(qFold)) return;
       const key = `${doc.routeId}::${doc.title}`;
       if (seenRoutes.has(key)) return;
       seenRoutes.add(key);
@@ -267,7 +277,7 @@
       grouped[doc.catId].items.push({
         routeId: doc.routeId,
         title: doc.title,
-        excerpt: buildExcerpt(doc.text, qLower)
+        excerpt: buildExcerpt(doc.text, qFold)
       });
     });
 
