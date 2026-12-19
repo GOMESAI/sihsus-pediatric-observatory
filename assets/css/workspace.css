@@ -374,15 +374,36 @@ html, body {
 }
 
 .ws-page-header {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.11), rgba(34, 211, 238, 0.06)), var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.08) 55%, var(--surface));
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 15px;
+  padding: 18px 22px;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 10px 26px rgba(14, 165, 233, 0.08);
+}
+
+.ws-page-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--viz-cyan), var(--viz-indigo), transparent 80%);
+  pointer-events: none;
+}
+
+.ws-page-header h1,
+.ws-page-header h2 {
+  font-size: clamp(20px, 2.3vw, 24px);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 /* Project Cover Hero & Observatory Lighting System (v5.1.0) */
@@ -1348,6 +1369,9 @@ details.readme-section-details:not([open]) > summary::after {
 .pub-card.is-cyan   { --pub-accent: #22d3ee; --pub-glow: rgba(34, 211, 238, 0.22); }
 .pub-card.is-amber  { --pub-accent: #f59e0b; --pub-glow: rgba(245, 158, 11, 0.20); }
 .pub-card.is-emerald{ --pub-accent: #10b981; --pub-glow: rgba(16, 185, 129, 0.20); }
+.pub-card.is-indigo { --pub-accent: #818cf8; --pub-glow: rgba(99, 102, 241, 0.22); }
+.pub-card.is-violet { --pub-accent: #c084fc; --pub-glow: rgba(168, 85, 247, 0.22); }
+.pub-card.is-rose   { --pub-accent: #fb7185; --pub-glow: rgba(244, 63, 94, 0.20); }
 
 .pub-sec-head {
   position: relative;

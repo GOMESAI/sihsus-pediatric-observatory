@@ -16,7 +16,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 CREATOR_NAME = "Gabriel Gomes da Silva"
 PROJECT_NAME = "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)"
 REPO_URL = "https://github.com/GOMESAI/sihsus-pediatric-observatory"
-PIPELINE_RELEASE_VERSION = "5.6.1"
+PIPELINE_RELEASE_VERSION = "5.7.0"
 
 SCANNABLE_EXTENSIONS = {
     ".py",

@@ -33,4 +33,4 @@ def test_canonical_docs_and_web_reflect_132_validated_and_cli_gated_mode3() -> N
     assert "132/132" in html
 
     profile_js = Path("assets/js/project-profile.js").read_text(encoding="utf-8")
-    assert "releaseVersion: 'v5.6.1'" in profile_js
+    assert "releaseVersion: 'v5.7.0'" in profile_js

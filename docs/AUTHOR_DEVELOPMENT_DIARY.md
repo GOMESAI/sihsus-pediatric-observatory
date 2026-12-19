@@ -1,4 +1,4 @@
-# Diário de Desenvolvimento — Trajetória Cronológica em 1ª Pessoa (`2026-11-28` → `v5.6.1`)
+# Diário de Desenvolvimento — Trajetória Cronológica em 1ª Pessoa (`2026-11-28` → `v5.7.0`)
 
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
 **Contexto do Autor:** Técnico em Enfermagem servidor público (`HUCF/Unimontes`, 8+ anos no SUS) · Estudante de Análise e Desenvolvimento de Sistemas (`Afya`, ingresso `Dez/2026`) · Avaliador de Modelos de IA (`Outlier AI` & `OneForma`) · Aluno `Bootcamp Itaú + DIO — Java com IA` (`22%`) · Inglês `A2` em curso remoto.  
@@ -368,6 +368,17 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   3. Criadas classes CSS puras `.pub-shell`, `.pub-hero`, `.pub-card` (`.is-cyan`, `.is-amber`, `.is-emerald` com halo radial e filete superior retroiluminado) e `.pub-help-grid` (`188 · CVV`, `UBS / CAPS`, `192 · SAMU`) em `assets/css/workspace.css`.
   4. Bump SSOT para `v5.6.1` (cache-busting em `index.html`) e manutenção da extração completa B/C como **pendente**. `[Registro técnico verificado]`
 * **Próximos passos:** Validar `verify_release_gates.py`, `pytest`, Edge headless (`1280×900` e `375×812`) e aguardar confirmação do autor para merge/publicação em `main`. `[Registro original do autor]`
+
+### Entrada 29 — `2026-12-19` (`feat/v5.7.0-workspace-editorial-polish`) · Padronização Retroiluminada Global nas 47 Rotas, 5 Páginas Técnicas Dedicadas & Correção de Inconsistências (`v5.7.0`)
+
+* **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.7.0-workspace-editorial-polish` a partir de `main` `d776774`, pós-merge da **PR #24**).
+* **Contexto e decisão:** Após aprovar o visual retroiluminado da página *Para Famílias e Público* (`v5.6.1`), pedi para aplicar o mesmo padrão de acabamento editorial em todas as abas e páginas do projeto e corrigir inconsistências encontradas durante a varredura. `[Registro original do autor]`
+* **Erros reais encontrados e corrigidos:**
+  1. **Card genérico desatualizado (`P1-4`):** cinco rotas (`engineering/validation`, `engineering/qa`, `engineering/integrity`, `docs/technical-docs`, `audit/exports`) caíam no mesmo cartão genérico exibindo **`SHA-256 = 136`** (o manifesto real tem **`145`**) e **`102`** testes. Agora cada uma possui página própria retroiluminada com evidências reais e links clicáveis para código e relatórios no GitHub.
+  2. **Capitalização e semântica residual:** removidos **`NÃO`/`NOT`** maiúsculos no meio de frases em Estudo A, Estudo C, *Resumo para Governo* e nos avisos de bancada de `index.html`; corrigido **`"Série Mensal, SQL & Prevalência Anual"`** (`index.html:1504`) e fallbacks `v5.5.0`/`102`.
+  3. **Sistema de iluminação global:** `.q-card`, `.q-card.glow`, `.kpi-tile`, `.ws-page-header` e **`overview/government-brief`** herdaram a mesma retroiluminação sutil, filetes coloridos, halos radiais e tipografia equilibrada em todas as **47** rotas. `[Registro técnico verificado]`
+* **Validação & pendências mantidas:** Regras de negócio, dados, privacidade `<5` e a pendência do lote completo `B/C` (`132` meses) foram preservados integralmente; **Entradas `01–28`** intactas. Nova trava automatizada eleva a suíte para **`104` testes Pytest**. `[Registro técnico verificado]`
+* **Próximos passos:** Submeter a branch `feat/v5.7.0-workspace-editorial-polish` após confirmação dos portões `6/6`, `104/104` testes e capturas visuais em Edge headless. `[Registro original do autor]`
 
 ---
 
