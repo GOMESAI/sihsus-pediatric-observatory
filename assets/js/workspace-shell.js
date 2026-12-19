@@ -720,7 +720,7 @@
       ? esc(cfg.projectOriginConception)
       : (isEn ? `Pending confirmation · Earliest Git commit: ${cfg.firstGitCommitDate}` : `Concepção pendente · Primeiro commit Git: ${cfg.firstGitCommitDate}`);
     const testTotal = Number(cfg.automatedTestCount || 102);
-    const verLabel = esc(cfg.releaseVersion || 'v5.5.0');
+    const verLabel = esc(cfg.releaseVersion || 'v5.7.0');
     const titleHtml = isEn
       ? '<span class="ws-title-accent">SIH/SUS</span> Pediatric Hospitalization Observatory'
       : 'Observatório Pediátrico de Internações <span class="ws-title-accent">SIH/SUS</span>';
@@ -967,7 +967,7 @@
         coverageTech: isEn ? 'All 132 monthly competencies (Jan 2015 – Dec 2025) are locally validated and reconciled with SQLite Star Schema (46,134 facts).' : 'Todas as 132 competências mensais (jan/2015 – dez/2025) estão validadas e reconciliadas no Star Schema SQLite (46.134 fatos).',
         cliCmd: 'python -m acquisition.cli gate-review --bronze data/bronze/RDMG_2024_2024_pediatric_bronze.parquet --study study_a_pediatric_mh --action REVIEW_AND_PROCEED',
         limits: [
-          isEn ? 'Admission counts do NOT represent unique patients or readmissions (no persistent patient ID in public data).' : 'Contagens de internação NÃO representam pacientes únicos nem reinternações (sem chave fixa de paciente nos dados públicos).',
+          isEn ? 'Admission counts do not represent unique patients or readmissions (no persistent patient ID in public data).' : 'Contagens de internação não representam pacientes únicos nem reinternações (sem chave fixa de paciente nos dados públicos).',
           isEn ? 'X60–X84 records are kept independent and never labeled automatically as suicide attempts.' : 'Registros X60–X84 ficam independentes e nunca são rotulados automaticamente como tentativa de suicídio.',
           isEn ? 'Counts between 1 and 4 are masked as <5 to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Contagens entre 1 e 4 aparecem como <5 para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
         ],
@@ -1071,7 +1071,7 @@
         cliCmd: c.cliCmd,
         limits: [
           isEn ? 'Public hospital records predominantly use B34.2 rather than WHO U07.1/U07.2 (0 occurrences confirmed in 2024).' : 'Os registros hospitalares públicos usam B34.2 e não U07.1/U07.2 (0 ocorrências confirmadas em 2024).',
-          isEn ? 'Hospital admission counts do NOT replace laboratory incidence or SIVEP-Gripe SRAG surveillance.' : 'Contagens de internação NÃO substituem a incidência laboratorial nem a vigilância SRAG do SIVEP-Gripe.',
+          isEn ? 'Hospital admission counts do not replace laboratory incidence or SIVEP-Gripe SRAG surveillance.' : 'Contagens de internação não substituem a incidência laboratorial nem a vigilância SRAG do SIVEP-Gripe.',
           isEn ? 'Strict 0–17 pediatric separation ensures adults never mix with Mental Health or Scorpionism populations.' : 'A separação estrita 0–17 impede mistura de adultos ou de populações com Saúde Mental e Escorpionismo.'
         ],
         extraLinks: ''
@@ -1187,54 +1187,69 @@
     }
 
     if (key === 'government-brief') {
+      const cfgGov = global.PROJECT_PROFILE_CONFIG || {};
+      const tCnt = Number(cfgGov.automatedTestCount || 104);
+      const dCnt = Number(cfgGov.diaryEntryCount || 29);
       const q8 = [
-        [isEn ? '1. What is the problem?' : '1. Qual é o problema?', isEn ? 'Pediatric SUS hospitalization data are public yet hard to verify, reconcile, and translate safely into planning signals.' : 'Dados de internações pediátricas do SUS são públicos, mas difíceis de conferir, reconciliar e traduzir com segurança para gestão.'],
-        [isEn ? '2. Where & who?' : '2. Onde e em quem?', isEn ? 'Residents aged 0–17 strictly: Montes Claros/MG (Niche A, mental health) and Minas Gerais statewide (Niches B & C, scorpionism & COVID-19).' : 'Exclusivamente 0–17 anos: Montes Claros/MG (Nicho A, saúde mental) e Minas Gerais estadual (Nichos B e C, escorpionismo e COVID-19).'],
-        [isEn ? '3. Magnitude & uncertainty (IBGE 2022)?' : '3. Magnitude e incerteza (IBGE 2022)?', isEn ? '2024 rates (fixed Censo 2022 pop., Garwood Poisson 95% CI): Cap. V MOC = 11.75/10k (9.70–14.10); 15–17y = 43.67/10k (34.29–54.82); Scorpionism MG = 9.21/100k (8.35–10.14); COVID-19 MG = 3.32/100k (2.81–3.90).' : 'Taxas 2024 (pop. fixa Censo 2022, IC 95% Poisson): Cap. V MOC = 11,75/10 mil (9,70–14,10); 15–17a = 43,67/10 mil (34,29–54,82); Escorpionismo MG = 9,21/100 mil (8,35–10,14); COVID-19 MG = 3,32/100 mil (2,81–3,90).'],
-        [isEn ? '4. What changed over time?' : '4. O que mudou no tempo?', isEn ? 'MOC Cap. V AIHs rose from 42 (2015) and 14 (2017) to 115 (2024) and 125 (2025). RACA_COR completeness reached 100% in 2024–2025; DIAGSEC1 remains low (8.8%–9.6%).' : 'AIHs Cap. V em MOC passaram de 42 (2015) e 14 (2017) para 115 (2024) e 125 (2025). Completude de RACA_COR atingiu 100% em 2024–2025; DIAGSEC1 segue baixa (8,8%–9,6%).'],
-        [isEn ? '5. What does this NOT prove?' : '5. O que isso NÃO prova?', isEn ? 'Does NOT measure unique children, community prevalence, readmissions, outpatient CAPS care, private hospitals, real hospital cost (VAL_TOT is nominal billing), or policy impact.' : 'NÃO mede crianças únicas, prevalência comunitária, reinternações, atendimento em CAPS, rede privada, custo hospitalar real (VAL_TOT é valor faturado nominal) nem causalidade.'],
-        [isEn ? '6. What should management do now?' : '6. O que a gestão deve fazer agora?', isEn ? 'Audit F012/F32–F33 coding with the local hospital network, cross-check MG scorpionism with SINAN, and monitor DIAGSEC1 completeness & prolonged youth stays.' : 'Revisar a codificação F012/F32–F33 junto à rede hospitalar, cruzar escorpionismo com SINAN e monitorar preenchimento de DIAGSEC1 e permanência em saúde mental.'],
-        [isEn ? '7. Who acts, timeline & indicator?' : '7. Quem age, prazo e indicador?', isEn ? 'Municipal Surveillance / CAPS / Hospital Audit (90–180 days): % DIAGSEC1 filled in S/T admissions; F012 audit review; monthly SINAN vs SIH ratio.' : 'Vigilância Municipal / RAPS-CAPS / Auditoria Hospitalar (90–180 dias): % DIAGSEC1 em S/T; revisão técnica de F012; razão mensal SINAN vs. SIH.'],
-        [isEn ? '8. How to audit everything?' : '8. Como auditar fonte, método e código?', isEn ? `Every metric traces to official DATASUS DBCs, IBGE SIDRA API, reproducible Python/SQLite/DuckDB code, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} pytest checks, SHA-256 manifest, and 28 diary entries.` : `Cada número é rastreável aos DBCs oficiais DATASUS, API SIDRA IBGE, código Python/SQLite/DuckDB, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} testes pytest, manifesto SHA-256 e 28 entradas do diário em 1ª pessoa.`]
+        [isEn ? 'What is the problem?' : 'Qual é o problema?', isEn ? 'Pediatric SUS hospitalization data are public yet hard to verify, reconcile, and translate safely into planning signals.' : 'Dados de internações pediátricas do SUS são públicos, mas difíceis de conferir, reconciliar e traduzir com segurança para gestão.'],
+        [isEn ? 'Where and who?' : 'Onde e em quem?', isEn ? 'Residents aged 0–17 strictly: Montes Claros/MG (Niche A, mental health) and Minas Gerais statewide (Niches B & C, scorpionism & COVID-19).' : 'Exclusivamente 0–17 anos: Montes Claros/MG (Nicho A, saúde mental) e Minas Gerais estadual (Nichos B e C, escorpionismo e COVID-19).'],
+        [isEn ? 'Magnitude and uncertainty (IBGE 2022)?' : 'Magnitude e incerteza (IBGE 2022)?', isEn ? '2024 rates (fixed Censo 2022 pop., Garwood Poisson 95% CI): Cap. V MOC = 11.75/10k (9.70–14.10); 15–17y = 43.67/10k (34.29–54.82); Scorpionism MG = 9.21/100k (8.35–10.14); COVID-19 MG = 3.32/100k (2.81–3.90).' : 'Taxas 2024 (pop. fixa Censo 2022, IC 95% Poisson): Cap. V MOC = 11,75/10 mil (9,70–14,10); 15–17a = 43,67/10 mil (34,29–54,82); Escorpionismo MG = 9,21/100 mil (8,35–10,14); COVID-19 MG = 3,32/100 mil (2,81–3,90).'],
+        [isEn ? 'What changed over time?' : 'O que mudou no tempo?', isEn ? 'MOC Cap. V AIHs rose from 42 (2015) and 14 (2017) to 115 (2024) and 125 (2025). RACA_COR completeness reached 100% in 2024–2025; DIAGSEC1 remains low (8.8%–9.6%).' : 'AIHs Cap. V em MOC passaram de 42 (2015) e 14 (2017) para 115 (2024) e 125 (2025). Completude de RACA_COR atingiu 100% em 2024–2025; DIAGSEC1 segue baixa (8,8%–9,6%).'],
+        [isEn ? 'What this does not prove' : 'O que isso não prova', isEn ? 'Does not measure unique children, community prevalence, readmissions, outpatient CAPS care, private hospitals, real hospital cost (VAL_TOT is nominal billing), or policy impact.' : 'Não mede crianças únicas, prevalência comunitária, reinternações, atendimento em CAPS, rede privada, custo hospitalar real (VAL_TOT é valor faturado nominal) nem causalidade.'],
+        [isEn ? 'Recommended management action' : 'Ação recomendada à gestão', isEn ? 'Audit F012/F32–F33 coding with the local hospital network, cross-check MG scorpionism with SINAN, and monitor DIAGSEC1 completeness & prolonged youth stays.' : 'Revisar a codificação F012/F32–F33 junto à rede hospitalar, cruzar escorpionismo com SINAN e monitorar preenchimento de DIAGSEC1 e permanência em saúde mental.'],
+        [isEn ? 'Owner, timeline and indicator' : 'Responsável, prazo e indicador', isEn ? 'Municipal Surveillance / CAPS / Hospital Audit (90–180 days): % DIAGSEC1 filled in S/T admissions; F012 audit review; monthly SINAN vs SIH ratio.' : 'Vigilância Municipal / RAPS-CAPS / Auditoria Hospitalar (90–180 dias): % DIAGSEC1 em S/T; revisão técnica de F012; razão mensal SINAN vs. SIH.'],
+        [isEn ? 'How to audit everything' : 'Como auditar fonte, método e código', isEn ? `Every metric traces to official DATASUS DBCs, IBGE SIDRA API, reproducible Python/SQLite/DuckDB code, ${tCnt} pytest checks, SHA-256 manifest, and ${dCnt} diary entries.` : `Cada número é rastreável aos DBCs oficiais DATASUS, API SIDRA IBGE, código Python/SQLite/DuckDB, ${tCnt} testes pytest, manifesto SHA-256 e ${dCnt} entradas do diário em 1ª pessoa.`]
       ];
       mountEl.innerHTML = `
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="q-card glow">
-            <div class="sec-head">
-              <div>
-                <p class="q-eyebrow">${isEn ? 'Government & Decision Makers · <60-Second Read' : 'Gestão Pública & Decisão · Leitura em <60 Segundos'}</p>
-                <h2>${isEn ? 'Pediatric SIH/SUS Observatory — Executive Brief' : 'Observatório Pediátrico SIH/SUS — Resumo Executivo para Governo'}</h2>
-                <p class="muted">${isEn ? 'Reproducible pediatric SUS hospitalization observatory turning public SIH data into auditable planning signals—with explicit limits and open code.' : 'Observatório reproduzível de internações pediátricas do SUS que transforma dados públicos do SIH em sinais auditáveis para gestão municipal e estadual, com limites explícitos e código aberto.'}</p>
+        <div class="pub-shell">
+          <section class="pub-hero">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div style="flex:1; min-width:260px;">
+                <p class="pub-kicker">${isEn ? 'Government & Decision Makers · <60-Second Read' : 'Gestão Pública & Decisão · Leitura em <60 Segundos'}</p>
+                <h2 class="pub-title">${isEn ? 'Executive brief for public-health management' : 'Resumo executivo para gestão em saúde pública'}</h2>
+                <p class="pub-lead">${isEn ? 'Reproducible pediatric SUS hospitalization observatory turning public SIH data into auditable planning signals — with explicit limits and open code.' : 'Observatório reproduzível de internações pediátricas do SUS que transforma dados públicos do SIH em sinais auditáveis para gestão municipal e estadual — com limites explícitos e código aberto.'}</p>
               </div>
               <button type="button" class="btn-primary" id="govPrintBtn">${isEn ? '🖨 Print / PDF (A4)' : '🖨 Imprimir / PDF (A4)'}</button>
             </div>
-            <div class="ws-kpi-grid" style="margin-top:10px;">
-              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Finding 1 · Mental Health (MOC 2024)' : 'Achado 1 · Saúde Mental (MOC 2024)'}</p><p class="kpi-num mono">11.75 / 10k</p><p class="muted">${isEn ? 'CI95: 9.70–14.10 · 15–17y: 43.67/10k' : 'IC95: 9,70–14,10 · 15–17a: 43,67/10 mil'}</p></div>
-              <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'Finding 2 · Scorpionism (MG 2024)' : 'Achado 2 · Escorpionismo (MG 2024)'}</p><p class="kpi-num mono">9.21 / 100k</p><p class="muted">${isEn ? 'CI95: 8.35–10.14 · 1–4y: 22.93/100k' : 'IC95: 8,35–10,14 · 1–4a: 22,93/100 mil'}</p></div>
-              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'Finding 3 · COVID-19 (MG 2024)' : 'Achado 3 · COVID-19 (MG 2024)'}</p><p class="kpi-num mono">3.32 / 100k</p><p class="muted">${isEn ? 'CI95: 2.81–3.90 · <1y: 43.42/100k' : 'IC95: 2,81–3,90 · <1a: 43,42/100 mil'}</p></div>
-              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Denominator Source' : 'Fonte do Denominador'}</p><p class="kpi-num mono" style="font-size:16px;">IBGE 2022</p><p class="muted">${isEn ? 'MOC 97,905 · MG 4,517,400 (0–17y)' : 'MOC 97.905 · MG 4.517.400 (0–17a)'}</p></div>
+            <div class="ws-kpi-grid" style="margin-top:16px; position:relative;">
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Finding 1 · Mental Health (MOC 2024)' : 'Achado 1 · Saúde Mental (MOC 2024)'}</p><p class="kpi-num mono" style="font-size:21px;">${isEn ? '11.75 / 10k' : '11,75 / 10 mil'}</p><p class="muted">${isEn ? 'CI95: 9.70–14.10 · 15–17y: 43.67/10k' : 'IC95: 9,70–14,10 · 15–17a: 43,67/10 mil'}</p></div>
+              <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'Finding 2 · Scorpionism (MG 2024)' : 'Achado 2 · Escorpionismo (MG 2024)'}</p><p class="kpi-num mono" style="font-size:21px;">${isEn ? '9.21 / 100k' : '9,21 / 100 mil'}</p><p class="muted">${isEn ? 'CI95: 8.35–10.14 · 1–4y: 22.93/100k' : 'IC95: 8,35–10,14 · 1–4a: 22,93/100 mil'}</p></div>
+              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'Finding 3 · COVID-19 (MG 2024)' : 'Achado 3 · COVID-19 (MG 2024)'}</p><p class="kpi-num mono" style="font-size:21px;">${isEn ? '3.32 / 100k' : '3,32 / 100 mil'}</p><p class="muted">${isEn ? 'CI95: 2.81–3.90 · <1y: 43.42/100k' : 'IC95: 2,81–3,90 · <1a: 43,42/100 mil'}</p></div>
+              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Denominator Source' : 'Fonte do Denominador'}</p><p class="kpi-num mono" style="font-size:18px;">IBGE 2022</p><p class="muted">${isEn ? 'MOC 97,905 · MG 4,517,400 (0–17y)' : 'MOC 97.905 · MG 4.517.400 (0–17a)'}</p></div>
             </div>
-          </div>
-          <div class="q-card">
-            <h3>${isEn ? 'Eight Decision Questions in One Screen' : 'Oito Perguntas de Decisão em Uma Tela'}</h3>
-            <div class="exec-sixq-grid" style="margin-top:10px;">
-              ${q8.map(([q, a], i) => `<article class="exec-sixq-card"><div class="ws-num-head"><span class="ws-num-badge">${String(i + 1).padStart(2, '0')}</span><span class="exec-sixq-label">${esc(q.replace(/^\d+\.\s*/, ''))}</span></div><p class="exec-sixq-body">${esc(a)}</p></article>`).join('')}
+          </section>
+          <article class="pub-card is-cyan">
+            <div class="pub-sec-head">
+              <span class="pub-num">01</span>
+              <div>
+                <h3 class="pub-sec-title">${isEn ? 'Eight decision questions in one screen' : 'Oito perguntas de decisão em uma tela'}</h3>
+                <p class="pub-sec-sub">${isEn ? 'Problem, magnitude, uncertainty, limits, ownership, and audit trail' : 'Problema, magnitude, incerteza, limites, responsável e auditoria'}</p>
+              </div>
             </div>
-          </div>
-          <div class="q-card">
-            <h3>${isEn ? '5-Minute Briefing Script & Audit Trail' : 'Roteiro de Apresentação de 5 Minutos & Auditoria'}</h3>
-            <ol style="margin:8px 0 12px; padding-left:20px; line-height:1.65; font-size:13px;">
+            <div class="exec-sixq-grid" style="margin-top:6px;">
+              ${q8.map(([q, a], i) => `<article class="exec-sixq-card"><div class="ws-num-head"><span class="ws-num-badge">${String(i + 1).padStart(2, '0')}</span><span class="exec-sixq-label">${esc(q)}</span></div><p class="exec-sixq-body">${esc(a)}</p></article>`).join('')}
+            </div>
+          </article>
+          <article class="pub-card is-emerald">
+            <div class="pub-sec-head">
+              <span class="pub-num">02</span>
+              <div>
+                <h3 class="pub-sec-title">${isEn ? 'Five-minute briefing script & audit trail' : 'Roteiro de apresentação de 5 minutos'}</h3>
+                <p class="pub-sec-sub">${isEn ? 'Ready for Municipal Health Surveillance, CAPS/RAPS, and executive meetings' : 'Pronto para Vigilância em Saúde, CAPS/RAPS e reuniões executivas'}</p>
+              </div>
+            </div>
+            <ul class="pub-list" style="margin-bottom:14px;">
               <li><strong>0:00–1:00 · ${isEn ? 'Human problem & scope' : 'Problema humano e escopo'}:</strong> ${isEn ? 'Public pediatric hospital data (0–17y only, LGPD/ECA <5 shield).' : 'Internações pediátricas do SUS (0–17 anos estrito, proteção LGPD/ECA <5).'}</li>
               <li><strong>1:00–2:30 · ${isEn ? 'Three verified signals' : 'Três sinais verificados'}:</strong> ${isEn ? '15–17y youth mental health (43.67/10k), 1–4y scorpionism (22.93/100k), <1y COVID-19 coded B34.2 (43.42/100k).' : 'Saúde mental 15–17a (43,67/10 mil), escorpionismo 1–4a (22,93/100 mil) e COVID-19 <1a codificada como B34.2 (43,42/100 mil).'}</li>
-              <li><strong>2:30–4:00 · ${isEn ? 'What data cannot claim' : 'O que os dados não afirmam'}:</strong> ${isEn ? 'Fixed Censo 2022 denominator, AIH != patient, VAL_TOT != real cost, DIAGSEC1 ~9% filled.' : 'Censo 2022 fixo, AIH ≠ paciente, VAL_TOT ≠ custo real, DIAGSEC1 ~9% preenchido.'}</li>
+              <li><strong>2:30–4:00 · ${isEn ? 'What data cannot claim' : 'O que os dados não afirmam'}:</strong> ${isEn ? 'Fixed Censo 2022 denominator, AIH ≠ patient, VAL_TOT ≠ real cost, DIAGSEC1 ~9% filled.' : 'Censo 2022 fixo, AIH ≠ paciente, VAL_TOT ≠ custo real, DIAGSEC1 ~9% preenchido.'}</li>
               <li><strong>4:00–5:00 · ${isEn ? 'Actionable next steps' : 'Próximos passos acionáveis'}:</strong> ${isEn ? 'Cross-check SINAN/SIVEP/CAPS and improve hospital coding quality.' : 'Cruzar SINAN/SIVEP/CAPS e qualificar preenchimento hospitalar.'}</li>
-            </ol>
+            </ul>
             <div class="btn-row">
               <button type="button" class="btn-primary" data-ws-route="research/niche-mental-health">${isEn ? 'Niche A · Mental Health' : 'Nicho A · Saúde Mental'}</button>
               <button type="button" data-ws-route="docs/build-journal">${isEn ? '1st-Person Diary & Provenance' : 'Diário em 1ª Pessoa & Proveniência'}</button>
               <button type="button" data-ws-route="overview/public-plain">${isEn ? 'For Families & Public' : 'Para Famílias e Público'}</button>
             </div>
-          </div>
+          </article>
         </div>
       `;
       const govPrintEl = mountEl.querySelector('#govPrintBtn');
@@ -1558,7 +1573,7 @@
       const repoBlob = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
       const cfg = global.PROJECT_PROFILE_CONFIG || {};
       const testTotal = Number(cfg.automatedTestCount || 102);
-      const verTag = esc(cfg.releaseVersion || 'v5.5.0');
+      const verTag = esc(cfg.releaseVersion || 'v5.7.0');
       const milestones = [
         ['1 · 2026-11-28 → 12-07', isEn ? 'Pre-Git Author Record · Retrospective' : 'Pré-Git (Autor) · Retrospectivo', 'badge-muted', isEn ? 'Smartphone Draft → Desktop & GitHub' : 'Rascunho no Celular → PC & GitHub', isEn ? 'Initial study spreadsheet started on smartphone (Nov 28), migrated to desktop (Dec 3), published to GitHub (Dec 7) alongside DIO/Itaú Java+IA (22%).' : 'Planilha inicial no smartphone (28/11), migração ao PC (03/12) e primeiros commits no GitHub (07/12), conectado ao bootcamp Itaú + DIO (22%).', 'overview/executive-summary'],
         ['2 · 2026-12-08 → 12-09', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Extraction Harness & 407-AIH Pilot' : 'Extraction Harness & Piloto (407 AIHs)', isEn ? 'Replaced manual Excel workflow with modular Python ETL + controlled DATASUS FTP pilot (RDMG2401.dbc: 122,143 -> 407 AIHs) and human review.' : 'Substituição de planilhas por pipeline Python modular + coleta controlada do piloto (RDMG2401.dbc: 122.143 -> 407 AIHs) com homologação humana.', 'audit/harness-demo'],
@@ -1721,26 +1736,166 @@
       return;
     }
 
-    // Remaining engineering / audit / docs focused cards
-    const whFallback = m.warehouseSummary || {};
+    // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
+    const cfgP = global.PROJECT_PROFILE_CONFIG || {};
+    const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
+    const artCount = Number(cfgP.manifestArtifactCount || 145);
+    const qaCount = Number(cfgP.automatedTestCount || 104);
+    const whFb = m.warehouseSummary || {};
+
+    if (key === 'data-validation') {
+      mountEl.innerHTML = `
+        <div class="pub-shell">
+          <section class="pub-hero">
+            <p class="pub-kicker">${isEn ? '03. Data Engineering · Automated Gates' : '03. Engenharia de Dados · Barreiras Ativas'}</p>
+            <h2 class="pub-title">${isEn ? 'Deterministic data validation & 7 barriers' : 'Validação determinística e as 7 barreiras'}</h2>
+            <p class="pub-lead">${isEn ? 'Every raw SIH/SUS file passes through schema, territory, pediatric age (0–17), date integrity, and reconciliation gates before entering analytical tables.' : 'Todo arquivo bruto do SIH/SUS atravessa barreiras de esquema, território, idade pediátrica (0–17), datas e reconciliação antes de entrar nas tabelas analíticas.'}</p>
+          </section>
+          <div class="grid-2">
+            <article class="pub-card is-cyan">
+              <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Core validation rules' : 'Regras principais de validação'}</h3><p class="pub-sec-sub">core/protocol_gate.py · src/validate_data.py</p></div></div>
+              <ul class="pub-list">
+                <li><strong>PEDIATRIC_ENVELOPE_0_17:</strong> ${isEn ? 'Zero adults (18+) accepted across Studies A, B, and C using COD_IDADE normalization.' : 'Zero adultos (18+) aceitos nos Estudos A, B e C via normalização COD_IDADE.'}</li>
+                <li><strong>SQL_CARDINALITY_GATE:</strong> ${isEn ? 'Reconciles Python/Pandas row counts directly against SQLite Star Schema (SQL == Python).' : 'Reconcilia contagens Python/Pandas diretamente contra o Star Schema SQLite (SQL == Python).'}</li>
+                <li><strong>Pandera 0.37.1:</strong> ${isEn ? 'Strict column presence, date ordering (DT_SAIDA ≥ DT_INTER), and non-blank DIAG_PRINC checks.' : 'Checagem estrita de colunas, datas (DT_SAIDA ≥ DT_INTER) e DIAG_PRINC preenchido.'}</li>
+              </ul>
+            </article>
+            <article class="pub-card is-emerald">
+              <div class="pub-sec-head"><span class="pub-num">02</span><div><h3 class="pub-sec-title">${isEn ? 'Verified outputs & links' : 'Evidências e links verificáveis'}</h3><p class="pub-sec-sub">${isEn ? 'Zero silent row deletions' : 'Nenhuma exclusão silenciosa'}</p></div></div>
+              <ul class="pub-list" style="margin-bottom:14px;">
+                <li>${isEn ? 'Rejected records are logged with explicit stage reason (`*_rejected.csv` locally, never published with child PII).' : 'Registros rejeitados recebem motivo explícito por etapa (`*_rejected.csv` local, jamais publicados com dados de menores).'}</li>
+                <li>${isEn ? 'Plausibility anomalies (e.g., F012, <5y mood coding) remain flagged without altering source records.' : 'Anomalias de plausibilidade (ex.: F012, humor <5a) seguem sinalizadas sem adulterar os dados originais.'}</li>
+              </ul>
+              <div class="btn-row">
+                <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="${repoBase}/core/protocol_gate.py" target="_blank" rel="noopener noreferrer">core/protocol_gate.py ↗</a>
+                <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBase}/src/validate_data.py" target="_blank" rel="noopener noreferrer">src/validate_data.py ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (key === 'qa-testing') {
+      mountEl.innerHTML = `
+        <div class="pub-shell">
+          <section class="pub-hero">
+            <p class="pub-kicker">${isEn ? '03. Data Engineering · Quality Assurance' : '03. Engenharia de Dados · Garantia de Qualidade'}</p>
+            <h2 class="pub-title">${isEn ? 'Automated Pytest suite, CI & release gates' : 'Suíte Pytest, CI e portões de qualidade'}</h2>
+            <p class="pub-lead">${isEn ? `Every pull request runs ${qaCount} automated Pytest checks, 6 deterministic release gates, and GitHub Default CodeQL analysis before reaching main.` : `Cada pull request executa ${qaCount} testes automatizados Pytest, 6 portões determinísticos de release e análise CodeQL nativa antes de entrar em main.`}</p>
+            <div class="ws-kpi-grid" style="margin-top:14px; position:relative;">
+              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">Pytest QA</p><p class="kpi-num mono">${qaCount}</p><p class="muted">${isEn ? 'Passing checks' : 'Testes aprovados'}</p></div>
+              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">Release Gates</p><p class="kpi-num mono">6/6</p><p class="muted">verify_release_gates.py</p></div>
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">CodeQL</p><p class="kpi-num mono">Active</p><p class="muted">Python &amp; Actions</p></div>
+              <div class="kpi-tile accent-violet"><p class="kpi-lbl">SQL == Python</p><p class="kpi-num mono">${whFb.sql_vs_python_reconciled ? 'PASS' : 'Check'}</p><p class="muted">10 queries · 7 views</p></div>
+            </div>
+          </section>
+          <article class="pub-card is-emerald">
+            <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Six deterministic release gates' : 'Seis portões determinísticos no CI'}</h3><p class="pub-sec-sub">scripts/verify_release_gates.py</p></div></div>
+            <ul class="pub-list" style="margin-bottom:14px;">
+              <li><strong>SSOT &amp; Active UI Hygiene:</strong> ${isEn ? 'Blocks stale versions, outdated references, and internal meta-labels.' : 'Bloqueia versões antigas, referências obsoletas e rótulos internos.'}</li>
+              <li><strong>LGPD/ECA Child Privacy &amp; Adversarial Audit:</strong> ${isEn ? 'Verifies zero raw 1–4 counts, complementary suppression, and zero child PII in public HTML/MD.' : 'Garante zero contagens 1–4 puras, supressão complementar e zero PII infantil no HTML/MD público.'}</li>
+              <li><strong>Security Guard, Links &amp; SHA-256 Manifest:</strong> ${isEn ? `Validates relative Markdown links and checksums across ${artCount} tracked repository artifacts.` : `Valida links relativos Markdown e hashes SHA-256 nos ${artCount} artefatos rastreados.`}</li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="${repoBase}/scripts/verify_release_gates.py" target="_blank" rel="noopener noreferrer">verify_release_gates.py ↗</a>
+              <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBase}/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">.github/workflows/ci.yml ↗</a>
+              <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBase}/tests/test_adversarial_privacy_audit.py" target="_blank" rel="noopener noreferrer">test_adversarial_privacy_audit.py ↗</a>
+            </div>
+          </article>
+        </div>`;
+      return;
+    }
+
+    if (key === 'data-integrity') {
+      mountEl.innerHTML = `
+        <div class="pub-shell">
+          <section class="pub-hero">
+            <p class="pub-kicker">${isEn ? '03. Data Engineering · Security & Provenance' : '03. Engenharia de Dados · Segurança e Proveniência'}</p>
+            <h2 class="pub-title">${isEn ? 'SHA-256 integrity, privacy shield & risk register' : 'Integridade SHA-256, privacidade e riscos'}</h2>
+            <p class="pub-lead">${isEn ? `Every tracked source file, doc, test, and dashboard asset (${artCount} artifacts) is cryptographically checksummed in PROJECT_INTEGRITY_MANIFEST.json.` : `Cada arquivo de código, documentação, teste e painel (${artCount} artefatos) possui checksum criptográfico SHA-256 em PROJECT_INTEGRITY_MANIFEST.json.`}</p>
+          </section>
+          <div class="grid-2">
+            <article class="pub-card is-cyan">
+              <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Supply chain & runtime lock' : 'Dependências e segurança'}</h3><p class="pub-sec-sub">requirements.lock · SECURITY.md</p></div></div>
+              <ul class="pub-list">
+                <li><strong>pyyaml==6.0.5:</strong> ${isEn ? 'Updated to address CVE-2026-142207 (base60 int parsing limit).' : 'Atualizado para corrigir CVE-2026-142207 (limite de parsing base60).'}</li>
+                <li><strong>duckdb 1.5.6 pinned:</strong> ${isEn ? 'Kept on >=1.4.4,<2.0.0 until isolated major 2.x compatibility audit.' : 'Travado em >=1.4.4,<2.0.0 até validação isolada da série major 2.x.'}</li>
+                <li><strong>Static CSP &amp; Zero Telemetry:</strong> ${isEn ? 'GitHub Pages runs strictly client-side with zero external CDN scripts.' : 'GitHub Pages opera 100% client-side, sem scripts de CDN externos.'}</li>
+              </ul>
+            </article>
+            <article class="pub-card is-amber">
+              <div class="pub-sec-head"><span class="pub-num">02</span><div><h3 class="pub-sec-title">${isEn ? 'Auditable governance files' : 'Arquivos de governança auditáveis'}</h3><p class="pub-sec-sub">${isEn ? 'Click to inspect directly on GitHub' : 'Inspecione diretamente no GitHub'}</p></div></div>
+              <ul class="pub-list" style="margin-bottom:14px;">
+                <li>${isEn ? 'Public artifacts strip N_AIH, NASC, CEP, CNES, and apply <5 + complementary suppression.' : 'Artefatos públicos removem N_AIH, NASC, CEP e CNES e aplicam supressão <5 + complementar.'}</li>
+                <li>${isEn ? 'Residual risks (R7 fixed Censo 2022, R10 external 3-2-1 backup) are openly tracked.' : 'Riscos residuais (R7 Censo 2022 fixo, R10 backup externo 3-2-1) seguem registrados honestamente.'}</li>
+              </ul>
+              <div class="btn-row">
+                <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="${repoBase}/PROJECT_INTEGRITY_MANIFEST.json" target="_blank" rel="noopener noreferrer">Manifesto SHA-256 ↗</a>
+                <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBase}/docs/RISK_REGISTER_AND_MITIGATIONS.md" target="_blank" rel="noopener noreferrer">Risk Register ↗</a>
+                <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBase}/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (key === 'technical-docs-map') {
+      const docsList = [
+        ['docs/AUTHOR_DEVELOPMENT_DIARY.md', isEn ? 'First-person chronological diary (29 entries)' : 'Diário cronológico em 1ª pessoa (29 entradas)'],
+        ['docs/SCIENTIFIC_REVALIDATION_P1.md', isEn ? 'IBGE 2022 rates, completeness & ethics' : 'Taxas IBGE 2022, completude e ética'],
+        ['docs/CID10_SEMANTIC_AND_F01_REPORT.md', isEn ? '11-block ICD-10 semantics & F01 SIGTAP audit' : 'Matriz CID-10 em 11 blocos e auditoria F01'],
+        ['docs/PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md', isEn ? 'LGPD Art. 14, ECA Digital & ANPD mapping' : 'Mapeamento LGPD Art. 14, ECA Digital e ANPD'],
+        ['docs/READMISSION_METHODOLOGICAL_BOUNDARY.md', isEn ? 'Why individual readmissions are blocked' : 'Por que reinternação individual está bloqueada'],
+        ['docs/RISK_REGISTER_AND_MITIGATIONS.md', isEn ? 'Risk register R1–R10 & residual limits' : 'Registro de riscos R1–R10 e limites residuais'],
+        ['docs/historical_2015_2025_report.md', isEn ? 'Full 132-month series (46,134 AIHs)' : 'Série completa de 132 meses (46.134 AIHs)'],
+        ['bi/POWERBI_INTEGRATION_GUIDE.md', isEn ? 'Power BI .pbip & DAX setup guide' : 'Guia de integração Power BI .pbip e DAX']
+      ];
+      mountEl.innerHTML = `
+        <div class="pub-shell">
+          <section class="pub-hero">
+            <p class="pub-kicker">${isEn ? '04. Project Documentation · Canonical Index' : '04. Documentação · Índice Canônico'}</p>
+            <h2 class="pub-title">${isEn ? 'Technical documentation map' : 'Mapa de documentação técnica'}</h2>
+            <p class="pub-lead">${isEn ? 'Direct links to every audited scientific, methodological, privacy, and engineering report preserved in the repository.' : 'Acesso direto a todos os relatórios científicos, metodológicos, de privacidade e de engenharia preservados no repositório.'}</p>
+          </section>
+          <article class="pub-card is-indigo">
+            <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Canonical repository documents' : 'Documentos canônicos no GitHub'}</h3><p class="pub-sec-sub">${isEn ? 'All links checked automatically by verify_release_gates.py' : 'Links verificados automaticamente por verify_release_gates.py'}</p></div></div>
+            <div class="exec-sixq-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+              ${docsList.map(([path, desc], idx) => `<a class="exec-sixq-card" href="${repoBase}/${path}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:inherit;"><div class="ws-num-head"><span class="ws-num-badge">${String(idx + 1).padStart(2, '0')}</span><span class="exec-sixq-label mono" style="text-transform:none; font-size:11px;">${esc(path)} ↗</span></div><p class="exec-sixq-body">${esc(desc)}</p></a>`).join('')}
+            </div>
+          </article>
+        </div>`;
+      return;
+    }
+
+    // exported-reports (and any future unlisted route)
     mountEl.innerHTML = `
-      <div class="q-card glow">
-        <p class="q-eyebrow">${esc(isEn ? global.WS_ROUTE_INDEX[routeId].catEn : global.WS_ROUTE_INDEX[routeId].catPt)}</p>
-        <h2 style="margin-bottom:8px;">${esc(isEn ? global.WS_ROUTE_INDEX[routeId].en : global.WS_ROUTE_INDEX[routeId].pt)}</h2>
-        <p class="muted" style="color:var(--text); margin-bottom:14px;">${esc(isEn ? global.WS_ROUTE_INDEX[routeId].descEn : global.WS_ROUTE_INDEX[routeId].descPt)}</p>
-        <div class="ws-kpi-grid" style="margin-bottom:14px;">
-          <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SHA-256</p><p class="kpi-num">136</p><p class="muted">${isEn ? 'Tracked artifacts in manifest' : 'Artefatos no manifesto'}</p></div>
-          <div class="kpi-tile accent-emerald"><p class="kpi-lbl">Pytest QA</p><p class="kpi-num mono">${(global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount || 102}</p><p class="muted">${isEn ? 'Passing automated checks' : 'Checagens automatizadas'}</p></div>
-          <div class="kpi-tile accent-indigo"><p class="kpi-lbl">SQL Star Schema</p><p class="kpi-num" style="font-size:16px;">${whFallback.sql_vs_python_reconciled ? 'SQL == Python' : 'Implemented'}</p><p class="muted">SQLite + bi/ DAX &amp; Power Query M</p></div>
-          <div class="kpi-tile accent-teal"><p class="kpi-lbl">Mode 3 · 2015–2025</p><p class="kpi-num" style="font-size:16px;">${m.covComplete ? '132/132 VALID' : (m.mode3Locked ? 'LOCKED' : 'CLI GATED')}</p><p class="muted">YAML + CLI confirmation gate</p></div>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn-primary" data-ws-route="docs/readme">${isEn ? 'Complete README' : 'README Completo'}</button>
-          <button type="button" data-ws-route="engineering/sql">${isEn ? 'SQL Star Schema & Power BI' : 'SQL Star Schema & Power BI'}</button>
-          <button type="button" data-ws-route="engineering/cleaning">${isEn ? '10+3 Field Dictionary' : 'Dicionário 10+3 Campos'}</button>
-          <button type="button" data-ws-route="audit/harness-demo">${isEn ? 'Harness Sandbox & Logs' : 'Harness & Logs'}</button>
-          <button type="button" data-ws-route="docs/weeks/w1">${isEn ? 'Weekly Records (W1–W4)' : 'Registros Semanais'}</button>
-        </div>
+      <div class="pub-shell">
+        <section class="pub-hero">
+          <p class="pub-kicker">${esc(isEn ? global.WS_ROUTE_INDEX[routeId].catEn : global.WS_ROUTE_INDEX[routeId].catPt)}</p>
+          <h2 class="pub-title">${esc(isEn ? global.WS_ROUTE_INDEX[routeId].en : global.WS_ROUTE_INDEX[routeId].pt)}</h2>
+          <p class="pub-lead">${esc(isEn ? global.WS_ROUTE_INDEX[routeId].descEn : global.WS_ROUTE_INDEX[routeId].descPt)}</p>
+          <div class="ws-kpi-grid" style="margin-top:14px; position:relative;">
+            <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SHA-256</p><p class="kpi-num mono">${artCount}</p><p class="muted">${isEn ? 'Tracked artifacts in manifest' : 'Artefatos no manifesto'}</p></div>
+            <div class="kpi-tile accent-emerald"><p class="kpi-lbl">Pytest QA</p><p class="kpi-num mono">${qaCount}</p><p class="muted">${isEn ? 'Passing automated checks' : 'Checagens automatizadas'}</p></div>
+            <div class="kpi-tile accent-indigo"><p class="kpi-lbl">SQL Star Schema</p><p class="kpi-num" style="font-size:16px;">${whFb.sql_vs_python_reconciled ? 'SQL == Python' : 'Implemented'}</p><p class="muted">SQLite + bi/ DAX &amp; Power Query M</p></div>
+            <div class="kpi-tile accent-teal"><p class="kpi-lbl">Mode 3 · 2015–2025</p><p class="kpi-num" style="font-size:16px;">${m.covComplete ? '132/132 VALID' : (m.mode3Locked ? 'LOCKED' : 'CLI GATED')}</p><p class="muted">YAML + CLI confirmation gate</p></div>
+          </div>
+        </section>
+        <article class="pub-card is-cyan">
+          <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Backup & export flows' : 'Fluxos de exportação e backup'}</h3><p class="pub-sec-sub">${isEn ? 'Local browser workspace vs. versioned public artifacts' : 'Bancada local do navegador vs. artefatos públicos versionados'}</p></div></div>
+          <ul class="pub-list" style="margin-bottom:14px;">
+            <li>${isEn ? 'Use <strong>Tools → Export JSON Backup</strong> in the topbar to download your local checklists and diary notes, or <strong>Import JSON</strong> to restore them.' : 'Use <strong>Ferramentas → Exportar Backup JSON</strong> na barra superior para salvar seus checklists e anotações locais, ou <strong>Importar JSON</strong> para restaurá-los.'}</li>
+            <li>${isEn ? 'Analytical Parquet/CSV exports for Power BI stay locally inside gitignored <code>data/warehouse/powerbi_export/</code>.' : 'Exportações analíticas Parquet/CSV para Power BI permanecem locais em <code>data/warehouse/powerbi_export/</code> (fora do Git).'}</li>
+          </ul>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" data-ws-route="docs/readme">${isEn ? 'Complete README' : 'README Completo'}</button>
+            <button type="button" data-ws-route="engineering/sql">${isEn ? 'SQL Star Schema & Power BI' : 'SQL Star Schema & Power BI'}</button>
+            <button type="button" data-ws-route="docs/technical-docs">${isEn ? 'Technical Docs Map' : 'Mapa de Documentos'}</button>
+            <button type="button" data-ws-route="audit/harness-demo">${isEn ? 'Harness Sandbox & Logs' : 'Harness & Logs'}</button>
+          </div>
+        </article>
       </div>
     `;
   }

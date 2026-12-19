@@ -2,7 +2,14 @@
 
 All notable changes to **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** *(formerly `Health Data Science & Engineering — SIH/SUS`)* are documented in this single chronological log. Detailed first-person provenance lives in [docs/AUTHOR_DEVELOPMENT_DIARY.md](./docs/AUTHOR_DEVELOPMENT_DIARY.md).
 
-## [5.6.1] — 2026-12-19 *(branch `feat/v5.6.1-families-public-ui` — awaiting merge authorization)*
+## [5.7.0] — 2026-12-19 *(branch `feat/v5.7.0-workspace-editorial-polish` — awaiting merge authorization)*
+### Changed
+- **Global Backlit Editorial Design System (`design-system.css` & `workspace.css`):** Extended ambient backlighting, crisp gradient hairlines, radial halos, balanced larger headings, and smooth hover depth to `.q-card`, `.q-card.glow`, `.kpi-tile`, `.ws-page-header`, and `.pub-card` (`.is-cyan/amber/emerald/indigo/violet/rose`) across all **47** routes.
+- **Government Brief Upgrade (`overview/government-brief`):** Adopted the full `.pub-shell` / `.pub-hero` / `.pub-card` layout with dynamic SSOT counts (`104` tests, `29` diary entries), crisp numbered decision cards `01–08`, and backlit 5-minute briefing script.
+- **Five Dedicated Technical/Audit/Docs Pages (P1-4 Fix):** Replaced the stale generic fallback card (which had hardcoded `136` artifacts and `102` tests) with dedicated, evidence-linked pages for **`engineering/validation`**, **`engineering/qa`**, **`engineering/integrity`**, **`docs/technical-docs`**, and **`audit/exports`** (`145` SHA-256 artifacts, `104` Pytest checks).
+- **Editorial & Casing Fixes:** Removed mid-sentence ALL-CAPS (`NÃO`/`NOT`) across Study A, Study C, Government Brief, and `index.html` checklist hints; fixed `"Série Mensal, SQL & Prevalência Anual"` (`index.html:1504`); synced stale `102 tests` → `104` and `v5.5.0` fallbacks; appended **Entry 29** to `docs/AUTHOR_DEVELOPMENT_DIARY.md` (`01–28` preserved intact).
+
+## [5.6.1] — 2026-12-19 *(merged PR #24, `d776774`)*
 ### Changed
 - **Families & Public Page Editorial & Backlit UI (`overview/public-plain`):** Removed `(Linguagem Simples)` / `(Plain Language)` suffix from route titles/buttons; fixed mid-sentence uppercase `"NÃO"` (`"O que estes números não significam"`); upgraded numbered section headings (`01 · Principais achados de 2024`, `02 · Limites e interpretação correta`, `03 · Impacto social e rede de apoio`) with larger, cleaner typography and pure-CSS ambient backlighting (`.pub-hero`, `.pub-card.is-cyan/amber/emerald`, `.pub-help-grid` for `188 · CVV`, `UBS / CAPS`, `192 · SAMU`); bumped SSOT cache-busting to `v5.6.1`; recorded **Entry 28** in `docs/AUTHOR_DEVELOPMENT_DIARY.md`.
 

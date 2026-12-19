@@ -89,3 +89,41 @@ def test_adversarial_zero_small_cells_and_complementary_suppression_in_public_sn
     assert "normalize('NFD')" in si
     assert "publicModeAgg ? 'disabled" in html
     assert "activeSubDenom" in html
+
+
+def test_v570_global_backlit_design_and_dedicated_pages() -> None:
+    ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
+    ds = Path("assets/css/design-system.css").read_text(encoding="utf-8")
+    css = Path("assets/css/workspace.css").read_text(encoding="utf-8")
+    html = Path("index.html").read_text(encoding="utf-8")
+
+    # Zero stale 136 manifest count or 102 test claims in active UI
+    assert "<p class=\"kpi-num\">136</p>" not in ws
+    assert "102 pytest" not in html
+    assert "102 testes" not in html
+    assert "Prevalência Anual" not in html
+
+    # Zero mid-sentence ALL-CAPS NÃO / NOT in active prose
+    assert "do NOT represent unique" not in ws
+    assert "NÃO representam pacientes" not in ws
+    assert "do NOT replace laboratory" not in ws
+    assert "NÃO substituem a incidência" not in ws
+    assert "What does this NOT prove?" not in ws
+    assert "O que isso NÃO prova?" not in ws
+    assert "do NOT modify the official" not in html
+    assert "NÃO alteram a publicação" not in html
+
+    # All 5 dedicated technical/audit/docs pages exist
+    for key_marker in (
+        "if (key === 'data-validation')",
+        "if (key === 'qa-testing')",
+        "if (key === 'data-integrity')",
+        "if (key === 'technical-docs-map')",
+    ):
+        assert key_marker in ws
+
+    # Backlit global CSS accents exist
+    assert ".q-card::before" in ds
+    assert ".q-card.glow::after" in ds
+    assert ".pub-card.is-indigo" in css
+    assert ".ws-page-header::before" in css
