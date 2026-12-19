@@ -2,6 +2,15 @@
 
 All notable changes to **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** *(formerly `Health Data Science & Engineering — SIH/SUS`)* are documented in this single chronological log. Detailed first-person provenance lives in [docs/AUTHOR_DEVELOPMENT_DIARY.md](./docs/AUTHOR_DEVELOPMENT_DIARY.md).
 
+## [5.6.0] — 2026-12-19 *(branch `fix/v5.6.0-audit-remediation` — awaiting merge authorization)*
+### Fixed (P0 Privacy & Link Audit)
+- **P0-1 Real Embedded Snapshot Privacy Leak:** Sanitized **`DEFAULT_HARNESS_SNAPSHOT`** inside `index.html` (`623` primary `<5` + `25` nested `cid10_semantic` `<5` cells masked to `"<5"`, **`20` complementary cells (`>=5`)** masked to `"suppr."` including `2024-04`, `2019 F32–F33`, and `2024 5–9y` age total to block `1+1=2` deduction, and **`411` sibling percentages/rates** cleared to `null`). Sanitized hardcoded JS Sandbox arrays (`3`, `1`, `1`, `3` → `null`) and fixed neutral dashed bar widths so height never reveals magnitude. Added `tests/test_adversarial_privacy_audit.py`.
+- **P0-2 Old Pages URL (`HTTP 404`):** Confirmed `https://gomesai.github.io/refactored--Data-science-in-healthcare-Project-/` returns `HTTP 404 Site not found` while `https://gomesai.github.io/sihsus-pediatric-observatory/` returns `200 OK` and GitHub profile Website is already correct; documented optional bridge-repo strategy awaiting explicit authorization.
+### Fixed (P1 Filters, SSOT, Language & Semantics)
+- **P1-1 Working Aggregated Filters & Accent-Insensitive Search:** Added Unicode NFD `foldText()` to `assets/js/search-index.js` and `renderAnalytics()`; wired `epiFilterDim`, `epiFilterAge`, `epiFilterYear`, and `epiFilterQuery` directly to aggregated public matrices (showing exact matched denominator, e.g. `F32–F33: n=55`, never `115`); honestly disabled `epiFilterPlaus` in row-stripped public mode with explanation; unified `fmtPub()`/`fmtPct()` with PT-BR decimal commas and `.` thousands.
+- **P1-2 SSOT & Scientific Semantics:** Bumped SSOT to `5.6.0` (`103` automated `pytest` tests); fixed stale footer `v4.1.0`, `99 pytest` in `government-brief`, `Pre-Git → v5.2.0` in `build-journal`, diary H1 `→ v5.4.0`, and removed `"Prevalence Highlights"` / `"Mês de Maior Prevalência"` / `"Grupo Etário de Maior Incidência"` in favor of hospital AIH volume labels.
+- **P1-5 Diary Provenance:** Added **Entry 27** to [docs/AUTHOR_DEVELOPMENT_DIARY.md](./docs/AUTHOR_DEVELOPMENT_DIARY.md) preserving Entries `01–26` verbatim.
+
 ## [5.5.0] — 2026-12-19 *(Scientific Repositioning & Repository Rename)*
 ### Changed
 - Adopted scientific repository name & slug **`sihsus-pediatric-observatory`** — **EN:** *SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)* · **PT-BR:** *Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025)* — replacing the legacy `refactored--Data-science-in-healthcare-Project-` slug across `PROJECT_METADATA.json`, `CITATION.cff`, `README.md`, `index.html`, `assets/js/project-profile.js`, `assets/js/workspace-shell.js`, `acquisition/services/security_guard.py`, `src/epidemiological_analytics.py`, `AUTHORS.md`, `COPYRIGHT.md`, and `docs/SECURITY_AUDIT.md`.

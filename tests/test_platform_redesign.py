@@ -24,13 +24,13 @@ def test_html_parity_classic_scripts_and_csp() -> None:
 
     for expected in (
         'http-equiv="Content-Security-Policy"',
-        'href="assets/css/design-system.css?v=5.5.0"',
-        'href="assets/css/workspace.css?v=5.5.0"',
-        'src="assets/js/project-profile.js?v=5.5.0"',
-        'src="assets/js/navigation-schema.js?v=5.5.0"',
-        'src="assets/js/scroll-manager.js?v=5.5.0"',
-        'src="assets/js/search-index.js?v=5.5.0"',
-        'src="assets/js/workspace-shell.js?v=5.5.0"',
+        'href="assets/css/design-system.css?v=5.6.0"',
+        'href="assets/css/workspace.css?v=5.6.0"',
+        'src="assets/js/project-profile.js?v=5.6.0"',
+        'src="assets/js/navigation-schema.js?v=5.6.0"',
+        'src="assets/js/scroll-manager.js?v=5.6.0"',
+        'src="assets/js/search-index.js?v=5.6.0"',
+        'src="assets/js/workspace-shell.js?v=5.6.0"',
         'id="wsAppShell"',
         'id="wsTopbar"',
         'id="wsSidebar"',
@@ -75,7 +75,7 @@ def test_embedded_snapshot_is_sanitized_and_reconciled() -> None:
 
     ep_ann = annual["epidemiological_annual"]
     assert ep_ann["chapter_v_by_age"]["total_chapter_v_primary_aihs"] == 115
-    assert ep_ann["self_harm_x60_x84"]["total_self_harm_aihs"] == 3
+    assert ep_ann["self_harm_x60_x84"]["total_self_harm_aihs"] == "<5"
 
     for row in ep_ann["self_harm_x60_x84"].get("detail_rows", []):
         assert "nAih" not in row

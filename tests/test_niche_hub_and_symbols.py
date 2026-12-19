@@ -39,7 +39,7 @@ def test_three_symmetric_niche_routes_and_zero_stale_fallbacks() -> None:
     shell_js = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
     html = Path("index.html").read_text(encoding="utf-8")
 
-    assert 'src="assets/js/niche-icons.js?v=5.5.0"' in html
+    assert 'src="assets/js/niche-icons.js?v=5.6.0"' in html
     assert "img-src 'self' data:;" in html
 
     for rid in ("research/niche-mental-health", "research/niche-scorpionism", "research/niche-covid19"):
@@ -61,7 +61,7 @@ def test_v520_cache_busting_lens_portal_and_per_niche_sandbox_order() -> None:
     asset_refs = re.findall(r'(?:href|src)="(assets/[^"]+)"', html)
     assert len(asset_refs) >= 8
     for ref in asset_refs:
-        assert ref.endswith("?v=5.5.0"), f"Asset missing v5.5.0 cache-busting query string: {ref}"
+        assert ref.endswith("?v=5.6.0"), f"Asset missing v5.6.0 cache-busting query string: {ref}"
 
     for marker in ("data-cover-lens", "data-niche-lens-toggle", "ws-method-highlight", "data-open-niche-sandbox"):
         assert marker in shell_js, f"Missing v5.2.0 UX marker in workspace-shell.js: {marker}"
@@ -96,11 +96,13 @@ def test_all_three_niches_authoritative_numbers_and_scope_honesty() -> None:
     assert "histCapV || 715" in shell_js
     assert "46134 715 132/132" in search_js
 
-    # Study A pilot 2024-01 age counts match docs/EPIDEMIOLOGICAL_EXPANSION.md (0, 0, 1, 3, 6)
+    # Study A pilot 2024-01 age counts must be masked (null + '<5') in public JS source (no raw 1/3 leak)
     assert "['5–9y', 2, '<5']" not in html
     assert "['10–14y', 2, '<5']" not in html
-    assert "[isEn ? '5 to 9 years' : '5 a 9 anos', 1, '<5']" in html
-    assert "[isEn ? '10 to 14 years' : '10 a 14 anos', 3, '<5']" in html
+    assert "[isEn ? '5 to 9 years' : '5 a 9 anos', 1, '<5']" not in html
+    assert "[isEn ? '10 to 14 years' : '10 a 14 anos', 3, '<5']" not in html
+    assert "[isEn ? '5 to 9 years' : '5 a 9 anos', null, '<5']" in html
+    assert "[isEn ? '10 to 14 years' : '10 a 14 anos', null, '<5']" in html
 
     # Study B and C never masquerade 2024 preview counts as full 2015-2025 results
     assert html.count("PENDING_LOCAL_BATCH_132_DBCS") >= 2

@@ -1195,7 +1195,7 @@
         [isEn ? '5. What does this NOT prove?' : '5. O que isso NÃO prova?', isEn ? 'Does NOT measure unique children, community prevalence, readmissions, outpatient CAPS care, private hospitals, real hospital cost (VAL_TOT is nominal billing), or policy impact.' : 'NÃO mede crianças únicas, prevalência comunitária, reinternações, atendimento em CAPS, rede privada, custo hospitalar real (VAL_TOT é valor faturado nominal) nem causalidade.'],
         [isEn ? '6. What should management do now?' : '6. O que a gestão deve fazer agora?', isEn ? 'Audit F012/F32–F33 coding with the local hospital network, cross-check MG scorpionism with SINAN, and monitor DIAGSEC1 completeness & prolonged youth stays.' : 'Revisar a codificação F012/F32–F33 junto à rede hospitalar, cruzar escorpionismo com SINAN e monitorar preenchimento de DIAGSEC1 e permanência em saúde mental.'],
         [isEn ? '7. Who acts, timeline & indicator?' : '7. Quem age, prazo e indicador?', isEn ? 'Municipal Surveillance / CAPS / Hospital Audit (90–180 days): % DIAGSEC1 filled in S/T admissions; F012 audit review; monthly SINAN vs SIH ratio.' : 'Vigilância Municipal / RAPS-CAPS / Auditoria Hospitalar (90–180 dias): % DIAGSEC1 em S/T; revisão técnica de F012; razão mensal SINAN vs. SIH.'],
-        [isEn ? '8. How to audit everything?' : '8. Como auditar fonte, método e código?', isEn ? 'Every metric traces to official DATASUS DBCs, IBGE SIDRA API, reproducible Python/SQLite/DuckDB code, 99 pytest checks, SHA-256 manifest, and 20+ diary entries.' : 'Cada número é rastreável aos DBCs oficiais DATASUS, API SIDRA IBGE, código Python/SQLite/DuckDB, 99 testes pytest, manifesto SHA-256 e diário em 1ª pessoa.']
+        [isEn ? '8. How to audit everything?' : '8. Como auditar fonte, método e código?', isEn ? `Every metric traces to official DATASUS DBCs, IBGE SIDRA API, reproducible Python/SQLite/DuckDB code, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} pytest checks, SHA-256 manifest, and 27 diary entries.` : `Cada número é rastreável aos DBCs oficiais DATASUS, API SIDRA IBGE, código Python/SQLite/DuckDB, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} testes pytest, manifesto SHA-256 e 27 entradas do diário em 1ª pessoa.`]
       ];
       mountEl.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:14px;">
@@ -1580,7 +1580,7 @@
           </div>
 
           <div class="q-card">
-            <h3>${isEn ? 'Ten Auditable Turning Points (Pre-Git → v5.2.0)' : 'Dez Marcos Decisórios em Ordem Cronológica (Pré-Git → v5.2.0)'}</h3>
+            <h3>${isEn ? `Ten Auditable Turning Points (Pre-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.6.0')})` : `Dez Marcos Decisórios em Ordem Cronológica (Pré-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.6.0')})`}</h3>
             <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
               ${milestones.map(([dt, provLbl, provCls, tt, desc, targetRoute]) => `
                 <div class="subcard" style="padding:10px 12px;">
