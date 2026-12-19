@@ -862,7 +862,7 @@
           </button>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;">
             <button type="button" style="flex:1; min-width:140px; font-size:12px;" data-ws-route="overview/government-brief">${isEn ? '🏛 For Government (<60s)' : '🏛 Para Governo (<60s)'}</button>
-            <button type="button" style="flex:1; min-width:140px; font-size:12px;" data-ws-route="overview/public-plain">${isEn ? '🤝 Plain Language' : '🤝 Para Famílias'}</button>
+            <button type="button" style="flex:1; min-width:140px; font-size:12px;" data-ws-route="overview/public-plain">${isEn ? '🤝 For Families & Public' : '🤝 Para Famílias e Público'}</button>
           </div>
         </div>
 
@@ -1195,7 +1195,7 @@
         [isEn ? '5. What does this NOT prove?' : '5. O que isso NÃO prova?', isEn ? 'Does NOT measure unique children, community prevalence, readmissions, outpatient CAPS care, private hospitals, real hospital cost (VAL_TOT is nominal billing), or policy impact.' : 'NÃO mede crianças únicas, prevalência comunitária, reinternações, atendimento em CAPS, rede privada, custo hospitalar real (VAL_TOT é valor faturado nominal) nem causalidade.'],
         [isEn ? '6. What should management do now?' : '6. O que a gestão deve fazer agora?', isEn ? 'Audit F012/F32–F33 coding with the local hospital network, cross-check MG scorpionism with SINAN, and monitor DIAGSEC1 completeness & prolonged youth stays.' : 'Revisar a codificação F012/F32–F33 junto à rede hospitalar, cruzar escorpionismo com SINAN e monitorar preenchimento de DIAGSEC1 e permanência em saúde mental.'],
         [isEn ? '7. Who acts, timeline & indicator?' : '7. Quem age, prazo e indicador?', isEn ? 'Municipal Surveillance / CAPS / Hospital Audit (90–180 days): % DIAGSEC1 filled in S/T admissions; F012 audit review; monthly SINAN vs SIH ratio.' : 'Vigilância Municipal / RAPS-CAPS / Auditoria Hospitalar (90–180 dias): % DIAGSEC1 em S/T; revisão técnica de F012; razão mensal SINAN vs. SIH.'],
-        [isEn ? '8. How to audit everything?' : '8. Como auditar fonte, método e código?', isEn ? `Every metric traces to official DATASUS DBCs, IBGE SIDRA API, reproducible Python/SQLite/DuckDB code, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} pytest checks, SHA-256 manifest, and 27 diary entries.` : `Cada número é rastreável aos DBCs oficiais DATASUS, API SIDRA IBGE, código Python/SQLite/DuckDB, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} testes pytest, manifesto SHA-256 e 27 entradas do diário em 1ª pessoa.`]
+        [isEn ? '8. How to audit everything?' : '8. Como auditar fonte, método e código?', isEn ? `Every metric traces to official DATASUS DBCs, IBGE SIDRA API, reproducible Python/SQLite/DuckDB code, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} pytest checks, SHA-256 manifest, and 28 diary entries.` : `Cada número é rastreável aos DBCs oficiais DATASUS, API SIDRA IBGE, código Python/SQLite/DuckDB, ${Number(((global.PROJECT_PROFILE_CONFIG || {}).automatedTestCount) || 103)} testes pytest, manifesto SHA-256 e 28 entradas do diário em 1ª pessoa.`]
       ];
       mountEl.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:14px;">
@@ -1232,7 +1232,7 @@
             <div class="btn-row">
               <button type="button" class="btn-primary" data-ws-route="research/niche-mental-health">${isEn ? 'Niche A · Mental Health' : 'Nicho A · Saúde Mental'}</button>
               <button type="button" data-ws-route="docs/build-journal">${isEn ? '1st-Person Diary & Provenance' : 'Diário em 1ª Pessoa & Proveniência'}</button>
-              <button type="button" data-ws-route="overview/public-plain">${isEn ? 'Plain-Language Public View' : 'Versão em Português Simples'}</button>
+              <button type="button" data-ws-route="overview/public-plain">${isEn ? 'For Families & Public' : 'Para Famílias e Público'}</button>
             </div>
           </div>
         </div>
@@ -1244,55 +1244,82 @@
 
     if (key === 'public-plain') {
       mountEl.innerHTML = `
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="q-card glow">
-            <p class="q-eyebrow">${isEn ? 'Plain Language · For Families, Teachers & Citizens' : 'Linguagem Simples · Para Famílias, Educadores e Comunidade'}</p>
-            <h2>${isEn ? 'Understanding Hospital Care for Children and Teenagers' : 'Entendendo as Internações de Crianças e Adolescentes no SUS'}</h2>
-            <p style="font-size:14px; line-height:1.65; margin:6px 0 0;">
+        <div class="pub-shell">
+          <section class="pub-hero" aria-label="${isEn ? 'For Families and Public' : 'Para Famílias e Público'}">
+            <p class="pub-kicker">${isEn ? 'For Families, Educators & Community' : 'Para Famílias, Educadores e Comunidade'}</p>
+            <h2 class="pub-title">${isEn ? 'Understanding hospital care for children and teenagers' : 'Entendendo as internações de crianças e adolescentes no SUS'}</h2>
+            <p class="pub-lead">
               ${isEn
-                ? 'We organized open public records from Brazil’s public health system (SUS) to understand how often children and teenagers (ages 0 to 17) needed hospital stays—without ever naming or identifying any person.'
+                ? 'We organized open public records from Brazil’s public health system (SUS) to understand how often children and teenagers (ages 0 to 17) needed hospital stays — without ever naming or identifying any person.'
                 : 'Organizamos registros públicos abertos do SUS para compreender quando crianças e adolescentes (de 0 a 17 anos) precisaram de internação hospitalar — sem jamais mostrar nome, endereço ou qualquer dado que identifique uma pessoa.'}
             </p>
-          </div>
+          </section>
+
           <div class="grid-2">
-            <div class="q-card">
-              <h3>${isEn ? 'What we found' : 'O que encontramos'}</h3>
-              <ul style="margin:6px 0 0; padding-left:18px; line-height:1.65; font-size:13px;">
-                <li>${isEn ? 'In Montes Claros (MG) in 2024, 115 public hospital admissions of children and teenagers had mental or behavioral health as the main reason—mostly among ages 15 to 17.' : 'Em Montes Claros (MG), em 2024, 115 internações de crianças e adolescentes pelo SUS tiveram saúde mental ou comportamento como motivo principal — a maioria entre 15 e 17 anos.'}</li>
-                <li>${isEn ? 'Across Minas Gerais in 2024, there were 416 pediatric hospitalizations from scorpion stings—most frequent in children aged 1 to 4.' : 'Em todo o estado de Minas Gerais, em 2024, foram 416 internações infantis por picada de escorpião — mais frequentes entre 1 e 4 anos.'}</li>
-                <li>${isEn ? 'Also in Minas Gerais in 2024, 150 pediatric hospital stays involved COVID-19—mostly babies under 1 year old.' : 'Também em Minas Gerais, em 2024, 150 internações pediátricas tiveram registro de COVID-19 — principalmente em bebês menores de 1 ano.'}</li>
+            <article class="pub-card is-cyan">
+              <div class="pub-sec-head">
+                <span class="pub-num">01</span>
+                <div>
+                  <h3 class="pub-sec-title">${isEn ? 'Key findings from 2024' : 'Principais achados de 2024'}</h3>
+                  <p class="pub-sec-sub">${isEn ? 'Verified public hospital admissions (ages 0–17)' : 'Internações públicas verificadas (0 a 17 anos)'}</p>
+                </div>
+              </div>
+              <ul class="pub-list">
+                <li>${isEn ? 'In Montes Claros (MG), <strong>115 public hospital admissions</strong> of children and teenagers had mental or behavioral health as the main reason — concentrated among ages 15 to 17.' : 'Em Montes Claros (MG), <strong>115 internações</strong> de crianças e adolescentes pelo SUS tiveram saúde mental ou comportamento como motivo principal — concentradas entre 15 e 17 anos.'}</li>
+                <li>${isEn ? 'Across Minas Gerais, there were <strong>416 pediatric hospitalizations</strong> from scorpion stings — most frequent in children aged 1 to 4.' : 'Em todo o estado de Minas Gerais, foram <strong>416 internações infantis</strong> por picada de escorpião — mais frequentes entre 1 e 4 anos.'}</li>
+                <li>${isEn ? 'Also in Minas Gerais, <strong>150 pediatric hospital stays</strong> involved COVID-19 — mostly babies under 1 year old.' : 'Também em Minas Gerais, <strong>150 internações pediátricas</strong> tiveram registro de COVID-19 — principalmente em bebês menores de 1 ano.'}</li>
               </ul>
-            </div>
-            <div class="q-card">
-              <h3>${isEn ? 'What these numbers do NOT mean' : 'O que estes números NÃO significam'}</h3>
-              <ul style="margin:6px 0 0; padding-left:18px; line-height:1.65; font-size:13px;">
-                <li>${isEn ? 'They do not count outpatient clinic visits, health posts, emergency rooms without admission, or private hospitals.' : 'Não contam atendimentos em postos de saúde, ambulatórios, pronto-socorro sem internação nem hospitais particulares.'}</li>
-                <li>${isEn ? 'One child can have more than one hospital stay, so 115 stays do not necessarily mean 115 different children.' : 'Uma mesma criança pode precisar de mais de uma internação; portanto, 115 internações não significam necessariamente 115 crianças diferentes.'}</li>
-                <li>${isEn ? 'Very small numbers (1 to 4) are hidden as "<5" to protect families and children.' : 'Números muito pequenos (de 1 a 4) aparecem como "<5" para proteger a privacidade das famílias e das crianças.'}</li>
+            </article>
+
+            <article class="pub-card is-amber">
+              <div class="pub-sec-head">
+                <span class="pub-num">02</span>
+                <div>
+                  <h3 class="pub-sec-title">${isEn ? 'Limits and proper interpretation' : 'Limites e interpretação correta'}</h3>
+                  <p class="pub-sec-sub">${isEn ? 'What these records do not represent' : 'O que estes números não significam'}</p>
+                </div>
+              </div>
+              <ul class="pub-list">
+                <li>${isEn ? 'They do <strong>not</strong> count outpatient clinic visits, health posts, emergency rooms without admission, or private hospitals.' : 'Não contam atendimentos em postos de saúde, ambulatórios, pronto-socorro sem internação nem hospitais particulares.'}</li>
+                <li>${isEn ? 'One child may have more than one hospital stay, so <strong>115 admissions</strong> do not necessarily mean 115 different children.' : 'Uma mesma criança pode precisar de mais de uma internação; portanto, <strong>115 internações</strong> não significam necessariamente 115 crianças diferentes.'}</li>
+                <li>${isEn ? 'Very small counts (1 to 4) are protected as <strong>&lt;5</strong> to safeguard the privacy of families and children.' : 'Contagens muito pequenas (de 1 a 4) aparecem protegidas como <strong>&lt;5</strong> para resguardar a privacidade das famílias e das crianças.'}</li>
               </ul>
-            </div>
+            </article>
           </div>
-          <div class="q-card">
-            <h3>${isEn ? 'Why this matters & Where to seek help' : 'Por que isso importa e onde buscar ajuda'}</h3>
-            <p style="font-size:13px; line-height:1.6; margin:0 0 10px;">
+
+          <article class="pub-card is-emerald">
+            <div class="pub-sec-head">
+              <span class="pub-num">03</span>
+              <div>
+                <h3 class="pub-sec-title">${isEn ? 'Community impact and support network' : 'Impacto social e rede de apoio'}</h3>
+                <p class="pub-sec-sub">${isEn ? 'Why public data matter and free services in Brazil' : 'Por que isso importa e serviços públicos gratuitos'}</p>
+              </div>
+            </div>
+            <p class="pub-lead" style="font-size:14.4px;">
               ${isEn
-                ? 'Clear public information helps families prevent accidents at home, helps schools and communities talk responsibly about youth well-being, and helps public services plan care before crises escalate.'
+                ? 'Clear public information helps families prevent accidents at home, supports schools and communities in responsible conversations about youth well-being, and helps public services plan care before situations escalate.'
                 : 'Informação pública clara ajuda famílias a prevenir acidentes domésticos, apoia escolas no cuidado responsável com o bem-estar juvenil e contribui para que o poder público planeje atendimento antes que situações se agravem.'}
             </p>
-            <div class="callout info">
-              <p class="callout-title">${isEn ? 'Need support or urgent care? (Brazil — Free Public Services)' : 'Precisa de apoio ou atendimento? (Serviços Públicos Gratuitos)'}</p>
-              <p style="margin:0; font-size:13px; line-height:1.6;">
-                ${isEn
-                  ? '• Emotional support (24h, free & confidential): call <strong>188 (CVV)</strong> or visit cvv.org.br<br>• Ongoing youth mental-health care: seek your nearest <strong>UBS</strong> or <strong>CAPS / CAPSi</strong><br>• Medical emergency (including scorpion stings or breathing difficulty): call <strong>192 (SAMU)</strong> or go to the nearest emergency unit (UPA/hospital).'
-                  : '• Apoio emocional (24h, gratuito e sigiloso): ligue <strong>188 (CVV)</strong> ou acesse cvv.org.br<br>• Acompanhamento contínuo em saúde mental: procure a <strong>UBS</strong> ou o <strong>CAPS / CAPSi</strong> mais próximo<br>• Urgência médica (incluindo picada de escorpião ou falta de ar): ligue <strong>192 (SAMU)</strong> ou procure uma UPA/hospital imediatamente.'}
-              </p>
+            <div class="pub-help-grid">
+              <div class="pub-help-tile">
+                <span class="pub-help-code">188 · CVV</span>
+                <p>${isEn ? 'Free, confidential 24h emotional support — call 188 or visit cvv.org.br.' : 'Apoio emocional gratuito e sigiloso 24h — ligue 188 ou acesse cvv.org.br.'}</p>
+              </div>
+              <div class="pub-help-tile">
+                <span class="pub-help-code">UBS / CAPS</span>
+                <p>${isEn ? 'Ongoing mental-health care for children and teenagers at your nearest UBS or CAPS / CAPSi.' : 'Acompanhamento contínuo em saúde mental na UBS ou no CAPS / CAPSi mais próximo.'}</p>
+              </div>
+              <div class="pub-help-tile">
+                <span class="pub-help-code">192 · SAMU</span>
+                <p>${isEn ? 'Medical emergencies (including scorpion stings or breathing difficulty) — call 192 or go to a UPA/hospital.' : 'Urgência médica (picada de escorpião ou falta de ar) — ligue 192 ou procure uma UPA/hospital.'}</p>
+              </div>
             </div>
-            <div class="btn-row" style="margin-top:10px;">
-              <button type="button" data-ws-route="overview/government-brief">${isEn ? 'View Government Brief' : 'Ver Resumo para Governo'}</button>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" data-ws-route="overview/government-brief">${isEn ? 'View Government Brief' : 'Ver Resumo para Governo'}</button>
               <button type="button" data-ws-route="docs/sources">${isEn ? 'Check Official Sources' : 'Conferir Fontes Oficiais'}</button>
               <button type="button" data-ws-route="cover">${isEn ? 'Back to Cover' : 'Voltar à Capa'}</button>
             </div>
-          </div>
+          </article>
         </div>
       `;
       return;
@@ -1837,8 +1864,8 @@
           <div class="ws-brand-group">
             <button type="button" id="wsMobileMenuBtn" class="ws-mobile-menu-btn" aria-label="${isEn ? 'Open directory' : 'Abrir diretório'}">☰</button>
             <button type="button" id="wsSidebarToggleBtn" aria-label="${isEn ? 'Toggle sidebar' : 'Alternar barra lateral'}" title="${isEn ? 'Toggle sidebar' : 'Recolher/expandir menu'}">${nav.sidebarCollapsed ? '☰' : '◧'}</button>
-            <button type="button" class="ws-brand-btn" data-ws-route="cover">
-              <span style="color:var(--viz-cyan);">◆</span> ${esc(cfg.officialTitle)} <span class="badge badge-cyan mono" style="margin-left:4px;">${esc(cfg.releaseVersion)}</span>
+            <button type="button" class="ws-brand-btn" data-ws-route="cover" title="${esc(isEn ? cfg.officialTitle : cfg.officialTitlePt)}">
+              <span style="color:var(--viz-cyan);">◆</span> <span>${isEn ? 'SIH/SUS Pediatric Observatory' : 'Observatório SIH/SUS'}</span> <span class="badge badge-cyan mono" style="margin-left:4px; flex-shrink:0;">${esc(cfg.releaseVersion)}</span>
             </button>
           </div>
           <div class="ws-top-actions">

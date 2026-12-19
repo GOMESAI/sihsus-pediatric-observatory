@@ -2,7 +2,11 @@
 
 All notable changes to **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** *(formerly `Health Data Science & Engineering — SIH/SUS`)* are documented in this single chronological log. Detailed first-person provenance lives in [docs/AUTHOR_DEVELOPMENT_DIARY.md](./docs/AUTHOR_DEVELOPMENT_DIARY.md).
 
-## [5.6.0] — 2026-12-19 *(branch `fix/v5.6.0-audit-remediation` — awaiting merge authorization)*
+## [5.6.1] — 2026-12-19 *(branch `feat/v5.6.1-families-public-ui` — awaiting merge authorization)*
+### Changed
+- **Families & Public Page Editorial & Backlit UI (`overview/public-plain`):** Removed `(Linguagem Simples)` / `(Plain Language)` suffix from route titles/buttons; fixed mid-sentence uppercase `"NÃO"` (`"O que estes números não significam"`); upgraded numbered section headings (`01 · Principais achados de 2024`, `02 · Limites e interpretação correta`, `03 · Impacto social e rede de apoio`) with larger, cleaner typography and pure-CSS ambient backlighting (`.pub-hero`, `.pub-card.is-cyan/amber/emerald`, `.pub-help-grid` for `188 · CVV`, `UBS / CAPS`, `192 · SAMU`); bumped SSOT cache-busting to `v5.6.1`; recorded **Entry 28** in `docs/AUTHOR_DEVELOPMENT_DIARY.md`.
+
+## [5.6.0] — 2026-12-19 *(merged PR #23, `4be0bef`; Release `v5.6.0`)*
 ### Fixed (P0 Privacy & Link Audit)
 - **P0-1 Real Embedded Snapshot Privacy Leak:** Sanitized **`DEFAULT_HARNESS_SNAPSHOT`** inside `index.html` (`623` primary `<5` + `25` nested `cid10_semantic` `<5` cells masked to `"<5"`, **`20` complementary cells (`>=5`)** masked to `"suppr."` including `2024-04`, `2019 F32–F33`, and `2024 5–9y` age total to block `1+1=2` deduction, and **`411` sibling percentages/rates** cleared to `null`). Sanitized hardcoded JS Sandbox arrays (`3`, `1`, `1`, `3` → `null`) and fixed neutral dashed bar widths so height never reveals magnitude. Added `tests/test_adversarial_privacy_audit.py`.
 - **P0-2 Old Pages URL (`HTTP 404`):** Confirmed `https://gomesai.github.io/refactored--Data-science-in-healthcare-Project-/` returns `HTTP 404 Site not found` while `https://gomesai.github.io/sihsus-pediatric-observatory/` returns `200 OK` and GitHub profile Website is already correct; documented optional bridge-repo strategy awaiting explicit authorization.

@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/GOMESAI/sihsus-pediatric-observatory"
 url: "https://gomesai.github.io/sihsus-pediatric-observatory/"
 license: Apache-2.0
-version: 5.6.0
+version: 5.6.1
 date-released: "2026-12-19"
 keywords:
   - SIH-SUS

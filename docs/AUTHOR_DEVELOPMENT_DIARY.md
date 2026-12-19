@@ -1,4 +1,4 @@
-# Diário de Desenvolvimento — Trajetória Cronológica em 1ª Pessoa (`2026-11-28` → `v5.6.0`)
+# Diário de Desenvolvimento — Trajetória Cronológica em 1ª Pessoa (`2026-11-28` → `v5.6.1`)
 
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
 **Contexto do Autor:** Técnico em Enfermagem servidor público (`HUCF/Unimontes`, 8+ anos no SUS) · Estudante de Análise e Desenvolvimento de Sistemas (`Afya`, ingresso `Dez/2026`) · Avaliador de Modelos de IA (`Outlier AI` & `OneForma`) · Aluno `Bootcamp Itaú + DIO — Java com IA` (`22%`) · Inglês `A2` em curso remoto.  
@@ -357,6 +357,17 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   3. **SSOT & semântica científica (`v5.6.0` · `103` testes):** corrigidos rodapé `v4.1.0`, `99 pytest`, `Pre-Git → v5.2.0`, H1 do diário e rótulos *"Prevalência/Incidência"* substituídos por volume de AIHs hospitalares. Entradas `01–26` preservadas integralmente sem reescrita. `[Registro técnico verificado]`
 * **Limitações honestas e bloqueios pendentes:** Nenhum arquivo local bruto (`data/`, `logs/`) foi alterado. Permanecem como próximos incrementos **P2**: criar tag/release `v5.6.0`, decidir sobre eventual repo-ponte para o Pages antigo `404`, rodar o lote histórico `132` meses dos Estudos B/C, integrar projeções etárias anuais (além do Censo 2022 fixo), padronização etária, módulo `ICSAP/CSAP` separado e validação externa (`SINAN`/`SIVEP-Gripe`/`SIM`). `[Limitação documental]`
 * **Próximos passos:** Executar dupla checagem independente (testes adversariais + `verify_release_gates.py` + `pytest`), abrir relatório de evidências antes/depois e **parar aguardando autorização explícita** para merge em `main`, release/tag e eventual repo-ponte do Pages antigo. `[Registro original do autor]`
+
+### Entrada 28 — `2026-12-19` (`feat/v5.6.1-families-public-ui`) · Refinamento Editorial e Retroiluminação da Página *Para Famílias e Público*
+
+* **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.6.1-families-public-ui` a partir de `main` `4be0bef`).
+* **Contexto e decisão:** Após revisar a página **Para Famílias e Público**, decidi manter a extração completa B/C ainda pendente para revisão prévia, mas solicitei remover o sufixo **`(Linguagem Simples)`** do título, corrigir a capitalização indevida de **`NÃO`** no meio da frase (*"O que estes números NÃO significam"*), aprimorar os títulos das seções e trazer retroiluminação tecnológica sutil com tipografia maior e mais legível. `[Registro original do autor]`
+* **Alterações realizadas:**
+  1. Removido `(Linguagem Simples)` / `(Plain Language)` dos rótulos da rota `overview/public-plain` em `navigation-schema.js` e `workspace-shell.js` (mantendo palavras-chave na busca).
+  2. Títulos refinados em `PT-BR` e `EN` com badges numerados luminosos (`01`, `02`, `03`): **`Principais achados de 2024`**, **`Limites e interpretação correta`** (*subtítulo: `"O que estes números não significam"` — corrigido!*) e **`Impacto social e rede de apoio`**.
+  3. Criadas classes CSS puras `.pub-shell`, `.pub-hero`, `.pub-card` (`.is-cyan`, `.is-amber`, `.is-emerald` com halo radial e filete superior retroiluminado) e `.pub-help-grid` (`188 · CVV`, `UBS / CAPS`, `192 · SAMU`) em `assets/css/workspace.css`.
+  4. Bump SSOT para `v5.6.1` (cache-busting em `index.html`) e manutenção da extração completa B/C como **pendente**. `[Registro técnico verificado]`
+* **Próximos passos:** Validar `verify_release_gates.py`, `pytest`, Edge headless (`1280×900` e `375×812`) e aguardar confirmação do autor para merge/publicação em `main`. `[Registro original do autor]`
 
 ---
 
