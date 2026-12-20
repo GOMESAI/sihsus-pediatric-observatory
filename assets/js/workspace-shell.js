@@ -738,12 +738,22 @@
 
         <p class="ws-cover-scope-kicker">${isEn ? 'Pediatric Public-Health Data Observatory · Ages 0–17 Strictly' : 'Observatório de Dados Públicos em Saúde Pediátrica · 0–17 Anos Estrito'}</p>
         <h1 class="ws-cover-title">${titleHtml}</h1>
-        <p class="ws-cover-sub">${esc(isEn ? cfg.subtitleEn : cfg.subtitlePt)}</p>
+        <p class="ws-cover-sub">${esc(isTech
+          ? (isEn ? cfg.subtitleEn : cfg.subtitlePt)
+          : (isEn
+            ? 'Clear, verified public-health data on hospital admissions of children and adolescents (ages 0–17) in Brazil’s SUS — built with strict privacy protection and honest methodological limits.'
+            : 'Dados públicos verificados e claros sobre internações hospitalares de crianças e adolescentes (0 a 17 anos) no SUS — com proteção rigorosa da privacidade infantil e limites metodológicos transparentes.'))}</p>
         <p class="ws-cover-prose">
           ${isEn
             ? 'An independent, transparent infrastructure turning a single public hospital microdata repository into isolated pediatric research niches—combining literary clarity, reproducible engineering, and strict child-privacy safeguards.'
             : 'Uma infraestrutura independente e transparente que transforma um único repositório de microdados hospitalares públicos em nichos isolados de pesquisa pediátrica — unindo clareza literária, engenharia reprodutível e proteção rigorosa à privacidade infantil.'}
         </p>
+
+        <div class="ws-cover-quick-actions" role="navigation" aria-label="${isEn ? 'Quick audience shortcuts' : 'Atalhos rápidos por público'}">
+          <button type="button" class="ws-quick-pill is-indigo" data-ws-route="overview/government-brief">🏛 ${isEn ? 'Government Brief (<60s)' : 'Resumo para Governo (<60s)'}</button>
+          <button type="button" class="ws-quick-pill is-emerald" data-ws-route="overview/public-plain">👨‍👩‍👧 ${isEn ? 'For Families & Public' : 'Para Famílias e Público'}</button>
+          <button type="button" class="ws-quick-pill is-cyan" data-ws-route="research/epidemiology">📊 ${isEn ? 'Explore Data & Filters' : 'Explorar Dados & Filtros'}</button>
+        </div>
 
         <div class="ws-flow-strip" role="region" aria-label="${isEn ? 'Shared Repository Flow' : 'Fluxo do Repositório Único'}">
           <span class="ws-flow-node">${icons.bronzeRepo ? icons.bronzeRepo(18, 'ico-inline') : ''} <span>${isEn ? '132 Raw DBCs' : '132 DBCs Únicos'}</span></span>
@@ -1739,8 +1749,8 @@
     // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
     const cfgP = global.PROJECT_PROFILE_CONFIG || {};
     const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
-    const artCount = Number(cfgP.manifestArtifactCount || 149);
-    const qaCount = Number(cfgP.automatedTestCount || 106);
+    const artCount = Number(cfgP.manifestArtifactCount || 151);
+    const qaCount = Number(cfgP.automatedTestCount || 107);
     const whFb = m.warehouseSummary || {};
 
     if (key === 'data-validation') {
@@ -2028,16 +2038,16 @@
               <span>🔍 <span class="ws-search-label">${isEn ? 'Search project...' : 'Buscar no projeto...'}</span></span>
               <span class="ws-kbd">Ctrl K</span>
             </button>
-            <div class="ws-lens-switch" role="group" aria-label="Lens">
+            <div class="ws-lens-switch" role="group" aria-label="${isEn ? 'Reading lens' : 'Modo de leitura'}">
               <button type="button" id="wsLensExecBtn" class="${nav.lens === 'executive' ? 'active' : ''}">${isEn ? 'Executive' : 'Executivo'}</button>
               <button type="button" id="wsLensTechBtn" class="${nav.lens === 'technical' ? 'active' : ''}">${isEn ? 'Technical' : 'Técnico'}</button>
             </div>
-            <div class="lang-switch" role="group" aria-label="Language">
+            <div class="lang-switch" role="group" aria-label="${isEn ? 'Language' : 'Idioma'}">
               <button type="button" id="wsLangEnBtn" class="${state.lang === 'en' ? 'active' : ''}">EN</button>
               <button type="button" id="wsLangPtBtn" class="${state.lang === 'pt' ? 'active' : ''}">PT</button>
             </div>
-            <button type="button" id="wsThemeBtn" aria-label="${isEn ? 'Switch theme' : 'Alternar tema'}">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
-            <span class="badge badge-success mono" title="${isEn ? 'Saved locally in browser' : 'Salvo localmente'}">${safeTs ? `● ${safeTs}` : '●'}</span>
+            <button type="button" id="wsThemeBtn" aria-label="${isEn ? 'Switch theme' : 'Alternar tema'}" title="${isEn ? 'Switch light/dark theme' : 'Alternar tema claro/escuro'}">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
+            <span class="badge badge-success mono ws-save-pill" role="status" aria-label="${isEn ? (safeTs ? 'Saved locally at ' + safeTs : 'Saved locally in browser') : (safeTs ? 'Salvo localmente às ' + safeTs : 'Salvo localmente no navegador')}" title="${isEn ? (safeTs ? 'Saved locally in browser at ' + safeTs : 'Saved locally in browser') : (safeTs ? 'Salvo localmente no navegador às ' + safeTs : 'Salvo localmente no navegador')}">●<span class="ws-save-label">${safeTs ? ` ${isEn ? 'Saved' : 'Salvo'} ${safeTs}` : ''}</span></span>
             <div class="ws-tools-anchor">
               <button type="button" id="wsToolsBtn" aria-expanded="${toolsOpen ? 'true' : 'false'}">⚙ ${isEn ? 'Tools' : 'Ferramentas'} ▾</button>
               <div id="wsToolsMenu" class="ws-tools-menu ${toolsOpen ? '' : 'hidden'}">
@@ -2066,7 +2076,7 @@
         <aside class="ws-drawer" aria-label="${isEn ? 'Mobile navigation directory' : 'Diretório móvel'}">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--border);">
             <strong style="color:var(--viz-cyan);">${isEn ? 'Project Directory' : 'Diretório do Projeto'}</strong>
-            <button type="button" id="wsDrawerCloseBtn">✕</button>
+            <button type="button" id="wsDrawerCloseBtn" aria-label="${isEn ? 'Close directory' : 'Fechar diretório'}">✕</button>
           </div>
           ${treeHtml}
         </aside>
@@ -2099,7 +2109,7 @@
             <h1 style="margin:0; font-size:20px;">${esc(isEn ? routeMeta.en : routeMeta.pt)}</h1>
             <p class="muted" style="margin-top:4px;">${esc(isEn ? routeMeta.descEn : routeMeta.descPt)}</p>
           </div>
-          <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens.toUpperCase())}</span>
+          <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens === 'executive' ? (isEn ? 'EXECUTIVE' : 'EXECUTIVO') : routeMeta.lens === 'technical' ? (isEn ? 'TECHNICAL' : 'TÉCNICO') : (isEn ? 'EXEC · TECH' : 'EXEC · TÉC'))}</span>
         `;
       }
     }

@@ -405,6 +405,23 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   4. Criado `tests/test_part2_ssot_and_semantics.py` e reforçado `scripts/verify_release_gates.py`. Entradas **`01–30`** deste diário preservadas integralmente. `[Registro técnico verificado]`
 * **Próximos passos:** Reconstruir `PROJECT_INTEGRITY_MANIFEST.json`, validar `6/6` portões + `106/106` testes, realizar dupla checagem, registrar commit local e **parar aguardando autorização explícita** para push/PR/tag/release e/ou início da **Parte 3**. `[Registro original do autor]`
 
+### Entrada 32 — `2026-12-20` (`fix/part3-live-ui-filters-a11y`) · Parte 3: Auditoria ao Vivo Desktop/Mobile (Edge CDP), Correção de Topbar Móvel, Localização PT/EN, Acessibilidade & Decisão de Bancada Interna
+
+* **Data e identificação da etapa:** `2026-12-20` (branch `fix/part3-live-ui-filters-a11y` a partir de `fix/part2-ssot-semantics-bridge` `05e6a7d` — **tudo mantido local até o fim das 5 partes; Opção A confirmada para o Pages antigo sem repo extra**).
+* **Problemas reais detectados nas capturas de tela ao vivo (Microsoft Edge headless CDP, `1280×900` e `375×812`):**
+  1. **Sobreposição no topo mobile (`375px`):** O botão hambúrguer (`#wsMobileMenuBtn`) ficava espremido/sobreposto sob a lupa de busca (`#wsSearchTriggerBtn`).
+  2. **Resíduos de inglês em PT-BR:** O badge do cabeçalho exibia **`EXECUTIVE`** em *Para Famílias e Público* e **`TECHNICAL`** em *Análise Epidemiológica (Interativa)*.
+  3. **Barra de filtros epidemiológicos:** Selects truncados (`repeat(5, ...)`), botão de reset apenas como `↺` e ausência de nota sobre por que `SEXO` não entra no cruzamento livre.
+  4. **Pílula `● 03:39` sem contexto e subtítulo executivo técnico:** Pílula de salvamento local sem texto explicativo nem `role="status"`, e subtítulo da Capa em modo Executivo exibindo jargões como *ingestão Bronze neutra* / *Garwood 95% CI*.
+  5. **Busca sem resultado para `depressão`/`depressao`:** Índice `search-index.js` indexava `F32`/`F33` sem os radicais em português. `[Registro técnico verificado]`
+* **Correções executadas e evidências:**
+  1. **Topbar mobile (`@media (max-width: 600px)`):** `overlap: false` comprovado (`#wsMobileMenuBtn` em `x=12, w=36, h=36, right=48` vs `#wsSearchTriggerBtn` em `x=57`), `overflowX: 0` e abertura real da gaveta lateral (`mobile_drawer_opens: true`).
+  2. **PT/EN & Acessibilidade:** Badges localizados (`EXECUTIVO`, `TÉCNICO`, `EXEC · TÉC`), `aria-label` bilíngues em seletor de lente/idioma/fechamento da gaveta, e `.ws-save-pill` com `role="status"` (`Salvo HH:MM` no desktop, dot limpo no mobile).
+  3. **Capa Executiva & Filtros:** Subtítulo executivo sem jargão técnico + 3 atalhos rápidos (`Resumo para Governo (<60s)`, `Para Famílias e Público`, `Explorar Dados & Filtros`); `.epi-filter-grid` em `repeat(auto-fit, minmax(195px, 1fr))`, botão **`↺ Limpar / Reset`**, nota de privacidade para `SEXO`, `epiFilterPlaus` desabilitado com explicação, e validação real `2024 + F32 → n=55` (`2015–2025 + F32 → n=282`).
+  4. **Busca & Decisão de Produto:** Adicionados termos `depressão`/`depressao`/`depressivo` em `search-index.js`; documentada decisão de manter `checklists`/`deliverables` isolados como **Bancada Interna (`localStorage`)** em `docs/WORKBENCH_VS_PUBLICATION_DECISION.md`.
+  5. **Testes & Diário:** Criado `tests/test_part3_ui_a11y_and_workbench.py` (**`107`** testes `pytest`, **`151`** artefatos no manifesto, **`32`** entradas do diário; **Entradas `01–31`** preservadas). `[Registro técnico verificado]`
+* **Próximos passos:** Validar `6/6` portões, `107/107` testes, commit local e **parar aguardando autorização explícita** para iniciar a **Parte 4**. `[Registro original do autor]`
+
 ---
 
 ## 4. Procedimento Permanente — Sincronização Contínua do Diário
