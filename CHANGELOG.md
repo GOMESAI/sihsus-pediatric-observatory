@@ -2,7 +2,14 @@
 
 All notable changes to **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** *(formerly `Health Data Science & Engineering — SIH/SUS`)* are documented in this single chronological log. Detailed first-person provenance lives in [docs/AUTHOR_DEVELOPMENT_DIARY.md](./docs/AUTHOR_DEVELOPMENT_DIARY.md).
 
-## [5.7.0] — 2026-12-19 *(branch `feat/v5.7.0-workspace-editorial-polish` — awaiting merge authorization)*
+## [Unreleased — Local Branches, Pending Push/PR] *(Partes 1–4)*
+### Fixed & Added (Strictly Local — Not Yet Pushed/Merged/Released)
+- **Parte 1 (`fix/part1-doc-privacy-hardening`, `44ffe1e`):** Primary `<5` + complementary `supr.` suppression, cleared derivable `%`/`DIAS_PERM` means, and removed rare individual alert codes across 18 public docs/JS files + `index.html` outside snapshot; added adversarial Markdown privacy test + **Diary Entry 30** with additive LGPD/ECA Errata (historical entries preserved verbatim).
+- **Parte 2 (`fix/part2-ssot-semantics-bridge`, `05e6a7d`):** Unified official EN/PT-BR title (`index.html <title>`, `docTitle`, governance headers), SSOT version (`v5.7.0`), test/manifest/diary counts, fixed `"Peak Prevalence Months"` / `"Epidemiological Prevalence Highlights"` and deprecated active `"Quantum Research Workspace"` wording; prepared local unpublished `docs/legacy_pages_bridge/` (Option A chosen — no extra stub repo) and `docs/RELEASE_NOTES_v5.7.0.md` draft + **Diary Entry 31**.
+- **Parte 3 (`fix/part3-live-ui-filters-a11y`, `525d30a`):** Live headless Edge CDP desktop/mobile QA fixed `375px` topbar hamburger/search overlap (`overlap: false`), localized PT-BR badges (`EXECUTIVO`, `TÉCNICO`), `.ws-save-pill` (`role="status"`), Executive cover copy + 3 quick-action pills, responsive `.epi-filter-grid` (`↺ Limpar / Reset`, `SEXO` privacy note, `2024 + F32 → n=55`), `depressão`/`depressao` search index keywords, `docs/WORKBENCH_VS_PUBLICATION_DECISION.md` + **Diary Entry 32**.
+- **Parte 4 (`fix/part4-governance-provenance`):** Added complete A/B/C provenance matrix (`docs/PROVENANCE_MATRIX_ABC.md`), executable governance/CodeQL/Dependabot routine (`docs/GOVERNANCE_AND_SECURITY_ROUTINE.md`), unpublished GitHub profile polish draft (`docs/GITHUB_PROFILE_POLISH_PLAN.md`), updated `CONTRIBUTING.md`, `SECURITY.md`, `.github/workflows/ci.yml` (`fix/**`), and **Diary Entry 33**.
+
+## [5.7.0] — 2026-12-19 *(merged PR #25, `592bc3c`)*
 ### Changed
 - **Global Backlit Editorial Design System (`design-system.css` & `workspace.css`):** Extended ambient backlighting, crisp gradient hairlines, radial halos, balanced larger headings, and smooth hover depth to `.q-card`, `.q-card.glow`, `.kpi-tile`, `.ws-page-header`, and `.pub-card` (`.is-cyan/amber/emerald/indigo/violet/rose`) across all **47** routes.
 - **Government Brief Upgrade (`overview/government-brief`):** Adopted the full `.pub-shell` / `.pub-hero` / `.pub-card` layout with dynamic SSOT counts (`104` tests, `29` diary entries), crisp numbered decision cards `01–08`, and backlit 5-minute briefing script.

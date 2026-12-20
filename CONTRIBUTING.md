@@ -13,7 +13,9 @@ Thank you for your interest in improving this reproducible public-health data en
 1. Create a feature branch (direct pushes to `main` are blocked by repository rules).
 2. Run locally before opening a PR:
    ```bash
+   python -m acquisition.cli build-manifest
+   python scripts/verify_release_gates.py
    pytest -q -p no:cacheprovider
-   python -m acquisition.cli security-audit
    ```
 3. Fill out `.github/pull_request_template.md` completely.
+4. For data lineage & dependency/CVE routines, consult [docs/PROVENANCE_MATRIX_ABC.md](./docs/PROVENANCE_MATRIX_ABC.md) and [docs/GOVERNANCE_AND_SECURITY_ROUTINE.md](./docs/GOVERNANCE_AND_SECURITY_ROUTINE.md).

@@ -422,6 +422,17 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   5. **Testes & Diário:** Criado `tests/test_part3_ui_a11y_and_workbench.py` (**`107`** testes `pytest`, **`151`** artefatos no manifesto, **`32`** entradas do diário; **Entradas `01–31`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Validar `6/6` portões, `107/107` testes, commit local e **parar aguardando autorização explícita** para iniciar a **Parte 4**. `[Registro original do autor]`
 
+### Entrada 33 — `2026-12-20` (`fix/part4-governance-provenance`) · Parte 4: Matriz de Proveniência A/B/C, Governança Executável, CodeQL/Dependabot & Rascunho de Perfil GitHub
+
+* **Data e identificação da etapa:** `2026-12-20` (branch `fix/part4-governance-provenance` a partir de `fix/part3-live-ui-filters-a11y` `525d30a` — **tudo mantido local até o fim da Parte 5; nenhuma alteração no perfil público do GitHub**).
+* **Entregas executadas:**
+  1. **Matriz integral de proveniência (`docs/PROVENANCE_MATRIX_ABC.md`):** mapeia cada número principal dos nichos **A** (`407`, `5.281`, `46.134`, `715`, `F32–F33 = 282/55`, `F012 = 17`, `X60–X84 = 28/<5`, `97.905`, `11,75/10k`, `43,67/10k`), **B** (`416`, `4.517.400`, `9,21/100k`, `221` / `22,93/100k`) e **C** (`150`, `3,32/100k`, `97` / `43,42/100k`) até fonte, extração, código, teste e saída pública. Registrada nota honesta de auditoria sobre o resíduo `3` em `RACA_COR` (`04 Amarela`) em `SCIENTIFIC_REVALIDATION_P1.md`.
+  2. **Governança executável (`docs/GOVERNANCE_AND_SECURITY_ROUTINE.md`):** documenta por que não há `.github/workflows/codeql.yml` separado (**GitHub Default CodeQL Setup** mantido após remoção da duplicata na `v5.4.1`), explica `open-pull-requests-limit: 0` no `dependabot.yml` (SHA-256 do manifesto) e define rotina mensal + SLA de 48h para CVEs críticos com `requirements.lock` + `build-manifest`.
+  3. **CI, CONTRIBUTING, SECURITY & CHANGELOG:** `.github/workflows/ci.yml` ampliado para `push` em **`fix/**`** (`permissions: contents: read`); `CONTRIBUTING.md` e `SECURITY.md` atualizados com `verify_release_gates.py`, `build-manifest` e links de proveniência/governança; `CHANGELOG.md` atualizado com seção **`[Unreleased — Local Branches, Pending Push/PR]`** preservando todo o histórico anterior.
+  4. **Plano de polimento do perfil (`docs/GITHUB_PROFILE_POLISH_PLAN.md`):** rascunho local (LinkedIn clicável, bio sem `Outlier`, ordem de fixados e metadados dos repositórios secundários) **sem qualquer alteração remota no GitHub**.
+  5. **Testes & Diário:** criado `tests/test_part4_governance_and_provenance.py` (**`108`** testes `pytest`, **`155`** artefatos SHA-256, **`33`** entradas; **Entradas `01–32`** preservadas). `[Registro técnico verificado]`
+* **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `108/108` testes, registrar commit local e **parar aguardando autorização explícita** para iniciar a **Parte 5**. `[Registro original do autor]`
+
 ---
 
 ## 4. Procedimento Permanente — Sincronização Contínua do Diário
