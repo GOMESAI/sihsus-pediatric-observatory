@@ -1,7 +1,7 @@
 # Security Policy
 
 ## Scope & Defensive Posture
-This repository (**Health Data Science & Engineering — SIH/SUS**) processes **exclusively public, anonymized DATASUS hospital admission microdata** (`RD*.dbc`) and runs as a **local Python pipeline + static client-side GitHub Pages dashboard**.
+This repository (**SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)**, formerly *Health Data Science & Engineering — SIH/SUS*) processes **exclusively public, anonymized DATASUS hospital admission microdata** (`RD*.dbc`) and runs as a **local Python pipeline + static client-side GitHub Pages dashboard**.
 
 ### Implemented Security Controls
 1. **Local Execution Isolation:** Static GitHub Pages (`index.html`) never connects to DATASUS FTP or executes server-side Python; all `.dbc` acquisition and processing occur locally under `acquisition/` with Mode 3 (`2015–2025` full extraction) disabled by default.

@@ -1,4 +1,4 @@
-# System Architecture — Health Data Science & Engineering Pipeline (SIH/SUS)
+# System Architecture — SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)
 
 ## 1. Architectural Overview
 

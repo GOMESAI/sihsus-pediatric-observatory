@@ -11,14 +11,14 @@
 [![Status](https://img.shields.io/badge/Status-2015--2025_(132%2F132)_%C2%B7_SQL==Python_Verified-16a34a?style=for-the-badge)](#)
 
 > **Interactive Study & Project Dashboard:** [**Open the Live Bilingual Panel (EN / PT-BR)**](https://gomesai.github.io/sihsus-pediatric-observatory/)  
-> Follow the unified **Quantum Research Workspace** (`Project Cover → 5-Category Hierarchical Directory`, collapsible chapters, `Ctrl+K` Global Search, Executive/Technical lenses), inspect verified `2015–2025` (`132/132` months, **`46,134`** AIHs), `2024` (`5,281` AIHs), and `RDMG2401` pilot (`407` AIHs) reconciliation results, explore the **SQLite Star Schema & Power BI package**, import local `.jsonl`/`.json` logs, and manage checklists and backups.
+> Follow the unified **Observatory Workspace** (`Project Cover → 5-Category Hierarchical Directory`, collapsible chapters, `Ctrl+K` Global Search, Executive/Technical lenses), inspect verified `2015–2025` (`132/132` months, **`46,134`** AIHs), `2024` (`5,281` AIHs), and `RDMG2401` pilot (`407` AIHs) reconciliation results, explore the **SQLite Star Schema & Power BI package**, import local `.jsonl`/`.json` logs, and manage checklists and backups.
 
 ### Quick Recruiter & Tech Lead Snapshot
 
 | Evaluation Area | Concrete Repository Evidence |
 | :--- | :--- |
 | **Domain & Public Health Scope** | Pediatric & adolescent mental-health inpatient admissions (`0–17` yrs, Montes Claros/MG, `MUNIC_RES = 314330`) across **`2015–2025` (`132/132` months)** from Brazilian SUS public microdata (`DATASUS / SIH-SUS`). |
-| **Engineering, SQL & BI Stack** | Modular **Python 3.12** (`acquisition/`, `core/`, `studies/`, `src/`), **Pandas / PyArrow / DuckDB 1.5.6 / Pandera 0.37.1**, verified **SQLite Star Schema** (`sql/`, **`SQL == Python`** across `10` queries & `7` BI views), **Power BI `.pbip`** (`8` M partitions, `26` DAX measures, `20` `visualContainers`), **`102` automated `pytest` checks**, local **Streamlit** UI, and **GitHub Pages** (`EN`/`PT-BR` Observatory Cover + symmetric `A/B/C` Niche Hub + per-niche Sandbox). |
+| **Engineering, SQL & BI Stack** | Modular **Python 3.12** (`acquisition/`, `core/`, `studies/`, `src/`), **Pandas / PyArrow / DuckDB 1.5.6 / Pandera 0.37.1**, verified **SQLite Star Schema** (`sql/`, **`SQL == Python`** across `10` queries & `7` BI views), **Power BI `.pbip`** (`8` M partitions, `26` DAX measures, `20` `visualContainers`), **`106` automated `pytest` checks**, local **Streamlit** UI, and **GitHub Pages** (`EN`/`PT-BR` Observatory Cover + symmetric `A/B/C` Niche Hub + per-niche Sandbox). |
 | **Full Series & Factorial Findings** | **`14,308,588`** raw MG rows → **`295,933`** MOC (`314330`) → **`46,134`** accepted `0–17` AIHs (`46,134` unique `N_AIH`, `0` cross-month repeats) → **`715`** Chapter V principal (`709` plausible); female share reaches **`63.1%`** in Cap. V (`80.9%` in `F32–F33` vs. `46.5%` all `0–17`), **`93.8%`** urgency (`CAR_INT=02`), **`99.6%`** local hospital retention (`MUNIC_MOV=314330`). |
 | **Methodological Guardrails & Child Privacy** | Strict separation of **AIH billing records ≠ hospital episodes ≠ unique patients** (`IDENT='1'`, readmissions formally closed in [READMISSION_METHODOLOGICAL_BOUNDARY.md](./docs/READMISSION_METHODOLOGICAL_BOUNDARY.md)); **`X60–X84` never equated to suicide attempts**; **11-block ICD-10 semantics & forensic `F01` SIGTAP audit** ([CID10_SEMANTIC_AND_F01_REPORT.md](./docs/CID10_SEMANTIC_AND_F01_REPORT.md)); **LGPD Art. 14 / ECA Digital `<5` suppression & zero row-level child PII in public artifacts** ([PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md](./docs/PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md)). |
 | **Security, Licensing & Provenance** | **Apache-2.0** ([LICENSE](./LICENSE)) · SHA-256 integrity manifest ([PROJECT_INTEGRITY_MANIFEST.json](./PROJECT_INTEGRITY_MANIFEST.json)) · LGPD zero-PII SQLite/Power BI exports · Defensive scanner ([SECURITY.md](./SECURITY.md)) · PR checklist ([.github/pull_request_template.md](./.github/pull_request_template.md)). |
@@ -43,7 +43,7 @@ This project applies **Data Engineering, Data Science, and controlled automation
 
 Rather than building isolated scripts or ad-hoc spreadsheets, the repository integrates a controlled **Extraction Harness (`acquisition/`)**, modular **Python + Pandas ETL & data validation (`src/`)**, automated **Pytest quality suites (`tests/`)**, verified **SQLite Star Schema & analytical views (`sql/`, `src/sql_warehouse.py`)**, a **Power BI semantic package (`bi/`)**, documented methodological safeguards (`docs/`), and a bilingual static interactive dashboard (`index.html`).
 
-- **Current Real State (`v5.5.0`):** Starting from the homologated pilot (`RDMG2401.dbc`, `407` AIHs) and controlled `2024` 12-month cohort (`5,281` `0–17` AIHs), **Mode 3 (`run_full_extraction`)** was executed under explicit operator authorization across all **`132/132` monthly competencies (`MG / 2015-01..2025-12`)**: **`14,308,588`** raw MG AIHs → **`295,933`** Montes Claros (`MUNIC_RES = 314330`) → **`46,134`** accepted `0–17` AIHs (`46,134` unique `N_AIH`, `0` cross-month duplicates) → **`715`** Chapter V (`F00–F99`) principal AIHs across all **11 WHO blocks** (`0` invalid F-codes; forensic **`F01`** audit confirming `17` `F012` cases in `14–17y` inside 1 establishment with psychiatric SIGTAP codes `0303170131`/`0303170140`). Since **`v5.0.0–v5.6.0`**, the repository also enforces **7 deterministic preventive barriers**, a shared **`core/` Neutral Bronze layer (`DuckDB 1.5.6` + `Pandera 0.37.1`)** reusing the single `132`-DBC repository for **3 isolated `0–17y` studies** (`A`: Mental Health `314330`; `B`: Scorpionism `T63.2 + X22` — `416` primary in 2024; `C`: COVID-19 `B34.2` — `150` union / `0` `U07.1/U07.2` in 2024), official **IBGE Censo 2022 denominators (`t/9514` & `t/6579`) with exact Garwood Poisson 95% CI**, bilingual **Government Brief (`<60s`)** & **Plain-Language Public Guide (`CVV 188`, `CAPS`, `UBS`, `SAMU 192`)**, a pre-wired **`.pbip` Power BI project** (`8` M partitions, `26` DAX measures, `20` visuals), **`6/6` CI release gates (`scripts/verify_release_gates.py`)**, **`requirements.lock` (`pyyaml==6.0.5` CVE-2026-142207 fix)**, and **`102` automated `pytest` checks**. See [docs/AUTHOR_DEVELOPMENT_DIARY.md](./docs/AUTHOR_DEVELOPMENT_DIARY.md), [docs/SCIENTIFIC_REVALIDATION_P1.md](./docs/SCIENTIFIC_REVALIDATION_P1.md), [docs/RISK_REGISTER_AND_MITIGATIONS.md](./docs/RISK_REGISTER_AND_MITIGATIONS.md), and [docs/INTEGRATION_AND_AUDIT_REPORT_v4.1.md](./docs/INTEGRATION_AND_AUDIT_REPORT_v4.1.md).
+- **Current Real State (`v5.7.0`):** Starting from the homologated pilot (`RDMG2401.dbc`, `407` AIHs) and controlled `2024` 12-month cohort (`5,281` `0–17` AIHs), **Mode 3 (`run_full_extraction`)** was executed under explicit operator authorization across all **`132/132` monthly competencies (`MG / 2015-01..2025-12`)**: **`14,308,588`** raw MG AIHs → **`295,933`** Montes Claros (`MUNIC_RES = 314330`) → **`46,134`** accepted `0–17` AIHs (`46,134` unique `N_AIH`, `0` cross-month duplicates) → **`715`** Chapter V (`F00–F99`) principal AIHs across all **11 WHO blocks** (`0` invalid F-codes; forensic **`F01`** audit confirming `17` `F012` cases in `14–17y` inside 1 establishment with psychiatric SIGTAP codes `0303170131`/`0303170140`). Since **`v5.0.0–v5.7.0`**, the repository also enforces **7 deterministic preventive barriers**, a shared **`core/` Neutral Bronze layer (`DuckDB 1.5.6` + `Pandera 0.37.1`)** reusing the single `132`-DBC repository for **3 isolated `0–17y` studies** (`A`: Mental Health `314330`; `B`: Scorpionism `T63.2 + X22` — `416` primary in 2024; `C`: COVID-19 `B34.2` — `150` union / `0` `U07.1/U07.2` in 2024), official **IBGE Censo 2022 denominators (`t/9514` & `t/6579`) with exact Garwood Poisson 95% CI**, bilingual **Government Brief (`<60s`)** & **Families and Public Guide (`CVV 188`, `CAPS`, `UBS`, `SAMU 192`)**, a pre-wired **`.pbip` Power BI project** (`8` M partitions, `26` DAX measures, `20` visuals), **`6/6` CI release gates (`scripts/verify_release_gates.py`)**, **`requirements.lock` (`pyyaml==6.0.5` CVE-2026-142207 fix)**, full public-doc `<5` + complementary privacy hardening (Parte 1), and **`106` automated `pytest` checks**. See [docs/AUTHOR_DEVELOPMENT_DIARY.md](./docs/AUTHOR_DEVELOPMENT_DIARY.md), [docs/SCIENTIFIC_REVALIDATION_P1.md](./docs/SCIENTIFIC_REVALIDATION_P1.md), [docs/RISK_REGISTER_AND_MITIGATIONS.md](./docs/RISK_REGISTER_AND_MITIGATIONS.md), and [docs/INTEGRATION_AND_AUDIT_REPORT_v4.1.md](./docs/INTEGRATION_AND_AUDIT_REPORT_v4.1.md).
 
 ---
 
@@ -85,7 +85,7 @@ The project’s differentiation does not lie merely in writing scripts or render
 - **Governance Guardrail:** Mode 3 enforces an explicit CLI confirmation phrase gate (`--confirm AUTHORIZE_FULL_2015_2025`); static browser views never trigger live downloads.
 
 ### B. Data Engineering Applied to Healthcare
-- Integrates **DATASUS / SIH-SUS** (`.dbc` microdata) → **Extraction Harness** (`acquisition/`) → **Python + Pandas** ETL, factorial & historical analytics (`src/extract_pilot.py`, `src/transform_clean.py`, `src/validate_data.py`, `src/epidemiological_analytics.py`, `src/annual_analytics.py`, `src/historical_analytics.py`, `src/sql_warehouse.py`) → **SQLite Star Schema & Views** (`sql/`) → **Power BI Semantic Package** (`bi/`) → **Pytest** automated checks (`tests/`) → modular **Quantum Workspace (`assets/`, `index.html`)**.
+- Integrates **DATASUS / SIH-SUS** (`.dbc` microdata) → **Extraction Harness** (`acquisition/`) → **Python + Pandas** ETL, factorial & historical analytics (`src/extract_pilot.py`, `src/transform_clean.py`, `src/validate_data.py`, `src/epidemiological_analytics.py`, `src/annual_analytics.py`, `src/historical_analytics.py`, `src/sql_warehouse.py`) → **SQLite Star Schema & Views** (`sql/`) → **Power BI Semantic Package** (`bi/`) → **Pytest** automated checks (`tests/`) → modular **Observatory Workspace (`assets/`, `index.html`)**.
 
 ### C. Reproducibility and Reliability
 - Every execution produces versioned pipeline metadata (`pipeline_version`, `rules_version`), SHA-256 checksums, preserved untouched raw `.dbc` inputs, stage-by-stage mathematical reconciliation with traceable rejected CSVs (`*_rejected.csv`), blocking errors separated from epidemiological warnings, and automated unit tests (`pytest`).
@@ -162,7 +162,7 @@ Acquisition (Mode 1/2) → Automation & Integrity → Processing (ETL) → Valid
       • LGPD-pseudonymized Parquet/CSV export + Power BI DAX, Power Query M & Quantum theme
                │
                ▼
-  [5] Reproducibility, Security & Quantum Workspace (tests/, docs/, assets/, index.html)
+  [5] Reproducibility, Security & Observatory Workspace (tests/, docs/, assets/, index.html)
       • Automated Pytest suite, security_guard static audit, SHA-256 integrity manifest
       • GitHub Pages Unified Workspace: Cover + 5-Folder Directory + Global Search + Mobile Drawer
 ```
@@ -174,10 +174,10 @@ Acquisition (Mode 1/2) → Automation & Integrity → Processing (ETL) → Valid
 - **`bi/`** — Stage 3 Power BI semantic package (`dax_measures.dax`, `power_query_m/load_star_schema.pq`, `theme_quantum_sihsus.json`, `POWERBI_INTEGRATION_GUIDE.md`).
 - **`core/`** — Layer A shared infrastructure (`dbc_adapter.py`, `contracts.py` with `PEDIATRIC_ENVELOPE_0_17` & `Pandera 0.37.1`, `bronze.py` neutral ingestion reusing the single `132`-DBC repository, `duckdb_engine.py`, and `protocol_gate.py` for the **Menu Especial** checkpoint).
 - **`studies/`** — Layer B isolated pediatric (`0–17y`) research protocols sharing the Bronze source without mixing denominators: **`study_a_pediatric_mh`** (`314330`), **`study_b_scorpionism`** (`T63.2 + X22`), and **`study_c_covid19`** (`B34.2` & `U07.1/U07.2`).
-- **`assets/`** — Modular Quantum Design System CSS (`assets/css/`) and JS (`assets/js/project-profile.js`, `navigation-schema.js`, `scroll-manager.js`, `search-index.js`, `niche-icons.js`, `workspace-shell.js`) with `?v=5.4.0` cache-busting and CSP-safe inline SVGs for offline `file://` & GitHub Pages compatibility.
+- **`assets/`** — Modular Observatory Design System CSS (`assets/css/`) and JS (`assets/js/project-profile.js`, `navigation-schema.js`, `scroll-manager.js`, `search-index.js`, `niche-icons.js`, `workspace-shell.js`) with `?v=5.7.0` cache-busting and CSP-safe inline SVGs for offline `file://` & GitHub Pages compatibility.
 - **`tests/`** — Automated unit, warehouse, BI, epidemiological, security, and UI architecture checks (`tests/`).
 - **`docs/` & `docs/study_plan/`** — Technical reports ([docs/historical_2015_2025_report.md](./docs/historical_2015_2025_report.md)), release notes ([docs/RELEASE_NOTES_v4.0.0.md](./docs/RELEASE_NOTES_v4.0.0.md)), clinical plausibility audit ([docs/clinical_plausibility_audit_2015_2025.md](./docs/clinical_plausibility_audit_2015_2025.md)), data dictionary, security audit, and English-standardized study docs ([docs/study_plan/](./docs/study_plan/README.md) with `notes/week-01..04.md`, `schedule.md`, `resources.md`).
-- **`index.html`** — Single root bilingual (`EN` / `PT-BR`) Quantum Research Workspace (GitHub Pages entry point & local CLI/Streamlit sync target).
+- **`index.html`** — Single root bilingual (`EN` / `PT-BR`) Observatory Workspace (GitHub Pages entry point & local CLI/Streamlit sync target).
 
 ---
 
@@ -324,7 +324,7 @@ Computed deterministically via [src/epidemiological_analytics.py](./src/epidemio
 ### 15.2. 12-Month 2024 Annual Cohort Summary (`RDMG2401`..`RDMG2412`, Verified)
 Consolidated automatically across all `12/12` validated monthly competencies of `MG / 2024` via [src/annual_analytics.py](./src/annual_analytics.py) and reported in [docs/annual_2024_report.md](./docs/annual_2024_report.md):
 - **Annual Reconciliation (`reconciliation_balanced = True`):** `1,558,079` raw MG AIHs → `34,454` Montes Claros (`314330`) → **`5,281`** accepted `0–17` AIHs (`5,281` unique `N_AIH` across months, `0` cross-month repeats; `29,173` rejected in MOC; `1,552,798` all-stage rejected) → **`115`** principal Chapter V (`F00–F99`) AIHs.
-- **Peak Prevalence Months (Chapter V `F00–F99`):** **`2024-08` (August)** & **`2024-12` (December)** tied with **`13` AIHs (`11.3%` each)**; all accepted `0–17` peak was **`2024-05` (`536` AIHs, `10.1%`)**.
+- **Peak AIH Volume Months (Chapter V `F00–F99` — inpatient billing counts, not population prevalence or incidence):** **`2024-08` (August)** & **`2024-12` (December)** tied with **`13` AIHs (`11.3%` each)**; all accepted `0–17` peak was **`2024-05` (`536` AIHs, `10.1%`)**. *(Guardrails: `AIH ≠ unique patient` · `X60–X84 ≠ confirmed suicide attempt` · `MUNIC_RES ≠ MUNIC_MOV`.)*
 - **Dominant Age Stratum (Chapter V):** **`15 to 17 years`** (`74` AIHs, **`64.3%`** of annual Cap. V; overall `0–17` dominant stratum: `< 1 year` with `1,806`).
 - **Top Chapter V Pathology in Dominant Age Stratum (`15–17 years`):** Category **`F32`** (*Depressive episode*, `34` AIHs, `45.9%`); Specific code **`F329`** (`13` AIHs, `17.6%`).
 - **Top Chapter V Pathology Overall (`2024` Closure):** Category **`F32`** (*Depressive episode*, `49` AIHs, `42.6%`); Specific code **`F329`** (`20` AIHs, `17.4%`), followed by `F01` (`9`, `7.8%`), `F20` (`8`, `7.0%`), and `F33` (`6`, `5.2%`).
@@ -342,7 +342,7 @@ Executed across all `132/132` monthly `RDMG*.dbc` competencies via [src/historic
 
 ```powershell
 # 1. Enter repository root and install dependencies
-cd "<path-to-repository>\Ciência de dados em saúde desenvolvida com suporte de IA"
+cd "<path-to-repository>\sihsus-pediatric-observatory"
 pip install -r requirements.txt
 
 # 2. Run automated test suite
@@ -371,11 +371,11 @@ python -m acquisition.cli serve-dashboard --port 8080
 python -m acquisition.cli sync-dashboard
 
 # 7. Publish updates via isolated branch + Pull Request (main enforces PR ruleset)
-git checkout -b feat/v5.2-lens-niche-sandbox
+git checkout -b <branch-name>
 git add README.md index.html assets/ bi/ core/ studies/ docs/ acquisition/ src/ config/ sql/ tests/ manifests/ PROJECT_METADATA.json PROJECT_INTEGRITY_MANIFEST.json
 git status --short
-git commit -m "v5.6.0: audit remediation, <5 + complementary privacy shield & real filters"
-git push -u origin feat/v5.2-lens-niche-sandbox
+git commit -m "v5.7.0: <concise change summary>"
+git push -u origin <branch-name>
 ```
 
 ---

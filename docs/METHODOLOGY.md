@@ -1,6 +1,6 @@
 # Methodology Specification — Health Data Engineering & SIH/SUS Analytics
 
-This specification consolidates the methodological rules governing ingestion, filtering, epidemiological stratification, and limitation boundaries across the **Health Data Science & Engineering — SIH/SUS** pipeline.
+This specification consolidates the methodological rules governing ingestion, filtering, epidemiological stratification, and limitation boundaries across the **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** *(formerly `Health Data Science & Engineering — SIH/SUS`)* pipeline.
 
 1. **Observational Unit & Setting:** Exclusively SUS-funded **inpatient Hospital Admission Authorizations (`AIHs` from `RD*.dbc`)**; outpatient emergency care without inpatient authorization is outside scope.
 2. **Unit Separation Safeguard:** An **AIH administrative billing record** (`N_AIH` + `IDENT`), a **hospitalization episode**, and an **individual patient** are distinct entities. Public anonymized `RD` microdata do **not** provide a verified longitudinal patient ID; individual readmission rates are never computed without authorized linkage under ethics and LGPD approval.

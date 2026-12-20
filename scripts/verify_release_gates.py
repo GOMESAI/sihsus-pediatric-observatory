@@ -64,9 +64,16 @@ def check_active_ui_hygiene(root: Path) -> list[str]:
     ws = (root / "assets/js/workspace-shell.js").read_text(encoding="utf-8")
     if "Three pediatric AIHs carried secondary X60" in ws:
         errs.append("workspace-shell.js contains unmasked prose count 'Three' for X60-X84")
-    for stale_label in ("6-Question Standard", "Padrão em 6 Perguntas", "Axis I & II", "Symmetric Niche Navigation"):
+    for stale_label in ("6-Question Standard", "Padrão em 6 Perguntas", "Axis I & II", "Symmetric Niche Navigation", "Quantum Research Workspace"):
         if stale_label in ws:
-            errs.append(f"workspace-shell.js contains internal meta-label: {stale_label}")
+            errs.append(f"workspace-shell.js contains internal/deprecated label: {stale_label}")
+    if "Painel de Estudos & Engenharia de Dados" in html:
+        errs.append("index.html contains legacy PT-BR docTitle")
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    if "Peak Prevalence Months" in readme:
+        errs.append("README.md contains mislabeled 'Peak Prevalence Months'")
+    if "gomesai.github.io/refactored" in readme.lower():
+        errs.append("README.md contains legacy broken Pages URL")
     return errs
 
 

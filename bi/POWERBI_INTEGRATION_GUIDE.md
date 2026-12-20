@@ -1,4 +1,4 @@
-# Power BI Integration Guide — Health Data Science & Engineering (SIH/SUS)
+# Power BI Integration Guide — SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)
 
 *(Bilíngue EN / PT-BR — Follows strict LGPD & Epidemiological Safeguards)*
 

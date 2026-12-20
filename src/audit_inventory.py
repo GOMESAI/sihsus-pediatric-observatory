@@ -121,7 +121,7 @@ def _classify_item(rel: str) -> Dict[str, Any]:
     if rel.startswith("assets/") or rel == "index.html":
         return {
             "type": "Static Web UI / Assets",
-            "purpose": "Bilingual Quantum Research Workspace & privacy-protected public snapshot",
+            "purpose": "Bilingual Observatory Workspace & privacy-protected public snapshot",
             "status": "Aprovado",
             "evidence": "Headless Edge CDP QA (desktop & mobile) + Privacy Filter check",
             "origin": "frontend workspace",

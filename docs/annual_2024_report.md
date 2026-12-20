@@ -31,7 +31,9 @@
 - **Target MOC Rejected:** `29,173` · **All-Stage Rejected:** `1,552,798` · **Reconciled:** `True`
 - **Total Chapter V (`F00–F99` Primary):** `115`
 
-## 3. Epidemiological Prevalence Highlights (`2024`)
+## 3. Descriptive Hospital Volume Highlights (AIH Counts, `2024`)
+
+> **Methodological Guardrail:** Counts reflect inpatient billing authorizations (**AIH ≠ unique patient**), restricted to residents (`MUNIC_RES = 314330 ≠ MUNIC_MOV` occurrence). Hospital AIH volume must **not** be interpreted as community incidence, prevalence, or causal risk; `X60–X84` never equates automatically to confirmed suicide attempts.
 
 1. **Peak Month (Chapter V `F00–F99`):** `2024-08` (Agosto) — `13` AIHs (`11.3%` of annual Cap. V; ties: `['2024-08', '2024-12']`)
 2. **Peak Month (All Pediatric `0–17`):** `2024-05` — `536` AIHs (`10.1%`)
