@@ -10,16 +10,18 @@
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `2024-01` (Jan) | `VALIDATED` | 122,143 | 2,803 | 407 | 10 | 7 | 4.20 | 5.88 |
 | `2024-02` (Fev) | `VALIDATED` | 122,371 | 2,825 | 508 | 11 | 5 | 6.00 | 4.93 |
-| `2024-03` (Mar) | `VALIDATED` | 131,254 | 2,925 | 435 | 4 | 4 | 4.50 | 4.61 |
-| `2024-04` (Abr) | `VALIDATED` | 139,135 | 3,298 | 514 | 5 | 4 | 2.40 | 5.34 |
+| `2024-03` (Mar) | `VALIDATED` | 131,254 | 2,925 | 435 | <5 | <5 | — | 4.61 |
+| `2024-04` (Abr) | `VALIDATED` | 139,135 | 3,298 | 514 | supr. | <5 | — | 5.34 |
 | `2024-05` (Mai) | `VALIDATED` | 133,685 | 2,987 | 536 | 12 | 6 | 3.42 | 5.07 |
-| `2024-06` (Jun) | `VALIDATED` | 128,533 | 2,957 | 449 | 9 | 2 | 3.67 | 4.87 |
+| `2024-06` (Jun) | `VALIDATED` | 128,533 | 2,957 | 449 | 9 | <5 | 3.67 | 4.87 |
 | `2024-07` (Jul) | `VALIDATED` | 132,337 | 2,619 | 411 | 9 | 6 | 3.00 | 5.25 |
 | `2024-08` (Ago) | `VALIDATED` | 134,161 | 2,766 | 395 | 13 | 9 | 5.23 | 4.68 |
-| `2024-09` (Set) | `VALIDATED` | 131,953 | 2,378 | 325 | 9 | 2 | 8.78 | 5.70 |
-| `2024-10` (Out) | `VALIDATED` | 132,844 | 2,873 | 400 | 12 | 4 | 3.50 | 5.94 |
-| `2024-11` (Nov) | `VALIDATED` | 126,661 | 3,150 | 467 | 8 | 2 | 3.38 | 4.59 |
-| `2024-12` (Dez) | `VALIDATED` | 123,002 | 2,873 | 434 | 13 | 4 | 5.62 | 4.58 |
+| `2024-09` (Set) | `VALIDATED` | 131,953 | 2,378 | 325 | 9 | <5 | 8.78 | 5.70 |
+| `2024-10` (Out) | `VALIDATED` | 132,844 | 2,873 | 400 | 12 | <5 | 3.50 | 5.94 |
+| `2024-11` (Nov) | `VALIDATED` | 126,661 | 3,150 | 467 | 8 | <5 | 3.38 | 4.59 |
+| `2024-12` (Dez) | `VALIDATED` | 123,002 | 2,873 | 434 | 13 | <5 | 5.62 | 4.58 |
+
+> **LGPD / ECA Privacy Note:** Primary small-cell (`<5`), complementary (`supr.` on `2024-04`), and suppressed-row Mean LOS masking (`—`) applied to prevent indirect reconstruction of `1–4` cells (including floating-point mean back-calculation).
 
 ## 2. Annual Reconciliation Totals (`2024`)
 
@@ -29,7 +31,9 @@
 - **Target MOC Rejected:** `29,173` · **All-Stage Rejected:** `1,552,798` · **Reconciled:** `True`
 - **Total Chapter V (`F00–F99` Primary):** `115`
 
-## 3. Epidemiological Prevalence Highlights (`2024`)
+## 3. Descriptive Hospital Volume Highlights (AIH Counts, `2024`)
+
+> **Methodological Guardrail:** Counts reflect inpatient billing authorizations (**AIH ≠ unique patient**), restricted to residents (`MUNIC_RES = 314330 ≠ MUNIC_MOV` occurrence). Hospital AIH volume must **not** be interpreted as community incidence, prevalence, or causal risk; `X60–X84` never equates automatically to confirmed suicide attempts.
 
 1. **Peak Month (Chapter V `F00–F99`):** `2024-08` (Agosto) — `13` AIHs (`11.3%` of annual Cap. V; ties: `['2024-08', '2024-12']`)
 2. **Peak Month (All Pediatric `0–17`):** `2024-05` — `536` AIHs (`10.1%`)
@@ -45,27 +49,27 @@
 | `F01` | Demência vascular (Vascular dementia) | 9 | 7.8% |
 | `F20` | Esquizofrenia (Schizophrenia) | 8 | 7.0% |
 | `F33` | Transtorno depressivo recorrente (Recurrent depressive disorder) | 6 | 5.2% |
-| `F23` | Transtornos psicóticos agudos e transitórios (Acute and transient psychotic disorders) | 4 | 3.5% |
-| `F60` | Transtornos específicos da personalidade (Specific personality disorders) | 4 | 3.5% |
-| `F84` | Transtornos globais do desenvolvimento (Pervasive developmental disorders) | 4 | 3.5% |
-| `F05` | Delirium não induzido pelo álcool/substâncias (Delirium, not induced by alcohol/psychoactive substances) | 3 | 2.6% |
-| `F06` | Outros transtornos mentais devidos a lesão cerebral (Other mental disorders due to brain damage/dysfunction) | 3 | 2.6% |
-| `F41` | Outros transtornos ansiosos (Other anxiety disorders) | 3 | 2.6% |
-| `F39` | Transtorno do humor [afetivo] não especificado (Unspecified mood [affective] disorder) | 3 | 2.6% |
-| `F09` | Transtorno mental orgânico não especificado (Unspecified organic mental disorder) | 2 | 1.7% |
-| `F91` | Distúrbios de conduta (Conduct disorders) | 2 | 1.7% |
-| `F22` | Transtornos delirantes persistentes (Persistent delusional disorders) | 2 | 1.7% |
-| `F29` | Psicose não orgânica não especificada (Unspecified nonorganic psychosis) | 1 | 0.9% |
+| `F23` | Transtornos psicóticos agudos e transitórios (Acute and transient psychotic disorders) | <5 | — |
+| `F60` | Transtornos específicos da personalidade (Specific personality disorders) | <5 | — |
+| `F84` | Transtornos globais do desenvolvimento (Pervasive developmental disorders) | <5 | — |
+| `F05` | Delirium não induzido pelo álcool/substâncias (Delirium, not induced by alcohol/psychoactive substances) | <5 | — |
+| `F06` | Outros transtornos mentais devidos a lesão cerebral (Other mental disorders due to brain damage/dysfunction) | <5 | — |
+| `F41` | Outros transtornos ansiosos (Other anxiety disorders) | <5 | — |
+| `F39` | Transtorno do humor [afetivo] não especificado (Unspecified mood [affective] disorder) | <5 | — |
+| `F09` | Transtorno mental orgânico não especificado (Unspecified organic mental disorder) | <5 | — |
+| `F91` | Distúrbios de conduta (Conduct disorders) | <5 | — |
+| `F22` | Transtornos delirantes persistentes (Persistent delusional disorders) | <5 | — |
+| `F29` | Psicose não orgânica não especificada (Unspecified nonorganic psychosis) | <5 | — |
 
 ## 5. Clinical-Age Plausibility & Secondary Surveillance (`analytics v1.1.0`)
 
 - **Clinical-Age Plausibility Sensitivity (zero silent deletion):**
-  - Principal Chapter V (`F00–F99`): **`115` raw accepted** → **`114` clinically plausible** (`1` `AGE_CLINICAL_ANOMALY` under 5y: `< 1y` / 3-month `F328` in `RDMG2409.dbc`, audited in [`docs/clinical_plausibility_audit_2024.md`](./clinical_plausibility_audit_2024.md#alert-02)).
-  - Depressive Episodes (`F32–F33`): **`55` raw accepted** → **`54` clinically plausible**.
-  - Self-Harm (`X60–X84`): **`3` raw accepted** → **`2` clinically plausible** (`1` under-5y anomaly `3y T16 + X845` in `RDMG2411.dbc`; `1` 5–9y review `7y T192 + X789` in `RDMG2404.dbc` → `1` excluding review).
+  - Principal Chapter V (`F00–F99`): **`115` raw accepted** → **`supr.` clinically plausible** (`<5` `AGE_CLINICAL_ANOMALY` under 5y; individual code, competency, and age details omitted from public layer — audited in [`docs/clinical_plausibility_audit_2024.md`](./clinical_plausibility_audit_2024.md)).
+  - Depressive Episodes (`F32–F33`): **`55` raw accepted** → **`supr.` clinically plausible**.
+  - Self-Harm (`X60–X84`): **`<5` raw accepted** → **`<5` clinically plausible** (`<5` under-5y anomaly; `<5` 5–9y review; individual code, competency, and age tuples omitted from public layer).
 - **Secondary Diagnosis Completeness (`DIAGSEC1..9`) & Bidirectional `X60–X84 × F00–F99` Recheck:**
   - `DIAGSEC1` populated in **`467/5,281` (`8.8%`)** accepted AIHs (`100.0%` of `S/T` trauma/poisoning `DIAG_PRINC`, vs. **`0.0%` (`0/115`)** of Chapter V primary AIHs). `DIAGSEC2..9`, `DIAG_SECUN`, `CID_ASSO`, `CID_MORTE`, and `CID_NOTIF` are `0%` populated in `2024` Montes Claros `0–17`.
-  - Bidirectional `X60–X84 × F00–F99` check (`Via 1: 0`, `Via 2: 0`, `Group B: 3`) reconciled with `recheck_partition_consistent = True`.
+  - Bidirectional `X60–X84 × F00–F99` check (`Via 1: 0`, `Via 2: 0`, `Group B: <5`) reconciled with `recheck_partition_consistent = True`.
 - **Independent Surveillance Layers:**
-  - **Undetermined Intent (`Y10–Y34`):** **`4` AIHs** (`T420 + Y190`, `T178 + Y289`, `S931 + Y34`, `T482 + Y199`) monitored strictly separately as under-reporting alert.
-  - **Drug & Medication Poisonings (`T36–T50`):** **`14` AIHs** (explicitly excluding `53` animal-venom `T63` encounters, including `T432 + X649` at age `11`).
+  - **Undetermined Intent (`Y10–Y34`):** **`<5` AIHs** *(individual code pairs omitted from public layer)* monitored strictly separately as under-reporting alert.
+  - **Drug & Medication Poisonings (`T36–T50`):** **`14` AIHs** (explicitly excluding `53` animal-venom `T63` encounters; rare co-coded individual age/code pair omitted from public layer).

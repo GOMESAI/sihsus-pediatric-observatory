@@ -96,6 +96,8 @@
 
 | Chapter V Subgroup | AIHs | Valid LOS (`n`) | Total Days | Mean Days | Median Days | Min–Max |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Depressive episodes (F32–F33) | 10 | 10 | 24 | 2.4 | 2.5 | 0–5 |
+| Depressive episodes (F32–F33) | supr. | supr. | — | — | — | — |
 | Other mood disorders (F30–F31, F34–F39) | 0 | 0 | 0 | N/A | N/A | N/A–N/A |
-| Other Chapter V disorders (F00–F29, F40–F99) | 4 | 4 | 18 | 4.5 | 5.0 | 0–8 |
+| Other Chapter V disorders (F00–F29, F40–F99) | <5 | <5 | — | — | — | — |
+
+> **LGPD / ECA Privacy Note:** Primary small-cell (`<5`), complementary (`supr.`), and subgroup day/LOS suppression applied to prevent indirect reconstruction of `1–4` cells; aggregate Chapter V total (`14`) remains preserved and exact reconciliation resides in the restricted internal environment (`data/validated/`).

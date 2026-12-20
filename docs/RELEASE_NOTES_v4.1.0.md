@@ -5,7 +5,7 @@
 
 ## Highlights
 1. **Axis I — Semantic ICD-10 Chapter V (`F00–F99`) & `F01` Forensic Audit (`src/cid10_semantic.py`):**
-   - Full 11-block WHO inventory across `46,134` validated AIHs (`715` Cap. V principal, `0` invalid F-codes), 4-band plausibility classification (`COMPATIVEL`, `ATIPICO`, `INCONSISTENCIA_PROVAVEL`), forensic `F01` audit (`17` `F012` AIHs in `2023–2025`, `9` in `2024`, `1` anonymized establishment, SIGTAP `0303170131` / `0303170140`, `0` ETL bugs), co-occurrence separation (`X60–X84` kept separate), and explicit Unit of Analysis separation (`IDENT='1'`, `unique_patients_identifiable=False`).
+   - Full 11-block WHO inventory across `46,134` validated AIHs (`715` Cap. V principal, `0` invalid F-codes), 4-band plausibility classification (`COMPATIVEL`, `ATIPICO`, `INCONSISTENCIA_PROVAVEL`), forensic `F01` audit (`17` `F012` AIHs in `2023–2025`, `9` in `2024`, `1` anonymized establishment, SIGTAP `0303170131` / `0303170140` — *counts masked with complementary suppression in public report*, `0` ETL bugs), co-occurrence separation (`X60–X84` kept separate), and explicit Unit of Analysis separation (`IDENT='1'`, `unique_patients_identifiable=False`).
 2. **Axis II — Child & Adolescent Privacy Shield (`src/privacy_filter.py`):**
    - Enforces LGPD (`13.709/2018` Art. 14), ECA (`8.069/1990`), ECA Digital (`Lei 15.211/2025`), `Lei 15.352/2026`, and `CD/ANPD 1/2023`.
    - Completely strips `research_explorer_records`, `flagged_records`, `detail_rows`, `nascYm`, `cnes`, and `procRea` from public GitHub Pages HTML and public Markdown reports; applies `SMALL_CELL_THRESHOLD = 5` primary and 2D complementary suppression across contingency tables.

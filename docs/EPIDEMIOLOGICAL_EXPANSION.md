@@ -10,12 +10,12 @@ Cross-tabulation of all `10` accepted AIHs whose principal diagnosis (`DIAG_PRIN
 
 | Diagnostic Subgroup | `< 1 yr` | `1–4 yrs` | `5–9 yrs` | `10–14 yrs` | `15–17 yrs` | Missing/Invalid Age | Total (% of Cap. V) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Depressive episodes (`F32–F33`)** | `0` | `0` | `0` | `3` (42.9%) | `4` (57.1%) | `0` | **`7`** (70.0%) |
-| **Other mood disorders (`F30–F31, F34–F39`)** | `0` | `0` | `0` | `0` | `0` | `0` | **`0`** (0.0%) |
-| **Other Chapter V (`F00–F29, F40–F99`)** | `0` | `0` | `1` (33.3%) | `0` | `2` (66.7%) | `0` | **`3`** (30.0%) |
-| **Total Chapter V Primary AIHs** | **`0`** | **`0`** | **`1`** | **`3`** | **`6`** | **`0`** | **`10`** (`100%`) |
+| **Depressive episodes (`F32–F33`)** | `0` | `0` | `0` | `<5` (`—`) | `<5` (`—`) | `0` | **`supr.`** (`—`) |
+| **Other mood disorders (`F30–F31, F34–F39`)** | `0` | `0` | `0` | `0` | `0` | `0` | **`0`** (`0.0%`) |
+| **Other Chapter V (`F00–F29, F40–F99`)** | `0` | `0` | `<5` (`—`) | `0` | `<5` (`—`) | `0` | **`<5`** (`—`) |
+| **Total Chapter V Primary AIHs** | **`0`** | **`0`** | **`<5`** | **`<5`** | **`supr.`** | **`0`** | **`10`** (`100%`) |
 
-*(All `7 + 0 + 3 = 10` AIHs reconcile exactly; zero age inference was performed.)*
+*(Primary `<5` and complementary `supr.` suppression applied under LGPD Art. 14 / ECA / CD/ANPD 1/2023 to prevent reconstruction of `1–4` cells; exact totals reconcile in the restricted internal environment `data/validated/` with zero age inference.)*
 
 ## 2. Secondary Mental Health Diagnoses Among Remaining Accepted AIHs (`n = 397`)
 - **Inspected Schema Positions:** `DIAGSEC1..DIAGSEC9`, `CID_ASSO`, `CID_MORTE`, `CID_NOTIF`, plus `DIAG_SECUN` (verified `'0000'` zero-filled across all rows per `IT_SIHSUS_1603.pdf`).
@@ -36,9 +36,9 @@ Validated `DIAS_PERM` (`count = 407`, `nulls = 0`, `zeros = 63`, `(DT_SAIDA - DT
 
 | Cohort / Subgroup | Valid AIHs (`n`) | Total Days | Mean Days | Median Days | Min–Max | Sample Std Dev |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Depressive episodes (`F32–F33`) | `7` | `16` | `2.29` | `2.0` | `0–8` | `2.63` |
+| Depressive episodes (`F32–F33`) | `supr.` | `—` | `—` | `—` | `—` | `—` |
 | Other mood disorders (`F30–F31, F34–F39`) | `0` | `0` | `N/A` | `N/A` | `N/A` | `N/A` |
-| Other Chapter V (`F00–F29, F40–F99`) | `3` | `26` | `8.67` | `8.0` | `6–12` | `3.06` |
+| Other Chapter V (`F00–F29, F40–F99`) | `<5` | `—` | `—` | `—` | `—` | `—` |
 | **Principal Chapter V (`F00–F99`, all)** | **`10`** | **`42`** | **`4.20`** | **`2.0`** | **`0–12`** | **`4.02`** |
 | **Secondary Chapter V (non-primary)** | **`0`** | **`0`** | **`N/A`** | **`N/A`** | **`N/A`** | **`N/A`** |
 | **Any Chapter V (deduplicated unique AIHs)** | **`10`** | **`42`** | **`4.20`** | **`2.0`** | **`0–12`** | **`4.02`** |

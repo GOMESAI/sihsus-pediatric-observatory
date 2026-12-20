@@ -1,6 +1,6 @@
 # Política de Privacidade Infantojuvenil, Matriz Normativa & Supressão `<5` (`v4.1.0`)
 
-**Escopo:** Proteção integral de dados de saúde de crianças e adolescentes (`0–17` anos) nas camadas pública e local do projeto **Health Data Science & Engineering — SIH/SUS**.  
+**Escopo:** Proteção integral de dados de saúde de crianças e adolescentes (`0–17` anos) nas camadas pública e local do projeto **Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025)** *(anteriormente `Health Data Science & Engineering — SIH/SUS`)*.  
 **Módulo Central:** `src/privacy_filter.py` (`v1.0.0`, `SMALL_CELL_THRESHOLD = 5`).
 
 ---

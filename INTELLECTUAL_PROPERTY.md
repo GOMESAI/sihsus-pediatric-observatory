@@ -1,7 +1,7 @@
 # Intellectual Property Protection Strategy & Legal Roadmap
 
 - **Creator & Primary Owner:** Gabriel Gomes da Silva
-- **Project:** Health Data Science & Engineering — SIH/SUS (`DATASUS`)
+- **Project:** SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025) *(formerly `Health Data Science & Engineering — SIH/SUS`)*
 - **Scope:** Technical roadmap for formal registration and authorship evidence — *informational engineering guidance requiring review by qualified Brazilian intellectual property counsel before filing.*
 
 ---

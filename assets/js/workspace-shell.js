@@ -738,12 +738,22 @@
 
         <p class="ws-cover-scope-kicker">${isEn ? 'Pediatric Public-Health Data Observatory · Ages 0–17 Strictly' : 'Observatório de Dados Públicos em Saúde Pediátrica · 0–17 Anos Estrito'}</p>
         <h1 class="ws-cover-title">${titleHtml}</h1>
-        <p class="ws-cover-sub">${esc(isEn ? cfg.subtitleEn : cfg.subtitlePt)}</p>
+        <p class="ws-cover-sub">${esc(isTech
+          ? (isEn ? cfg.subtitleEn : cfg.subtitlePt)
+          : (isEn
+            ? 'Clear, verified public-health data on hospital admissions of children and adolescents (ages 0–17) in Brazil’s SUS — built with strict privacy protection and honest methodological limits.'
+            : 'Dados públicos verificados e claros sobre internações hospitalares de crianças e adolescentes (0 a 17 anos) no SUS — com proteção rigorosa da privacidade infantil e limites metodológicos transparentes.'))}</p>
         <p class="ws-cover-prose">
           ${isEn
             ? 'An independent, transparent infrastructure turning a single public hospital microdata repository into isolated pediatric research niches—combining literary clarity, reproducible engineering, and strict child-privacy safeguards.'
             : 'Uma infraestrutura independente e transparente que transforma um único repositório de microdados hospitalares públicos em nichos isolados de pesquisa pediátrica — unindo clareza literária, engenharia reprodutível e proteção rigorosa à privacidade infantil.'}
         </p>
+
+        <div class="ws-cover-quick-actions" role="navigation" aria-label="${isEn ? 'Quick audience shortcuts' : 'Atalhos rápidos por público'}">
+          <button type="button" class="ws-quick-pill is-indigo" data-ws-route="overview/government-brief">🏛 ${isEn ? 'Government Brief (<60s)' : 'Resumo para Governo (<60s)'}</button>
+          <button type="button" class="ws-quick-pill is-emerald" data-ws-route="overview/public-plain">👨‍👩‍👧 ${isEn ? 'For Families & Public' : 'Para Famílias e Público'}</button>
+          <button type="button" class="ws-quick-pill is-cyan" data-ws-route="research/epidemiology">📊 ${isEn ? 'Explore Data & Filters' : 'Explorar Dados & Filtros'}</button>
+        </div>
 
         <div class="ws-flow-strip" role="region" aria-label="${isEn ? 'Shared Repository Flow' : 'Fluxo do Repositório Único'}">
           <span class="ws-flow-node">${icons.bronzeRepo ? icons.bronzeRepo(18, 'ico-inline') : ''} <span>${isEn ? '132 Raw DBCs' : '132 DBCs Únicos'}</span></span>
@@ -937,7 +947,7 @@
           : (isEn ? 'Numbers count hospital admission records (AIHs), not unique children—one person may appear more than once. Self-harm records are analyzed separately and never labeled automatically as suicide attempts.' : 'Os números contam internações hospitalares registradas (AIHs), e não crianças únicas — a mesma pessoa pode ter mais de uma internação. Registros de autolesão ficam em camada separada e nunca são classificados automaticamente como tentativa de suicídio.'),
         q6: isTech ? [
           [isEn ? 'What?' : 'O quê?', isEn ? 'Inpatient RD AIHs coded in ICD-10 Chapter V (F00–F99) plus independent X60–X84 surveillance.' : 'AIHs RD hospitalares no Capítulo V da CID-10 (F00–F99) mais camada independente X60–X84.'],
-          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Auditable epidemiological monitoring separating clinical anomalies (F012, <1y F328) from aggregate trends.' : 'Monitoramento epidemiológico auditável separando anomalias clínicas (F012, <1a F328) das tendências agregadas.'],
+          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Auditable epidemiological monitoring separating clinical anomalies (F012, <1y depressive-episode flag) from aggregate trends.' : 'Monitoramento epidemiológico auditável separando anomalias clínicas (F012, alerta <1a de episódio depressivo) das tendências agregadas.'],
           [isEn ? 'Population' : 'População', isEn ? 'MUNIC_RES = 314330 strictly aged 0–17 (COD_IDADE normalized).' : 'MUNIC_RES = 314330 estritamente de 0–17 anos (COD_IDADE normalizado).'],
           [isEn ? 'Source' : 'Fonte', isEn ? 'data/raw/sihsus/ · 132 RDMG1501..2512.dbc files (2015–2025).' : 'data/raw/sihsus/ · 132 arquivos RDMG1501..2512.dbc (2015–2025).'],
           [isEn ? 'Method' : 'Método', isEn ? 'Stage reconciliation, SIGTAP F012 cross-audit, SQLite Star Schema (SQL == Python), and <5 suppression.' : 'Reconciliação por etapas, auditoria SIGTAP F012, Star Schema SQLite (SQL == Python) e supressão <5.'],
@@ -1579,8 +1589,8 @@
         ['2 · 2026-12-08 → 12-09', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Extraction Harness & 407-AIH Pilot' : 'Extraction Harness & Piloto (407 AIHs)', isEn ? 'Replaced manual Excel workflow with modular Python ETL + controlled DATASUS FTP pilot (RDMG2401.dbc: 122,143 -> 407 AIHs) and human review.' : 'Substituição de planilhas por pipeline Python modular + coleta controlada do piloto (RDMG2401.dbc: 122.143 -> 407 AIHs) com homologação humana.', 'audit/harness-demo'],
         ['3 · 2026-12-10', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Reconciliation & IT_SIHSUS_1603 Rigor' : 'Reconciliação & Rigor IT_SIHSUS_1603', isEn ? 'Fixed stage exclusion formulas, cross-checked IDENT/SEQ_AIH5 against official DATASUS layout docs, and added mobile cards + A4 PDF print.' : 'Correção matemática das exclusões por etapa, conferência oficial de IDENT/SEQ_AIH5 no layout DATASUS e responsividade A4/mobile.', 'engineering/architecture'],
         ['4 · 2026-12-12', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? '2024 Annual Cohort (5,281 AIHs)' : 'Coorte Anual 2024 (5.281 AIHs)', isEn ? 'Consolidated 12/12 monthly competencies of MG/2024 with Chapter V x Age, DIAGSEC1..9, DIAS_PERM, and Apache-2.0/security governance.' : 'Consolidação dos 12 meses de 2024 (115 Cap. V) com cruzamentos CID-10 × Idade, DIAGSEC1..9, DIAS_PERM e governança Apache-2.0.', 'research/annual-cohort'],
-        ['5 · 2026-12-13 (v3.0)', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Quantum Research Workspace' : 'Workspace Quantum & Busca Global', isEn ? 'Unified navigation into a 5-folder hierarchical directory with Executive/Technical lenses, global Ctrl+K search, and color-coded visualizations.' : 'Navegação unificada em diretório de 5 pastas estilo GitHub Settings, jornadas Executiva/Técnica, busca Ctrl+K e gráficos comparativos.', 'overview/executive-summary'],
-        ['6 · 2026-12-13 (v3.1)', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Human Clinical Audit Catch (<1y F328)' : 'Auditoria Humana (<1a F328 & Vigilância)', isEn ? 'Manual testing caught a broken analytics shortcut and an implausible <1y F328 record, driving non-destructive plausibility rules & Y10–Y34/T36–T50 layers.' : 'Auditoria manual própria identificou falha no atalho e AIH anômala de <1 ano com F328, originando regras não destrutivas e camadas Y10–Y34/T36–T50.', 'research/epidemiology'],
+        ['5 · 2026-12-13 (v3.0)', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Observatory Workspace (v3.0 UI)' : 'Workspace do Observatório & Busca Global', isEn ? 'Unified navigation into a 5-folder hierarchical directory with Executive/Technical lenses, global Ctrl+K search, and color-coded visualizations.' : 'Navegação unificada em diretório de 5 pastas estilo GitHub Settings, jornadas Executiva/Técnica, busca Ctrl+K e gráficos comparativos.', 'overview/executive-summary'],
+        ['6 · 2026-12-13 (v3.1)', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Human Clinical Audit Catch (<1y anomaly)' : 'Auditoria Humana (anomalia <1a & Vigilância)', isEn ? 'Manual testing caught a broken analytics shortcut and an implausible <1y depressive-episode record, driving non-destructive plausibility rules & Y10–Y34/T36–T50 layers.' : 'Auditoria manual própria identificou falha no atalho e AIH anômala de <1 ano (episódio depressivo), originando regras não destrutivas e camadas Y10–Y34/T36–T50.', 'research/epidemiology'],
         ['7 · 2026-12-13 (v4.0)', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'English Repo, SQLite Star Schema, BI & 2015–2025' : 'SQLite Star Schema, Power BI & Série 2015–2025', isEn ? '100% English repo structure (bilingual UI preserved), verified SQL==Python Star Schema, Power BI bi/ package, factorial profile, and 132/132 months (46,134 AIHs).' : 'Estrutura em inglês para recrutadores, Star Schema SQL==Python, pacote Power BI (bi/), análise fatorial e série completa 2015–2025 (46.134 AIHs).', 'engineering/sql'],
         ['8 · 2026-12-14 (v4.1)', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Semantic CID-10 (F012), Child Privacy (<5), Harness Sandbox & Diary Sync' : 'Semântica CID-10 (F012), Privacidade <5, Sandbox & Diário Contínuo', isEn ? 'Added 11-block WHO semantic matrix & forensic F012 SIGTAP audit, Two-Environment LGPD/ECA <5 child protection (zero public CNES/row PII), 6Q Executive UX, 9-stage synthetic Harness sandbox, and mandatory post-verification diary sync.' : 'Matriz semântica de 11 blocos e auditoria forense F012 SIGTAP, proteção infantil LGPD/ECA (<5 sem CNES ou linhas públicas), UX em 6 perguntas, Sandbox de 9 etapas e regra permanente de sincronização do diário.', 'research/icd10'],
         ['9 · 2026-12-18 (v5.0–v5.1)', isEn ? 'Git-Verified Historical · PR #6/#7' : 'Histórico Verificado · PR #6/#7', 'badge-cyan', isEn ? '7 Preventive Barriers, Shared 2015–2025 Bronze, Menu Especial, PBIP & Niche Hub' : '7 Barreiras Preventivas, Bronze Único, Menu Especial, PBIP & Hub de Nichos', isEn ? 'Shipped 7 deterministic barriers, DuckDB/Pandera Layer A Bronze reusing 132 raw DBCs, Menu Especial (0–17y), pre-wired Power BI PBIP (26 DAX, 20 visuals), gzip preview server, and luminous Cover + symmetric Study A/B/C pages with international SVG symbols.' : 'Entregues 7 barreiras determinísticas, Bronze Neutro DuckDB/Pandera reutilizando os 132 DBCs, Menu Especial (0–17a), Power BI PBIP pré-conectado (26 DAX, 20 visuais), servidor gzip e Capa iluminada com páginas simétricas A/B/C e símbolos SVG internacionais.', 'research/niche-mental-health'],
@@ -1615,14 +1625,14 @@
               <p class="callout-title">${isEn ? 'Honest First-Person Principle & Documentary Limits' : 'Princípio de Transparência em 1ª Pessoa & Limites Documentais'}</p>
               <p style="margin:0; font-size:13px; line-height:1.55;">
                 ${isEn
-                  ? 'As an early-stage ADS student, I directed an AI coding agent via structured prompts while keeping 100% human ownership over public-health domain rules, clinical catches (<1y F328, 17 F012 cases), child privacy boundaries (<5 suppression), and deterministic verification (Pytest + SQLite). Pre-Git dates (Nov 28 – Dec 6) rely on author records and are labeled as retrospective reconstructions rather than automated Git logs.'
-                  : 'Como graduando recém-ingresso em ADS, dirigi o agente de IA por engenharia de prompt mantendo 100% das decisões de saúde pública, auditorias clínicas (<1a F328, 17 casos F012), blindagem infantojuvenil (<5) e validação determinística (Pytest + SQLite). Registros pré-Git (28/11 a 06/12) vêm das anotações do autor e são identificados explicitamente como reconstrução retrospectiva, nunca inventando metadados ausentes.'}
+                  ? 'As an early-stage ADS student, I directed an AI coding agent via structured prompts while keeping 100% human ownership over public-health domain rules, clinical catches (<1y depressive-episode anomaly, 17 F012 cases), child privacy boundaries (<5 suppression), and deterministic verification (Pytest + SQLite). Pre-Git dates (Nov 28 – Dec 6) rely on author records and are labeled as retrospective reconstructions rather than automated Git logs.'
+                  : 'Como graduando recém-ingresso em ADS, dirigi o agente de IA por engenharia de prompt mantendo 100% das decisões de saúde pública, auditorias clínicas (anomalia <1a de episódio depressivo, 17 casos F012), blindagem infantojuvenil (<5) e validação determinística (Pytest + SQLite). Registros pré-Git (28/11 a 06/12) vêm das anotações do autor e são identificados explicitamente como reconstrução retrospectiva, nunca inventando metadados ausentes.'}
               </p>
             </div>
           </div>
 
           <div class="q-card">
-            <h3>${isEn ? `Ten Auditable Turning Points (Pre-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.6.0')})` : `Dez Marcos Decisórios em Ordem Cronológica (Pré-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.6.0')})`}</h3>
+            <h3>${isEn ? `Ten Auditable Turning Points (Pre-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.7.0')})` : `Dez Marcos Decisórios em Ordem Cronológica (Pré-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.7.0')})`}</h3>
             <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
               ${milestones.map(([dt, provLbl, provCls, tt, desc, targetRoute]) => `
                 <div class="subcard" style="padding:10px 12px;">
@@ -1739,8 +1749,8 @@
     // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
     const cfgP = global.PROJECT_PROFILE_CONFIG || {};
     const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
-    const artCount = Number(cfgP.manifestArtifactCount || 145);
-    const qaCount = Number(cfgP.automatedTestCount || 104);
+    const artCount = Number(cfgP.manifestArtifactCount || 158);
+    const qaCount = Number(cfgP.automatedTestCount || 109);
     const whFb = m.warehouseSummary || {};
 
     if (key === 'data-validation') {
@@ -2028,16 +2038,16 @@
               <span>🔍 <span class="ws-search-label">${isEn ? 'Search project...' : 'Buscar no projeto...'}</span></span>
               <span class="ws-kbd">Ctrl K</span>
             </button>
-            <div class="ws-lens-switch" role="group" aria-label="Lens">
+            <div class="ws-lens-switch" role="group" aria-label="${isEn ? 'Reading lens' : 'Modo de leitura'}">
               <button type="button" id="wsLensExecBtn" class="${nav.lens === 'executive' ? 'active' : ''}">${isEn ? 'Executive' : 'Executivo'}</button>
               <button type="button" id="wsLensTechBtn" class="${nav.lens === 'technical' ? 'active' : ''}">${isEn ? 'Technical' : 'Técnico'}</button>
             </div>
-            <div class="lang-switch" role="group" aria-label="Language">
+            <div class="lang-switch" role="group" aria-label="${isEn ? 'Language' : 'Idioma'}">
               <button type="button" id="wsLangEnBtn" class="${state.lang === 'en' ? 'active' : ''}">EN</button>
               <button type="button" id="wsLangPtBtn" class="${state.lang === 'pt' ? 'active' : ''}">PT</button>
             </div>
-            <button type="button" id="wsThemeBtn" aria-label="${isEn ? 'Switch theme' : 'Alternar tema'}">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
-            <span class="badge badge-success mono" title="${isEn ? 'Saved locally in browser' : 'Salvo localmente'}">${safeTs ? `● ${safeTs}` : '●'}</span>
+            <button type="button" id="wsThemeBtn" aria-label="${isEn ? 'Switch theme' : 'Alternar tema'}" title="${isEn ? 'Switch light/dark theme' : 'Alternar tema claro/escuro'}">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
+            <span class="badge badge-success mono ws-save-pill" role="status" aria-label="${isEn ? (safeTs ? 'Saved locally at ' + safeTs : 'Saved locally in browser') : (safeTs ? 'Salvo localmente às ' + safeTs : 'Salvo localmente no navegador')}" title="${isEn ? (safeTs ? 'Saved locally in browser at ' + safeTs : 'Saved locally in browser') : (safeTs ? 'Salvo localmente no navegador às ' + safeTs : 'Salvo localmente no navegador')}">●<span class="ws-save-label">${safeTs ? ` ${isEn ? 'Saved' : 'Salvo'} ${safeTs}` : ''}</span></span>
             <div class="ws-tools-anchor">
               <button type="button" id="wsToolsBtn" aria-expanded="${toolsOpen ? 'true' : 'false'}">⚙ ${isEn ? 'Tools' : 'Ferramentas'} ▾</button>
               <div id="wsToolsMenu" class="ws-tools-menu ${toolsOpen ? '' : 'hidden'}">
@@ -2066,7 +2076,7 @@
         <aside class="ws-drawer" aria-label="${isEn ? 'Mobile navigation directory' : 'Diretório móvel'}">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--border);">
             <strong style="color:var(--viz-cyan);">${isEn ? 'Project Directory' : 'Diretório do Projeto'}</strong>
-            <button type="button" id="wsDrawerCloseBtn">✕</button>
+            <button type="button" id="wsDrawerCloseBtn" aria-label="${isEn ? 'Close directory' : 'Fechar diretório'}">✕</button>
           </div>
           ${treeHtml}
         </aside>
@@ -2099,7 +2109,7 @@
             <h1 style="margin:0; font-size:20px;">${esc(isEn ? routeMeta.en : routeMeta.pt)}</h1>
             <p class="muted" style="margin-top:4px;">${esc(isEn ? routeMeta.descEn : routeMeta.descPt)}</p>
           </div>
-          <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens.toUpperCase())}</span>
+          <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens === 'executive' ? (isEn ? 'EXECUTIVE' : 'EXECUTIVO') : routeMeta.lens === 'technical' ? (isEn ? 'TECHNICAL' : 'TÉCNICO') : (isEn ? 'EXEC · TECH' : 'EXEC · TÉC'))}</span>
         `;
       }
     }

@@ -127,3 +127,74 @@ def test_v570_global_backlit_design_and_dedicated_pages() -> None:
     assert ".q-card.glow::after" in ds
     assert ".pub-card.is-indigo" in css
     assert ".ws-page-header::before" in css
+
+
+def test_part1_public_docs_and_ui_have_no_small_cell_or_individual_code_leaks() -> None:
+    """P0 Parte 1: ensure README, public reports, release notes, and UI prose block 1-4 cells & derivations."""
+    public_files = [
+        "README.md",
+        "PROJECT_ORIGIN.md",
+        "docs/EPIDEMIOLOGICAL_EXPANSION.md",
+        "docs/pilot_extraction_report.md",
+        "docs/reports/latest_extraction_report.md",
+        "docs/annual_2024_report.md",
+        "docs/historical_2015_2025_report.md",
+        "docs/clinical_plausibility_audit_2024.md",
+        "docs/clinical_plausibility_audit_2015_2025.md",
+        "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
+        "docs/data_dictionary.md",
+        "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
+        "docs/BUILD_JOURNAL.md",
+        "docs/RELEASE_NOTES_v2.5.0.md",
+        "docs/RELEASE_NOTES_v3.1.0.md",
+        "docs/RELEASE_NOTES_v4.1.0.md",
+        "assets/js/search-index.js",
+        "assets/js/workspace-shell.js",
+    ]
+    forbidden_patterns = [
+        r"\b(?:F328|X845|X789|T420|T178|S931|T482|Y190|Y289|Y199|T192|T432|X649|3124127104549)\b",
+        r"7\s*\+\s*0\s*\+\s*3\s*=\s*10",
+        r"<5`?\s*\(\s*`?[1-4]`?\s*\)",
+        r"<5`?\s*\|\s*`?\d+[.,]\d+%",
+        r"\b114\b[^\n]{0,30}(?:plaus|clinicamente|clinically)",
+        r"\b54\b[^\n]{0,30}(?:plaus|clinicamente|clinically)",
+        r"\b281\b[^\n]{0,30}(?:plaus|clinicamente|clinically)",
+    ]
+    violations = []
+    for rel in public_files:
+        txt = Path(rel).read_text(encoding="utf-8")
+        for pat in forbidden_patterns:
+            m = re.search(pat, txt, re.IGNORECASE)
+            if m:
+                violations.append(f"{rel}: matched {pat!r} -> {m.group(0)!r}")
+
+    # Also scan index.html outside the JSON snapshot
+    html = Path("index.html").read_text(encoding="utf-8")
+    snap_m = re.search(r"// <HARNESS_SNAPSHOT_START>.*?// <HARNESS_SNAPSHOT_END>", html, re.DOTALL)
+    outside = html[:snap_m.start()] + "\n" + html[snap_m.end():] if snap_m else html
+    for pat in forbidden_patterns + [r"F32[–-]F33[^\n]{0,12}\b7\b", r"Other\s+Cap\.\s*V[^\n]{0,16}\b3\b", r"Outros\s+Cap\.\s*V[^\n]{0,16}\b3\b"]:
+        m = re.search(pat, outside, re.IGNORECASE)
+        if m:
+            violations.append(f"index.html(outside snapshot): matched {pat!r} -> {m.group(0)!r}")
+
+    # Specific table-cell assertions: no raw 1-4 counts in key masked tables
+    ann = Path("docs/annual_2024_report.md").read_text(encoding="utf-8")
+    for line in ann.splitlines():
+        if line.startswith("| `2024-03`") or line.startswith("| `2024-04`"):
+            assert "| <5 |" in line or "| supr. |" in line
+            assert "| 4.50 |" not in line and "| 2.40 |" not in line
+        if re.match(r"^\| `(?:F23|F60|F84|F05|F06|F41|F39|F09|F91|F22|F29)`", line):
+            assert "| <5 | — |" in line
+
+    hist = Path("docs/historical_2015_2025_report.md").read_text(encoding="utf-8")
+    for line in hist.splitlines():
+        if line.startswith("| `2017`"):
+            assert "| <5 | <5 |" in line
+        if line.startswith("| `2019`"):
+            assert "| supr. | <5 |" in line
+
+    f01 = Path("docs/CID10_SEMANTIC_AND_F01_REPORT.md").read_text(encoding="utf-8")
+    assert "`13` AIHs faturaram" not in f01
+    assert "`supr.` AIHs faturaram" in f01
+
+    assert violations == [], "Public artifact privacy violations:\n" + "\n".join(violations)

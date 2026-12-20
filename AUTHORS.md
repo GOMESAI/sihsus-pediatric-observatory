@@ -3,7 +3,7 @@
 ## Primary Creator and Owner
 - **Name:** Gabriel Gomes da Silva
 - **Role:** Project Creator, Lead Architect, Health Data Engineering & Epidemiological Pipeline Author
-- **Project:** Health Data Science & Engineering — SIH/SUS (`DATASUS`)
+- **Project:** SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025) *(formerly `Health Data Science & Engineering — SIH/SUS`)*
 - **Public Repository:** https://github.com/GOMESAI/sihsus-pediatric-observatory
 
 ## Independently Developed Components

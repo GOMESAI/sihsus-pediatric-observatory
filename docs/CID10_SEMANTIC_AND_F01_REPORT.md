@@ -16,12 +16,12 @@ Entre as `46.134` AIHs pediátricas validadas (`2015–2025`), **`715` AIHs** t�
 | **`F20–F29`** | Esquizofrenia, transtornos esquizotípicos e delirantes | **147** | `20,6%` | Concentrado em `10–17a`; casos em `0–4a` sinalizados (`SEM_UNDER5_002`) e `5–9a` marcados para revisão (`SEM_EARLY_MOOD_SH_005`). |
 | **`F30–F39`** | Transtornos do humor [afetivos] | **314** | `43,9%` | Maior bloco da série (liderado por episódios depressivos `F32–F33`). Casos `<5a` sinalizados (`SEM_UNDER5_002`). |
 | **`F40–F48`** | Transtornos neuróticos, relacionados com o estresse e somatoformes | **21** | `2,9%` | Compatível em adolescentes; casos em `0–4a` sinalizados para auditoria de codificação. |
-| **`F50–F59`** | Síndromes comportamentais associadas a disfunções fisiológicas | `<5` | `0,3%` | Suprimido como `<5` na camada pública para prevenir reidentificação indireta. |
+| **`F50–F59`** | Síndromes comportamentais associadas a disfunções fisiológicas | `<5` | `—` | Suprimido como `<5` na camada pública para prevenir reidentificação indireta (percentual omitido). |
 | **`F60–F69`** | Transtornos da personalidade e do comportamento do adulto | **21** | `2,9%` | Por definição diagnóstica adulta da OMS, registros em `10–17a` recebem classe `ATIPICO` (`SEM_PERS_ADOL_004`) e em `<10a` `INCONSISTENCIA_PROVAVEL`. |
-| **`F70–F79`** | Retardo mental *(preservando taxonomia CID-10 histórica DATASUS)* | `<5` | `0,4%` | Suprimido como `<5` na camada pública; preserva nomenclatura DATASUS com nota contemporânea de deficiência intelectual. |
+| **`F70–F79`** | Retardo mental *(preservando taxonomia CID-10 histórica DATASUS)* | `<5` | `—` | Suprimido como `<5` na camada pública (percentual omitido); preserva nomenclatura DATASUS com nota contemporânea de deficiência intelectual. |
 | **`F80–F89`** | Transtornos do desenvolvimento psicológico | **16** | `2,2%` | Inclui TEA (`F84`); compatível com faixa pediátrica. |
 | **`F90–F98`** | Transtornos com início habitual na infância e adolescência | **22** | `3,1%` | Grupo próprio pediátrico (`TDAH`, conduta, emocionais da infância); `100%` `COMPATIVEL`. |
-| **`F99`** | Transtorno mental não especificado | `<5` | `0,1%` | Categoria residual de baixa especificidade; suprimida como `<5` na camada pública. |
+| **`F99`** | Transtorno mental não especificado | `<5` | `—` | Categoria residual de baixa especificidade; suprimida como `<5` na camada pública (percentual omitido). |
 
 ---
 
@@ -43,7 +43,7 @@ As regras (`SEMANTIC_PLAUSIBILITY_RULES v1.0.0`) utilizam as 4 faixas etárias p
   1. **Subcategoria exclusiva:** `100%` (`17/17`) estão codificados como **`F012`** (*Demência vascular subcortical*).
   2. **Faixa etária:** Todos pertencem a adolescentes de **`14 a 17 anos`** (`COD_IDADE = 4`, zero erros de conversão de idade).
   3. **Concentração institucional:** `100%` (`17/17`) ocorrem em **`1` único estabelecimento hospitalar** *(código identificador omitido da camada pública)*, todos com especialidade **`ESPEC = 87`**, caráter de urgência **`CAR_INT = 02`**, **`IDENT = 1`**, **`SEQ_AIH5 = 000`**, **`0` diagnósticos secundários (`DIAGSEC1`)** e **`VAL_TOT = 0,0`** em todas as 17 AIHs.
-  4. **Faturamento SIGTAP associado (agregado):** `13` AIHs faturaram **`0303170131`** (*Tratamento clínico em saúde mental em situação de risco elevado de suicídio*) e `<5` (`4`) AIHs faturaram **`0303170140`** (*Contenção de comportamento desorganizado e/ou disruptivo*).
+  4. **Faturamento SIGTAP associado (agregado):** `supr.` AIHs faturaram **`0303170131`** (*Tratamento clínico em saúde mental em situação de risco elevado de suicídio*) e `<5` AIHs faturaram **`0303170140`** (*Contenção de comportamento desorganizado e/ou disruptivo*) *(supressão complementar aplicada para impedir reconstrução `17 − n`)*.
   5. **Conclusão Técnica (`INCONSISTENCIA_PROVAVEL`):** Não há bug de ETL no Python (`0` erros de leitura ou `COD_IDADE`). A evidência aponta para **seleção administrativa recorrente ou inconsistência de codificação CID-10 × procedimento psiquiátrico** na origem hospitalar, justificando sinalização sem remoção silenciosa.
 
 * **Outras anomalias agregadas auditadas:**

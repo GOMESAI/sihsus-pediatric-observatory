@@ -1,7 +1,7 @@
 # Creator Glossary & Technical Terminology (`PT-BR / EN`)
 
 - **Project Creator & Owner:** Gabriel Gomes da Silva
-- **Project:** Health Data Science & Engineering — SIH/SUS (`DATASUS`)
+- **Project:** SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025) *(formerly `Health Data Science & Engineering — SIH/SUS`)*
 
 > **Terminology Distinction:** Each entry below explicitly distinguishes **Standard Public Terminology** (established by DATASUS/SUS/WHO ICD-10) from **Project-Specific Architectural Concepts & Methodologies** designed for this pipeline.
 

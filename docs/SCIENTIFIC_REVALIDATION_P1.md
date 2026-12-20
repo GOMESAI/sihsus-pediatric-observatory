@@ -47,7 +47,7 @@
 | `2024` | `5.281` | `115` | **`100,0%`** | `8,8%` | `R$ 11.144,82` | `R$ 8.916.092,68` |
 | `2025` | `5.389` | `125` | **`100,0%`** | `9,6%` | `R$ 15.995,40` | `R$ 8.805.782,57` |
 
-- **Equidade `RACA_COR` (`2015–2025` · Cap. V, `n = 715`, células `<5` suprimidas):** `03 Parda = 563` · `99 Ignorado = 75` · `01 Branca = 63` · `02 Preta = 11` · `04 Amarela = <5` · `05 Indígena = 0`. *(Melhoria aplicada em `core/bronze.py`: `RACA_COR` agora integra a camada Bronze neutra para futuras ingestões dos Estudos B e C.)*
+- **Equidade `RACA_COR` (`2015–2025` · Cap. V, `n = 715`, células `<5` suprimidas + supressão complementar):** `03 Parda = 563` · `99 Ignorado = 75` · `01 Branca = 63` · `02 Preta = supr.` · `04 Amarela = <5` · `05 Indígena = 0` *(supressão complementar em `02 Preta` adicionada na Parte 5 para impedir dedução `715 − 712 = 3`)*. *(Melhoria aplicada em `core/bronze.py`: `RACA_COR` agora integra a camada Bronze neutra para futuras ingestões dos Estudos B e C.)*
 - **Sexo (`2015–2025`):** Geral `0–17a`: `SEXO=1` (Masc.) `24.681` / `SEXO=3` (Fem.) `21.453` (`46,5%` fem.) · Cap. V: `451` fem. (**`63,1%`**) / `264` masc. · `F32–F33` (`n=282`): `228` fem. (**`80,9%`**) / `54` masc.
 - **Residência vs. Ocorrência (`MUNIC_RES = MUNIC_MOV`):** `44.379 / 46.134` (**`96,20%`**) geral · `712 / 715` (**`99,58%`**) Cap. V.
 - **Valor da AIH (`VAL_TOT` — nominal BRL, não corrigido por inflação e distinto de custo hospitalar real):** Cap. V média **`R$ 133,84`** (`total R$ 95.694,37`) vs. Geral `0–17a` média **`R$ 1.545,13`** (`total R$ 71.282.797,42`). Essa diferença de `11,5×` reflete tabela de faturamento SUS e AIHs com `VAL_TOT = 0`, **jamais** devendo ser lida como menor custo assistencial real em saúde mental.

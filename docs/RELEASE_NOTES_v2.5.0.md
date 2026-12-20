@@ -38,9 +38,9 @@ Version `2.5.0` delivers a non-destructive UX, data-quality, and operational saf
 
 ## 3. Data-Quality & Security Audit Findings
 
-1. **Public Snapshot Privacy Hardening:** `DEFAULT_HARNESS_SNAPSHOT` previously serialized 3 raw 13-digit `N_AIH` values inside `annual_analytics.epidemiological_annual.self_harm_x60_x84.detail_rows`. `dashboard_sync.py` now strips raw `nAih` keys from public static snapshots while retaining exact `N_AIH` counts and full diagnostic/LOS distributions (`3124127104549` removed from HTML).
+1. **Public Snapshot Privacy Hardening:** `DEFAULT_HARNESS_SNAPSHOT` previously serialized `<5` raw 13-digit `N_AIH` values inside `annual_analytics.epidemiological_annual.self_harm_x60_x84.detail_rows`. `dashboard_sync.py` now strips raw `nAih` keys from public static snapshots *(raw `N_AIH` value omitted from public release notes under LGPD Art. 14 / ECA)*.
 2. **Portuguese Stratum Label Typo:** Corrected `"15 to 17 anos"` → `"15 a 17 anos"` across Python engine, annual report, and embedded snapshots.
-3. **Analytical Note Accuracy (`index.html` / `PAINEL_ESTUDOS.html`):** Updated the `DIAS_PERM` caution text so switching between single-month pilot (`X60–X84 n=0`) and 2024 annual cohort (`X60–X84 n=3` Group B) reflects the actual active scope count dynamically.
+3. **Analytical Note Accuracy (`index.html` / `PAINEL_ESTUDOS.html`):** Updated the `DIAS_PERM` caution text so switching between single-month pilot (`X60–X84 n=0`) and 2024 annual cohort (`X60–X84 n<5` Group B) reflects the actual active scope count dynamically under `<5` suppression.
 4. **Raw Data & Reconciliation Integrity:** Verified `12/12` `2024` `.dbc` files match `.meta.json` byte sizes and SHA-256 checksums, `15/15` manifests are `COMPLETED`, `5,281` `2024` accepted rows hold `5,281` unique `N_AIH` and `0` missing `DIAS_PERM` or `IDADE_ANOS` outside `0–17`.
 5. **Import & Client-Side Security Guardrails:** Enforced 5 MB file limit and `safeJsonParse` prototype-pollution stripping on browser JSON/JSONL uploads; kept classic `<script>` loading (no `type="module"`, zero external CDNs, intact CSP) and explicit client-side PIN deterrence wording.
 
