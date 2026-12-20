@@ -1749,8 +1749,8 @@
     // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
     const cfgP = global.PROJECT_PROFILE_CONFIG || {};
     const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
-    const artCount = Number(cfgP.manifestArtifactCount || 155);
-    const qaCount = Number(cfgP.automatedTestCount || 108);
+    const artCount = Number(cfgP.manifestArtifactCount || 158);
+    const qaCount = Number(cfgP.automatedTestCount || 109);
     const whFb = m.warehouseSummary || {};
 
     if (key === 'data-validation') {

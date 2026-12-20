@@ -433,6 +433,20 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   5. **Testes & Diário:** criado `tests/test_part4_governance_and_provenance.py` (**`108`** testes `pytest`, **`155`** artefatos SHA-256, **`33`** entradas; **Entradas `01–32`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `108/108` testes, registrar commit local e **parar aguardando autorização explícita** para iniciar a **Parte 5**. `[Registro original do autor]`
 
+### Entrada 34 — `2026-12-20` (`feat/part5-scientific-increments-blueprints`) · Parte 5: Protótipos Científicos Isolados, Viabilidade B/C `132` Meses, `ICSAP/CSAP`, Tendência Não Causal & Supressão `RACA_COR`
+
+* **Data e identificação da etapa:** `2026-12-20` (branch `feat/part5-scientific-increments-blueprints` a partir de `fix/part4-governance-provenance` `90049c4` — **todas as 5 partes concluídas e validadas localmente; aguardando autorização final para push/PR**).
+* **Diagnóstico factual de disco e ambiente:**
+  1. Confirmados **`132/132` arquivos `RDMG1501..2512.dbc` (`1.070,0 MB`)** já presentes em `data/raw/sihsus/` — **zero downloads necessários** para expandir os Estudos **B** e **C** para `132` meses (`data/bronze/` contém apenas `2024` `4,57 MB` e piloto `2024-01` `5,57 MB`). A execução completa (`bronze-ingest --scope historical --uf MG`, ~`50 MB` Parquet estimados) **não foi disparada**, aguardando autorização explícita do autor.
+  2. Ambiente Python possui `numpy 2.5.5`, `pandas 3.1.2` e `duckdb 1.5.6` (sem `scipy`/`statsmodels`). `[Registro técnico verificado]`
+* **Incrementos executados sem alterar a base validada dos Estudos A/B/C:**
+  1. **Módulo isolado `src/scientific_increments.py` (Python puro stdlib):** denominadores anuais exploratórios `2015–2025` escalando `IBGE t/6579` pela fração `0–17a` do Censo 2022 (`2022 = 97.905` exato, `2023 = None` ausente na `t/6579`), padronização direta por idade (pesos MG Censo 2022 + IC 95% Wald), **Mann-Kendall + Theil-Sen** e **Qui-quadrado de sazonalidade `Q1–Q4`**.
+  2. **Resultados reais verificados (não causais, Estudo A `2015–2025` Cap. V):** `n = 11`, **`S = 43`**, **`Z = 3,290`**, **`p = 0,001003`**, **`Theil-Sen = +11,111 AIHs/ano`**; sazonalidade `Q1–Q4` (`[135, 177, 181, 222]`): **`χ² = 21,218`**, **`df = 3`**, **`p = 0,000095`**.
+  3. **Documentação completa (`docs/PART5_SCIENTIFIC_INCREMENTS_AND_BLOCKERS.md`):** viabilidade B/C `132` meses, protocolo de validação externa (`TABNET`/`SINAN`/`SIVEP-Gripe`/`SIM`, sem números externos inventados por ausência de rede no sandbox) e desenho isolado do módulo futuro **`ICSAP/CSAP`** (`Portaria MS nº 221/2008`).
+  4. **Privacidade `RACA_COR` (achado da Parte 4):** aplicada supressão complementar em **`02 Preta` (`11 → supr.`)** em `docs/SCIENTIFIC_REVALIDATION_P1.md` para impedir dedução `715 − 712 = 3`.
+  5. **Testes & Diário:** criado `tests/test_part5_scientific_increments.py` (**`109`** testes `pytest`, **`158`** artefatos SHA-256, **`34`** entradas; **Entradas `01–33`** preservadas). `[Registro técnico verificado]`
+* **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `109/109` testes, registrar commit local e **apresentar resumo consolidado das Partes 1–5 aguardando autorização final** para `push`/PRs, eventual tag/release `v5.7.0`, eventual polimento do perfil GitHub e eventual execução `B/C 132` meses. `[Registro original do autor]`
+
 ---
 
 ## 4. Procedimento Permanente — Sincronização Contínua do Diário
