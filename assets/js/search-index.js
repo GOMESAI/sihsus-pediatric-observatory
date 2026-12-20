@@ -161,7 +161,7 @@
         catId: 'cat-research',
         catLabel: isEn ? '02. Research & Epidemiology' : '02. Pesquisa & Epidemiologia',
         title: isEn ? 'Plausibility Audit, Surveillance Y10–Y34 & T36–T50 Filter' : 'Plausibilidade Clínico-Etária, Vigilância Y10–Y34 & T36–T50',
-        text: `AGE_CLINICAL_ANOMALY AGE_REVIEW_REQUIRED plausibility F328 X845 X789 X649 T432 Y10-Y34 Y190 Y199 Y289 Y34 T36-T50 DIAGSEC completeness audit-plausibility ${flaggedCodes}`
+        text: `AGE_CLINICAL_ANOMALY AGE_REVIEW_REQUIRED plausibility F32 F33 X60-X84 Y10-Y34 T36-T50 DIAGSEC completeness audit-plausibility ${flaggedCodes}`
       });
       docs.push({
         routeId: 'research/icd10',
