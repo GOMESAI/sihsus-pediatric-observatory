@@ -42,7 +42,26 @@
     }
     if (!state.nav.lastExecRoute) state.nav.lastExecRoute = 'overview/executive-summary';
     if (!state.nav.lastTechRoute) state.nav.lastTechRoute = 'engineering/architecture';
+    if (!Array.isArray(state.nav.routeHistory)) state.nav.routeHistory = [];
     return state.nav;
+  }
+
+  function goBack() {
+    const ctx = global.__getExperienceCtx ? global.__getExperienceCtx() : null;
+    if (!ctx) return;
+    const nav = getNavState(ctx.state);
+    while (nav.routeHistory.length > 0) {
+      const candidate = nav.routeHistory.pop();
+      if (candidate && candidate !== nav.activeRoute && global.WS_ROUTE_INDEX[candidate]) {
+        navigateTo(candidate, { isBack: true, preserveLens: true });
+        return;
+      }
+      if (candidate === 'cover' && nav.activeRoute !== 'cover') {
+        navigateTo('cover', { isBack: true, preserveLens: true });
+        return;
+      }
+    }
+    navigateTo('cover', { isBack: true, preserveLens: true });
   }
 
   function ensureParentExpanded(nav, routeId) {
@@ -61,6 +80,13 @@
 
     if (global.WS_SCROLL_MANAGER && prevRoute !== nextRoute) {
       global.WS_SCROLL_MANAGER.rememberScroll(prevRoute);
+    }
+
+    if (!(opts && opts.isBack) && prevRoute && prevRoute !== nextRoute) {
+      if (nav.routeHistory[nav.routeHistory.length - 1] !== prevRoute) {
+        nav.routeHistory.push(prevRoute);
+        if (nav.routeHistory.length > 15) nav.routeHistory.shift();
+      }
     }
 
     nav.activeRoute = nextRoute;
@@ -172,13 +198,18 @@
   function renderChartsGalleryHtml(ctx, m) {
     const { isEn, escapeHtml: esc } = ctx;
     const series = m.annualMonthlySeries || [];
-    const vals = series.filter(r => r.status === 'VALIDATED').map(r => Number(r[customMonthlyMetric] || 0));
+    const safeNum = x => {
+      if (x === '<5' || x === 'suppr.' || x === 'supr.' || x == null || x === '') return 0;
+      const n = Number(x);
+      return Number.isFinite(n) ? n : 0;
+    };
+    const vals = series.filter(r => r.status === 'VALIDATED').map(r => safeNum(r[customMonthlyMetric]));
     const maxM = Math.max(1, ...vals);
-    const maxAllAge = Math.max(1, ...AGE_ORDER.map(a => m.annualAgeTotalsAll[a] || 0));
-    const maxCapVAge = Math.max(1, ...AGE_ORDER.map(a => Number((m.annualAgeTotalsCapV || {})[a] || 0)));
+    const maxAllAge = Math.max(1, ...AGE_ORDER.map(a => safeNum(m.annualAgeTotalsAll[a])));
+    const maxCapVAge = Math.max(1, ...AGE_ORDER.map(a => safeNum((m.annualAgeTotalsCapV || {})[a])));
     const subgroups = m.annualSubgroups || [];
     const topCats = (((m.highlights || {}).overall_chapter_v_ranking || {}).categories_3char || []).slice(0, 6);
-    const maxCat = Math.max(1, ...topCats.map(c => Number(c.count || 0)));
+    const maxCat = Math.max(1, ...topCats.map(c => safeNum(c.count)));
     const sec = m.annualSecondary || {};
     const secNonPrin = Math.max(1, Number(sec.total_non_chapter_v_primary_aihs || 5166));
     const xh = m.annualSelfHarm || {};
@@ -211,22 +242,25 @@
             </div>
           </div>
           ${chartMetaBarHtml(esc, isEn, {
-            population: isEn ? 'Montes Claros/MG residents 0–17' : 'Residentes Montes Claros/MG 0–17',
-            period: `${m.annualYear}-01 .. ${m.annualYear}-12 (12/12 validated)`,
-            unit: 'AIHs (unique N_AIH)',
+            population: isEn ? 'Montes Claros/MG residents 0–17' : 'Residentes de Montes Claros/MG (0 a 17 anos)',
+            period: isEn ? `${m.annualYear}-01 .. ${m.annualYear}-12 (12/12 validated)` : `${m.annualYear}-01 .. ${m.annualYear}-12 (12/12 validadas)`,
+            unit: isEn ? 'AIHs (unique N_AIH)' : 'AIHs (N_AIH único)',
             denominator: customMonthlyMetric === 'accepted_aihs' ? `${m.annualAccepted.toLocaleString()} AIHs` : `${m.annualCapV} Cap. V AIHs`
           })}
           <div class="month-chart-mini" role="img" aria-label="${isEn ? 'Monthly pediatric 2024 cohort chart' : 'Gráfico mensal da coorte pediátrica 2024'}">
             ${series.map(row => {
-              const v = Number(row[customMonthlyMetric] || 0);
-              const isSup = v > 0 && v < 5;
-              const vDisp = isSup ? '<5' : String(v);
-              const h = row.status === 'VALIDATED' ? Math.max(8, Math.round((v / maxM) * 100)) : 6;
-              const isPeak = row.status === 'VALIDATED' && v === maxM;
+              const rawVal = row[customMonthlyMetric];
+              const isSupprLabel = rawVal === 'suppr.' || rawVal === 'supr.';
+              const isLt5Label = rawVal === '<5';
+              const v = safeNum(rawVal);
+              const isSup = isSupprLabel || isLt5Label || (v > 0 && v < 5);
+              const vDisp = isSupprLabel ? (isEn ? 'suppr.' : 'supr.') : (isSup ? '<5' : String(v));
+              const h = isSup ? 14 : (row.status === 'VALIDATED' ? Math.max(8, Math.round((v / maxM) * 100)) : 6);
+              const isPeak = !isSup && row.status === 'VALIDATED' && v === maxM;
               return `
-                <div class="month-mini-col" title="${esc(row.competency)}: ${vDisp} AIHs">
-                  <span class="mono" style="font-size:10.5px; font-weight:700; color:${isPeak ? 'var(--viz-emerald)' : 'var(--text)'};">${isSup ? '&lt;5' : v}</span>
-                  <div class="month-mini-track"><div class="month-mini-bar ${isPeak ? 'peak' : ''}" style="height:${h}%"></div></div>
+                <div class="month-mini-col" title="${esc(row.competency)}: ${esc(vDisp)} AIHs">
+                  <span class="mono" style="font-size:10.5px; font-weight:700; color:${isPeak ? 'var(--viz-emerald)' : (isSup ? 'var(--muted)' : 'var(--text)')};">${esc(vDisp)}</span>
+                  <div class="month-mini-track"><div class="month-mini-bar ${isPeak ? 'peak' : ''}" style="height:${h}%;${isSup ? 'opacity:0.45; border-style:dashed;' : ''}"></div></div>
                   <span class="month-mini-lbl mono">${esc(isEn ? row.shortEn : row.shortPt)}</span>
                 </div>
               `;
@@ -246,17 +280,22 @@
             })}
             <div style="display:flex; flex-direction:column; gap:8px;">
               ${AGE_ORDER.map((a, idx) => {
-                const allC = m.annualAgeTotalsAll[a] || 0;
-                const cvC = Number((m.annualAgeTotalsCapV || {})[a] || 0);
-                const cvSup = cvC > 0 && cvC < 5;
+                const allC = safeNum(m.annualAgeTotalsAll[a]);
+                const rawCv = (m.annualAgeTotalsCapV || {})[a];
+                const isSupprLabel = rawCv === 'suppr.' || rawCv === 'supr.';
+                const isLt5Label = rawCv === '<5';
+                const cvC = safeNum(rawCv);
+                const cvSup = isSupprLabel || isLt5Label || (cvC > 0 && cvC < 5);
+                const cvDisp = isSupprLabel ? (isEn ? 'suppr.' : 'supr.') : '&lt;5';
+                const cvBarW = cvSup ? 14 : Math.round((cvC / maxCapVAge) * 100);
                 return `
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
                       <strong>${esc(isEn ? a : AGE_PT[a])}</strong>
-                      <span class="mono">${allC.toLocaleString()} · Cap.V: ${cvSup ? `<span class="privacy-cell-suppressed">&lt;5</span>` : `<strong>${cvC}</strong> (${((cvC / Math.max(1, m.annualCapV)) * 100).toFixed(1)}%)`}</span>
+                      <span class="mono">${allC.toLocaleString()} · Cap.V: ${cvSup ? `<span class="privacy-cell-suppressed">${cvDisp}</span>` : `<strong>${cvC}</strong> (${((cvC / Math.max(1, m.annualCapV)) * 100).toFixed(1)}%)`}</span>
                     </div>
                     <div class="bar-bg sm" style="margin-bottom:3px;"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${Math.round((allC / maxAllAge) * 100)}%; opacity:0.55;"></div></div>
-                    <div class="bar-bg sm"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${Math.round((cvC / maxCapVAge) * 100)}%;"></div></div>
+                    <div class="bar-bg sm"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${cvBarW}%;${cvSup ? 'opacity:0.45;' : ''}"></div></div>
                   </div>
                 `;
               }).join('')}
@@ -315,7 +354,7 @@
                 <div class="bar-bg sm"><div class="hbar-fill bar-teal" style="width:${Math.round((Number(sec.secondary_non_chapter_v_count || 0) / secNonPrin) * 100)}%;"></div></div>
               </div>
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Independent X60–X84 (Group B)' : 'X60–X84 Separado (Grupo B)'}</span>${(() => { const xN = Number(xh.total_self_harm_aihs || 0); return (xN > 0 && xN < 5) ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `<strong class="mono" style="color:var(--viz-rose);">${xN}</strong>`; })()}</div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Independent X60–X84 (Group B)' : 'X60–X84 Separado (Grupo B)'}</span>${(() => { const rawX = xh.total_self_harm_aihs; const xN = safeNum(rawX); const xSup = rawX === '<5' || rawX === 'suppr.' || rawX === 'supr.' || (xN > 0 && xN < 5); return xSup ? `<span class="privacy-cell-suppressed">${rawX === 'suppr.' || rawX === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono" style="color:var(--viz-rose);">${xN}</strong>`; })()}</div>
                 <div class="bar-bg sm"><div class="hbar-fill bar-rose" style="width:6%;"></div></div>
               </div>
             </div>
@@ -348,12 +387,21 @@
           const plaus = m.annualPlausibility || {};
           const surv = m.annualSurveillance || {};
           const comp = surv.diagsec_completeness || {};
-          const uiY = (surv.undetermined_intent_y10_y34 || {}).total_aihs || 0;
-          const dpT = (surv.drug_poisoning_t36_t50 || {}).total_aihs || 0;
-          const t63Excl = (surv.drug_poisoning_t36_t50 || {}).excluded_animal_venom_t63_count || 0;
-          const flaggedN = Number(plaus.total_flagged_count || 0);
-          const anomN = Number(plaus.anomaly_count || 0);
-          const revN = Number(plaus.review_required_count || 0);
+          const dispMaskedCount = raw => {
+            if (raw === 'suppr.' || raw === 'supr.') return isEn ? 'suppr.' : 'supr.';
+            if (raw === '<5') return '<5';
+            const n = safeNum(raw);
+            return (n > 0 && n < 5) ? '<5' : String(n);
+          };
+          const rawUiY = (surv.undetermined_intent_y10_y34 || {}).total_aihs;
+          const uiY = safeNum(rawUiY);
+          const rawDpT = (surv.drug_poisoning_t36_t50 || {}).total_aihs;
+          const dpT = safeNum(rawDpT);
+          const t63Excl = safeNum((surv.drug_poisoning_t36_t50 || {}).excluded_animal_venom_t63_count);
+          const rawFlagged = plaus.total_flagged_count;
+          const rawAnom = plaus.anomaly_count;
+          const rawRev = plaus.review_required_count;
+          const flaggedN = safeNum(rawFlagged);
           const bars = [
             {
               lbl: isEn ? 'DIAGSEC1 Completeness (all 0–17)' : 'Completude DIAGSEC1 (geral 0–17)',
@@ -369,20 +417,20 @@
             },
             {
               lbl: isEn ? `Drug Poisonings T36–T50 (excl. ${t63Excl} T63 venom)` : `Intoxicações Medicamentosas T36–T50 (excl. ${t63Excl} T63 peçonha)`,
-              valTxt: (dpT > 0 && dpT < 5) ? '<5 AIHs' : `${dpT} AIHs`,
-              pct: Math.min(100, Math.max(8, Math.round((dpT / 20) * 100))),
+              valTxt: `${dispMaskedCount(rawDpT)} AIHs`,
+              pct: (rawDpT === '<5' || rawDpT === 'suppr.' || rawDpT === 'supr.') ? 14 : Math.min(100, Math.max(8, Math.round((dpT / 20) * 100))),
               cls: 'bar-indigo'
             },
             {
               lbl: isEn ? 'Undetermined Intent Y10–Y34' : 'Intenção Indeterminada Y10–Y34',
-              valTxt: (uiY > 0 && uiY < 5) ? '<5 AIHs' : `${uiY} AIHs`,
-              pct: Math.min(100, Math.max(6, Math.round((uiY / 20) * 100))),
+              valTxt: `${dispMaskedCount(rawUiY)} AIHs`,
+              pct: (rawUiY === '<5' || rawUiY === 'suppr.' || rawUiY === 'supr.') ? 14 : Math.min(100, Math.max(6, Math.round((uiY / 20) * 100))),
               cls: 'bar-violet'
             },
             {
               lbl: isEn ? 'Clinical-Age Plausibility Alerts' : 'Alertas de Plausibilidade Clínico-Etária',
-              valTxt: `${(flaggedN > 0 && flaggedN < 5) ? '<5' : flaggedN} (${(anomN > 0 && anomN < 5) ? '<5' : anomN} HIGH · ${(revN > 0 && revN < 5) ? '<5' : revN} REV)`,
-              pct: Math.min(100, Math.max(6, Math.round((flaggedN / 20) * 100))),
+              valTxt: `${dispMaskedCount(rawFlagged)} (${dispMaskedCount(rawAnom)} HIGH · ${dispMaskedCount(rawRev)} REV)`,
+              pct: (rawFlagged === '<5' || rawFlagged === 'suppr.' || rawFlagged === 'supr.') ? 14 : Math.min(100, Math.max(6, Math.round((flaggedN / 20) * 100))),
               cls: 'bar-amber'
             }
           ];
@@ -519,19 +567,19 @@
     const { isEn, escapeHtml: esc } = ctx;
     const isCid = modeKey === 'icd10-classification';
     const cards = isCid ? [
-      [isEn ? 'What it is' : 'O que é', isEn ? 'Complete 11-block ICD-10 Chapter V (F00–F99) semantic inventory across 2015–2025 with 4-band clinical age plausibility and F01 forensic auditing.' : 'Inventário semântico completo dos 11 blocos do Capítulo V da CID-10 (F00–F99) em 2015–2025, com plausibilidade etária em 4 faixas e auditoria forense F01.'],
-      [isEn ? 'What it is for' : 'Para que serve', isEn ? 'Prevent misinterpretation of billing anomalies (such as F012 dementia in teenagers) as real clinical prevalence while protecting children under LGPD Art. 14.' : 'Evitar que anomalias de faturamento (como demência vascular F012 em adolescentes) sejam lidas como prevalência clínica real, protegendo crianças sob a LGPD Art. 14.'],
-      [isEn ? 'Why it exists' : 'Por que existe', isEn ? 'Administrative SIH/SUS coding combines authentic clinical admissions with hospital ICD-10/SIGTAP mismatches that must be flagged, not deleted silently.' : 'A codificação administrativa do SIH/SUS mistura internações clínicas reais com divergências CID-10/SIGTAP que exigem triagem rastreável, sem exclusão silenciosa.'],
-      [isEn ? 'Who executes' : 'Quem executa', isEn ? 'Python module src/cid10_semantic.py + src/privacy_filter.py automatically inside every Extraction Harness sync and QA suite run.' : 'Módulos Python src/cid10_semantic.py + src/privacy_filter.py executados automaticamente a cada sincronização do Extraction Harness e suíte Pytest.'],
-      [isEn ? 'How it works' : 'Como funciona', isEn ? 'Normalizes DIAG_PRINC/DIAGSEC1–9, maps 11 WHO blocks × 4 pediatric bands, tags COMPATIVEL/ATIPICO/INCONSISTENCIA_PROVAVEL, and suppresses cells 1–4 (<5).' : 'Normaliza DIAG_PRINC/DIAGSEC1–9, cruza 11 blocos OMS × 4 faixas etárias, classifica plausibilidade e suprime células de 1–4 (<5) na camada pública.'],
-      [isEn ? 'Output produced' : 'Produto gerado', isEn ? 'Privacy-safe aggregated matrices, F01–SIGTAP cross-audit tables, unit-of-analysis reconciliation (AIH vs IDENT), and auditable Markdown/JSON reports.' : 'Matrizes agregadas seguras, auditoria F01–SIGTAP, separação explícita de unidade de análise (AIH vs IDENT) e relatórios Markdown/JSON auditáveis.']
+      [isEn ? 'What is it?' : 'O que é?', isEn ? 'Complete 11-block ICD-10 Chapter V (F00–F99) semantic inventory across 2015–2025 with 4-band clinical age plausibility and F01 forensic auditing.' : 'Inventário semântico completo dos 11 blocos do Capítulo V da CID-10 (F00–F99) em 2015–2025, com plausibilidade etária em 4 faixas e auditoria forense F01.'],
+      [isEn ? 'What is it for?' : 'Para que serve?', isEn ? 'Prevents misinterpretation of billing anomalies (such as F012 dementia in teenagers) as real clinical prevalence while protecting children under LGPD Art. 14.' : 'Evita que anomalias de faturamento (como demência vascular F012 em adolescentes) sejam lidas como prevalência clínica real, protegendo crianças sob a LGPD Art. 14.'],
+      [isEn ? 'Why does it exist?' : 'Por que existe?', isEn ? 'Administrative SIH/SUS coding combines authentic clinical admissions with hospital ICD-10/SIGTAP mismatches that must be flagged, not deleted silently.' : 'A codificação administrativa do SIH/SUS mistura internações clínicas reais com divergências CID-10/SIGTAP que exigem triagem rastreável, sem exclusão silenciosa.'],
+      [isEn ? 'Who executes it?' : 'Quem executa?', isEn ? 'Python modules src/cid10_semantic.py and src/privacy_filter.py automatically inside every Extraction Harness sync and QA suite run.' : 'Módulos Python src/cid10_semantic.py e src/privacy_filter.py executados automaticamente a cada sincronização do Extraction Harness e suíte Pytest.'],
+      [isEn ? 'How does it work?' : 'Como funciona?', isEn ? 'Normalizes DIAG_PRINC/DIAGSEC1–9, maps 11 WHO blocks × 4 pediatric bands, tags COMPATIVEL/ATIPICO/INCONSISTENCIA_PROVAVEL, and suppresses cells 1–4 (<5).' : 'Normaliza DIAG_PRINC/DIAGSEC1–9, cruza 11 blocos OMS × 4 faixas etárias, classifica a plausibilidade e suprime células de 1 a 4 (<5) na camada pública.'],
+      [isEn ? 'What output is produced?' : 'Qual é o produto gerado?', isEn ? 'Privacy-safe aggregated matrices, F01–SIGTAP cross-audit tables, unit-of-analysis reconciliation (AIH vs. IDENT), and auditable Markdown/JSON reports.' : 'Matrizes agregadas seguras, auditoria F01–SIGTAP, separação explícita da unidade de análise (AIH vs. IDENT) e relatórios Markdown/JSON auditáveis.']
     ] : [
-      [isEn ? 'What it is' : 'O que é', isEn ? 'An open Healthcare Data Engineering & Epidemiology platform turning Brazilian SUS hospital microdata (RD*.dbc) into reconciled analytical evidence.' : 'Plataforma aberta de Engenharia de Dados e Epidemiologia que converte microdados hospitalares públicos do SUS (RD*.dbc) em evidência analítica reconciliada.'],
-      [isEn ? 'What it is for' : 'Para que serve', isEn ? 'Support public health researchers, students, and managers exploring pediatric mental health hospital admissions (ages 0–17) in Montes Claros, MG.' : 'Apoiar pesquisadores, estudantes e gestores na leitura transparente de internações por saúde mental infantojuvenil (0–17 anos) em Montes Claros, MG.'],
-      [isEn ? 'Why it exists' : 'Por que existe', isEn ? 'Raw DATASUS DBC files lack direct statistical readiness, mix territorial/age encodings, and risk re-identification without child privacy controls.' : 'Arquivos DBC brutos do DATASUS exigem engenharia prévia (COD_IDADE, MUNIC_RES, SQLite) e blindagem rigorosa de privacidade infantojuvenil antes da leitura.'],
-      [isEn ? 'Who executes' : 'Quem executa', isEn ? 'Independent project engineered by Gabriel Gomes da Silva (Healthcare Technician & Systems Analysis Student) via Python, SQL, and Pytest.' : 'Projeto independente desenvolvido por Gabriel Gomes da Silva (Técnico em Enfermagem & graduando em ADS) via Python, SQL e suíte Pytest.'],
-      [isEn ? 'How it works' : 'Como funciona', isEn ? 'Controlled Extraction Harness validates SHA-256, filters Montes Claros 0–17 AIHs, loads SQLite Star Schema, and runs semantic + privacy filters.' : 'Extraction Harness valida SHA-256, filtra AIHs de Montes Claros 0–17, alimenta o Star Schema SQLite e aplica filtros semânticos e de privacidade.'],
-      [isEn ? 'Output produced' : 'Produto gerado', isEn ? 'Verified 2015–2025 series (46,134 AIHs), privacy-shielded public dashboard, Power BI semantic specs (bi/), and SHA-256 integrity manifests.' : 'Série verificada 2015–2025 (46.134 AIHs), painel público anonimizado com supressão <5, pacote semântico Power BI (bi/) e manifestos SHA-256.']
+      [isEn ? 'What is it?' : 'O que é?', isEn ? 'An open Healthcare Data Engineering & Epidemiology platform turning Brazilian SUS hospital microdata (RD*.dbc) into reconciled analytical evidence.' : 'Plataforma aberta de Engenharia de Dados e Epidemiologia que converte microdados hospitalares públicos do SUS (RD*.dbc) em evidência analítica reconciliada.'],
+      [isEn ? 'What is it for?' : 'Para que serve?', isEn ? 'Supports public health researchers, students, and managers exploring pediatric mental health hospital admissions (ages 0–17) in Montes Claros, MG.' : 'Apoia pesquisadores, estudantes e gestores na leitura transparente de internações por saúde mental infantojuvenil (0 a 17 anos) em Montes Claros, MG.'],
+      [isEn ? 'Why does it exist?' : 'Por que existe?', isEn ? 'Raw DATASUS DBC files lack direct statistical readiness, mix territorial/age encodings, and risk re-identification without child privacy controls.' : 'Arquivos DBC brutos do DATASUS exigem engenharia prévia (COD_IDADE, MUNIC_RES, SQLite) e blindagem rigorosa da privacidade infantojuvenil antes da leitura.'],
+      [isEn ? 'Who executes it?' : 'Quem executa?', isEn ? 'Independent project engineered by Gabriel Gomes da Silva (Nursing Technician & Systems Analysis Student) via Python, SQL, and Pytest.' : 'Projeto independente desenvolvido por Gabriel Gomes da Silva (Técnico em Enfermagem e graduando em ADS) via Python, SQL e suíte Pytest.'],
+      [isEn ? 'How does it work?' : 'Como funciona?', isEn ? 'Controlled Extraction Harness validates SHA-256, filters Montes Claros 0–17 AIHs, loads the SQLite Star Schema, and runs semantic + privacy filters.' : 'O Extraction Harness valida SHA-256, filtra AIHs de Montes Claros (0 a 17 anos), alimenta o Star Schema SQLite e aplica filtros semânticos e de privacidade.'],
+      [isEn ? 'What output is produced?' : 'Qual é o produto gerado?', isEn ? 'Verified 2015–2025 series (46,134 AIHs), privacy-shielded public dashboard, Power BI semantic specs (bi/), and SHA-256 integrity manifests.' : 'Série verificada de 2015–2025 (46.134 AIHs), painel público anonimizado com supressão <5, pacote semântico Power BI (bi/) e manifestos SHA-256.']
     ];
     return `
       <div class="exec-sixq-grid" style="margin:14px 0;">
@@ -946,19 +994,19 @@
           ? (isEn ? 'Each row represents a unique inpatient billing authorization (N_AIH), not a longitudinal patient key. Self-harm (X60–X84) is tracked in a separate non-additive layer, and F012 coding anomalies are flagged non-destructively.' : 'Cada linha corresponde a uma autorização de internação (N_AIH único), sem chave longitudinal de paciente. Autolesão (X60–X84) permanece em camada independente não aditiva e casos atípicos F012 são sinalizados sem exclusão.')
           : (isEn ? 'Numbers count hospital admission records (AIHs), not unique children—one person may appear more than once. Self-harm records are analyzed separately and never labeled automatically as suicide attempts.' : 'Os números contam internações hospitalares registradas (AIHs), e não crianças únicas — a mesma pessoa pode ter mais de uma internação. Registros de autolesão ficam em camada separada e nunca são classificados automaticamente como tentativa de suicídio.'),
         q6: isTech ? [
-          [isEn ? 'What?' : 'O quê?', isEn ? 'Inpatient RD AIHs coded in ICD-10 Chapter V (F00–F99) plus independent X60–X84 surveillance.' : 'AIHs RD hospitalares no Capítulo V da CID-10 (F00–F99) mais camada independente X60–X84.'],
-          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Auditable epidemiological monitoring separating clinical anomalies (F012, <1y depressive-episode flag) from aggregate trends.' : 'Monitoramento epidemiológico auditável separando anomalias clínicas (F012, alerta <1a de episódio depressivo) das tendências agregadas.'],
-          [isEn ? 'Population' : 'População', isEn ? 'MUNIC_RES = 314330 strictly aged 0–17 (COD_IDADE normalized).' : 'MUNIC_RES = 314330 estritamente de 0–17 anos (COD_IDADE normalizado).'],
-          [isEn ? 'Source' : 'Fonte', isEn ? 'data/raw/sihsus/ · 132 RDMG1501..2512.dbc files (2015–2025).' : 'data/raw/sihsus/ · 132 arquivos RDMG1501..2512.dbc (2015–2025).'],
-          [isEn ? 'Method' : 'Método', isEn ? 'Stage reconciliation, SIGTAP F012 cross-audit, SQLite Star Schema (SQL == Python), and <5 suppression.' : 'Reconciliação por etapas, auditoria SIGTAP F012, Star Schema SQLite (SQL == Python) e supressão <5.'],
-          [isEn ? 'Real Status' : 'Status Real', isEn ? '132/132 validated and reconciled (46,134 facts; 715 Cap. V).' : '132/132 validadas e reconciliadas (46.134 fatos; 715 Cap. V).']
+          [isEn ? 'What is it?' : 'O que é?', isEn ? 'Inpatient RD AIHs coded in ICD-10 Chapter V (F00–F99) plus independent X60–X84 surveillance.' : 'AIHs RD hospitalares no Capítulo V da CID-10 (F00–F99), além da camada independente X60–X84.'],
+          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Auditable epidemiological monitoring separating clinical anomalies (F012, <1y depressive-episode flag) from aggregate trends.' : 'Permite monitoramento epidemiológico auditável, separando anomalias clínicas (F012 e alerta <1 ano de episódio depressivo) das tendências agregadas.'],
+          [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'MUNIC_RES = 314330, strictly aged 0–17 years (COD_IDADE normalized).' : 'MUNIC_RES = 314330, exclusivamente de 0 a 17 anos (COD_IDADE normalizado).'],
+          [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'data/raw/sihsus/ · 132 RDMG1501..2512.dbc files (2015–2025).' : 'data/raw/sihsus/ · 132 arquivos RDMG1501..2512.dbc (2015–2025).'],
+          [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Stage reconciliation, SIGTAP F012 cross-audit, SQLite Star Schema (SQL == Python), and <5 suppression.' : 'Reconciliação por etapas, auditoria SIGTAP F012, Star Schema SQLite (SQL == Python) e supressão <5.'],
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? '132/132 competencies validated and reconciled (46,134 facts; 715 Cap. V).' : '132 de 132 competências validadas e reconciliadas (46.134 fatos; 715 no Cap. V).']
         ] : [
-          [isEn ? 'What?' : 'O quê?', isEn ? 'Public hospital admissions related to mental and behavioral health in children and adolescents.' : 'Internações na rede pública relacionadas à saúde mental e ao comportamento de crianças e adolescentes.'],
-          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Helps managers, teachers, and students understand youth mental health patterns with clarity and responsibility.' : 'Ajuda gestores, professores e estudantes a compreenderem padrões de saúde mental juvenil com clareza e rigor.'],
-          [isEn ? 'Population' : 'População', isEn ? 'Residents of Montes Claros (MG) aged 0 to 17 years — adults are completely excluded.' : 'Residentes de Montes Claros (MG) de 0 a 17 anos — adultos são totalmente excluídos.'],
-          [isEn ? 'Source' : 'Fonte', isEn ? 'Official Brazilian Ministry of Health public records (DATASUS / SIH/SUS), covering 2015 to 2025.' : 'Base pública oficial do Ministério da Saúde (DATASUS / SIH/SUS), cobrindo o período de 2015 a 2025.'],
-          [isEn ? 'Method' : 'Método', isEn ? 'Age-verified selection, automatic removal of identifying details, clinical review alerts, and human approval gates.' : 'Conferência real de idade, remoção de dados identificáveis, alertas de revisão clínica e validação humana por etapas.'],
-          [isEn ? 'Real Status' : 'Status Real', isEn ? 'Complete 11-year period (2015–2025) reviewed and verified.' : 'Série completa de 11 anos (2015–2025) revisada e verificada.']
+          [isEn ? 'What is it?' : 'O que é?', isEn ? 'Public hospital admissions related to mental and behavioral health in children and adolescents.' : 'Internações na rede pública relacionadas à saúde mental e ao comportamento de crianças e adolescentes.'],
+          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Helps managers, teachers, and students understand youth mental health patterns with clarity and responsibility.' : 'Ajuda gestores, professores e estudantes a compreender padrões de saúde mental juvenil com clareza e rigor.'],
+          [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'Residents of Montes Claros (MG) aged 0 to 17 years — adults are completely excluded.' : 'Residentes de Montes Claros (MG) de 0 a 17 anos — adultos são totalmente excluídos.'],
+          [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'Official Brazilian Ministry of Health public records (DATASUS / SIH/SUS), covering 2015 to 2025.' : 'Base pública oficial do Ministério da Saúde (DATASUS / SIH/SUS), cobrindo o período de 2015 a 2025.'],
+          [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Age-verified selection, automatic removal of identifying details, clinical review alerts, and human approval gates.' : 'Conferência real de idade, remoção de dados identificáveis, alertas de revisão clínica e validação humana por etapas.'],
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? 'Complete 11-year period (2015–2025) reviewed and verified.' : 'Série completa de 11 anos (2015–2025) revisada e verificada.']
         ],
         kpis: [
           { lbl: isEn ? 'Accepted 0–17 AIHs' : 'AIHs 0–17 Aceitas', val: Number(histRec.final_validated || 46134).toLocaleString(), sub: isEn ? '2015–2025 · 132/132m' : '2015–2025 · 132/132m', cls: 'accent-indigo' },
@@ -982,8 +1030,8 @@
           isEn ? 'Counts between 1 and 4 are masked as <5 to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Contagens entre 1 e 4 aparecem como <5 para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
         ],
         extraLinks: `
-          <button type="button" data-ws-route="research/icd10">${isEn ? 'ICD-10 Semantic Matrix & F01 →' : 'Matriz Semântica CID-10 & F01 →'}</button>
           <button type="button" data-ws-route="research/charts">${isEn ? '2015–2025 Charts & Indicators →' : 'Gráficos 2015–2025 →'}</button>
+          <button type="button" data-ws-route="research/icd10">${isEn ? 'ICD-10 Semantic Matrix & F01 →' : 'Matriz Semântica CID-10 & F01 →'}</button>
         `
       };
     } else if (isB) {
@@ -1000,22 +1048,22 @@
         territory: isEn ? 'Minas Gerais · 0–17y strictly' : 'Minas Gerais · 0–17 anos estrito',
         methodHighlightTitle: isEn ? 'Essential Methodological Note · Hospital vs. Mild Cases' : 'Nota Metodológica Essencial · Internação vs. Casos Leves',
         methodHighlightBody: isTech
-          ? (isEn ? 'Tracks inpatient DIAG_PRINC=T63.2 admissions cross-checked against DIAGSEC1..9=X22. Mild outpatient stings notified in SINAN are outside SIH/SUS RD scope; 223 of 416 T63.2 cases carried explicit X22 coding in 2024.' : 'Monitora internações hospitalares com DIAG_PRINC=T63.2 cruzadas com DIAGSEC1..9=X22. Casos leves ambulatoriais notificados no SINAN ficam fora do SIH/SUS RD; 223 das 416 internações T63.2 trouxeram X22 em 2024.')
+          ? (isEn ? 'Tracks inpatient DIAG_PRINC=T63.2 admissions cross-checked against DIAGSEC1..9=X22. Mild outpatient stings notified in SINAN are outside SIH/SUS RD scope; 223 of 416 T63.2 cases carried explicit X22 coding in 2024.' : 'Monitora internações hospitalares com DIAG_PRINC=T63.2 cruzadas com DIAGSEC1..9=X22. Casos leves e ambulatoriais notificados no SINAN ficam fora do SIH/SUS RD; 223 das 416 internações T63.2 trouxeram X22 em 2024.')
           : (isEn ? 'These numbers show children and adolescents who needed hospital admission in 2024—mild stings treated only at emergency rooms (recorded in SINAN) are not included in this hospital database.' : 'Estes números retratam apenas crianças e adolescentes que precisaram de internação hospitalar em 2024 — picadas leves atendidas apenas em pronto-socorro (registradas no SINAN) não entram nesta base.'),
         q6: isTech ? [
-          [isEn ? 'What?' : 'O quê?', isEn ? 'Inpatient DIAG_PRINC=T63.2 admissions paired with DIAGSEC1..9=X22 external-cause audit.' : 'Internações DIAG_PRINC=T63.2 pareadas com auditoria da causa externa DIAGSEC1..9=X22.'],
-          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Proves a single Bronze layer serves distinct pathologies without duplicating 1.07 GB raw DBCs.' : 'Comprova que uma única camada Bronze atende patologias distintas sem duplicar 1,07 GB de DBCs brutos.'],
-          [isEn ? 'Population' : 'População', isEn ? 'MG statewide pediatric 0–17y (1,352,539 adult/invalid rows excluded by Barreira 1).' : 'MG estadual pediátrico 0–17a (1.352.539 adultos/inválidos excluídos pela Barreira 1).'],
-          [isEn ? 'Source' : 'Fonte', isEn ? 'data/raw/sihsus/ (12 DBCs 2024 verified; 132 DBCs 2015–2025 ready).' : 'data/raw/sihsus/ (12 DBCs 2024 verificados; 132 DBCs 2015–2025 prontos).'],
-          [isEn ? 'Method' : 'Método', isEn ? 'Neutral Bronze -> Barreira 1 (0–17) -> Menu Especial -> isolated data/studies/study_b_scorpionism/.' : 'Bronze Neutro -> Barreira 1 (0–17) -> Menu Especial -> saída isolada data/studies/study_b_scorpionism/.'],
-          [isEn ? 'Real Status' : 'Status Real', isEn ? 'Full 2024 cohort verified (1,558,079 scanned). 11-year CLI batch Pending.' : 'Coorte 2024 completa verificada (1.558.079 varridos). Lote CLI 11 anos pendente.']
+          [isEn ? 'What is it?' : 'O que é?', isEn ? 'Inpatient DIAG_PRINC=T63.2 admissions paired with DIAGSEC1..9=X22 external-cause audit.' : 'Internações DIAG_PRINC=T63.2 pareadas com auditoria da causa externa DIAGSEC1..9=X22.'],
+          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Proves a single Bronze layer serves distinct pathologies without duplicating 1.07 GB of raw DBCs.' : 'Comprova que uma única camada Bronze atende patologias distintas sem duplicar 1,07 GB de DBCs brutos.'],
+          [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'MG statewide pediatric population aged 0–17y (1,352,539 adult/invalid rows excluded by Barreira 1).' : 'População pediátrica estadual de MG, de 0 a 17 anos (1.352.539 adultos/inválidos excluídos pela Barreira 1).'],
+          [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'data/raw/sihsus/ (12 DBCs 2024 verified; 132 DBCs 2015–2025 ready).' : 'data/raw/sihsus/ (12 DBCs de 2024 verificados; 132 DBCs de 2015–2025 prontos).'],
+          [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Neutral Bronze -> Barreira 1 (0–17) -> Menu Especial -> isolated data/studies/study_b_scorpionism/.' : 'Bronze Neutro -> Barreira 1 (0–17) -> Menu Especial -> saída isolada em data/studies/study_b_scorpionism/.'],
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? 'Full 2024 cohort verified (1,558,079 scanned). 11-year CLI batch pending.' : 'Coorte 2024 completa verificada (1.558.079 registros varridos). Lote CLI de 11 anos pendente.']
         ] : [
-          [isEn ? 'What?' : 'O quê?', isEn ? 'Hospital admissions of children and adolescents caused by scorpion stings.' : 'Internações hospitalares de crianças e adolescentes causadas por picadas de escorpião.'],
-          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Shows how the same public-health platform investigates different childhood risks without mixing populations.' : 'Mostra como a mesma base pública investiga diferentes riscos à infância sem misturar resultados ou públicos.'],
-          [isEn ? 'Population' : 'População', isEn ? 'Children and adolescents (0 to 17 years) admitted in Minas Gerais — adults are excluded.' : 'Crianças e adolescentes (0 a 17 anos) internados em Minas Gerais — adultos ficam fora da análise.'],
-          [isEn ? 'Source' : 'Fonte', isEn ? 'Official Brazilian Ministry of Health hospital records (DATASUS / SIH/SUS), covering all 12 months of 2024.' : 'Registros hospitalares oficiais do Ministério da Saúde (DATASUS / SIH/SUS), cobrindo todos os 12 meses de 2024.'],
-          [isEn ? 'Method' : 'Método', isEn ? 'Pediatric age verification, matching scorpion injury with external cause, privacy protection (<5), and human review.' : 'Seleção exclusiva de 0 a 17 anos, conferência da causa externa, proteção de privacidade (<5) e revisão humana.'],
-          [isEn ? 'Real Status' : 'Status Real', isEn ? 'Full year 2024 verified; multi-year expansion (2015–2025) prepared.' : 'Ano completo de 2024 verificado; expansão histórica (2015–2025) preparada.']
+          [isEn ? 'What is it?' : 'O que é?', isEn ? 'Hospital admissions of children and adolescents caused by scorpion stings.' : 'Internações hospitalares de crianças e adolescentes causadas por picadas de escorpião.'],
+          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Shows how the same public-health platform investigates different childhood risks without mixing populations.' : 'Mostra como a mesma base pública investiga diferentes riscos à infância sem misturar resultados ou públicos.'],
+          [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'Children and adolescents (0 to 17 years) admitted in Minas Gerais — adults are excluded.' : 'Crianças e adolescentes (de 0 a 17 anos) internados em Minas Gerais — adultos ficam fora da análise.'],
+          [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'Official Brazilian Ministry of Health hospital records (DATASUS / SIH/SUS), covering all 12 months of 2024.' : 'Registros hospitalares oficiais do Ministério da Saúde (DATASUS / SIH/SUS), cobrindo todos os 12 meses de 2024.'],
+          [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Pediatric age verification, matching scorpion injury with external cause, privacy protection (<5), and human review.' : 'Seleção exclusiva de 0 a 17 anos, conferência da causa externa, proteção de privacidade (<5) e revisão humana.'],
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? 'Full year 2024 verified; multi-year expansion (2015–2025) prepared.' : 'Ano completo de 2024 verificado; expansão histórica (2015–2025) preparada.']
         ],
         kpis: [
           { lbl: isEn ? 'Pediatric Universe (MG)' : 'Base Pediátrica 0–17 (MG)', val: b.denominatorAihs.toLocaleString(), sub: isEn ? 'Zero adults 18+' : 'Zero adultos 18+', cls: 'accent-cyan' },
@@ -1053,19 +1101,19 @@
           ? (isEn ? 'Across all 205,540 pediatric RD records in MG/2024, COVID-19 appears exclusively under B34.2 (123 primary + 27 secondary = 150 unique N_AIH). WHO emergency codes U07.1/U07.2 returned empirically 0 occurrences in both DIAG_PRINC and DIAGSEC1..9.' : 'Nos 205.540 registros pediátricos RD de MG/2024, a COVID-19 aparece exclusivamente como B34.2 (123 primárias + 27 secundárias = 150 N_AIH únicos). Os códigos OMS U07.1/U07.2 tiveram 0 ocorrências em DIAG_PRINC e DIAGSEC1..9.')
           : (isEn ? 'Important discovery for readers: in Brazil’s public hospital database, pediatric COVID-19 is registered under code B34.2 (not under the international U07.1/U07.2 codes used in other systems). Checking only U07.1 would falsely suggest zero cases.' : 'Descoberta essencial para leitura: nesta base hospitalar pública do SUS, a COVID-19 em crianças é registrada como B34.2 — e não pelos códigos internacionais U07.1/U07.2 usados em outros sistemas. Pesquisar apenas U07.1 daria a falsa impressão de zero casos.'),
         q6: isTech ? [
-          [isEn ? 'What?' : 'O quê?', isEn ? 'Deduplicated union of B34.2 in DIAG_PRINC/DIAGSEC1..9 plus empirical U07.1/U07.2 audit.' : 'União deduplicada de B34.2 em DIAG_PRINC/DIAGSEC1..9 mais auditoria empírica de U07.1/U07.2.'],
-          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Eliminates silent undercounting by documenting DATASUS RD vs. SIVEP-Gripe ICD-10 divergence.' : 'Elimina subcontagem silenciosa documentando a divergência CID-10 entre SIH/SUS RD e SIVEP-Gripe.'],
-          [isEn ? 'Population' : 'População', isEn ? 'MG statewide pediatric 0–17y (1,352,539 adult/invalid rows excluded by Barreira 1).' : 'MG estadual pediátrico 0–17a (1.352.539 adultos/inválidos excluídos pela Barreira 1).'],
-          [isEn ? 'Source' : 'Fonte', isEn ? 'data/raw/sihsus/ (12 DBCs 2024 verified; 132 DBCs 2015–2025 ready).' : 'data/raw/sihsus/ (12 DBCs 2024 verificados; 132 DBCs 2015–2025 prontos).'],
-          [isEn ? 'Method' : 'Método', isEn ? 'Neutral Bronze -> Barreira 1 (0–17) -> Menu Especial -> isolated data/studies/study_c_covid19/.' : 'Bronze Neutro -> Barreira 1 (0–17) -> Menu Especial -> saída isolada data/studies/study_c_covid19/.'],
-          [isEn ? 'Real Status' : 'Status Real', isEn ? '2024 verified (150 union; U07.1/U07.2 = 0). 11-year CLI batch Pending.' : '2024 verificado (150 união; U07.1/U07.2 = 0). Lote CLI 11 anos pendente.']
+          [isEn ? 'What is it?' : 'O que é?', isEn ? 'Deduplicated union of B34.2 in DIAG_PRINC/DIAGSEC1..9 plus empirical U07.1/U07.2 audit.' : 'União deduplicada de B34.2 em DIAG_PRINC/DIAGSEC1..9 e auditoria empírica de U07.1/U07.2.'],
+          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Eliminates silent undercounting by documenting DATASUS RD vs. SIVEP-Gripe ICD-10 divergence.' : 'Elimina subcontagem silenciosa ao documentar a divergência CID-10 entre SIH/SUS RD e SIVEP-Gripe.'],
+          [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'MG statewide pediatric population aged 0–17y (1,352,539 adult/invalid rows excluded by Barreira 1).' : 'População pediátrica estadual de MG, de 0 a 17 anos (1.352.539 adultos/inválidos excluídos pela Barreira 1).'],
+          [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'data/raw/sihsus/ (12 DBCs 2024 verified; 132 DBCs 2015–2025 ready).' : 'data/raw/sihsus/ (12 DBCs de 2024 verificados; 132 DBCs de 2015–2025 prontos).'],
+          [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Neutral Bronze -> Barreira 1 (0–17) -> Menu Especial -> isolated data/studies/study_c_covid19/.' : 'Bronze Neutro -> Barreira 1 (0–17) -> Menu Especial -> saída isolada em data/studies/study_c_covid19/.'],
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? '2024 verified (150 union; U07.1/U07.2 = 0). 11-year CLI batch pending.' : '2024 verificado (150 em união; U07.1/U07.2 = 0). Lote CLI de 11 anos pendente.']
         ] : [
-          [isEn ? 'What?' : 'O quê?', isEn ? 'Hospital admissions of children and adolescents with a COVID-19 diagnosis (primary or secondary).' : 'Internações hospitalares de crianças e adolescentes com diagnóstico de COVID-19 (principal ou secundário).'],
-          [isEn ? 'Why?' : 'Por quê?', isEn ? 'Shows where pediatric hospitalizations concentrate by age and avoids misinterpreting how SUS codes the disease.' : 'Mostra em quais idades as internações se concentram e evita interpretar errado a codificação do SUS.'],
-          [isEn ? 'Population' : 'População', isEn ? 'Children and adolescents (0 to 17 years) admitted in Minas Gerais — adults are excluded.' : 'Crianças e adolescentes (0 a 17 anos) internados em Minas Gerais — adultos ficam fora da análise.'],
-          [isEn ? 'Source' : 'Fonte', isEn ? 'Official Brazilian Ministry of Health hospital records (DATASUS / SIH/SUS), covering all 12 months of 2024.' : 'Registros hospitalares oficiais do Ministério da Saúde (DATASUS / SIH/SUS), cobrindo todos os 12 meses de 2024.'],
-          [isEn ? 'Method' : 'Método', isEn ? 'Age check (0–17 only), deduplicated reading of primary and secondary diagnoses, and privacy protection (<5).' : 'Conferência de idade (somente 0–17), leitura sem dupla contagem dos diagnósticos e proteção de privacidade (<5).'],
-          [isEn ? 'Real Status' : 'Status Real', isEn ? 'Full year 2024 verified (infants <1 year represent 97 of 150 admissions).' : 'Ano completo de 2024 verificado (menores de 1 ano concentram 97 das 150 internações).']
+          [isEn ? 'What is it?' : 'O que é?', isEn ? 'Hospital admissions of children and adolescents with a COVID-19 diagnosis (primary or secondary).' : 'Internações hospitalares de crianças e adolescentes com diagnóstico de COVID-19 (principal ou secundário).'],
+          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Shows where pediatric hospitalizations concentrate by age and avoids misinterpreting how SUS codes the disease.' : 'Mostra em quais idades as internações se concentram e evita interpretações equivocadas sobre a codificação do SUS.'],
+          [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'Children and adolescents (0 to 17 years) admitted in Minas Gerais — adults are excluded.' : 'Crianças e adolescentes (de 0 a 17 anos) internados em Minas Gerais — adultos ficam fora da análise.'],
+          [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'Official Brazilian Ministry of Health hospital records (DATASUS / SIH/SUS), covering all 12 months of 2024.' : 'Registros hospitalares oficiais do Ministério da Saúde (DATASUS / SIH/SUS), cobrindo todos os 12 meses de 2024.'],
+          [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Age check (0–17 only), deduplicated reading of primary and secondary diagnoses, and privacy protection (<5).' : 'Conferência de idade (exclusivamente de 0 a 17 anos), leitura sem dupla contagem dos diagnósticos e proteção de privacidade (<5).'],
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? 'Full year 2024 verified (infants <1 year represent 97 of 150 admissions).' : 'Ano completo de 2024 verificado (menores de 1 ano concentram 97 das 150 internações).']
         ],
         kpis: [
           { lbl: isEn ? 'Pediatric Universe (MG)' : 'Base Pediátrica 0–17 (MG)', val: c.denominatorAihs.toLocaleString(), sub: isEn ? 'Zero adults 18+' : 'Zero adultos 18+', cls: 'accent-cyan' },
@@ -1081,7 +1129,7 @@
         cliCmd: c.cliCmd,
         limits: [
           isEn ? 'Public hospital records predominantly use B34.2 rather than WHO U07.1/U07.2 (0 occurrences confirmed in 2024).' : 'Os registros hospitalares públicos usam B34.2 e não U07.1/U07.2 (0 ocorrências confirmadas em 2024).',
-          isEn ? 'Hospital admission counts do not replace laboratory incidence or SIVEP-Gripe SRAG surveillance.' : 'Contagens de internação não substituem a incidência laboratorial nem a vigilância SRAG do SIVEP-Gripe.',
+          isEn ? 'Hospital admission counts do not replace laboratory surveillance or SIVEP-Gripe SRAG monitoring.' : 'Contagens de internação não substituem a vigilância laboratorial nem o monitoramento de SRAG do SIVEP-Gripe.',
           isEn ? 'Strict 0–17 pediatric separation ensures adults never mix with Mental Health or Scorpionism populations.' : 'A separação estrita 0–17 impede mistura de adultos ou de populações com Saúde Mental e Escorpionismo.'
         ],
         extraLinks: ''
@@ -1115,15 +1163,14 @@
           </div>
         </section>
 
-        <section class="ws-method-highlight ${spec.accent}">
-          <p class="q-eyebrow" style="margin:0;">${esc(spec.methodHighlightTitle)}</p>
-          <p style="margin:0; font-size:13.5px; line-height:1.6;">${esc(spec.methodHighlightBody)}</p>
-        </section>
-
         <section class="q-card">
-          <p class="q-eyebrow">${isEn ? 'Overview · Scope & Evidence' : 'Visão Geral · Escopo & Evidência'}</p>
+          <p class="q-eyebrow">${isEn ? 'Overview · Scope & Evidence' : 'Visão Geral · Escopo e Evidências'}</p>
           <div class="exec-sixq-grid">
             ${spec.q6.map(([q, a], i) => `<article class="exec-sixq-card"><div class="ws-num-head"><span class="ws-num-badge">${String(i + 1).padStart(2, '0')}</span><span class="exec-sixq-label">${esc(q)}</span></div><p class="exec-sixq-body">${esc(a)}</p></article>`).join('')}
+          </div>
+          <div class="ws-method-highlight ${spec.accent}" style="margin-top:14px;">
+            <p class="q-eyebrow" style="margin:0;">${esc(spec.methodHighlightTitle)}</p>
+            <p style="margin:0; font-size:13.5px; line-height:1.6;">${esc(spec.methodHighlightBody)}</p>
           </div>
         </section>
 
@@ -1376,20 +1423,21 @@
             <div class="grid-2" style="margin-top:10px;">
               <div>
                 <p class="kpi-lbl">${isEn ? 'Level 2 · Analytical Cohort Separation' : 'Nível 2 · Separação Analítica'}</p>
-                <p class="muted" style="font-size:12px;">${isEn ? `Annual ${m.annualYear} baseline (${m.annualAccepted.toLocaleString()} AIHs) and full 2015–2025 historical series (${histTotal.toLocaleString()} AIHs) share identical COD_IDADE, IDENT, and X60–X84 separation rules.` : `A coorte anual ${m.annualYear} (${m.annualAccepted.toLocaleString()} AIHs) e a série 2015–2025 (${histTotal.toLocaleString()} AIHs) usam idêntica normalização COD_IDADE, IDENT e separação X60–X84.`}</p>
+                <p class="muted" style="font-size:12px;">${isEn ? `Annual ${m.annualYear} baseline (${m.annualAccepted.toLocaleString()} AIHs) and full 2015–2025 historical series (${histTotal.toLocaleString()} AIHs) share identical COD_IDADE, IDENT, and X60–X84 separation rules.` : `A coorte anual de ${m.annualYear} (${m.annualAccepted.toLocaleString()} AIHs) e a série 2015–2025 (${histTotal.toLocaleString()} AIHs) usam a mesma normalização de COD_IDADE, IDENT e separação de X60–X84.`}</p>
               </div>
               <div>
-                <p class="kpi-lbl">${isEn ? 'Level 3–4 · Legal & Audit Compliance' : 'Níveis 3–4 · Conformidade Legal & Auditoria'}</p>
-                <p class="muted" style="font-size:12px;">${isEn ? 'Public GitHub Pages artifacts strip all row-level child identifiers (CNES, NASC, N_AIH) and apply complementary <5 cell suppression (LGPD Art. 14, ECA Digital).' : 'Artefatos públicos removem qualquer campo de linha por menor (CNES, NASC, N_AIH) e suprimem células 1–4 (<5) conforme LGPD Art. 14 e ECA Digital.'}</p>
+                <p class="kpi-lbl">${isEn ? 'Level 3–4 · Legal & Audit Compliance' : 'Níveis 3–4 · Conformidade Legal e Auditoria'}</p>
+                <p class="muted" style="font-size:12px;">${isEn ? 'Public GitHub Pages artifacts strip all row-level child identifiers (CNES, NASC, N_AIH) and apply complementary <5 cell suppression (LGPD Art. 14, ECA Digital).' : 'Os artefatos públicos removem qualquer campo de linha por menor (CNES, NASC, N_AIH) e suprimem células de 1 a 4 (<5) conforme a LGPD Art. 14 e o ECA Digital.'}</p>
               </div>
             </div>
           </details>
 
           <div class="btn-row" style="margin-top:14px;">
-            <button type="button" class="btn-primary" data-ws-route="docs/readme">${isEn ? '1. Read Complete README' : '1. Ler README Completo'}</button>
-            <button type="button" data-ws-route="audit/harness-demo">${isEn ? '2. Operational Harness Sandbox' : '2. Sandbox Operacional'}</button>
+            <button type="button" class="btn-primary" data-ws-route="audit/harness-demo">${isEn ? '1. Operational Harness Sandbox' : '1. Simular Harness (Sandbox Operacional)'}</button>
+            <button type="button" data-ws-route="research/charts">${isEn ? '2. 2015–2025 Charts & Indicators' : '2. Gráficos 2015–2025'}</button>
             <button type="button" data-ws-route="research/icd10">${isEn ? '3. ICD-10 Semantic Matrix & F01' : '3. Matriz Semântica CID-10 & F01'}</button>
-            <button type="button" data-ws-route="research/charts">${isEn ? '4. 2015–2025 Charts & Indicators' : '4. Gráficos 2015–2025'}</button>
+            <button type="button" data-ws-route="docs/readme">${isEn ? '4. Read Complete README' : '4. Ler README Completo'}</button>
+            <button type="button" data-ws-route="cover">${isEn ? '5. Back to Cover' : '5. Voltar à Capa'}</button>
           </div>
         </div>
       `;
@@ -1749,8 +1797,8 @@
     // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
     const cfgP = global.PROJECT_PROFILE_CONFIG || {};
     const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
-    const artCount = Number(cfgP.manifestArtifactCount || 158);
-    const qaCount = Number(cfgP.automatedTestCount || 109);
+    const artCount = Number(cfgP.manifestArtifactCount || 159);
+    const qaCount = Number(cfgP.automatedTestCount || 110);
     const whFb = m.warehouseSummary || {};
 
     if (key === 'data-validation') {
@@ -1889,8 +1937,8 @@
           <div class="ws-kpi-grid" style="margin-top:14px; position:relative;">
             <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SHA-256</p><p class="kpi-num mono">${artCount}</p><p class="muted">${isEn ? 'Tracked artifacts in manifest' : 'Artefatos no manifesto'}</p></div>
             <div class="kpi-tile accent-emerald"><p class="kpi-lbl">Pytest QA</p><p class="kpi-num mono">${qaCount}</p><p class="muted">${isEn ? 'Passing automated checks' : 'Checagens automatizadas'}</p></div>
-            <div class="kpi-tile accent-indigo"><p class="kpi-lbl">SQL Star Schema</p><p class="kpi-num" style="font-size:16px;">${whFb.sql_vs_python_reconciled ? 'SQL == Python' : 'Implemented'}</p><p class="muted">SQLite + bi/ DAX &amp; Power Query M</p></div>
-            <div class="kpi-tile accent-teal"><p class="kpi-lbl">Mode 3 · 2015–2025</p><p class="kpi-num" style="font-size:16px;">${m.covComplete ? '132/132 VALID' : (m.mode3Locked ? 'LOCKED' : 'CLI GATED')}</p><p class="muted">YAML + CLI confirmation gate</p></div>
+            <div class="kpi-tile accent-indigo"><p class="kpi-lbl">SQL Star Schema</p><p class="kpi-num" style="font-size:16px;">${whFb.sql_vs_python_reconciled ? 'SQL == Python' : (isEn ? 'Implemented' : 'Implementado')}</p><p class="muted">SQLite + bi/ DAX &amp; Power Query M</p></div>
+            <div class="kpi-tile accent-teal"><p class="kpi-lbl">Mode 3 · 2015–2025</p><p class="kpi-num" style="font-size:16px;">${m.covComplete ? (isEn ? '132/132 VALID' : '132/132 VÁLIDAS') : (m.mode3Locked ? (isEn ? 'LOCKED' : 'BLOQUEADO') : (isEn ? 'CLI GATED' : 'TRAVA CLI'))}</p><p class="muted">${isEn ? 'YAML + CLI confirmation gate' : 'Trava YAML + confirmação CLI'}</p></div>
           </div>
         </section>
         <article class="pub-card is-cyan">
@@ -1900,10 +1948,11 @@
             <li>${isEn ? 'Analytical Parquet/CSV exports for Power BI stay locally inside gitignored <code>data/warehouse/powerbi_export/</code>.' : 'Exportações analíticas Parquet/CSV para Power BI permanecem locais em <code>data/warehouse/powerbi_export/</code> (fora do Git).'}</li>
           </ul>
           <div class="btn-row">
-            <button type="button" class="btn-primary" data-ws-route="docs/readme">${isEn ? 'Complete README' : 'README Completo'}</button>
-            <button type="button" data-ws-route="engineering/sql">${isEn ? 'SQL Star Schema & Power BI' : 'SQL Star Schema & Power BI'}</button>
-            <button type="button" data-ws-route="docs/technical-docs">${isEn ? 'Technical Docs Map' : 'Mapa de Documentos'}</button>
-            <button type="button" data-ws-route="audit/harness-demo">${isEn ? 'Harness Sandbox & Logs' : 'Harness & Logs'}</button>
+            <button type="button" class="btn-primary" data-ws-route="audit/harness-demo">${isEn ? 'Harness Sandbox & Logs' : 'Harness & Logs'}</button>
+            <button type="button" data-ws-route="research/charts">${isEn ? '2015–2025 Charts' : 'Gráficos 2015–2025'}</button>
+            <button type="button" data-ws-route="research/icd10">${isEn ? 'ICD-10 Semantic Matrix' : 'Matriz Semântica CID-10'}</button>
+            <button type="button" data-ws-route="docs/readme">${isEn ? 'Complete README' : 'README Completo'}</button>
+            <button type="button" data-ws-route="cover">${isEn ? 'Back to Cover' : 'Voltar à Capa'}</button>
           </div>
         </article>
       </div>
@@ -2109,7 +2158,10 @@
             <h1 style="margin:0; font-size:20px;">${esc(isEn ? routeMeta.en : routeMeta.pt)}</h1>
             <p class="muted" style="margin-top:4px;">${esc(isEn ? routeMeta.descEn : routeMeta.descPt)}</p>
           </div>
-          <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens === 'executive' ? (isEn ? 'EXECUTIVE' : 'EXECUTIVO') : routeMeta.lens === 'technical' ? (isEn ? 'TECHNICAL' : 'TÉCNICO') : (isEn ? 'EXEC · TECH' : 'EXEC · TÉC'))}</span>
+          <div class="ws-header-controls">
+            <button type="button" id="wsBackArrowBtn" class="ws-back-arrow-btn" aria-label="${isEn ? 'Back to previous page' : 'Voltar à página anterior'}" title="${isEn ? 'Back to previous page' : 'Voltar à página anterior'}">←</button>
+            <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens === 'executive' ? (isEn ? 'EXECUTIVE' : 'EXECUTIVO') : routeMeta.lens === 'technical' ? (isEn ? 'TECHNICAL' : 'TÉCNICO') : (isEn ? 'EXEC · TECH' : 'EXEC · TÉC'))}</span>
+          </div>
         `;
       }
     }
@@ -2204,6 +2256,11 @@
         renderWorkspaceShell();
       });
     });
+
+    const backArrowBtn = document.getElementById('wsBackArrowBtn');
+    if (backArrowBtn) {
+      backArrowBtn.addEventListener('click', () => goBack());
+    }
 
     const sbToggle = document.getElementById('wsSidebarToggleBtn');
     if (sbToggle) {

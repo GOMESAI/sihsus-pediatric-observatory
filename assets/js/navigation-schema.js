@@ -65,7 +65,7 @@
         {
           id: 'overview/status',
           en: 'Project Status',
-          pt: 'Status Real do Projeto',
+          pt: 'Situação Atual do Projeto',
           descEn: 'Granular real status across engineering, 2024 cohort, 2015–2025 expansion, and reporting.',
           descPt: 'Status granular honesto da engenharia, coorte 2024, expansão 2015–2025 e publicação.',
           lens: 'both',

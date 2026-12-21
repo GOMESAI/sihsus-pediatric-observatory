@@ -54,7 +54,7 @@ def test_p0_small_cell_masking_and_honest_empty_state_and_safe_root() -> None:
     # Workspace charts must mask <5 instead of printing "Three pediatric AIHs" or raw small bar labels
     assert "Three pediatric AIHs carried secondary X60–X84" not in shell_js
     assert "Fewer than 5 pediatric AIHs (<5" in shell_js
-    assert "const isSup = v > 0 && v < 5;" in shell_js
+    assert "const isSup = isSupprLabel || isLt5Label || (v > 0 && v < 5);" in shell_js
 
     # Honest privacy empty state in explorer table
     assert "Individual child records are withheld in the public version for privacy protection" in html
