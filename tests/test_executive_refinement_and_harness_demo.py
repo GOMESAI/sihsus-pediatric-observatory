@@ -50,11 +50,12 @@ def test_executive_action_menu_order_matches_workflow() -> None:
     end = shell_js.index("if (key === 'project-status'")
     exec_block = shell_js[start:end]
 
-    pos_readme = exec_block.index('data-ws-route="docs/readme"')
     pos_harness = exec_block.index('data-ws-route="audit/harness-demo"')
-    pos_icd10 = exec_block.index('data-ws-route="research/icd10"')
     pos_charts = exec_block.index('data-ws-route="research/charts"')
-    assert pos_readme < pos_harness < pos_icd10 < pos_charts
+    pos_icd10 = exec_block.index('data-ws-route="research/icd10"')
+    pos_readme = exec_block.index('data-ws-route="docs/readme"')
+    pos_cover = exec_block.index('data-ws-route="cover"')
+    assert pos_harness < pos_charts < pos_icd10 < pos_readme < pos_cover
 
 
 def test_navigation_fixes_allow_folder_toggle_lens_switch_and_breadcrumbs() -> None:
