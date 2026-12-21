@@ -1444,14 +1444,14 @@
       return;
     }
 
-    if (key === 'project-status' || key === 'validation-reports' || key === 'acquisition-modes') {
+    if (key === 'project-status' || key === 'validation-reports' || key === 'acquisition-modes' || key === 'data-acquisition') {
       const cov = snap.coverage_summary || {};
       const wh = m.warehouseSummary || {};
       mountEl.innerHTML = `
         <div class="q-card glow">
           <div class="sec-head">
             <div>
-              <h2>${isEn ? 'Verified Project Status, Modes (1–3) & 2015–2025 Coverage' : 'Status Real, Modos (1–3) & Cobertura 2015–2025'}</h2>
+              <h2>${isEn ? 'Verified Project Status, Modes (1–3) & 2015–2025 Coverage' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
               <p class="muted">${isEn ? 'Clear separation between validated 2015–2025 outputs, SQL Warehouse reconciliation, and planned Power BI .pbix visual authoring.' : 'Separação transparente entre série 2015–2025 validada, reconciliação SQL e diagramação do painel .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED (ENABLED)'}</span>
