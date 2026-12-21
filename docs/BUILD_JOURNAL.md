@@ -1,7 +1,7 @@
 # Build Journal — How I Built SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)
 
 **Author:** Gabriel Gomes da Silva (`GOMESAI`)  
-**Timeline:** `2026-11-28` (Smartphone Draft) → `2026-12-03` (Desktop Migration) → `2026-12-07` to `2026-12-20` (`v1.0` → `v5.7.0`, `35` Diary Entries in [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md))  
+**Timeline:** `2026-11-28` (Smartphone Draft) → `2026-12-03` (Desktop Migration) → `2026-12-07` to `2026-12-21` (`v1.0` → `v5.7.0`, `36` Diary Entries in [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md))  
 **Background:** Public Healthcare Nursing Technician (8+ yrs, HUCF/SUS) · Systems Analysis & Development (ADS) Student (`Unigranrio | Afya`) · AI Evaluator (`Outlier AI` & `OneForma`) · `Itaú + DIO — Java com IA` Bootcamp (`22%`)  
 **Languages:** Portuguese (Native) · English (`Elementary A2` — remote course in progress)
 

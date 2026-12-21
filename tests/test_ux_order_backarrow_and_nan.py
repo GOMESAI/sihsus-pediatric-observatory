@@ -54,3 +54,8 @@ def test_ux_order_backarrow_orthography_and_nan_fix() -> None:
     assert "const safeNum = x =>" in ws
     assert "const dispMaskedCount = raw =>" in ws
     assert "12/12 validadas" in ws
+
+    # 8. Acquisition route & Status heading parity
+    assert "key === 'data-acquisition'" in ws
+    assert "Situação Atual, Modos (1–3) & Cobertura 2015–2025" in ws
+    assert "Status Real, Modos (1–3)" not in ws

@@ -455,6 +455,15 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** Edge headless CDP desktop (`1280×900`) e mobile (`375×812`) validaram `noteAfterGrid: true`, `4/4` roundtrips reais da seta `←` de volta a `#research/niche-mental-health`, `backVisibleInViewport: true`, ordem exata nos 3 blocos, `VISIBLE NaN: []`, e `12/12 validadas` localizado. Novo teste `tests/test_ux_order_backarrow_and_nan.py` (**`110`** testes `pytest`, **`159`** artefatos SHA-256, **`35`** entradas; **Entradas `01–34`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Validar `6/6` portões, `110/110` testes, commit local e aguardar autorização para `push`/PR/merge na `main`. `[Registro original do autor]`
 
+### Entrada 36 — `2026-12-21` (`fix/page-names-acquisition-route`) · Alinhamento de Título *Situação Atual* & Rota `#engineering/acquisition`
+
+* **Data e identificação da etapa:** `2026-12-21` (branch `fix/page-names-acquisition-route` a partir de `main` `2cf6732`, pós-merge da **PR #27**).
+* **Diagnóstico e correções pontuais:**
+  1. Em `assets/js/workspace-shell.js`, a rota `data-acquisition` (`#engineering/acquisition`) não estava listada na condição dedicada de status/modos/cobertura e caía no template de fallback (`exported-reports` — *"Fluxos de exportação e backup"*). Incluída `key === 'data-acquisition'` no renderizador dedicado dos Modos `(1–3)`.
+  2. No mesmo bloco, o título em português exibia `"Status Real, Modos (1–3) & Cobertura 2015–2025"`, divergindo de `"Situação Atual do Projeto"` definido em `assets/js/navigation-schema.js`. Atualizado para `"Situação Atual, Modos (1–3) & Cobertura 2015–2025"`.
+* **Testes & SSOT:** `tests/test_ux_order_backarrow_and_nan.py` ampliado com travas para `data-acquisition` e `Situação Atual, Modos (1–3) & Cobertura 2015–2025`; `PROJECT_INTEGRITY_MANIFEST.json`, `assets/js/project-profile.js` (`diaryEntryCount: 36`), `docs/BUILD_JOURNAL.md` e `tests/test_part2_ssot_and_semantics.py` sincronizados (**Entradas `01–35`** preservadas). `[Registro técnico verificado]`
+* **Próximos passos:** Reconstruir manifesto SHA-256, validar `6/6` portões e `110/110` testes `pytest`, e realizar `push` da branch `fix/page-names-acquisition-route`. `[Registro original do autor]`
+
 ---
 
 ## 4. Procedimento Permanente — Sincronização Contínua do Diário

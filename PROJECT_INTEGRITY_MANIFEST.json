@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-21T21:14:56+00:00",
+  "release_date": "2026-12-21T23:12:05+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "b8c3ade4c503458e0cf17abcdc489f6f0f2e7456",
+  "git_commit": "2cf673257b30f3a36e72e2e51addbb092dcf12c1",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 159,
   "artifacts": [
@@ -121,7 +121,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7476,
-      "sha256": "4fe56eb365399268192a9f7981b54921c7f97493a47e6da7ca7e503dc7fcf3b4"
+      "sha256": "6eeada4b091bae9707476a0c411c50010c4a93f1690b770c77c30decf6b7ca5a"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -135,8 +135,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 204690,
-      "sha256": "5ef41bb86e3bba305cb3e65c94822088cc0c234291b7e482b54575cd36c6d2df"
+      "size_bytes": 204725,
+      "sha256": "a0c772726b147ffa3d30c77ccbd13891ab227e71147cb5f1767186aa1474aa7a"
     },
     {
       "path": "AUTHORS.md",
@@ -250,13 +250,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 117406,
-      "sha256": "a8f9d79c33e596e4c43dc8899e06fad820c4b94bd5301c0cf113ede311b8b0b9"
+      "size_bytes": 118985,
+      "sha256": "8e4bae1812b032d3ed230e08af4abc1629869469a79e614636e4adb4e74492a5"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 15702,
-      "sha256": "322096a13227ecd62b8b1b87d4d555830c4c350f9ececb75bcd954573d3ccf57"
+      "sha256": "d99b7cc21b6954a3039902d71ab619bddd732669fef81a56c28a8c6ce3c6a4d1"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -741,7 +741,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "bb3003ae219592cfbd52625957cc39abc07cf6ed810dcc9e128d07619eb6bd5a"
+      "sha256": "735a994c7f66f4b93be68f4881afe2fbd1cd34ddfad84ebb6742468ac60d4090"
     },
     {
       "path": "tests/test_part3_ui_a11y_and_workbench.py",
@@ -790,8 +790,8 @@
     },
     {
       "path": "tests/test_ux_order_backarrow_and_nan.py",
-      "size_bytes": 2774,
-      "sha256": "e9fcb75a99d4be26b80bde48bedfbd462152a04f1b806e1197dca55601bd5d05"
+      "size_bytes": 2997,
+      "sha256": "07d284aa0f1d58bc8efd97ceb97609d886beef38c6a69e145cea94cb0b05e566"
     },
     {
       "path": "tests/test_validation.py",
