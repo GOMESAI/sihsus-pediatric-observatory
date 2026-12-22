@@ -280,3 +280,14 @@
 * **Nova regra permanente derivada:**
   - **`R-A11Y-01` (Tokens de Contraste & Limites ao Vivo Declarados):** `aria-live` aplica-se apenas a regiões de status dedicadas (nunca ao palco inteiro); nenhuma afirmação `WCAG AA` é publicada sem prova ao vivo em navegador, teclado e leitor de tela.
 * **Passada cega de `Ma'at (Auditor)`:** Concluída (`3735c1de-f253-4298-8919-2abfa69140f8`, somente leitura) sobre `fix/etapa6-a11y-mobile-ci-closure`. Tokens CSS, `<noscript>`, `aria-labelledby`, remoção de `aria-live` em `#wsCustomStage`, `pip==24.3.1` no CI e inventário final confirmados (`D7=1/3` teto sem prova ao vivo, `D12=1/3`; typo `178→179` corrigido). **Etapa 6 APROVADA**; **VETO GERAL** mantido até autorização de Gabriel e prova ao vivo.
+
+
+---
+
+## Entrada 18 — `2026-12-22` (`fix/terminologia-etaria-0-17-eca`) · Terminologia Etária ECA (`0–17`), Revistas-Parâmetro & Proveniência do Selo
+
+* **Escopo:** substituição de `8` ocorrências em `assets/js/workspace-shell.js` (`L1069, 1330, 1398, 1401, 1416, 1432, 1433, 1458`) para `crianças e adolescentes` / `children and adolescents` segundo o ECA (`<12` criança, `12–17` adolescente), preservando `L1417` (`1 to 4`), sem alterar número, faixa, denominador ou definição; registro da regra permanente em `.agent/rules/triad-harness-designer-judge.md` e `README.md` com as `10` revistas-parâmetro e o SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c` de `media_1797967364202_2fc2e0ad.jpg`.
+* **Novas regras permanentes derivadas:**
+  - **`R-TERM-01` (Terminologia Etária ECA `0–17`):** o recorte `0–17` nunca reduz adolescentes (`12–17`) a "crianças"; usa `crianças e adolescentes` / `infantojuvenil` (`children and adolescents aged 0–17`), reservando `Pediatric` ao nome técnico do observatório/serviço quando definido.
+  - **`R-PUB-01` (Rigor de Revistas-Alvo & Bloqueio de Selo):** publicações seguem o parâmetro editorial das `10` revistas de saúde pública/pediatria listadas; risco à publicação científica ou veto de `Ma'at` bloqueia prospecção e aplicação do selo `VERIFIED EVIDENCE`.
+* **Auditoria de `Ma'at (Auditor)`:** Auditoria cega concluída (`fddf1616-3822-45c0-81e6-906b15dd0197`, somente leitura) sobre `fix/terminologia-etaria-0-17-eca`. Terminologia ECA (`8` + `L1176`), Selo `IN DEVELOPMENT` discreto em todos os painéis, aviso `not peer review` e busca `"selo"` confirmados (`D1–D6,D8–D11=2/3; D7=1/3; D12=1/3`; handler `Escape` adicionado ao modal). Bloco 1 **APROVADO**; **VETO GERAL** mantido sobre `VERIFIED EVIDENCE` e `WCAG AA` até prova ao vivo.

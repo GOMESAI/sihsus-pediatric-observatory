@@ -861,3 +861,29 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Ação direta do Autor (`BROWSER_USER_TAKEOVER`):** Eu assumi o controle direto da aba do navegador (`agent-tab-12`), concluí a conferência dos checks e executei a resolução final realizando o **merge do PR `#34` em `main`** (`e7e60cbce7518de2f68abf08f3ed185f8ef1e3b0`), com `origin/main` e `main` local em paridade exata (`tree eb7c7e87a1affe101d8b1c3f0ff6ae8fe054668e`).
 * **Lição aprendida:** Scripts auxiliares no Windows que gravam arquivos rastreados no manifesto SHA-256 devem sempre gravar em **LF (`\n`)** para manter paridade binária exata entre Windows e o runner Linux do GitHub Actions (`7/7` gates + `153/153` `pytest`).
 * **Tokens:** `não medido/não exportável`. `[Registro original do autor]`
+
+
+---
+
+### Entrada 51 — `2026-12-22` (`fix/terminologia-etaria-0-17-eca`) · Terminologia Etária ECA (`0–17`), Regra Permanente de Otimização & Proveniência do Selo
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando auditoria de `Ma'at`).
+* **Eu tentei:** Corrigir todas as ocorrências em que o recorte `0–17` chamava adolescentes de "crianças" (ou `children`/`teenagers`), mantendo números, faixas, denominadores e definições intactos, além de registrar a regra permanente de otimização de prompts SIH/SUS (10 revistas-alvo como parâmetro de rigor, prospecção visual sutil, origem dos juízes, localização/hash do selo e motivo da não introdução).
+* **Tabela Antes → Depois (`assets/js/workspace-shell.js` — sem alterar número, faixa ou denominador):**
+  1. `L1069` (EN/PT): `not unique children` / `não crianças únicas` → `not unique children and adolescents` / `não crianças e adolescentes únicos`.
+  2. `L1330` (EN/PT): `unique children` / `crianças únicas` → `unique children and adolescents` / `crianças e adolescentes únicos`.
+  3. `L1398` (EN): `children and teenagers` → `children and adolescents`.
+  4. `L1401` (EN): `children and teenagers (ages 0 to 17)` → `children and adolescents (ages 0 to 17)`.
+  5. `L1416` (EN): `children and teenagers` → `children and adolescents`.
+  6. `L1432` (EN/PT): `One child ... 115 different children` / `Uma mesma criança ... 115 crianças diferentes` → `One child or adolescent ... 115 different children and adolescents` / `Uma mesma criança ou adolescente ... 115 crianças e adolescentes diferentes`.
+  7. `L1433` (EN/PT): `families and children` / `das famílias e das crianças` → `families, children, and adolescents` / `das famílias, das crianças e dos adolescentes`.
+  8. `L1458` (EN): `children and teenagers` → `children and adolescents`.
+  9. `L1176` (PT, achado de `Ma'at`): `a COVID-19 em crianças é registrada` → `a COVID-19 em crianças e adolescentes é registrada`.
+  *(Nota: `L1417` — `most frequent in children aged 1 to 4` — foi preservado por referir-se estritamente à faixa `1 a 4 anos`, `<12` pelo ECA.)*
+* **Implementação do Selo da Tríade (`IN DEVELOPMENT`) + Localização/Hash:**
+  - **Origem dos juízes:** Primeiro nasceram os `2` juízes gêmeos (`Executor` + `Auditor`), depois nasceu o `3º` juiz (*Assinatura, Expansão e Evidência Pública*, com selo verificável) e em seguida os nomes egípcios (`Ptah` · `Ma'at` · `Thoth`).
+  - **Imagem de referência enviada:** `media_1797967364202_2fc2e0ad.jpg` (`209.329` bytes · SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c`), somada aos protótipos vetoriais em `seal_prototypes_triad_review.md`.
+  - **Por que NÃO estava renderizado nos painéis antes e o que foi implementado agora:** não existia componente JS/CSS no painel (`assets/js/triad-seal.js`), e o estado `VERIFIED EVIDENCE` permanecia vetado por `Ma'at` (`D7 = 1/3`, `D12 = 1/3`). Implementado agora **`assets/js/triad-seal.js`** + CSS discreto em `assets/css/workspace.css` + `#wsTriadSealHost` em `index.html` + indexação `"selo"`/`"seal"` em `assets/js/search-index.js`, aplicando o carimbo vetorial translúcido em estado travado **`IN DEVELOPMENT`** em **todos os painéis** (novos `B`/`C` e anteriores), com modal de evidência clicável (`Ptah`/`Ma'at`/`Thoth`) e aviso explícito (*Internal audit only — not peer review*).
+* **Regras registradas:** **Seção 4** de `.agent/rules/triad-harness-designer-judge.md`, raiz `README.md` e **`R-TERM-01`** / **`R-PUB-01`** em `docs/TWIN_JUDGES_LEARNING_LOG.md` (**Entrada `18`**), com `tests/test_terminologia_etaria_eca.py` (`155` testes totais, `181` artefatos).
+* **Auditoria de `Ma'at (Auditor)`:** Auditoria cega independente concluída (`fddf1616-3822-45c0-81e6-906b15dd0197`, somente leitura, sem shell/browser) sobre `fix/terminologia-etaria-0-17-eca`: confirmados `workspace-shell.js:1176` (`"crianças e adolescentes"`) e `L2427-2429` (`WS_TRIAD_SEAL.mount`), `triad-seal.js` travado em `SEAL_STATES.IN_DEVELOPMENT` com `TRIAD OF JUDGES • SIH/SUS`, `AIH ≠ PATIENT`, `PTAH • MA'AT • THOTH`, aviso `not peer review` / `não substitui revisão por pares`, zero linguagem promocional e `role="dialog" aria-modal="true" aria-labelledby` (adicionado handler `Escape` para o achado P2 menor), `search-index.js` com `"selo"`/`"seal"` restritos a `keywords`, `workspace.css:1650-1686`, `index.html:220,18610` e `tests/test_terminologia_etaria_eca.py`. Bloco 1 **APROVADO** em estado `IN DEVELOPMENT` (`D1–D6,D8–D11=2/3; D7=1/3; D12=1/3`), mantendo **VETO GERAL** sobre `VERIFIED EVIDENCE` e `WCAG AA` até prova ao vivo.
+* **Tokens:** `não medido/não exportável`.

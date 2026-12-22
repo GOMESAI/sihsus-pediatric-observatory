@@ -6,7 +6,7 @@
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
   "git_commit": "8675df26f29866ef209b9c32fca908aa1cd4112e",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 179,
+  "artifact_count": 181,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -15,8 +15,8 @@
     },
     {
       "path": ".agent/rules/triad-harness-designer-judge.md",
-      "size_bytes": 8553,
-      "sha256": "677cb34197d11541bc38919f210ac7b7411e520bc30e0665d67be50aa008c9f9"
+      "size_bytes": 11266,
+      "sha256": "8594b6f6a58209cce4aef2aa28c8a672f944175de5252977d02fcbe7f3a42cb3"
     },
     {
       "path": ".agent/rules/twin-judges-protocol.md",
@@ -95,8 +95,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 45619,
-      "sha256": "073c44d614d07e9ae50b27b4dad0e18a34bc83fb68b457ac1a4ac9f8f8add8b4"
+      "size_bytes": 46702,
+      "sha256": "ecf8b72865bbf4c38a1ce592302f77f076a0080d7542733e52a39e545b32ffcd"
     },
     {
       "path": "SECURITY.md",
@@ -180,8 +180,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 37312,
-      "sha256": "0049ece3b542672566e4b9129a514825da256488a2104b9afc34942e391ba769"
+      "size_bytes": 38138,
+      "sha256": "6ad1226eb184ff99687a0f332dc4b68de564ff53a6dc943980520704f8e5101d"
     },
     {
       "path": "assets/js/navigation-schema.js",
@@ -196,7 +196,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "db6668f611139d83c467e05bbaf21cc2d1c5032e7f354c34453c126816083be8"
+      "sha256": "f8aa98ff679df8b3aba03ccede52e11788930aeecb177c16eacefdc373449c19"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -205,8 +205,8 @@
     },
     {
       "path": "assets/js/search-index.js",
-      "size_bytes": 22722,
-      "sha256": "bc458457a7dd60404bae73e7652f78446e5d06c2789c2952de624fe26de40586"
+      "size_bytes": 23328,
+      "sha256": "01708a5428bb1b2491d7f79c0d8a55e416b5615060ecef933b21274b6f4864c3"
     },
     {
       "path": "assets/js/security-sanitize.js",
@@ -214,9 +214,14 @@
       "sha256": "61702cf1eef9a8fd3f3ceb1fa8d57852278ab28d7f3d5d8228f19ea0305859eb"
     },
     {
+      "path": "assets/js/triad-seal.js",
+      "sha256": "4eb0dd38dba7329b854cfb31284417acbc03f0ca6893016a6bcab16a77091f7e",
+      "size_bytes": 7620
+    },
+    {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 232965,
-      "sha256": "f2abeb96d8ddcb7fce2188be39d74c65e9ecabf2b7d58d3b3cfc17965952ef3d"
+      "size_bytes": 233289,
+      "sha256": "53090c42626d908e0956d6f385a9b969abde56ddf7fd2fdeba49ba5e6e05e884"
     },
     {
       "path": "bi/POWERBI_INTEGRATION_GUIDE.md",
@@ -306,17 +311,17 @@
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
       "size_bytes": 5555,
-      "sha256": "200e8ac4aa4abb82b26205d48a072d7f95e189f0d6f293f4d587c2cbcda6f3bf"
+      "sha256": "962b418328f4807a28f3d8ce46d0581ac06c4de0ad926208befea66be2178930"
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 216033,
-      "sha256": "6583fc81d1145d4563f9504ed3e4af206b23ebc283e0a18cf5ae549d5afedff6"
+      "size_bytes": 220787,
+      "sha256": "97572aba41e44883f1fc9f0a13c9450b001512efa831319f5c449ec062befbf4"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 15777,
-      "sha256": "e85aad63f57e3058e8e6768c322f630d695db043060e92b6c83d051b7120be46"
+      "sha256": "2f99d6c9ef3f81097bca27dc83cd87f0587bd212dac3613e9d059086f5e0f162"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -445,8 +450,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 56960,
-      "sha256": "3ff1603c7bca84c2f38b5521b7170206959a8c191d12aa5a2be7d60089e16144"
+      "size_bytes": 58818,
+      "sha256": "4fb7576a00aa59daf673239181378ea3bcc5863a36240a832a53b2f5f0228c18"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -550,8 +555,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 888878,
-      "sha256": "9b187cd3e32d2abc69920d51420a54a667577f2b203b53f3f271e2e02be11962"
+      "size_bytes": 888977,
+      "sha256": "bbf0fb5e75006b60b3bc0456eae8cf765ea5513638558f6970b05854d6ff6d95"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -821,12 +826,12 @@
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
       "size_bytes": 9142,
-      "sha256": "a105b1d0369a25aae3ab210f143f87f42452f6c95df4f75373ee94bd3cb54fb4"
+      "sha256": "ea052337478c46ee8b8149c90cc5e02f529360cfe7a4760f7b55162d38873d42"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "081d87ebf282721673700ac669c368598a852978313275219d5fe09b06c90b25"
+      "sha256": "61ddb7d438bdd1eaa371df9404a3ae4854d7a77e419c5f5e28b1c917db669a38"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -882,6 +887,11 @@
       "path": "tests/test_sql_warehouse_and_bi.py",
       "size_bytes": 12982,
       "sha256": "7eda0a85aad66fca9fa0f46b2184f9502a27076259485fa5069bbd8681b7dac6"
+    },
+    {
+      "path": "tests/test_terminologia_etaria_eca.py",
+      "sha256": "60b1223611e8ac063a3828059598d3ae8dea32c5f51ea956267ffc3a771018c8",
+      "size_bytes": 2630
     },
     {
       "path": "tests/test_transformation.py",

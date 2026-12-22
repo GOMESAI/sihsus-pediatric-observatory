@@ -1066,7 +1066,7 @@
         methodHighlightTitle: isEn ? 'Essential Methodological Note · Unit of Analysis' : 'Nota Metodológica Essencial · Unidade de Análise',
         methodHighlightBody: isTech
           ? (isEn ? 'Each row represents a unique inpatient billing authorization (N_AIH), not a longitudinal patient key. Self-harm (X60–X84) is tracked in a separate non-additive layer, and F012 coding anomalies are flagged non-destructively.' : 'Cada linha corresponde a uma autorização de internação (N_AIH único), sem chave longitudinal de paciente. Autolesão (X60–X84) permanece em camada independente não aditiva e casos atípicos F012 são sinalizados sem exclusão.')
-          : (isEn ? 'Numbers count hospital admission records (AIHs), not unique children—one person may appear more than once. Self-harm records are analyzed separately and never labeled automatically as suicide attempts.' : 'Os números contam internações hospitalares registradas (AIHs), e não crianças únicas — a mesma pessoa pode ter mais de uma internação. Registros de autolesão ficam em camada separada e nunca são classificados automaticamente como tentativa de suicídio.'),
+          : (isEn ? 'Numbers count hospital admission records (AIHs), not unique children and adolescents—one person may appear more than once. Self-harm records are analyzed separately and never labeled automatically as suicide attempts.' : 'Os números contam internações hospitalares registradas (AIHs), e não crianças e adolescentes únicos — a mesma pessoa pode ter mais de uma internação. Registros de autolesão ficam em camada separada e nunca são classificados automaticamente como tentativa de suicídio.'),
         q6: isTech ? [
           [isEn ? 'What is it?' : 'O que é?', isEn ? 'Inpatient RD AIHs coded in ICD-10 Chapter V (F00–F99) plus independent X60–X84 surveillance.' : 'AIHs RD hospitalares no Capítulo V da CID-10 (F00–F99), além da camada independente X60–X84.'],
           [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Auditable epidemiological monitoring separating clinical anomalies (F012, <1y depressive-episode flag) from aggregate trends.' : 'Permite monitoramento epidemiológico auditável, separando anomalias clínicas (F012 e alerta <1 ano de episódio depressivo) das tendências agregadas.'],
@@ -1173,7 +1173,7 @@
         methodHighlightTitle: isEn ? 'Essential Methodological Finding · B34.2 vs. U07.1 / U07.2' : 'Achado Metodológico Essencial · Como o SUS Registra COVID-19',
         methodHighlightBody: isTech
           ? (isEn ? 'Across all 205,540 pediatric RD records in MG/2024, COVID-19 appears exclusively under B34.2 (123 primary + 27 secondary = 150 unique N_AIH). WHO emergency codes U07.1/U07.2 returned empirically 0 occurrences in both DIAG_PRINC and DIAGSEC1..9.' : 'Nos 205.540 registros pediátricos RD de MG/2024, a COVID-19 aparece exclusivamente como B34.2 (123 primárias + 27 secundárias = 150 N_AIH únicos). Os códigos OMS U07.1/U07.2 tiveram 0 ocorrências em DIAG_PRINC e DIAGSEC1..9.')
-          : (isEn ? 'Important discovery for readers: in Brazil’s public hospital database, pediatric COVID-19 is registered under code B34.2 (not under the international U07.1/U07.2 codes used in other systems). Checking only U07.1 would falsely suggest zero cases.' : 'Descoberta essencial para leitura: nesta base hospitalar pública do SUS, a COVID-19 em crianças é registrada como B34.2 — e não pelos códigos internacionais U07.1/U07.2 usados em outros sistemas. Pesquisar apenas U07.1 daria a falsa impressão de zero casos.'),
+          : (isEn ? 'Important discovery for readers: in Brazil’s public hospital database, pediatric COVID-19 is registered under code B34.2 (not under the international U07.1/U07.2 codes used in other systems). Checking only U07.1 would falsely suggest zero cases.' : 'Descoberta essencial para leitura: nesta base hospitalar pública do SUS, a COVID-19 em crianças e adolescentes é registrada como B34.2 — e não pelos códigos internacionais U07.1/U07.2 usados em outros sistemas. Pesquisar apenas U07.1 daria a falsa impressão de zero casos.'),
         q6: isTech ? [
           [isEn ? 'What is it?' : 'O que é?', isEn ? 'Deduplicated union of B34.2 in DIAG_PRINC/DIAGSEC1..9 plus empirical U07.1/U07.2 audit.' : 'União deduplicada de B34.2 em DIAG_PRINC/DIAGSEC1..9 e auditoria empírica de U07.1/U07.2.'],
           [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Eliminates silent undercounting by documenting DATASUS RD vs. SIVEP-Gripe ICD-10 divergence.' : 'Elimina subcontagem silenciosa ao documentar a divergência CID-10 entre SIH/SUS RD e SIVEP-Gripe.'],
@@ -1327,7 +1327,7 @@
         [isEn ? 'Where and who?' : 'Onde e em quem?', isEn ? 'Residents aged 0–17 strictly: Montes Claros/MG (Niche A, mental health) and Minas Gerais statewide (Niches B & C, scorpionism & COVID-19).' : 'Exclusivamente 0–17 anos: Montes Claros/MG (Nicho A, saúde mental) e Minas Gerais estadual (Nichos B e C, escorpionismo e COVID-19).'],
         [isEn ? 'Magnitude and uncertainty (IBGE 2022)?' : 'Magnitude e incerteza (IBGE 2022)?', isEn ? '2024 rates (fixed Censo 2022 pop., Garwood Poisson 95% CI): Cap. V MOC = 11.75/10k (=117.46/100k; CI95: 9.70–14.10/10k); 15–17y MOC = 43.67/10k (=436.68/100k; CI95: 34.29–54.82/10k); Scorpionism MG = 9.21/100k (8.35–10.14); COVID-19 MG = 3.32/100k (2.81–3.90). Do not compare /10k and /100k without equalizing scale.' : 'Taxas 2024 (pop. fixa Censo 2022, IC 95% Poisson): Cap. V MOC = 11,75/10 mil (=117,46/100 mil; IC95: 9,70–14,10/10 mil); 15–17a MOC = 43,67/10 mil (=436,68/100 mil; IC95: 34,29–54,82/10 mil); Escorpionismo MG = 9,21/100 mil (8,35–10,14); COVID-19 MG = 3,32/100 mil (2,81–3,90). Não compare /10 mil e /100 mil sem equalizar a escala.'],
         [isEn ? 'What changed over time?' : 'O que mudou no tempo?', isEn ? 'MOC Cap. V AIHs rose from 42 (2015) and 14 (2017) to 115 (2024) and 125 (2025). RACA_COR completeness reached 100% in 2024–2025; DIAGSEC1 remains low (8.8%–9.6%).' : 'AIHs Cap. V em MOC passaram de 42 (2015) e 14 (2017) para 115 (2024) e 125 (2025). Completude de RACA_COR atingiu 100% em 2024–2025; DIAGSEC1 segue baixa (8,8%–9,6%).'],
-        [isEn ? 'What this does not prove' : 'O que isso não prova', isEn ? 'Does not measure unique children, community prevalence, readmissions, outpatient CAPS care, private hospitals, real hospital cost (VAL_TOT is nominal billing), or policy impact.' : 'Não mede crianças únicas, prevalência comunitária, reinternações, atendimento em CAPS, rede privada, custo hospitalar real (VAL_TOT é valor faturado nominal) nem causalidade.'],
+        [isEn ? 'What this does not prove' : 'O que isso não prova', isEn ? 'Does not measure unique children and adolescents, community prevalence, readmissions, outpatient CAPS care, private hospitals, real hospital cost (VAL_TOT is nominal billing), or policy impact.' : 'Não mede crianças e adolescentes únicos, prevalência comunitária, reinternações, atendimento em CAPS, rede privada, custo hospitalar real (VAL_TOT é valor faturado nominal) nem causalidade.'],
         [isEn ? 'Recommended management action' : 'Ação recomendada à gestão', isEn ? 'Audit F012/F32–F33 coding with the local hospital network, cross-check MG scorpionism with SINAN, and monitor DIAGSEC1 completeness & prolonged youth stays.' : 'Revisar a codificação F012/F32–F33 junto à rede hospitalar, cruzar escorpionismo com SINAN e monitorar preenchimento de DIAGSEC1 e permanência em saúde mental.'],
         [isEn ? 'Owner, timeline and indicator' : 'Responsável, prazo e indicador', isEn ? 'Municipal Surveillance / CAPS / Hospital Audit (90–180 days): % DIAGSEC1 filled in S/T admissions; F012 audit review; monthly SINAN vs SIH ratio.' : 'Vigilância Municipal / RAPS-CAPS / Auditoria Hospitalar (90–180 dias): % DIAGSEC1 em S/T; revisão técnica de F012; razão mensal SINAN vs. SIH.'],
         [isEn ? 'How to audit everything' : 'Como auditar fonte, método e código', isEn ? `Every metric traces to official DATASUS DBCs, IBGE SIDRA API, reproducible Python/SQLite/DuckDB code, ${tCnt} pytest checks, SHA-256 manifest, and ${dCnt} diary entries.` : `Cada número é rastreável aos DBCs oficiais DATASUS, API SIDRA IBGE, código Python/SQLite/DuckDB, ${tCnt} testes pytest, manifesto SHA-256 e ${dCnt} entradas do diário em 1ª pessoa.`]
@@ -1395,10 +1395,10 @@
         <div class="pub-shell">
           <section class="pub-hero" aria-label="${isEn ? 'For Families and Public' : 'Para Famílias e Público'}">
             <p class="pub-kicker">${isEn ? 'For Families, Educators & Community' : 'Para Famílias, Educadores e Comunidade'}</p>
-            <h2 class="pub-title">${isEn ? 'Understanding hospital care for children and teenagers' : 'Entendendo as internações de crianças e adolescentes no SUS'}</h2>
+            <h2 class="pub-title">${isEn ? 'Understanding hospital care for children and adolescents' : 'Entendendo as internações de crianças e adolescentes no SUS'}</h2>
             <p class="pub-lead">
               ${isEn
-                ? 'We organized open public records from Brazil’s public health system (SUS) to understand how often children and teenagers (ages 0 to 17) needed hospital stays — without ever naming or identifying any person.'
+                ? 'We organized open public records from Brazil’s public health system (SUS) to understand how often children and adolescents (ages 0 to 17) needed hospital stays — without ever naming or identifying any person.'
                 : 'Organizamos registros públicos abertos do SUS para compreender quando crianças e adolescentes (de 0 a 17 anos) precisaram de internação hospitalar — sem jamais mostrar nome, endereço ou qualquer dado que identifique uma pessoa.'}
             </p>
           </section>
@@ -1413,7 +1413,7 @@
                 </div>
               </div>
               <ul class="pub-list">
-                <li>${isEn ? 'In Montes Claros (MG), <strong>115 public hospital admissions</strong> of children and teenagers had mental or behavioral health as the main reason — concentrated among ages 15 to 17.' : 'Em Montes Claros (MG), <strong>115 internações</strong> de crianças e adolescentes pelo SUS tiveram saúde mental ou comportamento como motivo principal — concentradas entre 15 e 17 anos.'}</li>
+                <li>${isEn ? 'In Montes Claros (MG), <strong>115 public hospital admissions</strong> of children and adolescents had mental or behavioral health as the main reason — concentrated among ages 15 to 17.' : 'Em Montes Claros (MG), <strong>115 internações</strong> de crianças e adolescentes pelo SUS tiveram saúde mental ou comportamento como motivo principal — concentradas entre 15 e 17 anos.'}</li>
                 <li>${isEn ? 'Across Minas Gerais, there were <strong>416 pediatric hospitalizations</strong> from scorpion stings — most frequent in children aged 1 to 4.' : 'Em todo o estado de Minas Gerais, foram <strong>416 internações infantis</strong> por picada de escorpião — mais frequentes entre 1 e 4 anos.'}</li>
                 <li>${isEn ? 'Also in Minas Gerais, <strong>150 pediatric hospital stays</strong> involved COVID-19 — mostly babies under 1 year old.' : 'Também em Minas Gerais, <strong>150 internações pediátricas</strong> tiveram registro de COVID-19 — principalmente em bebês menores de 1 ano.'}</li>
               </ul>
@@ -1429,8 +1429,8 @@
               </div>
               <ul class="pub-list">
                 <li>${isEn ? 'They do <strong>not</strong> count outpatient clinic visits, health posts, emergency rooms without admission, or private hospitals.' : 'Não contam atendimentos em postos de saúde, ambulatórios, pronto-socorro sem internação nem hospitais particulares.'}</li>
-                <li>${isEn ? 'One child may have more than one hospital stay, so <strong>115 admissions</strong> do not necessarily mean 115 different children.' : 'Uma mesma criança pode precisar de mais de uma internação; portanto, <strong>115 internações</strong> não significam necessariamente 115 crianças diferentes.'}</li>
-                <li>${isEn ? 'Very small counts (1 to 4) are protected as <strong>&lt;5</strong> to safeguard the privacy of families and children.' : 'Contagens muito pequenas (de 1 a 4) aparecem protegidas como <strong>&lt;5</strong> para resguardar a privacidade das famílias e das crianças.'}</li>
+                <li>${isEn ? 'One child or adolescent may have more than one hospital stay, so <strong>115 admissions</strong> do not necessarily mean 115 different children and adolescents.' : 'Uma mesma criança ou adolescente pode precisar de mais de uma internação; portanto, <strong>115 internações</strong> não significam necessariamente 115 crianças e adolescentes diferentes.'}</li>
+                <li>${isEn ? 'Very small counts (1 to 4) are protected as <strong>&lt;5</strong> to safeguard the privacy of families, children, and adolescents.' : 'Contagens muito pequenas (de 1 a 4) aparecem protegidas como <strong>&lt;5</strong> para resguardar a privacidade das famílias, das crianças e dos adolescentes.'}</li>
               </ul>
             </article>
           </div>
@@ -1455,7 +1455,7 @@
               </div>
               <div class="pub-help-tile">
                 <span class="pub-help-code">UBS / CAPS</span>
-                <p>${isEn ? 'Ongoing mental-health care for children and teenagers at your nearest UBS or CAPS / CAPSi.' : 'Acompanhamento contínuo em saúde mental na UBS ou no CAPS / CAPSi mais próximo.'}</p>
+                <p>${isEn ? 'Ongoing mental-health care for children and adolescents at your nearest UBS or CAPS / CAPSi.' : 'Acompanhamento contínuo em saúde mental na UBS ou no CAPS / CAPSi mais próximo.'}</p>
               </div>
               <div class="pub-help-tile">
                 <span class="pub-help-code">192 · SAMU</span>
@@ -2423,6 +2423,10 @@
     // 5. Search Modal
     const searchWrap = document.getElementById('wsSearchModalWrap');
     if (searchWrap) searchWrap.innerHTML = renderSearchModalHtml(ctx);
+
+    if (global.WS_TRIAD_SEAL && typeof global.WS_TRIAD_SEAL.mount === 'function') {
+      global.WS_TRIAD_SEAL.mount(ctx, nav.activeRoute);
+    }
 
     bindWorkspaceEvents(ctx);
     if (global.WS_SCROLL_MANAGER) {

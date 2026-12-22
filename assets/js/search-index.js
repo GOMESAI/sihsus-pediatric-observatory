@@ -43,12 +43,25 @@
       docs.push({
         routeId: r.id,
         catId: r.catId,
-        catLabel: isEn ? r.catEn : r.catPt,
+        catLabel: isEn ? catEnOr(r) : r.catPt,
         title: isEn ? r.en : r.pt,
         displayText: isEn ? String(r.descEn || '') : String(r.descPt || ''),
         keywords: String(r.keywords || '')
       });
     });
+    function catEnOr(r) { return r.catEn; }
+
+    addDoc(
+      'audit/verification',
+      'audit',
+      'Audit & Integrity',
+      'Auditoria e Integridade',
+      'Triad of Judges Seal (IN DEVELOPMENT)',
+      'Selo da Tríade de Juízes (EM DESENVOLVIMENTO)',
+      'Ptah, Ma\'at, and Thoth provenance stamp and audit evidence (IN DEVELOPMENT; not peer review).',
+      'Selo de proveniência da Tríade (Ptah, Ma\'at, Thoth) e evidências de auditoria (EM DESENVOLVIMENTO; não substitui revisão por pares).',
+      'selo seal triad triade ptah maat thoth verified evidence in development'
+    );
 
     // 2. README live content (split by <h2> headings when present)
     try {
