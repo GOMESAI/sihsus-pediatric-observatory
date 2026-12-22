@@ -850,3 +850,14 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei (limites remanescentes):** Leitor de tela (NVDA/VoiceOver), zoom `200/400%`, mobile real (`360/390/768px`), Lighthouse (LCP/INP/CLS) e cliques completos do shell/runtime JS (detalhados em `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md`).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar decisão explícita de Gabriel sobre `push`, `merge`, `tag`/`release` `v5.7.0`, Pages antigo ou verificação ao vivo em servidor externo. `[Registro original do autor]`
+
+
+---
+
+### Entrada 50 — `2026-12-22` (`main` `e7e60cb`) · Controle Direto do Autor na Resolução Final do PR `#34` & Assimalidade Local × GitHub
+
+* **Papel:** `Gabriel Gomes da Silva (Autor · Controle Direto)` + `Tríade (Ptah · Ma'at · Thoth)`.
+* **Contexto e decisão:** Após o merge do PR `#33` (`3378502`, consolidando as Etapas `0–6`), o CI real em Ubuntu (`node`) revelou `1` falha em `f01_distinct_cnes_count` (`'<5'` em vez de `null`, sem vazamento) e o Gate `7` revelou `7` divergências de fim de linha `CRLF × LF` entre Windows e Linux. A correção foi enviada ao PR `#34` (`12096d6` + `b189223`).
+* **Ação direta do Autor (`BROWSER_USER_TAKEOVER`):** Eu assumi o controle direto da aba do navegador (`agent-tab-12`), concluí a conferência dos checks e executei a resolução final realizando o **merge do PR `#34` em `main`** (`e7e60cbce7518de2f68abf08f3ed185f8ef1e3b0`), com `origin/main` e `main` local em paridade exata (`tree eb7c7e87a1affe101d8b1c3f0ff6ae8fe054668e`).
+* **Lição aprendida:** Scripts auxiliares no Windows que gravam arquivos rastreados no manifesto SHA-256 devem sempre gravar em **LF (`\n`)** para manter paridade binária exata entre Windows e o runner Linux do GitHub Actions (`7/7` gates + `153/153` `pytest`).
+* **Tokens:** `não medido/não exportável`. `[Registro original do autor]`

@@ -196,7 +196,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "d0ae0f7fd652750fbdc9f60bb968319024dbf528e713697f660954906abb459e"
+      "sha256": "db6668f611139d83c467e05bbaf21cc2d1c5032e7f354c34453c126816083be8"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -310,13 +310,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 214688,
-      "sha256": "8e76b57de28289f30705e61cb53a58e9013a366a899b7a144197f54e1b78731e"
+      "size_bytes": 216033,
+      "sha256": "6583fc81d1145d4563f9504ed3e4af206b23ebc283e0a18cf5ae549d5afedff6"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 15777,
-      "sha256": "73ea7fc2f039736a88cb468a268264846b46b7d79aaa5c5aee1c9662fe0f94dd"
+      "sha256": "e85aad63f57e3058e8e6768c322f630d695db043060e92b6c83d051b7120be46"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -826,7 +826,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "a836f54b95f60402b65f5982795ffbe2259b60e8e82111f16e7941e39c9d01e3"
+      "sha256": "081d87ebf282721673700ac669c368598a852978313275219d5fe09b06c90b25"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
