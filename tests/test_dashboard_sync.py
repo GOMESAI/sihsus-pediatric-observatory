@@ -45,19 +45,15 @@ def test_build_snapshot_and_update_html(tmp_path: Path) -> None:
 
     val_csv = val_dir / "RDMG2402_validated.csv"
     pd.DataFrame(
-        [
-            {"FAIXA_ETARIA": "< 1 year", "GRUPO_CID10": "other_or_unmapped"},
-            {"FAIXA_ETARIA": "15 to 17 years", "GRUPO_CID10": "depressive_episodes"},
-            {"FAIXA_ETARIA": "10 to 14 years", "GRUPO_CID10": "mental_behavioral_disorders"},
-        ]
+        [{"FAIXA_ETARIA": "< 1 year", "GRUPO_CID10": "other_or_unmapped"}] * 6
+        + [{"FAIXA_ETARIA": "15 to 17 years", "GRUPO_CID10": "depressive_episodes"}] * 2
+        + [{"FAIXA_ETARIA": "10 to 14 years", "GRUPO_CID10": "mental_behavioral_disorders"}] * 2
     ).to_csv(val_csv, index=False)
 
     rej_csv = val_dir / "RDMG2402_rejected.csv"
     pd.DataFrame(
-        [
-            {"REJECTION_REASON": "MUNIC_RES_MISMATCH"},
-            {"REJECTION_REASON": "AGE_OUT_OF_RANGE_OR_INVALID"},
-        ]
+        [{"REJECTION_REASON": "MUNIC_RES_MISMATCH"}] * 6
+        + [{"REJECTION_REASON": "AGE_OUT_OF_RANGE_OR_INVALID"}] * 5
     ).to_csv(rej_csv, index=False)
 
     event = {
@@ -66,8 +62,8 @@ def test_build_snapshot_and_update_html(tmp_path: Path) -> None:
         "source_file": str(dbc_path),
         "competency": "2024-02",
         "extraction_mode": "PILOT_DOWNLOAD",
-        "records_read": 5,
-        "records_processed": 3,
+        "records_read": 21,
+        "records_processed": 10,
         "validation_status": "PASSED",
         "output_locations": {"validated": {"csv": str(val_csv)}, "rejected": {"csv": str(rej_csv)}},
     }
@@ -93,14 +89,17 @@ def test_build_snapshot_and_update_html(tmp_path: Path) -> None:
     snap = res["snapshot"]
     assert snap["execution_id"] == "exec-test-999"
     assert snap["competency"] == "2024-02"
-    assert snap["records_read"] == 5
-    assert snap["after_munic_res"] == 4
-    assert snap["records_processed"] == 3
-    assert snap["rejected_rows"] == 2
+    assert snap["records_read"] == 21
+    assert snap["after_munic_res"] == 15
+    assert snap["records_processed"] == 10
+    assert snap["rejected_rows"] == 11
     assert snap["mode3_locked"] is True
     # LGPD/ECA v2.0.0: small cells (1..4) in public snapshot must be masked as '<5'
-    assert {s["labelEn"]: s["count"] for s in snap["age_strata"]}["< 1 year"] == "<5"
-    assert {g["count"] for g in snap["icd10_groups"]} == {0, "<5"}
+    age_map = {s["labelEn"]: s["count"] for s in snap["age_strata"]}
+    assert age_map["< 1 year"] == 6
+    assert age_map["15 to 17 years"] == "<5"
+    assert age_map["10 to 14 years"] == "<5"
+    assert {g["count"] for g in snap["icd10_groups"]} == {0, "<5", 6}
 
     updated_html = html_file.read_text(encoding="utf-8")
     assert '"execution_id": "exec-test-999"' in updated_html

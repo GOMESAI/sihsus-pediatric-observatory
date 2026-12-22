@@ -1,6 +1,7 @@
-# Fundações Científicas e Tecnológicas da Tríade de Juízes
+# Fundações Científicas e Tecnológicas da Tríade de Juízes (`Ptah · Ma'at · Thoth`)
 
-> **Propósito:** Referencial versionado e rastreável das **publicações científicas revisadas por pares**, **padrões institucionais** e **repositórios open-source de especialistas sêniores** integrados em `2026-12-21` à **Tríade Permanente de Juízes** (**Juiz 1 — Executor**, **Juiz 2 — Auditor independente** e **Juiz 3 — Harness & Design Científico**).
+> **Propósito:** Referencial versionado e rastreável das **publicações científicas revisadas por pares**, **padrões institucionais** e **repositórios open-source de especialistas sêniores** integrados à **Tríade Permanente de Juízes** (**`Ptah (Executor)`**, **`Ma'at (Auditor)`** e **`Thoth (Assinatura/Expansão/Evidência Pública)`**). Nome egípcio é identidade simbólica; **sempre** acompanhado da função técnica.
+> **Inspirações de prática (não endosso):** *system/model/data cards*, *evals/red teaming*, *C2PA/proveniência*, *lineage/audit trail*, *artifact badging com critério* e *human-in-the-loop*.
 > **Escopo de dependências:** Nenhuma nova biblioteca pesada foi adicionada ao `requirements.lock` (`duckdb` e `pandera` já estão fixados no projeto) e o GitHub Pages permanece 100% estático (`connect-src 'none'`, zero CDN externo).
 
 ---
@@ -35,11 +36,11 @@
 
 ---
 
-## 3. Mapa de Evolução por Juiz
+## 3. Mapa de Evolução por Juiz (`Ptah · Ma'at · Thoth`)
 
-- **Juiz 1 (`Juiz Executor`):** incorpora contratos `Pandera` + taxonomia **Kahn**, **Datasheets for Datasets** e controles operacionais **NIST AI RMF** nas entregas de código, dados, testes e CI.
-- **Juiz 2 (`Juiz Auditor` — estritamente independente):** audita **tanto o Juiz 1 quanto o Juiz 3** com 3 novas lentes integradas à rubrica de 7 dimensões: **(a) Chartability + Okabe-Ito**, **(b) Kahn + RECORD** e **(c) CDC/Eurostat SDC hierárquico**.
-- **Juiz 3 (`Juiz Harness & Design Científico`):** definido em [`.agent/rules/triad-harness-designer-judge.md`](../.agent/rules/triad-harness-designer-judge.md), focado em micro/macro dados públicos determinísticos e visualização científica iluminada e acessível.
+- **`Ptah (Executor)` — 1º Juiz:** incorpora contratos `Pandera` + taxonomia **Kahn**, **Datasheets for Datasets** e controles operacionais **NIST AI RMF 1.0** nas entregas de código, dados, testes e CI. Autoavaliação teto `2/3`.
+- **`Ma'at (Auditor)` — 2º Juiz (estritamente independente):** audita **tanto `Ptah` quanto `Thoth`** com poder de veto/bloqueio, passada cega, autoridade de reabertura, rubrica `D1–D12` e 3 lentes adicionais: **(a) Chartability + Okabe-Ito**, **(b) Kahn + RECORD** e **(c) CDC/Eurostat SDC hierárquico**. Nenhum selo `VERIFIED EVIDENCE`, card ou afirmação pública sem evidência passa por `Ma'at`.
+- **`Thoth (Assinatura/Expansão/Evidência Pública)` — 3º Juiz:** definido em [`.agent/rules/triad-harness-designer-judge.md`](../.agent/rules/triad-harness-designer-judge.md), focado em diário em 1ª pessoa, selo circular translúcido (`TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT • VERIFIED EVIDENCE` / `PTAH • MA'AT • THOTH`), manifesto de proveniência por gráfico, system/data cards, prova em 60s, micro/macro dados públicos determinísticos e visualização científica iluminada e acessível.
 
 ---
 

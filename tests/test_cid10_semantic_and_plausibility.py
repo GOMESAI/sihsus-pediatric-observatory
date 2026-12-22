@@ -17,7 +17,7 @@ def _semantic_sample_df() -> pd.DataFrame:
     return pd.DataFrame(
         [
             {
-                "N_AIH": "3124000000001",
+                "N_AIH": "9999000000001",
                 "MUNIC_RES": "314330",
                 "COD_IDADE": "4",
                 "IDADE": 16,
@@ -35,7 +35,7 @@ def _semantic_sample_df() -> pd.DataFrame:
                 "COMPETENCIA": "2024-02",
             },
             {
-                "N_AIH": "3124000000002",
+                "N_AIH": "9999000000002",
                 "MUNIC_RES": "314330",
                 "COD_IDADE": "3",
                 "IDADE": 4,
@@ -53,7 +53,7 @@ def _semantic_sample_df() -> pd.DataFrame:
                 "COMPETENCIA": "2024-03",
             },
             {
-                "N_AIH": "3124000000003",
+                "N_AIH": "9999000000003",
                 "MUNIC_RES": "314330",
                 "COD_IDADE": "4",
                 "IDADE": 15,
@@ -70,7 +70,7 @@ def _semantic_sample_df() -> pd.DataFrame:
                 "COMPETENCIA": "2024-04",
             },
             {
-                "N_AIH": "3124000000004",
+                "N_AIH": "9999000000004",
                 "MUNIC_RES": "314330",
                 "COD_IDADE": "4",
                 "IDADE": 8,
@@ -87,7 +87,7 @@ def _semantic_sample_df() -> pd.DataFrame:
                 "COMPETENCIA": "2024-05",
             },
             {
-                "N_AIH": "3124000000005",
+                "N_AIH": "9999000000005",
                 "MUNIC_RES": "314330",
                 "COD_IDADE": "4",
                 "IDADE": 16,

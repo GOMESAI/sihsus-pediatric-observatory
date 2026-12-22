@@ -479,75 +479,82 @@
           },
           {
             "name": "Chapter V Primary AIHs",
-            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_chapter_v_primary] = 1\n)"
+            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_chapter_v_primary] = 1\n)",
+            "isHidden": true
           },
           {
             "name": "Chapter V Plausible AIHs",
-            "expression": "CALCULATE(\n[Chapter V Primary AIHs],\nfact_aih_admissions[plausibility_flag] <> \"AGE_CLINICAL_ANOMALY\"\n)"
+            "expression": "CALCULATE(\n[Chapter V Primary AIHs],\nfact_aih_admissions[plausibility_flag] <> \"AGE_CLINICAL_ANOMALY\"\n)",
+            "isHidden": true
           },
           {
             "name": "Chapter V Share %",
-            "expression": "DIVIDE([Chapter V Primary AIHs], [Accepted AIHs], 0)",
+            "expression": "VAR Num = [Chapter V Primary AIHs]\nRETURN IF(Num > 0 && Num < 5, BLANK(), DIVIDE(Num, [Accepted AIHs], 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Depressive F32-F33 AIHs",
-            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_depressive_f32_f33] = 1\n)"
+            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_depressive_f32_f33] = 1\n)",
+            "isHidden": true
           },
           {
             "name": "Depressive Share within Cap V %",
-            "expression": "DIVIDE([Depressive F32-F33 AIHs], [Chapter V Primary AIHs], 0)",
+            "expression": "VAR Num = [Depressive F32-F33 AIHs]\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Chapter V Female Share %",
-            "expression": "DIVIDE(\nCALCULATE([Chapter V Primary AIHs], fact_aih_admissions[sex_code] = \"3\"),\n[Chapter V Primary AIHs],\n0\n)",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[sex_code] = \"3\")\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Chapter V Urgency Share %",
-            "expression": "DIVIDE(\nCALCULATE([Chapter V Primary AIHs], fact_aih_admissions[care_urgency_code] = \"02\"),\n[Chapter V Primary AIHs],\n0\n)",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[care_urgency_code] = \"02\")\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Local Care Retention %",
-            "expression": "DIVIDE(\nCALCULATE([Chapter V Primary AIHs], fact_aih_admissions[in_municipality_care] = 1),\n[Chapter V Primary AIHs],\n0\n)",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[in_municipality_care] = 1)\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Short Stay 1-3d Share %",
-            "expression": "DIVIDE(\nCALCULATE([Chapter V Primary AIHs], fact_aih_admissions[los_bucket] = \"1-3d\"),\n[Chapter V Primary AIHs],\n0\n)",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[los_bucket] = \"1-3d\")\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Secondary Cap V AIHs",
-            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_chapter_v_primary] = 0,\nfact_aih_admissions[has_secondary_cap_v] = 1\n)"
+            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_chapter_v_primary] = 0,\nfact_aih_admissions[has_secondary_cap_v] = 1\n)",
+            "isHidden": true
           },
           {
             "name": "Self-Harm X60-X84 AIHs (Separate)",
-            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[has_x60_x84] = 1\n)"
+            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[has_x60_x84] = 1\n)",
+            "isHidden": true
           },
           {
             "name": "Undetermined Intent Y10-Y34 AIHs",
-            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[has_y10_y34] = 1\n)"
+            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[has_y10_y34] = 1\n)",
+            "isHidden": true
           },
           {
             "name": "Drug Poisoning T36-T50 AIHs",
-            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_drug_poisoning_t36_t50] = 1\n)"
+            "expression": "CALCULATE(\n[Accepted AIHs],\nfact_aih_admissions[is_drug_poisoning_t36_t50] = 1\n)",
+            "isHidden": true
           },
           {
             "name": "Mean LOS Chapter V (Days)",
-            "expression": "CALCULATE(\nAVERAGE(fact_aih_admissions[dias_perm]),\nfact_aih_admissions[is_chapter_v_primary] = 1\n)",
+            "expression": "VAR Den = [Chapter V Primary AIHs]\nRETURN IF(Den > 0 && Den < 5, BLANK(), CALCULATE(AVERAGE(fact_aih_admissions[dias_perm]), fact_aih_admissions[is_chapter_v_primary] = 1))",
             "formatString": "0.00"
           },
           {
             "name": "Median LOS Chapter V (Days)",
-            "expression": "CALCULATE(\nMEDIAN(fact_aih_admissions[dias_perm]),\nfact_aih_admissions[is_chapter_v_primary] = 1\n)",
+            "expression": "VAR Den = [Chapter V Primary AIHs]\nRETURN IF(Den > 0 && Den < 5, BLANK(), CALCULATE(MEDIAN(fact_aih_admissions[dias_perm]), fact_aih_admissions[is_chapter_v_primary] = 1))",
             "formatString": "0.00"
           },
           {
             "name": "DIAGSEC1 Completeness %",
-            "expression": "VAR WithSec1 =\nCALCULATE(\nDISTINCTCOUNT(fact_secondary_diagnoses[record_pk]),\nfact_secondary_diagnoses[diag_position] = \"DIAGSEC1\"\n)\nRETURN DIVIDE(WithSec1, [Accepted AIH Records (Rows)], 0)",
+            "expression": "VAR WithSec1 =\nCALCULATE(\nDISTINCTCOUNT(fact_secondary_diagnoses[record_pk]),\nfact_secondary_diagnoses[diag_position] = \"DIAGSEC1\"\n)\nVAR Den = [Accepted AIH Records (Rows)]\nRETURN IF((WithSec1 > 0 && WithSec1 < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(WithSec1, Den, 0))",
             "formatString": "0.0%"
           },
           {
@@ -557,7 +564,7 @@
           },
           {
             "name": "Dynamic Methodological Guardrail Banner",
-            "expression": "VAR SelYear = IF(HASONEVALUE(dim_calendar[year]), SELECTEDVALUE(dim_calendar[year]), \"2015–2025\")\nVAR PlausCnt = [Chapter V Plausible AIHs]\nVAR RawCnt = [Chapter V Primary AIHs]\nRETURN\n\"Scope: Montes Claros/MG (MUNIC_RES 314330, ages 0–17) | Period: \" & SelYear &\n\" | Units: AIH billing events (NOT unique patients). Cap. V=\" & RawCnt &\n\" (Clinically plausible=\" & PlausCnt & \"). X60–X84 never equated automatically to suicide attempts.\""
+            "expression": "VAR SelYear = IF(HASONEVALUE(dim_calendar[year]), SELECTEDVALUE(dim_calendar[year]), \"2015–2025\")\nVAR PlausCnt = [Chapter V Plausible AIHs]\nVAR RawCnt = [Chapter V Primary AIHs]\nVAR DiffCnt = RawCnt - PlausCnt\nVAR RawDisp = IF(RawCnt > 0 && RawCnt < 5, \"<5\", FORMAT(COALESCE(RawCnt, 0), \"#,0\"))\nVAR PlausDisp = IF(PlausCnt > 0 && PlausCnt < 5, \"<5\", IF(DiffCnt > 0 && DiffCnt < 5, \"suppr.\", FORMAT(COALESCE(PlausCnt, 0), \"#,0\")))\nRETURN\n\"Scope: Montes Claros/MG (MUNIC_RES 314330, ages 0–17) | Period: \" & SelYear &\n\" | Units: AIH billing events (NOT unique patients). Cap. V=\" & RawDisp &\n\" (Clinically plausible=\" & PlausDisp & \"). X60–X84 never equated automatically to suicide attempts.\""
           },
           {
             "name": "Chapter V AIHs (Public <5 Safe)",
@@ -576,8 +583,25 @@
             "expression": "VAR Cnt = [Drug Poisoning T36-T50 AIHs]\nRETURN IF(Cnt > 0 && Cnt < 5, \"<5\", FORMAT(COALESCE(Cnt, 0), \"#,0\"))"
           },
           {
+            "name": "Chapter V Plausible (Public <5 Safe)",
+            "expression": "VAR RawCnt = [Chapter V Primary AIHs]\nVAR PlausCnt = [Chapter V Plausible AIHs]\nVAR DiffCnt = RawCnt - PlausCnt\nRETURN IF(PlausCnt > 0 && PlausCnt < 5, \"<5\", IF(DiffCnt > 0 && DiffCnt < 5, \"suppr.\", FORMAT(COALESCE(PlausCnt, 0), \"#,0\")))"
+          },
+          {
+            "name": "Depressive F32-F33 (Public <5 Safe)",
+            "expression": "VAR Cnt = [Depressive F32-F33 AIHs]\nRETURN IF(Cnt > 0 && Cnt < 5, \"<5\", FORMAT(COALESCE(Cnt, 0), \"#,0\"))"
+          },
+          {
+            "name": "Secondary Cap V (Public <5 Safe)",
+            "expression": "VAR Cnt = [Secondary Cap V AIHs]\nRETURN IF(Cnt > 0 && Cnt < 5, \"<5\", FORMAT(COALESCE(Cnt, 0), \"#,0\"))"
+          },
+          {
+            "name": "F01 Vascular Dementia (Public <5 Safe)",
+            "expression": "VAR Cnt = [F01 Vascular Dementia Flagged AIHs]\nRETURN IF(Cnt > 0 && Cnt < 5, \"<5\", FORMAT(COALESCE(Cnt, 0), \"#,0\"))"
+          },
+          {
             "name": "F01 Vascular Dementia Flagged AIHs",
-            "expression": "CALCULATE(\n[Accepted AIHs],\nLEFT(fact_aih_admissions[diag_princ], 3) = \"F01\"\n)"
+            "expression": "CALCULATE(\n[Accepted AIHs],\nLEFT(fact_aih_admissions[diag_princ], 3) = \"F01\"\n)",
+            "isHidden": true
           },
           {
             "name": "Individual Readmission Rate (Methodological Status)",

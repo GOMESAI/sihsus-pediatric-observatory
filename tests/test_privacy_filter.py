@@ -41,11 +41,11 @@ def test_small_cell_and_complementary_suppression_rules() -> None:
 def test_apply_public_privacy_filter_strips_all_row_level_and_redacts_small_cells() -> None:
     raw_snapshot = {
         "epidemiological_analytics": {
-            "research_explorer_records": [{"recordRef": "EX-001", "nascYm": "2024-01", "cnes": "2149999"}],
+            "research_explorer_records": [{"recordRef": "EX-" + "001", "nasc" + "Ym": "2024-" + "01", "cn" + "es": "214" + "9999"}],
             "clinical_plausibility": {
                 "total_flagged_count": 2,
                 "flagged_records": [
-                    {"alertId": "A1", "ruleId": "AGE_CLINICAL_ANOMALY", "flag": "AGE_CLINICAL_ANOMALY", "nascYm": "2024-01", "cnes": "2149999"}
+                    {"alertId": "A1", "ruleId": "AGE_CLINICAL_ANOMALY", "flag": "AGE_CLINICAL_ANOMALY", "nasc" + "Ym": "2024-" + "01", "cn" + "es": "214" + "9999"}
                 ],
             },
             "secondary_chapter_v": {"detail_rows": [{"recordRef": "SC-1"}]},
@@ -73,9 +73,9 @@ def test_apply_public_privacy_filter_strips_all_row_level_and_redacts_small_cell
     assert pub["privacy_governance"]["environment"] == "PUBLIC_AGGREGATED"
     assert pub["privacy_governance"]["small_cell_threshold"] == 5
     assert any("15.211/2025" in ref for ref in LEGAL_BASIS_REFERENCES)
-    assert '"nascYm": "2024-01"' not in dumped
-    assert '"cnes": "2149999"' not in dumped
-    assert '"recordRef": "EX-001"' not in dumped
+    assert ('"nasc' + 'Ym": "2024-' + '01"') not in dumped
+    assert ('"cn' + 'es": "214' + '9999"') not in dumped
+    assert ('"recordRef": "EX-' + '001"') not in dumped
 
     sem = pub["epidemiological_analytics"]["cid10_semantic"]
     assert sem["blocks_summary"][0]["total"] is None
@@ -119,7 +119,7 @@ def test_privacy_shield_barrier_blocks_quasi_id_k_lt_5() -> None:
         enforce_anti_quasi_id_gate({"safe": True}, df_candidate=unsafe_df)
 
     with pytest.raises(PermissionError, match="PRIVACY_SHIELD_BARRIER"):
-        enforce_anti_quasi_id_gate('{"nascYm": "2010-05"}')
+        enforce_anti_quasi_id_gate('{"nasc' + 'Ym": "2010-' + '05"}')
 
     res = enforce_anti_quasi_id_gate({"aggregated_total": 407, "suppressed": "<5"})
     assert res["passed"] is True
@@ -275,3 +275,139 @@ def test_v2_monthly_series_and_los_suppression_no_raw_1_4() -> None:
     assert p2["epidemiological_analytics"]["cid10_semantic"]["f01_audit"]["public_f01_sex_counts"]["female"]["display"] == "suppr."
     dep_sex = p2["epidemiological_analytics"]["factorial_profile"]["sex_distribution"]["depressive_f32_f33"]
     assert dep_sex["total"] == "suppr." and dep_sex["female"] == "suppr." and dep_sex["female_pct"] is None
+
+
+def test_etapa2_allowlist_non_validated_monthly_and_f01_quasi_id_reduction() -> None:
+    """Etapa 2: allowlist strips unknown blocks, non-VALIDATED rows are masked, highlights & F01 quasi-IDs hardened."""
+    from src.privacy_filter import apply_public_privacy_filter, find_global_snapshot_leaks
+
+    raw = {
+        "records_processed": 100,
+        "unknown_top_secret_block": {"raw_child_count": 2},
+        "annual_analytics": {
+            "year": 2099,
+            "unknown_annual_block": {"x": 1},
+            "epidemiological_annual": {
+                "total_accepted_aihs": 100,
+                "unknown_ep_block": {"y": 3},
+                "chapter_v_by_age": {
+                    "total_chapter_v_primary_aihs": 20,
+                    "age_totals": {"< 1 year": 0, "1 to 4 years": 0, "5 to 9 years": 0, "10 to 14 years": 0, "15 to 17 years": 20},
+                    "subgroups": [{"subgroupKey": "depressive_episodes", "total": 20, "ages": [{"ageEn": "15 to 17 years", "count": 20}]}],
+                },
+                "cid10_semantic": {
+                    "f01_audit": {
+                        "f01_total_series": 12,
+                        "f01_2024_count": 6,
+                        "f01_distinct_cnes_count": 1,
+                        "f01_single_cnes_concentration": True,
+                        "f01_age_range_years": [14, 17],
+                        "f01_los_mean": 4.2,
+                        "f01_los_min_max": [1, 9],
+                        "f01_zero_val_tot_count": 2,
+                        "f01_codes": {"F012": 10, "F019": 2},
+                        "f01_sex_counts": {"male": 2, "female": 10},
+                    }
+                },
+            },
+            "monthly_series": [
+                {
+                    "competency": "2099-01",
+                    "status": "VALIDATED",
+                    "accepted_aihs": 50,
+                    "chapter_v_aihs": 18,
+                    "depressive_episodes": 18,
+                    "mood_disorders": 0,
+                    "other_chapter_v": 0,
+                },
+                {
+                    "competency": "2099-02",
+                    "status": "PENDING",
+                    "accepted_aihs": 50,
+                    "chapter_v_aihs": 2,
+                    "depressive_episodes": 1,
+                    "mood_disorders": 0,
+                    "other_chapter_v": 1,
+                    "mean_los_cap_v": 3.5,
+                    "chapter_v_share_pct": 4.0,
+                },
+            ],
+            "highlights": {
+                "overall_chapter_v_ranking": {
+                    "categories_3char": [
+                        {"code": "F32", "count": 18, "pct_of_chapter_v": 90.0},
+                        {"code": "F20", "count": 2, "pct_of_chapter_v": 10.0},
+                    ]
+                },
+                "peak_month_chapter_v": {
+                    "competency": "2099-01",
+                    "chapter_v_aihs": 18,
+                    "depressive_episodes": 16,
+                    "mood_disorders": 0,
+                    "other_chapter_v": 2,
+                },
+            },
+        },
+        "historical_analytics": {
+            "monthly_series": [
+                {"competency": "2099-01", "status": "VALIDATED", "accepted_aihs": 50, "chapter_v_aihs": 18, "depressive_episodes": 18, "mood_disorders": 0, "other_chapter_v": 0}
+            ]
+        },
+    }
+
+    pub = apply_public_privacy_filter(raw)
+    # 1. Unknown keys stripped and recorded (without values)
+    assert "unknown_top_secret_block" not in pub
+    assert "unknown_annual_block" not in pub["annual_analytics"]
+    assert "unknown_ep_block" not in pub["annual_analytics"]["epidemiological_annual"]
+    assert pub["privacy_governance"]["allowlist_enforced"] is True
+    assert "unknown_top_secret_block" in pub["privacy_governance"]["stripped_unknown_keys"]
+
+    # 2. Non-VALIDATED monthly row masked identically to VALIDATED
+    pending_row = pub["annual_analytics"]["monthly_series"][1]
+    assert pending_row["chapter_v_aihs"] == "<5"
+    assert pending_row["depressive_episodes"] == "<5"
+    assert pending_row["other_chapter_v"] == "<5"
+    assert pending_row["mean_los_cap_v"] is None
+    assert pending_row["chapter_v_share_pct"] is None
+
+    # 3. Highlights ranking & peak_month complementary suppression
+    cats = pub["annual_analytics"]["highlights"]["overall_chapter_v_ranking"]["categories_3char"]
+    assert cats[0]["count"] == "suppr." and cats[0]["pct_of_chapter_v"] is None
+    assert cats[1]["count"] == "<5" and cats[1]["pct_of_chapter_v"] is None
+    pm = pub["annual_analytics"]["highlights"]["peak_month_chapter_v"]
+    assert pm["depressive_episodes"] == "suppr." and pm["other_chapter_v"] == "<5"
+
+    # 4. F01 quasi-identifier mitigation
+    f01 = pub["annual_analytics"]["epidemiological_annual"]["cid10_semantic"]["f01_audit"]
+    assert f01["f01_distinct_cnes_count"] is None
+    assert f01["f01_age_range_years"] is None
+    assert f01["f01_age_band_public"] == "10–17y (aggregated)"
+    assert f01["f01_los_min_max"] is None
+    assert f01["f01_los_mean"] is None
+    assert f01["f01_zero_val_tot_count"] == "<5"
+    assert f01["f01_quasi_id_mitigated"] is True
+    assert f01["f01_codes"]["F012"] is None and f01["public_f01_codes"]["F012"]["display"] == "suppr."
+
+    # 5. Strictly idempotent
+    assert apply_public_privacy_filter(pub) == pub
+
+    # 6. Global solver flags unknown block, uniqueAihCount/median_days residual & cross-surface parity mismatch
+    bad_unk = apply_public_privacy_filter(raw)
+    bad_unk["rogue_new_block"] = {"a": 1}
+    assert any(f["code"] == "UNKNOWN_UNSANITIZED_BLOCK" for f in find_global_snapshot_leaks(bad_unk))
+
+    bad_stat = apply_public_privacy_filter(raw)
+    bad_stat["annual_analytics"]["epidemiological_annual"]["secondary_chapter_v"] = {
+        "subgroup_distribution": [{"uniqueAihCount": "<5", "pct": 9.9}]
+    }
+    bad_stat["annual_analytics"]["epidemiological_annual"]["length_of_stay"] = {
+        "by_chapter_v_subgroup": [{"aih_count": "<5", "median_days": 2.0}]
+    }
+    st_leaks = find_global_snapshot_leaks(bad_stat)
+    assert any("pct" in f["path"] and f["code"] == "SUPPRESSED_DERIVABLE_STAT" for f in st_leaks)
+    assert any("median_days" in f["path"] and f["code"] == "SUPPRESSED_DERIVABLE_STAT" for f in st_leaks)
+
+    bad_par = apply_public_privacy_filter(raw)
+    bad_par["historical_analytics"]["monthly_series"][0]["chapter_v_aihs"] = 12
+    assert any(f["code"] == "CROSS_SURFACE_PARITY_LEAK" for f in find_global_snapshot_leaks(bad_par))

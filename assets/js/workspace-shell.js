@@ -379,12 +379,12 @@
             })}
             <div style="display:flex; flex-direction:column; gap:8px;">
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Secondary Cap. V (F00–F99)' : 'Cap. V Secundário'}</span><strong class="mono">${Number(sec.secondary_chapter_v_aih_count || 0)}</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Secondary Cap. V (F00–F99)' : 'Cap. V Secundário'}</span>${(() => { const rawS = sec.secondary_chapter_v_aih_count; const nS = safeNum(rawS); const supS = rawS === '<5' || rawS === 'suppr.' || rawS === 'supr.' || (nS > 0 && nS < 5); return supS ? `<span class="privacy-cell-suppressed">${rawS === 'suppr.' || rawS === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono">${nS}</strong>`; })()}</div>
                 <div class="bar-bg sm"><div class="hbar-fill bar-violet" style="width:0%;"></div></div>
               </div>
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Other non-Cap. V secondary' : 'Outros diagn. secundários'}</span><strong class="mono">${Number(sec.secondary_non_chapter_v_count || 0)}</strong></div>
-                <div class="bar-bg sm"><div class="hbar-fill bar-teal" style="width:${Math.round((Number(sec.secondary_non_chapter_v_count || 0) / secNonPrin) * 100)}%;"></div></div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Other non-Cap. V secondary' : 'Outros diagn. secundários'}</span>${(() => { const rawO = sec.secondary_non_chapter_v_count; const nO = safeNum(rawO); const supO = rawO === '<5' || rawO === 'suppr.' || rawO === 'supr.' || (nO > 0 && nO < 5); return supO ? `<span class="privacy-cell-suppressed">${rawO === 'suppr.' || rawO === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono">${nO}</strong>`; })()}</div>
+                <div class="bar-bg sm"><div class="hbar-fill bar-teal" style="width:${Math.round((safeNum(sec.secondary_non_chapter_v_count) / secNonPrin) * 100)}%;"></div></div>
               </div>
               <div>
                 <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Independent X60–X84 (Group B)' : 'X60–X84 Separado (Grupo B)'}</span>${(() => { const rawX = xh.total_self_harm_aihs; const xN = safeNum(rawX); const xSup = rawX === '<5' || rawX === 'suppr.' || rawX === 'supr.' || (xN > 0 && xN < 5); return xSup ? `<span class="privacy-cell-suppressed">${rawX === 'suppr.' || rawX === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono" style="color:var(--viz-rose);">${xN}</strong>`; })()}</div>
@@ -406,8 +406,8 @@
               ${losRows.map(c => `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
-                    <span>${esc(isEn ? c.labelEn : c.labelPt)} (n=${c.valid_los_count})</span>
-                    <span class="mono"><strong>${c.mean_days}d</strong> (${isEn ? 'med' : 'med'} ${c.median_days}d)</span>
+                    <span>${esc(isEn ? c.labelEn : c.labelPt)} (n=${esc(String(c.valid_los_count ?? 0))})</span>
+                    <span class="mono"><strong>${esc(String(c.mean_days ?? 'N/A'))}d</strong> (${isEn ? 'med' : 'med'} ${esc(String(c.median_days ?? 'N/A'))}d)</span>
                   </div>
                   <div class="bar-bg sm"><div class="hbar-fill ${c.barCls}" style="width:${Math.round((Number(c.mean_days || 0) / maxLos) * 100)}%;"></div></div>
                 </div>
@@ -441,13 +441,13 @@
           const bars = [
             {
               lbl: isEn ? 'DIAGSEC1 Completeness (all 0–17)' : 'Completude DIAGSEC1 (geral 0–17)',
-              valTxt: `${comp.diagsec1_filled ?? 0}/${comp.total_aihs ?? 5281} (${fmtCompPct(comp.diagsec1_pct)})`,
+              valTxt: `${dispMaskedCount(comp.diagsec1_filled)}/${dispMaskedCount(comp.total_aihs ?? 5281)} (${fmtCompPct(comp.diagsec1_pct)})`,
               pct: Math.min(100, Math.max(4, Number(comp.diagsec1_pct ?? 0))),
               cls: 'bar-cyan'
             },
             {
               lbl: isEn ? 'DIAGSEC1 in Trauma/Poisoning (S/T)' : 'DIAGSEC1 em Traumas/Intoxicações (S/T)',
-              valTxt: `${comp.st_primary_with_diagsec1 ?? 0}/${comp.st_primary_total ?? 420} (${fmtCompPct(comp.st_primary_pct)})`,
+              valTxt: `${dispMaskedCount(comp.st_primary_with_diagsec1)}/${dispMaskedCount(comp.st_primary_total ?? 420)} (${fmtCompPct(comp.st_primary_pct)})`,
               pct: Math.min(100, Math.max(4, Number(comp.st_primary_pct ?? 0))),
               cls: 'bar-teal'
             },
@@ -502,7 +502,7 @@
 
         ${m.hasHistorical && (m.histYears || []).length ? (() => {
           const histYears = m.histYears || [];
-          const maxYearCapV = Math.max(1, ...histYears.map(y => Number(y.chapter_v_aihs || 0)));
+          const maxYearCapV = Math.max(1, ...histYears.map(y => (typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0)));
           const histHl = m.histHighlights || {};
           const peakYr = histHl.peak_year_chapter_v || {};
           const pandList = m.histPandemic || [];
@@ -512,7 +512,7 @@
           const flowD = (fact.territorial_flow || {}).chapter_v || {};
           const mortD = fact.mortality || {};
           const losBkts = (fact.los_buckets || {}).chapter_v || [];
-          const maxLosBkt = Math.max(1, ...losBkts.map(b => Number(b.count || 0)));
+          const maxLosBkt = Math.max(1, ...losBkts.map(b => (typeof b.count === 'number' ? b.count : 0)));
           const totHistAcc = Number((m.histRec || {}).final_validated || 46134);
           const totHistCapV = Number((m.histEpidemio && m.histEpidemio.chapter_v_by_age ? m.histEpidemio.chapter_v_by_age.total_chapter_v_primary_aihs : 715));
 
@@ -529,15 +529,18 @@
                 })}
                 <div class="month-chart-wrap" style="grid-template-columns:repeat(11,minmax(24px,1fr)); gap:4px;">
                   ${histYears.map(yr => {
-                    const v = Number(yr.chapter_v_aihs || 0);
-                    const vSup = v > 0 && v < 5;
-                    const vTxt = vSup ? '<5' : String(v);
-                    const hPct = Math.max(8, Math.round((v / maxYearCapV) * 100));
-                    const isPeak = v === maxYearCapV;
+                    const rawV = yr.chapter_v_aihs;
+                    const vNum = typeof rawV === 'number' ? rawV : Number(rawV);
+                    const vIsLabel = typeof rawV === 'string' && (rawV === '<5' || rawV === 'suppr.' || rawV === 'supr.');
+                    const vSup = vIsLabel || (Number.isFinite(vNum) && vNum > 0 && vNum < 5);
+                    const vTxt = vSup ? (rawV === 'suppr.' || rawV === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '<5') : String(Number.isFinite(vNum) ? vNum : 0);
+                    const hPct = vSup ? 14 : Math.max(8, Math.round(((Number.isFinite(vNum) ? vNum : 0) / maxYearCapV) * 100));
+                    const isPeak = !vSup && Number.isFinite(vNum) && vNum === maxYearCapV;
+                    const supStyle = vSup ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
                     return `
                       <div class="month-col" title="${yr.year}: ${vTxt} Cap. V (${yr.accepted_aihs} 0–17)">
-                        <span class="month-val mono" style="font-size:10px; color:${isPeak ? 'var(--viz-emerald)' : 'var(--text)'};">${vSup ? '&lt;5' : v}</span>
-                        <div class="month-bar-area"><div class="month-bar ${isPeak ? 'peak' : ''}" style="height:${hPct}%"></div></div>
+                        <span class="month-val mono" style="font-size:10px; color:${isPeak ? 'var(--viz-emerald)' : 'var(--text)'};">${vTxt === '<5' ? '&lt;5' : esc(vTxt)}</span>
+                        <div class="month-bar-area"><div class="month-bar ${isPeak ? 'peak' : ''}" style="height:${hPct}%; ${supStyle}"></div></div>
                         <span class="month-lbl mono" style="font-size:10px;">${String(yr.year).slice(-2)}</span>
                       </div>
                     `;
@@ -548,7 +551,7 @@
                     ${pandList.map(p => `
                       <div class="subcard" style="padding:8px 10px;">
                         <p class="kpi-lbl" style="font-size:10.5px;">${esc(isEn ? p.labelEn : p.labelPt)}</p>
-                        <p class="mono" style="margin:2px 0; font-weight:700; font-size:14px;">${(() => { const n = Number(p.chapter_v_aihs || 0); return (n > 0 && n < 5) ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `${n} AIHs`; })()}</p>
+                        <p class="mono" style="margin:2px 0; font-weight:700; font-size:14px;">${(() => { const rawP = p.chapter_v_aihs; if (rawP === 'suppr.' || rawP === 'supr.') return `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>`; if (rawP === '<5') return '<span class="privacy-cell-suppressed">&lt;5</span>'; const n = safeNum(rawP); return (n > 0 && n < 5) ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `${n} AIHs`; })()}</p>
                         <p class="muted mono" style="font-size:11px;">${isEn ? Number(p.mean_annual_cap_v || 0) : String(Number(p.mean_annual_cap_v || 0)).replace('.', ',')}/${isEn ? 'yr' : 'ano'} · ${p.chapter_v_share_pct == null ? (isEn ? 'suppr.' : 'supr.') : `${isEn ? Number(p.chapter_v_share_pct) : String(Number(p.chapter_v_share_pct)).replace('.', ',')}%`}</p>
                       </div>
                     `).join('')}
@@ -682,7 +685,7 @@
       ['ATIPICO', isEn ? 'Atypical (Clinical Review)' : 'Atípico (Revisão Clínica)', 'badge-warning'],
       ['INCONSISTENCIA_PROVAVEL', isEn ? 'Probable Inconsistency' : 'Inconsistência Provável', 'badge-warning']
     ];
-    const ageRange = Array.isArray(f01.f01_age_range_years) ? `${f01.f01_age_range_years[0]}–${f01.f01_age_range_years[1]}y` : '14–17y';
+    const ageRange = f01.f01_age_band_public || (Array.isArray(f01.f01_age_range_years) ? `${f01.f01_age_range_years[0]}–${f01.f01_age_range_years[1]}y` : '10–17y (aggregated)');
     const f00Display = f01.public_f00_f03_total || f01.f00_f03_total || 0;
     const capVSecCell = cooc.public_cap_v_with_any_secondary || cooc.cap_v_with_any_secondary || 0;
 
@@ -758,14 +761,15 @@
           <p class="muted">${isEn ? 'Non-destructive review flags preserved for clinical governance; zero AIHs excluded solely for diagnostic atypicality.' : 'Sinalizadores não destrutivos preservados para governança clínica; nenhuma AIH é excluída silenciosamente.'}</p>
           <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
             ${plausClassList.map(([ckey, clbl, badgeCls]) => {
-              const cnt = Number(plausMap[ckey] || 0);
-              const xCnt = Number(xPlaus[ckey] || 0);
+              const rawCnt = plausMap[ckey] ?? 0;
+              const rawXCnt = xPlaus[ckey] ?? 0;
+              const xShow = rawXCnt !== 0 && rawXCnt !== null && rawXCnt !== undefined;
               const rules = rulesCatalog.filter(r => r.level === ckey);
               return `
                 <div class="subcard" style="padding:10px 12px;">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                     <span class="badge ${badgeCls}">${esc(clbl)}</span>
-                    <strong class="mono">${cnt.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs Cap.V ${xCnt ? `· ${xCnt} X60–X84` : ''}</strong>
+                    <span class="mono">${fmtCell(rawCnt)} AIHs Cap.V ${xShow ? `· ${fmtCell(rawXCnt)} X60–X84` : ''}</span>
                   </div>
                   ${rules.length ? `<p class="muted" style="margin-top:6px; font-size:11.5px;">${rules.map(r => `${esc(r.rule_id)}: ${esc(isEn ? r.justification_en : r.justification_pt)}`).join(' · ')}</p>` : ''}
                 </div>
@@ -778,12 +782,12 @@
           <h3>${isEn ? 'Forensic F01 Investigation & Organic Anomalies' : 'Investigação Forense F01 & Anomalias Orgânicas'}</h3>
           <p class="muted">${isEn ? 'All F01 records are coded as F012 (vascular dementia) in ages 14–17 inside 1 anonymized establishment and billed with psychiatric suicide-risk / crisis procedures.' : 'Todos os registros F01 usam F012 (demência vascular) entre 14–17 anos em 1 único estabelecimento anonimizado e faturam procedimentos psiquiátricos de crise.'}</p>
           <div class="grid-2" style="margin:10px 0;">
-            <div class="kpi-tile accent-amber"><p class="kpi-lbl">F01 (2015–2025 · ${esc(ageRange)})</p><p class="kpi-num mono">${Number(f01.f01_total_series || 0)}</p><p class="muted">2024: ${Number(f01.f01_2024_count || 0)} · ${esc(f01.f01_classification || 'INCONSISTENCIA_PROVAVEL')}</p></div>
-            <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SIGTAP &amp; Establishment Audit</p><p class="kpi-num mono" style="font-size:16px;">${f01.f01_single_establishment_anonymized ? '100% · 1 Unit' : `${Number(f01.f01_distinct_cnes_count || 0)} Units`}</p><p class="muted">0303170131 / 0303170140 · VAL_TOT=0: ${Number(f01.f01_zero_val_tot_count || 0)}</p></div>
+            <div class="kpi-tile accent-amber"><p class="kpi-lbl">F01 (2015–2025 · ${esc(ageRange)})</p><p class="kpi-num mono">${fmtCell(f01.f01_total_series ?? 0)}</p><p class="muted">2024: ${fmtCell(f01.f01_2024_count ?? 0)} · ${esc(f01.f01_classification || 'INCONSISTENCIA_PROVAVEL')}</p></div>
+            <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SIGTAP &amp; Establishment Audit</p><p class="kpi-num mono" style="font-size:16px;">${f01.f01_single_establishment_anonymized ? '100% · 1 Unit' : `${fmtCell(f01.f01_distinct_cnes_count ?? 0)} Units`}</p><p class="muted">0303170131 / 0303170140 · VAL_TOT=0: ${fmtCell(f01.f01_zero_val_tot_count ?? 0)}</p></div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
             <span class="badge badge-muted">F00/F03 Dementia: ${fmtCell(f00Display)}</span>
-            <span class="badge badge-warning">F068 Special Dental (0414020413): ${Number(f01.f068_odonto_0414020413_count || 0)} / ${Number(f01.f068_total || 0)}</span>
+            <span class="badge badge-warning">F068 Special Dental (0414020413): ${fmtCell(f01.f068_odonto_0414020413_count ?? 0)} / ${fmtCell(f01.f068_total ?? 0)}</span>
             <span class="badge badge-success">IDENT=1: ${f01.f01_all_ident_1 !== false ? '100%' : 'Mixed'} · SEQ_AIH5=000: ${f01.f01_seq_aih5_all_zero !== false ? '100%' : 'Mixed'}</span>
           </div>
         </div>
@@ -795,7 +799,7 @@
           <p class="muted">${isEn ? 'Chapter XX intentional self-harm codes (X60–X84) are strictly tracked as a separate external-cause dimension, never merged into Chapter V prevalence.' : 'Códigos de causa externa X60–X84 (Capítulo XX) são rastreados em dimensão separada e jamais somados como prevalência do Cap. V.'}</p>
           <div class="grid-2" style="margin-top:10px;">
             <div class="subcard"><p class="kpi-lbl">${isEn ? 'Cap. V with Secondary Codes' : 'Cap. V com Secundário'}</p><p class="mono" style="font-weight:700; font-size:15px;">${fmtCell(capVSecCell)}</p></div>
-            <div class="subcard"><p class="kpi-lbl">Non-Cap.V with X60–X84</p><p class="mono" style="font-weight:700; font-size:15px;">${Number(cooc.non_cap_v_with_x60_x84 || 0)}</p></div>
+            <div class="subcard"><p class="kpi-lbl">Non-Cap.V with X60–X84</p><p class="mono" style="font-weight:700; font-size:15px;">${fmtCell(cooc.non_cap_v_with_x60_x84 ?? 0)}</p></div>
           </div>
         </div>
         <div class="q-card">
@@ -822,8 +826,8 @@
     const originText = cfg.projectOriginConception
       ? esc(cfg.projectOriginConception)
       : (isEn ? `Pending confirmation · Earliest Git commit: ${cfg.firstGitCommitDate}` : `Concepção pendente · Primeiro commit Git: ${cfg.firstGitCommitDate}`);
-    const testTotal = Number(cfg.automatedTestCount || 118);
-    const shaTotal = Number(cfg.manifestArtifactCount || 162);
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 'N/A';
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 'N/A';
     const verLabel = esc(cfg.releaseVersion || 'v5.7.0');
     const titleHtml = isEn
       ? '<span class="ws-title-accent">SIH/SUS</span> Pediatric Hospitalization Observatory'
@@ -1150,7 +1154,7 @@
         limits: [
           isEn ? 'Hospitalized cases only (mild outpatient stings notified in SINAN are not captured here).' : 'Apenas casos hospitalizados (picadas leves tratadas em pronto-socorro e registradas no SINAN não entram aqui).',
           isEn ? 'External-cause pairing depends on hospital recording completeness (223 of 416 cases carried X22 in 2024).' : 'A confirmação da causa externa depende do preenchimento hospitalar (223 de 416 internações registraram X22 em 2024).',
-          isEn ? 'Deaths between 1 and 4 are masked as <5 to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Óbitos entre 1 e 4 aparecem como <5 para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
+          isEn ? 'Small counts below 5 (when present) are masked as <5 to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Contagens pequenas inferiores a 5 (quando presentes) aparecem como <5 para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
         ],
         extraLinks: ''
       };
@@ -1256,14 +1260,15 @@
           <h3 style="margin:0 0 12px;">${esc(spec.ageTitle)}</h3>
           <div style="display:flex; flex-direction:column; gap:9px;">
             ${spec.ageRows.map(r => {
-              const pct = r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0;
+              const pct = r.suppressed ? 14 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
+              const supStyle = r.suppressed ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
               return `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px;">
                     <span>${esc(r.lbl)}</span>
                     <span class="mono">${r.suppressed ? `<span class="privacy-cell-suppressed">${esc(r.display)}</span>` : `<strong>${esc(r.display)}</strong> AIHs`}</span>
                   </div>
-                  <div class="bar-bg"><div class="hbar-fill ${spec.barCls}" style="width:${pct}%;"></div></div>
+                  <div class="bar-bg"><div class="hbar-fill ${r.suppressed ? '' : spec.barCls}" style="width:${pct}%; ${supStyle}"></div></div>
                 </div>
               `;
             }).join('')}
@@ -1315,8 +1320,8 @@
 
     if (key === 'government-brief') {
       const cfgGov = global.PROJECT_PROFILE_CONFIG || {};
-      const tCnt = Number(cfgGov.automatedTestCount || 118);
-      const dCnt = Number(cfgGov.diaryEntryCount || 38);
+      const tCnt = cfgGov.automatedTestCount != null ? Number(cfgGov.automatedTestCount) : 'N/A';
+      const dCnt = cfgGov.diaryEntryCount != null ? Number(cfgGov.diaryEntryCount) : 'N/A';
       const q8 = [
         [isEn ? 'What is the problem?' : 'Qual é o problema?', isEn ? 'Pediatric SUS hospitalization data are public yet hard to verify, reconcile, and translate safely into planning signals.' : 'Dados de internações pediátricas do SUS são públicos, mas difíceis de conferir, reconciliar e traduzir com segurança para gestão.'],
         [isEn ? 'Where and who?' : 'Onde e em quem?', isEn ? 'Residents aged 0–17 strictly: Montes Claros/MG (Niche A, mental health) and Minas Gerais statewide (Niches B & C, scorpionism & COVID-19).' : 'Exclusivamente 0–17 anos: Montes Claros/MG (Nicho A, saúde mental) e Minas Gerais estadual (Nichos B e C, escorpionismo e COVID-19).'],
@@ -1769,6 +1774,14 @@
       const checks = Array.isArray(wh.reconciliation_checks) ? wh.reconciliation_checks : [];
       const tblCounts = wh.table_counts || {};
       const repoBlob = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
+      const fmtTblCnt = v => {
+        if (v === null || v === undefined) return '—';
+        if (typeof v === 'string' && (v === 'suppr.' || v === 'supr.' || v.startsWith('<'))) {
+          return (v === 'suppr.' || v === 'supr.') ? (isEn ? 'suppr.' : 'supr.') : v;
+        }
+        const n = Number(v);
+        return Number.isFinite(n) ? n.toLocaleString(isEn ? 'en-US' : 'pt-BR') : String(v);
+      };
       const starTables = [
         ['dim_calendar', isEn ? 'Monthly/quarterly calendar (2015–2025) & pandemic phase' : 'Calendário mensal/trimestral e fase pandêmica', tblCounts.dim_calendar],
         ['dim_age_stratum', isEn ? '5 normalized pediatric age strata (COD_IDADE)' : '5 faixas etárias pediátricas normalizadas', tblCounts.dim_age_stratum],
@@ -1776,7 +1789,7 @@
         ['dim_aih_type', isEn ? 'Administrative IDENT domain (1 = Normal, 5 = Long-Stay)' : 'Domínio IDENT oficial (1 = Normal, 5 = Longa Perm.)', tblCounts.dim_aih_type],
         ['dim_clinical_plausibility', isEn ? 'Plausibility flags (PLAUSIBLE, ANOMALY, REVIEW)' : 'Sinalizadores clínico-etários sem deleção bruta', tblCounts.dim_clinical_plausibility],
         ['fact_aih_admissions', isEn ? 'LGPD-pseudonymized AIH grain (HMAC-SHA256 key, zero PII)' : 'Tabela fato AIH pseudonimizada (HMAC-SHA256 local, zero PII)', tblCounts.fact_aih_admissions],
-        ['fact_secondary_diagnoses', isEn ? 'Normalized DIAGSEC1..9 & TPDISEC rows (4,792 unique AIHs with DIAGSEC1 + <5 rows in DIAGSEC2..9)' : 'Linhas normalizadas DIAGSEC1..9 e TPDISEC (4.792 AIHs únicas com DIAGSEC1 + <5 linhas em DIAGSEC2..9)', tblCounts.fact_secondary_diagnoses]
+        ['fact_secondary_diagnoses', isEn ? 'Normalized DIAGSEC1..9 & TPDISEC rows (4,792 unique AIHs with DIAGSEC1; row total suppr. to protect <5 in DIAGSEC2..9)' : 'Linhas normalizadas DIAGSEC1..9 e TPDISEC (4.792 AIHs únicas com DIAGSEC1; total de linhas supr. para proteger <5 em DIAGSEC2..9)', tblCounts.fact_secondary_diagnoses]
       ];
       mountEl.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:14px;">
@@ -1791,7 +1804,7 @@
             </div>
             <div class="ws-kpi-grid" style="margin-bottom:14px;">
               <div class="kpi-tile accent-cyan"><p class="kpi-lbl">Star Schema</p><p class="kpi-num mono">5 + 2</p><p class="muted">${isEn ? '5 Dimensions + 2 Fact tables' : '5 Dimensões + 2 Fatos'}</p></div>
-              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">fact_aih_admissions</p><p class="kpi-num mono">${Number(tblCounts.fact_aih_admissions || 0).toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">${Number(tblCounts.fact_secondary_diagnoses || 0).toLocaleString(isEn ? 'en-US' : 'pt-BR')} ${isEn ? 'secondary diag rows (DIAGSEC1..9; 4,792 unique AIHs)' : 'linhas diag. sec. (DIAGSEC1..9; 4.792 AIHs únicas)'}</p></div>
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">fact_aih_admissions</p><p class="kpi-num mono">${fmtTblCnt(tblCounts.fact_aih_admissions || 0)}</p><p class="muted">${esc(fmtTblCnt(tblCounts.fact_secondary_diagnoses))} ${isEn ? 'secondary diag rows (DIAGSEC1..9; 4,792 unique AIHs)' : 'linhas diag. sec. (DIAGSEC1..9; 4.792 AIHs únicas)'}</p></div>
               <div class="kpi-tile accent-teal"><p class="kpi-lbl">Power BI Views</p><p class="kpi-num mono">${(wh.bi_views || []).length || 7}</p><p class="muted">${wh.exported_file_count || 14} Parquet/CSV artifacts</p></div>
               <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'SQL Queries Verified' : 'Queries Validadas'}</p><p class="kpi-num mono">${wh.queries_verified || 10}/10</p><p class="muted">LGPD: ${String(wh.lgpd_pseudonymized !== false)}</p></div>
             </div>
@@ -1799,7 +1812,7 @@
               <table class="responsive-cards">
                 <thead><tr><th>Table</th><th>Role</th><th>Rows</th></tr></thead>
                 <tbody>
-                  ${starTables.map(([tName, tDesc, tCnt]) => `<tr><td data-label="Table" class="mono"><strong>${esc(tName)}</strong></td><td data-label="Role">${esc(tDesc)}</td><td data-label="Rows" class="mono">${tCnt != null ? Number(tCnt).toLocaleString(isEn ? 'en-US' : 'pt-BR') : '—'}</td></tr>`).join('')}
+                  ${starTables.map(([tName, tDesc, tCnt]) => `<tr><td data-label="Table" class="mono"><strong>${esc(tName)}</strong></td><td data-label="Role">${esc(tDesc)}</td><td data-label="Rows" class="mono">${esc(fmtTblCnt(tCnt))}</td></tr>`).join('')}
                 </tbody>
               </table>
             </div>
@@ -1841,7 +1854,7 @@
     if (key === 'build-journal') {
       const repoBlob = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
       const cfg = global.PROJECT_PROFILE_CONFIG || {};
-      const testTotal = Number(cfg.automatedTestCount || 118);
+      const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 'N/A';
       const verTag = esc(cfg.releaseVersion || 'v5.7.0');
       const milestones = [
         ['1 · 2026-11-28 → 12-07', isEn ? 'Pre-Git Author Record · Retrospective' : 'Pré-Git (Autor) · Retrospectivo', 'badge-muted', isEn ? 'Smartphone Draft → Desktop & GitHub' : 'Rascunho no Celular → PC & GitHub', isEn ? 'Initial study spreadsheet started on smartphone (Nov 28), migrated to desktop (Dec 3), published to GitHub (Dec 7) alongside DIO/Itaú Java+IA (22%).' : 'Planilha inicial no smartphone (28/11), migração ao PC (03/12) e primeiros commits no GitHub (07/12), conectado ao bootcamp Itaú + DIO (22%).', 'overview/executive-summary'],
@@ -2009,8 +2022,8 @@
     // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
     const cfgP = global.PROJECT_PROFILE_CONFIG || {};
     const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
-    const artCount = Number(cfgP.manifestArtifactCount || 161);
-    const qaCount = Number(cfgP.automatedTestCount || 118);
+    const artCount = cfgP.manifestArtifactCount != null ? Number(cfgP.manifestArtifactCount) : 'N/A';
+    const qaCount = cfgP.automatedTestCount != null ? Number(cfgP.automatedTestCount) : 'N/A';
     const whFb = m.warehouseSummary || {};
 
     if (key === 'data-validation') {
@@ -2113,7 +2126,7 @@
 
     if (key === 'technical-docs-map') {
       const docsList = [
-        ['docs/AUTHOR_DEVELOPMENT_DIARY.md', isEn ? `First-person chronological diary (${Number(cfgP.diaryEntryCount || 38)} entries)` : `Diário cronológico em 1ª pessoa (${Number(cfgP.diaryEntryCount || 38)} entradas)`],
+        ['docs/AUTHOR_DEVELOPMENT_DIARY.md', isEn ? `First-person chronological diary (${cfgP.diaryEntryCount != null ? Number(cfgP.diaryEntryCount) : 'N/A'} entries)` : `Diário cronológico em 1ª pessoa (${cfgP.diaryEntryCount != null ? Number(cfgP.diaryEntryCount) : 'N/A'} entradas)`],
         ['docs/SCIENTIFIC_REVALIDATION_P1.md', isEn ? 'IBGE 2022 rates, completeness & ethics' : 'Taxas IBGE 2022, completude e ética'],
         ['docs/CID10_SEMANTIC_AND_F01_REPORT.md', isEn ? '11-block ICD-10 semantics & F01 SIGTAP audit' : 'Matriz CID-10 em 11 blocos e auditoria F01'],
         ['docs/PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md', isEn ? 'LGPD Art. 14, ECA Digital & ANPD mapping' : 'Mapeamento LGPD Art. 14, ECA Digital e ANPD'],
@@ -2235,16 +2248,18 @@
     const { isEn, escapeHtml: esc } = ctx;
     const res = global.WS_SEARCH.searchProject(ctx, searchQuery);
     let flatIdx = -1;
+    const activeDescId = searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '';
 
     return `
       <div class="ws-search-backdrop" id="wsSearchBackdrop" role="dialog" aria-modal="true" aria-label="${isEn ? 'Global Project Search' : 'Busca Global do Projeto'}">
         <div class="ws-search-modal">
           <div class="ws-search-head">
             <span aria-hidden="true">🔍</span>
-            <input id="wsSearchInput" type="text" aria-label="${isEn ? 'Search query' : 'Termo de busca'}" value="${esc(searchQuery)}" placeholder="${isEn ? 'Search destinations, README, weeks, fields, CID-10, metrics...' : 'Buscar destinos, README, semanas, campos, CID-10, métricas...'}" autocomplete="off" />
+            <input id="wsSearchInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="wsSearchResultsList" aria-activedescendant="${esc(activeDescId)}" aria-label="${isEn ? 'Search query' : 'Termo de busca'}" value="${esc(searchQuery)}" placeholder="${isEn ? 'Search destinations, README, weeks, fields, CID-10, metrics...' : 'Buscar destinos, README, semanas, campos, CID-10, métricas...'}" autocomplete="off" />
             <button type="button" id="wsSearchCloseBtn" aria-label="${isEn ? 'Close search' : 'Fechar busca'}">Esc</button>
           </div>
-          <div class="ws-search-results">
+          <p id="wsSearchStatus" class="muted" role="status" aria-live="polite" style="margin:0; padding:6px 14px 0; font-size:11.5px;">${isEn ? `${res.total} result(s)` : `${res.total} resultado(s)`}</p>
+          <div class="ws-search-results" id="wsSearchResultsList" role="listbox" aria-label="${isEn ? 'Search results' : 'Resultados da busca'}">
             ${res.total === 0
               ? `<p class="muted" style="padding:18px; text-align:center;">${isEn ? `No matches found for "${esc(searchQuery)}". Try COD_IDADE, F329, Mode 3, Week 2, or SHA-256.` : `Nenhum resultado para "${esc(searchQuery)}". Tente COD_IDADE, F329, Modo 3, Semana 2 ou SHA-256.`}</p>`
               : res.groups.map(g => `
@@ -2255,7 +2270,7 @@
                       flatIdx += 1;
                       const isFocused = flatIdx === searchFocusIdx;
                       return `
-                        <button type="button" class="ws-search-hit ${isFocused ? 'focused' : ''}" data-search-route="${esc(hit.routeId)}" data-search-idx="${flatIdx}">
+                        <button type="button" id="wsSearchOpt-${flatIdx}" role="option" aria-selected="${isFocused ? 'true' : 'false'}" class="ws-search-hit ${isFocused ? 'focused' : ''}" data-search-route="${esc(hit.routeId)}" data-search-idx="${flatIdx}">
                           <strong>${global.WS_SEARCH.highlightEscaped(hit.title, res.query, esc)}</strong>
                           <span class="muted" style="font-size:12px;">${global.WS_SEARCH.highlightEscaped(hit.excerpt, res.query, esc)}</span>
                         </button>
@@ -2525,24 +2540,14 @@
     const lensExec = document.getElementById('wsLensExecBtn');
     const lensTech = document.getElementById('wsLensTechBtn');
     if (lensExec) lensExec.addEventListener('click', () => {
-      const curMeta = (global.WS_ROUTE_INDEX || {})[nav.activeRoute] || {};
       nav.lens = 'executive';
-      if (nav.activeRoute === 'cover' || curMeta.lens === 'technical') {
-        navigateTo(nav.lastExecRoute || 'overview/executive-summary');
-      } else {
-        ctx.saveState();
-        renderWorkspaceShell();
-      }
+      ctx.saveState();
+      renderWorkspaceShell();
     });
     if (lensTech) lensTech.addEventListener('click', () => {
-      const curMeta = (global.WS_ROUTE_INDEX || {})[nav.activeRoute] || {};
       nav.lens = 'technical';
-      if (nav.activeRoute === 'cover' || curMeta.lens === 'executive') {
-        navigateTo(nav.lastTechRoute || 'engineering/architecture');
-      } else {
-        ctx.saveState();
-        renderWorkspaceShell();
-      }
+      ctx.saveState();
+      renderWorkspaceShell();
     });
 
     const toolsBtn = document.getElementById('wsToolsBtn');
@@ -2586,25 +2591,39 @@
     const srInp = document.getElementById('wsSearchInput');
     if (srInp) {
       srInp.addEventListener('input', () => {
-        searchQuery = srInp.value;
-        searchFocusIdx = -1;
-        renderWorkspaceShell();
-        const fresh = document.getElementById('wsSearchInput');
-        if (fresh) {
-          fresh.focus();
-          fresh.setSelectionRange(fresh.value.length, fresh.value.length);
-        }
+        const nextVal = srInp.value;
+        if (global.__wsSearchDebounce) clearTimeout(global.__wsSearchDebounce);
+        global.__wsSearchDebounce = setTimeout(() => {
+          searchQuery = nextVal;
+          searchFocusIdx = -1;
+          renderWorkspaceShell();
+          const fresh = document.getElementById('wsSearchInput');
+          if (fresh) {
+            fresh.focus();
+            fresh.setSelectionRange(fresh.value.length, fresh.value.length);
+          }
+        }, 140);
       });
       srInp.addEventListener('keydown', e => {
         const hits = document.querySelectorAll('.ws-search-hit');
         if (e.key === 'ArrowDown') {
           e.preventDefault();
           searchFocusIdx = Math.min(hits.length - 1, searchFocusIdx + 1);
-          hits.forEach((h, i) => h.classList.toggle('focused', i === searchFocusIdx));
+          hits.forEach((h, i) => {
+            const sel = i === searchFocusIdx;
+            h.classList.toggle('focused', sel);
+            h.setAttribute('aria-selected', sel ? 'true' : 'false');
+          });
+          srInp.setAttribute('aria-activedescendant', searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '');
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
           searchFocusIdx = Math.max(0, searchFocusIdx - 1);
-          hits.forEach((h, i) => h.classList.toggle('focused', i === searchFocusIdx));
+          hits.forEach((h, i) => {
+            const sel = i === searchFocusIdx;
+            h.classList.toggle('focused', sel);
+            h.setAttribute('aria-selected', sel ? 'true' : 'false');
+          });
+          srInp.setAttribute('aria-activedescendant', searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '');
         } else if (e.key === 'Enter') {
           const picked = hits[Math.max(0, searchFocusIdx)];
           if (picked && picked.dataset.searchRoute) {

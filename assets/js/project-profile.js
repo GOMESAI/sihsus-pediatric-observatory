@@ -11,9 +11,9 @@
     subtitleEn: 'A reproducible, privacy-preserving data engineering pipeline and descriptive epidemiological observatory for SIH/SUS pediatric hospitalization records (ages 0–17, 2015–2025), integrating neutral Bronze ingestion, automated quality gates, IBGE 2022 denominators (Garwood 95% CI), and LGPD/ECA small-cell suppression (<5).',
     subtitlePt: 'Pipeline reprodutível de engenharia de dados e observatório epidemiológico descritivo de internações pediátricas do SIH/SUS (0–17 anos, 2015–2025), com ingestão Bronze neutra, portões automatizados de qualidade, denominadores IBGE 2022 (IC 95% de Garwood) e supressão de pequenas células (<5, LGPD/ECA).',
     releaseVersion: 'v5.7.0',
-    automatedTestCount: 135,
-    manifestArtifactCount: 170,
-    diaryEntryCount: 43,
+    automatedTestCount: 153,
+    manifestArtifactCount: 179,
+    diaryEntryCount: 49,
     creatorName: 'Gabriel Gomes da Silva',
     creatorHandle: 'GOMESAI',
     ownershipEn: 'Independent Research & Development',
@@ -52,7 +52,6 @@
     const losSubgroups = (epAnnual.length_of_stay || {}).by_chapter_v_subgroup || [];
     const series = Array.isArray(annual.monthly_series) ? annual.monthly_series : [];
     const histYears = Array.isArray(historical.yearly_series) ? historical.yearly_series : [];
-    const histMonthly132 = Array.isArray(historical.monthly_series_132) ? historical.monthly_series_132 : [];
 
     const ageOrder = ['< 1 year', '1 to 4 years', '5 to 9 years', '10 to 14 years', '15 to 17 years'];
     const allAgeTotals2024 = {};
@@ -102,7 +101,6 @@
       histHighlights: historical.highlights_historical || {},
       histPandemic: (historical.highlights_historical || {}).pandemic_period_comparison || [],
       histYears: histYears,
-      histMonthly132: histMonthly132,
       warehouseSummary: s.warehouse_summary || {},
       covValidated: Number(covCounts.AVAILABLE_VALIDATED || 0),
       covTotal: Number(cov.total_competencies || 132),

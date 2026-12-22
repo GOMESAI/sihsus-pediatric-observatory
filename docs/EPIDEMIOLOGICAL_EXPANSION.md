@@ -12,10 +12,10 @@ Cross-tabulation of all `10` accepted AIHs whose principal diagnosis (`DIAG_PRIN
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Depressive episodes (`F32–F33`)** | `0` | `0` | `0` | `<5` (`—`) | `<5` (`—`) | `0` | **`supr.`** (`—`) |
 | **Other mood disorders (`F30–F31, F34–F39`)** | `0` | `0` | `0` | `0` | `0` | `0` | **`0`** (`0.0%`) |
-| **Other Chapter V (`F00–F29, F40–F99`)** | `0` | `0` | `<5` (`—`) | `0` | `<5` (`—`) | `0` | **`<5`** (`—`) |
+| **Other Chapter V (`F00–F29, F40–F99`)** | `0` | `0` | `supr.` (`—`) | `0` | `supr.` (`—`) | `0` | **`<5`** (`—`) |
 | **Total Chapter V Primary AIHs** | **`0`** | **`0`** | **`<5`** | **`<5`** | **`supr.`** | **`0`** | **`10`** (`100%`) |
 
-*(Primary `<5` and complementary `supr.` suppression applied under LGPD Art. 14 / ECA / CD/ANPD 1/2023 to prevent reconstruction of `1–4` cells; exact totals reconcile in the restricted internal environment `data/validated/` with zero age inference.)*
+*(Primary `<5` and `supr.` suppression applied under LGPD Art. 14 / ECA / CD/ANPD 1/2023 to prevent reconstruction of `1–4` cells. Per `R-PRIV-01` amended in Etapa 1C, `supr.` / `suppr.` denotes both complementary suppression of cells `>= 5` and collapsed multi-cell splits under a `<5` parent total, matching the JSON snapshot; exact totals reconcile in the restricted internal environment `data/validated/` with zero age inference.)*
 
 ## 2. Secondary Mental Health Diagnoses Among Remaining Accepted AIHs (`n = 397`)
 - **Inspected Schema Positions:** `DIAGSEC1..DIAGSEC9`, `CID_ASSO`, `CID_MORTE`, `CID_NOTIF`, plus `DIAG_SECUN` (verified `'0000'` zero-filled across all rows per `IT_SIHSUS_1603.pdf`).

@@ -80,7 +80,7 @@ def test_embedded_snapshot_is_sanitized_and_reconciled() -> None:
     for row in ep_ann["self_harm_x60_x84"].get("detail_rows", []):
         assert "nAih" not in row
         assert str(row.get("recordRef", "")).startswith("SH-")
-    assert "3124127104549" not in html_text
+    assert re.search(r"\b31(?:1[5-9]|2[0-5])\d{9}\b", html_text) is None
 
 
 def test_project_profile_preserves_unverified_optional_fields() -> None:

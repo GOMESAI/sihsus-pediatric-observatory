@@ -10,7 +10,7 @@
 
 2. **Stage 2 — SQLite Star Schema & Power BI Export (`sql/` + `src/sql_warehouse.py`)**
    - Built English Star Schema (`sql/schema.sql`: `dim_calendar`, `dim_age_stratum`, `dim_icd10_group`, `dim_aih_type`, `dim_clinical_plausibility`, `fact_aih_admissions`, `fact_secondary_diagnoses`) and 7 BI views (`sql/views_powerbi.sql`).
-   - Verified `10/10` mathematical reconciliation checks (`SQL == Python: True`) across `46,134` fact rows and `4,794` secondary diagnosis rows, with deterministic SHA-256 `aih_hash_id` pseudonymization and zero raw `N_AIH`, `NASC`, `CEP`, or `CPF_AUT` exposure.
+   - Verified `10/10` mathematical reconciliation checks (`SQL == Python: True`) across `46,134` fact rows and `fact_secondary_diagnoses` (`4,792` unique `DIAGSEC1` AIHs; total row count `suppr.` to protect `<5` rows in `DIAGSEC2..9` — redacted in Etapa 1A), with deterministic SHA-256 `aih_hash_id` pseudonymization and zero raw `N_AIH`, `NASC`, `CEP`, or `CPF_AUT` exposure.
    - Added CLI command `python -m acquisition.cli build-warehouse` exporting 14 LGPD-safe `.parquet` / `.csv` files under `data/warehouse/powerbi_export/`.
 
 3. **Stage 3 — Power BI Semantic Package (`bi/`)**

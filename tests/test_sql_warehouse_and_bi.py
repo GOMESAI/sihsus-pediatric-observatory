@@ -18,7 +18,7 @@ def _make_synthetic_validated_df() -> pd.DataFrame:
     return pd.DataFrame(
         [
             {
-                "N_AIH": "3124100000001",
+                "N_AIH": "9999100000001",
                 "MUNIC_RES": "314330",
                 "MUNIC_MOV": "314330",
                 "COD_IDADE": "4",
@@ -46,7 +46,7 @@ def _make_synthetic_validated_df() -> pd.DataFrame:
                 "MES_CMPT": "01",
             },
             {
-                "N_AIH": "3124100000002",
+                "N_AIH": "9999100000002",
                 "MUNIC_RES": "314330",
                 "MUNIC_MOV": "314330",
                 "COD_IDADE": "4",
@@ -74,7 +74,7 @@ def _make_synthetic_validated_df() -> pd.DataFrame:
                 "MES_CMPT": "09",
             },
             {
-                "N_AIH": "3124100000003",
+                "N_AIH": "9999100000003",
                 "MUNIC_RES": "314330",
                 "MUNIC_MOV": "310620",
                 "COD_IDADE": "4",
@@ -102,7 +102,7 @@ def _make_synthetic_validated_df() -> pd.DataFrame:
                 "MES_CMPT": "11",
             },
             {
-                "N_AIH": "3124100000004",
+                "N_AIH": "9999100000004",
                 "MUNIC_RES": "314330",
                 "MUNIC_MOV": "314330",
                 "COD_IDADE": "3",
@@ -166,7 +166,7 @@ def test_sql_warehouse_reconciles_and_strips_pii(tmp_path: Path) -> None:
 
     for tbl in STAR_SCHEMA_TABLES:
         csv_text = (export_dir / f"{tbl}.csv").read_text(encoding="utf-8")
-        assert "3124100000001" not in csv_text
+        assert "9999100000001" not in csv_text
         assert "12345678901" not in csv_text
         assert (export_dir / f"{tbl}.parquet").exists()
 
@@ -347,6 +347,6 @@ def test_sql_cardinality_gate_prevents_diagsec_fanout_and_uses_hmac(tmp_path: Pa
         conn.close()
 
     # Verify HMAC pseudonymization does NOT equal legacy fixed public salt SHA-256
-    legacy_hash = hashlib.sha256(b"SIHSUS_MOC_AIH::3124100000001").hexdigest()[:24]
-    assert pseudonymize_aih("3124100000001") != legacy_hash
-    assert len(pseudonymize_aih("3124100000001")) == 24
+    legacy_hash = hashlib.sha256(b"SIHSUS_MOC_AIH::9999100000001").hexdigest()[:24]
+    assert pseudonymize_aih("9999100000001") != legacy_hash
+    assert len(pseudonymize_aih("9999100000001")) == 24

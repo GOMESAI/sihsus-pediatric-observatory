@@ -311,9 +311,9 @@
         {
           id: 'engineering/reproducibility',
           en: 'Reproducibility Artifacts',
-          pt: 'Reprodutibilidade (7 Pilares)',
+          pt: 'Reprodutibilidade (8 Pilares)',
           descEn: 'Interactive reproducibility checklist: requirements, config YAML, tests, git hygiene, and clone run.',
-          descPt: 'Checklist dos 7 pilares para reproduzir o projeto em qualquer máquina do zero.',
+          descPt: 'Checklist dos 8 pilares para reproduzir o projeto em qualquer máquina do zero.',
           lens: 'technical',
           renderer: { type: 'tab', tab: 'method', focusAnchor: 'reproTitle' },
           keywords: 'reproducibility requirements config yaml manifest'

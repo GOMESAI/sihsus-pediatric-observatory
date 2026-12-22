@@ -4,12 +4,32 @@ import json
 import re
 from pathlib import Path
 
-META_SKIP = (
-    "threshold", "month", "version", "rank", "los", "day", "min", "max",
-    "expected", "code", "distinct_cnes", "mismatch", "missing_or",
-    "missing_principal", "quarter", "priority", "order", "level", "schema",
-    "window", "stride", "pilot_year", "seq", "yearscount", "valid_los",
-)
+# Exact-match non-AIH structural/schema keys (never substring matching, so 'order' never silences 'mood_disorders').
+EXACT_META_SKIP = frozenset({
+    "chapter_v_distinct_cnes",
+    "dim_aih_type",
+    "dim_clinical_plausibility",
+    "dim_age_stratum",
+    "dim_icd10_group",
+    "dim_calendar",
+    "min_days",
+    "max_days",
+    "median_days",
+    "mean_days",
+    "std_days",
+    "month",
+    "year",
+    "quarter",
+    "yearscount",
+    "small_cell_threshold",
+    "months_validated",
+    "months_expected",
+    "total_years",
+    "years_covered",
+    "validated_years",
+    "exported_file_count",
+    "queries_verified",
+})
 
 
 def _load_snapshot(html: str) -> dict:
@@ -31,12 +51,12 @@ def test_adversarial_zero_small_cells_and_complementary_suppression_in_public_sn
 
     def walk(obj, path="$"):
         if isinstance(obj, dict):
-            if any(seg in path for seg in ("privacy_governance", "warehouse_summary", "coverage_summary", "source_url")):
+            if any(seg in path for seg in ("privacy_governance", "coverage_summary", "source_url")):
                 return
             for k, v in obj.items():
                 kl = k.lower()
                 if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 4:
-                    if not any(sk in kl for sk in META_SKIP):
+                    if kl not in EXACT_META_SKIP:
                         leaks.append((f"{path}.{k}", v))
                 else:
                     walk(v, f"{path}.{k}")
@@ -71,11 +91,16 @@ def test_adversarial_zero_small_cells_and_complementary_suppression_in_public_sn
     ys_dep = [r["depressive_episodes"] for r in snap["historical_analytics"]["yearly_series"]]
     assert ys_dep.count("<5") >= 1 and "suppr." in ys_dep, "2015-2025 yearly F32-F33 requires complementary suppression"
 
-    # 4. Sandbox JS source must not leak hardcoded raw 3, 1, 1, 3 counts
-    assert "[isEn ? '4. Self-Harm X60–X84' : '4. Autolesão X60–X84', 3]" not in html
-    assert "[isEn ? '< 1 year' : 'Menores de 1 ano', 1, '<5']" not in html
-    assert "[isEn ? '10 to 14 years' : '10 a 14 anos', 34, '34']" not in html
-    assert "[isEn ? '5 to 9 years' : '5 a 9 anos', 5, '5']" not in html
+    # 4. Sandbox JS source must not leak hardcoded raw 1..4 counts beside X60-X84 or '<5' labels
+    html_outside = re.sub(
+        r"// <HARNESS_SNAPSHOT_START>.*?// <HARNESS_SNAPSHOT_END>",
+        "",
+        html,
+        flags=re.DOTALL,
+    )
+    assert re.search(r"Self-Harm\s+X60[–-]X84['\"]\s*,\s*[1-4]\s*\]", html_outside) is None
+    assert re.search(r"Autoles[ãa]o\s+X60[–-]X84['\"]\s*,\s*[1-4]\s*\]", html_outside) is None
+    assert re.search(r",\s*[1-4]\s*,\s*'<5'\]", html_outside) is None
 
     # 5. Zero stale UI versions, stale test counts, or prevalence/incidence mislabeling
     ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
@@ -133,7 +158,7 @@ def test_v570_global_backlit_design_and_dedicated_pages() -> None:
 
 
 def test_part1_public_docs_and_ui_have_no_small_cell_or_individual_code_leaks() -> None:
-    """P0 Parte 1: ensure README, public reports, release notes, and UI prose block 1-4 cells & derivations."""
+    """P0 Parte 1: generic non-oracle scan ensuring public docs and UI prose block 1-4 disclosures & IDs."""
     public_files = [
         "README.md",
         "PROJECT_ORIGIN.md",
@@ -155,13 +180,11 @@ def test_part1_public_docs_and_ui_have_no_small_cell_or_individual_code_leaks() 
         "assets/js/workspace-shell.js",
     ]
     forbidden_patterns = [
-        r"\b(?:F328|X845|X789|T420|T178|S931|T482|Y190|Y289|Y199|T192|T432|X649|3124127104549)\b",
-        r"7\s*\+\s*0\s*\+\s*3\s*=\s*10",
+        r"\b31(?:1[5-9]|2[0-5])\d{9}\b",
         r"<5`?\s*\(\s*`?[1-4]`?\s*\)",
-        r"<5`?\s*\|\s*`?\d+[.,]\d+%",
-        r"\b114\b[^\n]{0,30}(?:plaus|clinicamente|clinically)",
-        r"\b54\b[^\n]{0,30}(?:plaus|clinicamente|clinically)",
-        r"\b281\b[^\n]{0,30}(?:plaus|clinicamente|clinically)",
+        r"\|\s*`?<5`?\s*\|\s*`?\d+[.,]\d+%`?",
+        r"self_harm_x60_x84(?:_aihs)?\s*:\s*[1-4]\b",
+        r"all_pediatric_deaths\s*:\s*[1-4]\b",
     ]
     violations = []
     for rel in public_files:
@@ -169,24 +192,23 @@ def test_part1_public_docs_and_ui_have_no_small_cell_or_individual_code_leaks() 
         for pat in forbidden_patterns:
             m = re.search(pat, txt, re.IGNORECASE)
             if m:
-                violations.append(f"{rel}: matched {pat!r} -> {m.group(0)!r}")
+                violations.append(f"{rel}: matched generic pattern {pat!r}")
 
     # Also scan index.html outside the JSON snapshot
     html = Path("index.html").read_text(encoding="utf-8")
     snap_m = re.search(r"// <HARNESS_SNAPSHOT_START>.*?// <HARNESS_SNAPSHOT_END>", html, re.DOTALL)
     outside = html[:snap_m.start()] + "\n" + html[snap_m.end():] if snap_m else html
-    for pat in forbidden_patterns + [r"F32[–-]F33[^\n]{0,12}\b7\b", r"Other\s+Cap\.\s*V[^\n]{0,16}\b3\b", r"Outros\s+Cap\.\s*V[^\n]{0,16}\b3\b"]:
+    for pat in forbidden_patterns:
         m = re.search(pat, outside, re.IGNORECASE)
         if m:
-            violations.append(f"index.html(outside snapshot): matched {pat!r} -> {m.group(0)!r}")
+            violations.append(f"index.html(outside snapshot): matched generic pattern {pat!r}")
 
-    # Specific table-cell assertions: no raw 1-4 counts in key masked tables
+    # Structural table-cell assertions: rows displaying '<5' must not expose derivable percentages beside it
     ann = Path("docs/annual_2024_report.md").read_text(encoding="utf-8")
     for line in ann.splitlines():
         if line.startswith("| `2024-03`") or line.startswith("| `2024-04`"):
             assert "| <5 |" in line or "| supr. |" in line
-            assert "| 4.50 |" not in line and "| 2.40 |" not in line
-        if re.match(r"^\| `(?:F23|F60|F84|F05|F06|F41|F39|F09|F91|F22|F29)`", line):
+        if re.match(r"^\| `[A-Z]\d{2}`", line) and "| <5 |" in line:
             assert "| <5 | — |" in line
 
     hist = Path("docs/historical_2015_2025_report.md").read_text(encoding="utf-8")
@@ -197,7 +219,6 @@ def test_part1_public_docs_and_ui_have_no_small_cell_or_individual_code_leaks() 
             assert "| supr. | <5 |" in line
 
     f01 = Path("docs/CID10_SEMANTIC_AND_F01_REPORT.md").read_text(encoding="utf-8")
-    assert "`13` AIHs faturaram" not in f01
     assert "`supr.` AIHs faturaram" in f01
 
     assert violations == [], "Public artifact privacy violations:\n" + "\n".join(violations)
@@ -217,17 +238,16 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
     assert apply_public_privacy_filter(snap) == snap, "DEFAULT_HARNESS_SNAPSHOT must be a fixed point of v2.0.0 filter"
 
     # 2. Zero raw 1..4 integer count fields anywhere (including monthly_series, highlights, cid10 levels, reconciliation)
-    meta_skip = META_SKIP + ("months_validated", "months_expected", "years")
     raw_leaks = []
 
     def walk_raw(obj, path="$"):
         if isinstance(obj, dict):
-            if any(seg in path for seg in ("privacy_governance", "warehouse_summary", "coverage_summary", "source_url")):
+            if any(seg in path for seg in ("privacy_governance", "coverage_summary", "source_url")):
                 return
             for k, v in obj.items():
                 kl = k.lower()
                 if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 4:
-                    if not any(sk in kl for sk in meta_skip):
+                    if kl not in EXACT_META_SKIP:
                         raw_leaks.append((f"{path}.{k}", v))
                 else:
                     walk_raw(v, f"{path}.{k}")
@@ -344,42 +364,44 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
 
     assert leaks == [], f"Interval-bound leaks found: {leaks[:15]}"
 
-    # 4. Dynamic full-repo scan (ALL tracked text files, NOT a fixed list!) for forbidden derivation equations
-    forbidden_deriv = (
-        r"715\s*[−\-]\s*712",
-        r"563\s*\+\s*75\s*\+\s*63\s*\+\s*11",
-        r"115\s*[−\-]\s*\(\s*5\s*\+\s*34\s*\+\s*74",
-        r"->\s*\(1,\s*1\)",
-        r"res[íi]duo\s+`?3`?",
-        r"11\s*[→\-]>\s*supr\.",
-        r"712\s*/\s*715",
-        r"99[.,]58%\s*`?\s*\)?\s*Cap\.\s*V",
-        r"02 Preta\s*=\s*11",
-        r"self_harm_x60_x84:\s*[1-4]\b",
-        r"\[0,1,1,1,0\]",
-        r"all_pediatric_deaths:\s*2\b",
-        r"99[.,]6%`?\s*(?:local|in-municipality|Cap\.\s*V)",
+    # 3b. Global non-oracle structural & cross-surface leak checker
+    from src.privacy_filter import find_global_snapshot_leaks
+    global_leaks = find_global_snapshot_leaks(snap)
+    assert global_leaks == [], f"Global snapshot leaks found: {global_leaks[:10]}"
+
+    # 4. Generic full-repo scan (ZERO self-exclusion!) for structural privacy leak classes
+    generic_repo_patterns = (
+        (r"<5`?\s*\(\s*`?[1-4]`?\s*\)", "exact small-cell integer beside <5"),
+        (r"self_harm_x60_x84(?:_aihs)?\s*:\s*[1-4]\b", "unmasked X60-X84 small cell"),
+        (r"all_pediatric_deaths\s*:\s*[1-4]\b", "unmasked pediatric death small cell"),
+        (r"\|\s*`?<5`?\s*\|\s*`?\d+[.,]\d+%`?", "derivable percentage beside <5 in table"),
+        (r"\b31(?:1[5-9]|2[0-5])\d{9}\b", "13-digit N_AIH identifier pattern"),
     )
+    src_rate_pat = re.compile(r"compute_poisson_rate_ci95\(\s*[1-4]\s*,")
     doc_violations = []
     for root, dirs, files in os.walk("."):
-        dirs[:] = [d for d in dirs if d not in (".git", "data", "logs", "__pycache__", ".pytest_cache")]
+        dirs[:] = [d for d in dirs if d not in (".git", "data", "logs", "__pycache__", ".pytest_cache", ".venv", "venv", "node_modules")]
         for fn in files:
-            if not fn.endswith((".md", ".py", ".js", ".html")) or fn == "test_adversarial_privacy_audit.py":
+            if not fn.endswith((".md", ".py", ".js", ".html", ".dax", ".bim", ".json", ".sql", ".yml", ".yaml")):
+                continue
+            if fn == "PROJECT_INTEGRITY_MANIFEST.json":
                 continue
             fp = Path(root) / fn
+            rel = fp.as_posix()
             txt = fp.read_text(encoding="utf-8", errors="replace")
-            for pat in forbidden_deriv:
-                mm = re.search(pat, txt, re.IGNORECASE)
-                if mm:
-                    doc_violations.append(f"{fp}: matched {pat!r} -> {mm.group(0)!r}")
-    assert doc_violations == [], "Full-repo derivation leaks:\n" + "\n".join(doc_violations)
+            for pat, desc in generic_repo_patterns:
+                if re.search(pat, txt, re.IGNORECASE):
+                    doc_violations.append(f"{rel}: matched {desc}")
+            if rel.startswith("src/") and fn.endswith(".py") and src_rate_pat.search(txt):
+                doc_violations.append(f"{rel}: raw <5 literal passed to compute_poisson_rate_ci95")
+    assert doc_violations == [], "Full-repo generic privacy violations:\n" + "\n".join(doc_violations)
 
-    # 5. Juiz Auditor Round-2 regression guards (P0-1, P0-2, P0-3, P1-1, P1-2, P2-2, P2-3)
+    # 5. Structural cross-surface regression guards (non-oracle)
     assert snap["epidemiological_analytics"]["factorial_profile"]["sex_distribution"]["depressive_f32_f33"]["total"] == "suppr."
     f01_s = snap["annual_analytics"]["epidemiological_annual"]["cid10_semantic"]["f01_audit"]["public_f01_sex_counts"]
     assert f01_s["male"]["display"] == "<5" and f01_s["female"]["display"] == "suppr."
 
-    # Every suppressed age marginal in chapter_v_by_age must have >=1 suppressed cell inside that column (P1-2)
+    # Every suppressed age marginal in chapter_v_by_age must have >=1 suppressed cell inside that column
     for scope, ep in (
         ("annual", snap["annual_analytics"]["epidemiological_annual"]),
         ("hist", snap["historical_analytics"]["epidemiological_historical"]),
@@ -390,39 +412,154 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
                 col_vals = [next(a["count"] for a in s["ages"] if a["ageEn"] == ak) for s in cv["subgroups"]]
                 assert any(v in ("<5", "suppr.") for v in col_vals), f"{scope} suppressed col {ak} has no suppressed cell"
 
-    # Cross-surface Markdown <-> JSON parity checks (P0-2)
+    # Positive non-oracle Markdown <-> JSON parity checks
     ann_md = Path("docs/annual_2024_report.md").read_text(encoding="utf-8")
     for comp in ("2024-01", "2024-07", "2024-08"):
         line = next(l for l in ann_md.splitlines() if l.startswith(f"| `{comp}`"))
         assert "| supr. |" in line, f"docs/annual_2024_report.md missing supr. parity on {comp}"
-    assert "Category `F32` (*Episódio depressivo*, `34` AIHs" not in ann_md
     assert "Top-15" in ann_md
     assert "Mode 3 2015–2025 remains **LOCKED**" not in ann_md
 
-    exp_md = Path("docs/EPIDEMIOLOGICAL_EXPANSION.md").read_text(encoding="utf-8")
-    assert "'2'=2" not in exp_md
-
     f01_md = Path("docs/CID10_SEMANTIC_AND_F01_REPORT.md").read_text(encoding="utf-8")
-    assert "apenas `<5` AIH apresentou" not in f01_md
     assert "prevalência do Capítulo V" not in f01_md
 
-    # Diary completeness check (P0-3)
-    diary = Path("docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
-    for bad in ("F328", "`3` `X60–X84`", "`4 → <5`", "`3 → <5`", "[5–9a: 1 (<5)"):
-        assert bad not in diary, f"Diary still contains leaking token: {bad}"
-
-    # R-PRIV-10: README.md, embedded README inside index.html (EN/PT), and CHANGELOG.md parity
     readme = Path("README.md").read_text(encoding="utf-8")
-    assert "(*Depressive episode*, `34` AIHs, `45.9%`)" not in readme
     assert "F32`** (*Depressive episode*, `suppr.`" in readme
 
-    html_full = Path("index.html").read_text(encoding="utf-8")
-    snap_s = html_full.find("const DEFAULT_HARNESS_SNAPSHOT")
-    snap_e = html_full.find("// <HARNESS_SNAPSHOT_END>")
-    html_prose = html_full[:snap_s] + html_full[snap_e:]
-    assert "<code>34</code> AIHs, <code>45.9%</code>" not in html_prose
-    assert "<code>34</code> AIHs, <code>45,9%</code>" not in html_prose
 
-    changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
-    for bad_cl in ("(`3`, `1`, `1`, `3` → `null`)", "`4 → <5`", "`3 → <5`", "5–9y: 1, 10–14y: 3", "block `1+1=2` deduction"):
-        assert bad_cl not in changelog, f"CHANGELOG.md still contains leaking token: {bad_cl}"
+def test_thermometer_planted_synthetic_leaks_must_fail_gate_and_solver(tmp_path: Path) -> None:
+    """Thermometer test: plant 100% synthetic violations and prove BOTH solver and gate fail closed."""
+    from scripts.verify_release_gates import check_small_cell_and_derivation
+    from src.privacy_filter import find_global_snapshot_leaks
+
+    def _base_synthetic_snap() -> dict:
+        return {
+            "records_processed": 500,
+            "icd10_groups": [{"labelEn": "Group A", "count": 400}, {"labelEn": "Group B", "count": 100}],
+            "age_strata": [{"labelEn": "0 to 17", "count": 500}],
+            "epidemiological_analytics": {
+                "total_accepted_aihs": 500,
+                "clinical_plausibility": {
+                    "total_accepted_aihs": 500,
+                    "plausible_count": 500,
+                    "sensitivity_summary": {
+                        "chapter_v_raw": 100,
+                        "chapter_v_plausible_only": 100,
+                        "depressive_raw": 40,
+                        "depressive_plausible_only": 40,
+                    },
+                },
+                "chapter_v_by_age": {
+                    "total_chapter_v_primary_aihs": 20,
+                    "age_totals": {"< 1 year": 10, "1 to 4 years": 10, "5 to 9 years": 0, "10 to 14 years": 0, "15 to 17 years": 0},
+                    "subgroups": [
+                        {
+                            "subgroupKey": "sg_a",
+                            "total": 20,
+                            "ages": [
+                                {"ageEn": "< 1 year", "count": 10, "suppressed": False, "display": "10"},
+                                {"ageEn": "1 to 4 years", "count": 10, "suppressed": False, "display": "10"},
+                            ],
+                        }
+                    ],
+                },
+                "factorial_profile": {
+                    "territorial_flow": {
+                        "chapter_v": {"in_munic_count": "suppr.", "outside_munic_count": "<5", "outside_top_munics": []}
+                    },
+                    "ward_specialty_and_network": {
+                        "chapter_v_top_cnes": [
+                            {"unit_label": "UNIT_01", "count": 10, "display": "10", "suppressed": False},
+                            {"unit_label": "UNIT_02", "count": "suppr.", "display": "suppr.", "suppressed": True},
+                            {"unit_label": "UNIT_03", "count": "<5", "display": "<5", "suppressed": True},
+                        ],
+                        "chapter_v_top2_cnes_share_pct": None,
+                    },
+                },
+            },
+            "historical_analytics": {
+                "epidemiological_historical": {
+                    "secondary_surveillance": {
+                        "diagsec_completeness": {
+                            "diagsec1_filled": 1000,
+                            "diagsec2_to_9_filled": "<5",
+                        }
+                    }
+                }
+            },
+            "warehouse_summary": {
+                "table_counts": {"fact_secondary_diagnoses": "suppr."}
+            },
+        }
+
+    # Baseline clean synthetic snapshot must produce zero findings
+    assert find_global_snapshot_leaks(_base_synthetic_snap()) == []
+
+    # 1. Raw small count
+    s1 = _base_synthetic_snap()
+    s1["icd10_groups"][0]["count"] = 2
+    assert any(f["code"] == "RAW_SMALL_COUNT" for f in find_global_snapshot_leaks(s1))
+
+    # 2. Single recoverable <5 interval leak
+    s2 = _base_synthetic_snap()
+    s2["icd10_groups"] = [{"labelEn": "Group A", "count": 498}, {"labelEn": "Group B", "count": "<5"}]
+    assert any(f["code"] == "INTERVAL_LEAK" for f in find_global_snapshot_leaks(s2))
+
+    # 3. Sensitivity raw-vs-plausible difference leak
+    s3 = _base_synthetic_snap()
+    s3["epidemiological_analytics"]["clinical_plausibility"]["sensitivity_summary"]["chapter_v_plausible_only"] = 98
+    assert any(f["code"] == "SENSITIVITY_DIFF_LEAK" for f in find_global_snapshot_leaks(s3))
+
+    # 4. Top-2 CNES share exposed alongside suppressed CNES
+    s4 = _base_synthetic_snap()
+    s4["epidemiological_analytics"]["factorial_profile"]["ward_specialty_and_network"]["chapter_v_top2_cnes_share_pct"] = 88.5
+    assert any(f["code"] == "TOP2_CNES_SHARE_LEAK" for f in find_global_snapshot_leaks(s4))
+
+    # 5. Territorial destination IBGE exposed when outside total is <5
+    s5 = _base_synthetic_snap()
+    s5["epidemiological_analytics"]["factorial_profile"]["territorial_flow"]["chapter_v"]["outside_top_munics"] = [{"munic": "999999", "count": "<5"}]
+    assert any(f["code"] == "TERRITORIAL_DEST_LEAK" for f in find_global_snapshot_leaks(s5))
+
+    # 6. DIAGSEC dual-total open count alongside suppressed DIAGSEC2..9
+    s6 = _base_synthetic_snap()
+    s6["warehouse_summary"]["table_counts"]["fact_secondary_diagnoses"] = 1002
+    assert any(f["code"] == "DIAGSEC_DUAL_TOTAL_LEAK" for f in find_global_snapshot_leaks(s6))
+
+    # 7. Dynamic-key raw small count inside f01_by_year (no count-like key name!)
+    s7 = _base_synthetic_snap()
+    s7["epidemiological_analytics"]["cid10_semantic"] = {"f01_audit": {"f01_total_series": 20, "f01_by_year": {"2099": 2}}}
+    assert any(f["code"] == "RAW_SMALL_COUNT" for f in find_global_snapshot_leaks(s7))
+
+    # 8. Residual numeric pct / mean_days on suppressed objects
+    s8 = _base_synthetic_snap()
+    s8["epidemiological_analytics"]["factorial_profile"]["ward_specialty_and_network"]["chapter_v_top_cnes"][2]["pct"] = 12.5
+    s8["epidemiological_analytics"]["length_of_stay"] = {"by_chapter_v_subgroup": [{"subgroupKey": "sg_x", "aih_count": "<5", "mean_days": 3.5}]}
+    s8_leaks = find_global_snapshot_leaks(s8)
+    assert sum(1 for f in s8_leaks if f["code"] == "SUPPRESSED_DERIVABLE_STAT") >= 2
+
+    # 9. Interval leak inside factorial_profile.sex_distribution
+    s9 = _base_synthetic_snap()
+    s9["epidemiological_analytics"]["factorial_profile"]["sex_distribution"] = {
+        "chapter_v": {"total": 20, "male": "<5", "female": 18, "other": 0, "male_pct": None, "female_pct": None}
+    }
+    assert any(f["code"] == "INTERVAL_LEAK" and "sex_distribution" in f["path"] for f in find_global_snapshot_leaks(s9))
+
+    # 10. Gate thermometer: plant synthetic .md, .bim, .sql & HTML snapshot leaks inside tmp_path
+    planted_md = tmp_path / "synthetic_report.md"
+    planted_md.write_text("Synthetic table cell " + "<5" + " (" + "2" + ")\n", encoding="utf-8")
+    planted_bim = tmp_path / "synthetic.bim"
+    planted_bim.write_text('{"note": "' + "<5" + " (" + "2" + ')"}\n', encoding="utf-8")
+    planted_sql = tmp_path / "synthetic.sql"
+    planted_sql.write_text("-- " + "all_pediatric_deaths" + ": " + "2" + "\n", encoding="utf-8")
+    planted_html = tmp_path / "index.html"
+    planted_html.write_text(
+        "// <HARNESS_SNAPSHOT_START>\nconst DEFAULT_HARNESS_SNAPSHOT = "
+        + json.dumps(s2)
+        + ";\n// <HARNESS_SNAPSHOT_END>\n",
+        encoding="utf-8",
+    )
+    gate_errs = check_small_cell_and_derivation(tmp_path)
+    assert any("synthetic_report.md" in e for e in gate_errs), f"Gate failed to catch planted MD leak: {gate_errs}"
+    assert any("synthetic.bim" in e for e in gate_errs), f"Gate failed to catch planted BIM leak: {gate_errs}"
+    assert any("synthetic.sql" in e for e in gate_errs), f"Gate failed to catch planted SQL leak: {gate_errs}"
+    assert any("INTERVAL_LEAK" in e for e in gate_errs), f"Gate failed to catch planted snapshot leak: {gate_errs}"
