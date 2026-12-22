@@ -23,7 +23,7 @@ def test_poisson_rate_engine_and_small_cell_suppression() -> None:
     assert 11.7 <= res["rate_public"] <= 11.8
     assert res["ci95_low_public"] < res["rate_public"] < res["ci95_high_public"]
 
-    sup = compute_poisson_rate_ci95(3, 97905, 10_000)
+    sup = compute_poisson_rate_ci95(2, 100_000, 10_000)
     assert sup["suppressed"] is True
     assert sup["rate_public"] == "<5"
     assert sup["ci95_low_public"] is None

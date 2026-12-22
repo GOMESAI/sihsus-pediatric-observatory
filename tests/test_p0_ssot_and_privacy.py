@@ -47,12 +47,12 @@ def test_p0_small_cell_masking_and_honest_empty_state_and_safe_root() -> None:
     nav_js = Path("assets/js/navigation-schema.js").read_text(encoding="utf-8")
     search_js = Path("assets/js/search-index.js").read_text(encoding="utf-8")
 
-    # Sandbox Study A 2024 JSON must never print raw 3 for X60-X84
-    assert "self_harm_x60_x84_aihs: 3" not in html
+    # Sandbox Study A 2024 JSON must never print raw 1..4 for X60-X84
+    assert re.search(r"self_harm_x60_x84_aihs\s*:\s*[1-4]\b", html) is None
     assert "self_harm_x60_x84_public: '<5'" in html
 
-    # Workspace charts must mask <5 instead of printing "Three pediatric AIHs" or raw small bar labels
-    assert "Three pediatric AIHs carried secondary X60–X84" not in shell_js
+    # Workspace charts must mask <5 instead of printing prose small counts or raw small bar labels
+    assert re.search(r"\b(?:One|Two|Three|Four)\s+pediatric\s+AIHs\s+carried\s+secondary\s+X60", shell_js, re.I) is None
     assert "Fewer than 5 pediatric AIHs (<5" in shell_js
     assert "const isSup = isSupprLabel || isLt5Label || (v > 0 && v < 5);" in shell_js
 

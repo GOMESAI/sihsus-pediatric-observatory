@@ -24,7 +24,7 @@ if str(ROOT) not in sys.path:
 
 from acquisition.services.security_guard import PIPELINE_RELEASE_VERSION, audit_repository_security
 from src.audit_inventory import VERSION as INVENTORY_VERSION
-from src.privacy_filter import audit_public_artifact_privacy, find_interval_leaks
+from src.privacy_filter import audit_public_artifact_privacy, find_global_snapshot_leaks, find_interval_leaks
 
 IGNORE_DIRS = {".git", "data", "logs", "__pycache__", ".venv", "venv", ".pytest_cache", "node_modules"}
 
@@ -131,87 +131,79 @@ def check_active_ui_hygiene(root: Path) -> list[str]:
 
 
 def check_small_cell_and_derivation(root: Path) -> list[str]:
-    """Full-repository scan for unmasked <5 literals & known derivation leaks (never a fixed file list)."""
+    """Generic repository-wide scan for unmasked <5 disclosures & structural leaks (no self-exclusions)."""
     errs: list[str] = []
-    rule_self_files = {
-        "scripts/verify_release_gates.py",
-        "tests/test_adversarial_privacy_audit.py",
-        "tests/test_p0_ssot_and_privacy.py",
-    }
-    forbidden_patterns = (
-        (r"self_harm_x60_x84_aihs:\s*[1-4]\b", "unmasked X60-X84 small cell in JS receipt"),
-        (r"Three pediatric AIHs carried secondary X60", "unmasked prose count 'Three' for X60-X84"),
-        (r"\b46\s*[-–−]\s*4[2-5]\b", "subtractive residual equation leaking <5"),
-        (r"\b55\s*[-–−]\s*5[1-4]\b", "subtractive residual equation leaking <5"),
-        (r"\b115\s*[-–−]\s*11[1-4]\b", "subtractive residual equation leaking <5"),
+    # Only PROJECT_INTEGRITY_MANIFEST.json is excluded because it holds SHA-256 hex digests only.
+    manifest_only_skip = {"PROJECT_INTEGRITY_MANIFEST.json"}
+    generic_patterns = (
+        (r"self_harm_x60_x84(?:_aihs)?\s*:\s*[1-4]\b", "unmasked X60-X84 small cell"),
+        (r"\b(?:One|Two|Three|Four)\s+pediatric\s+AIHs\s+carried\s+secondary\s+X60", "unmasked prose small count for X60-X84"),
+        (r"<5`?\s*\(\s*`?[1-4]`?\s*\)", "exact small-cell integer disclosed beside <5"),
+        (r"\|\s*`?<5`?\s*\|\s*`?\d+[.,]\d+%`?", "derivable percentage beside <5 in table"),
+        (r"all_pediatric_deaths\s*:\s*[1-4]\b", "unmasked small pediatric death count"),
     )
+    src_call_pat = re.compile(r"compute_poisson_rate_ci95\(\s*[1-4]\s*,")
 
-    for p in _iter_repo_files(root, (".md", ".html", ".js", ".py", ".json")):
+    for p in _iter_repo_files(root, (".md", ".html", ".js", ".py", ".json", ".dax")):
         rel = p.relative_to(root).as_posix()
-        if rel in rule_self_files or rel == "PROJECT_INTEGRITY_MANIFEST.json":
+        if rel in manifest_only_skip:
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        for pat, desc in forbidden_patterns:
+        for pat, desc in generic_patterns:
             if re.search(pat, txt, re.I):
-                errs.append(f"{rel}: matched forbidden small-cell/derivation pattern ({desc})")
+                errs.append(f"{rel}: matched forbidden small-cell pattern ({desc})")
+        if rel.startswith("src/") and p.suffix.lower() == ".py" and src_call_pat.search(txt):
+            errs.append(f"{rel}: raw <5 integer passed to compute_poisson_rate_ci95 in production src/")
+        if rel == "bi/dax_measures.dax" and 'Cap. V=" & RawCnt &' in txt:
+            errs.append(f"{rel}: guardrail banner concatenates unprotected RawCnt directly")
 
-    # Validate DEFAULT_HARNESS_SNAPSHOT matrices in index.html for interval-feasibility leaks
-    html = (root / "index.html").read_text(encoding="utf-8")
-    m_start = html.find("// <HARNESS_SNAPSHOT_START>")
-    m_end = html.find("// <HARNESS_SNAPSHOT_END>")
-    if m_start != -1 and m_end != -1:
-        block = html[m_start:m_end]
-        j_start = block.find("{")
-        j_end = block.rfind("}")
-        if j_start != -1 and j_end != -1:
-            snap = json.loads(block[j_start : j_end + 1])
-            for scope_name, ep in (
-                ("annual_2024", (snap.get("annual_analytics") or {}).get("epidemiological_annual")),
-                ("historical_132m", (snap.get("historical_analytics") or {}).get("epidemiological_historical")),
-            ):
-                if not isinstance(ep, dict):
-                    continue
-                capv = ep.get("chapter_v_by_age") or {}
-                age_totals = capv.get("age_totals") or {}
-                subgroups = capv.get("subgroups") or []
-                for sg in subgroups:
-                    vals = [c.get("count") for c in (sg.get("ages") or [])]
-                    tot = sg.get("total")
-                    if isinstance(tot, int) and find_interval_leaks(vals, tot):
-                        errs.append(f"Snapshot {scope_name} subgroup {sg.get('subgroupKey')} has interval leak")
-                # Check column totals where public integer total exists
-                for age_en, col_tot in age_totals.items():
-                    if not isinstance(col_tot, int):
+    # Validate DEFAULT_HARNESS_SNAPSHOT in index.html using the global checker + interval feasibility
+    html_path = root / "index.html"
+    if html_path.exists():
+        html = html_path.read_text(encoding="utf-8")
+        m_start = html.find("// <HARNESS_SNAPSHOT_START>")
+        m_end = html.find("// <HARNESS_SNAPSHOT_END>")
+        if m_start != -1 and m_end != -1:
+            block = html[m_start:m_end]
+            j_start = block.find("{")
+            j_end = block.rfind("}")
+            if j_start != -1 and j_end != -1:
+                snap = json.loads(block[j_start : j_end + 1])
+                global_leaks = find_global_snapshot_leaks(snap)
+                for lk in global_leaks:
+                    errs.append(f"Snapshot global leak [{lk['code']}] at {lk['path']}: {lk['reason']}")
+                for scope_name, ep in (
+                    ("annual_2024", (snap.get("annual_analytics") or {}).get("epidemiological_annual")),
+                    ("historical_132m", (snap.get("historical_analytics") or {}).get("epidemiological_historical")),
+                ):
+                    if not isinstance(ep, dict):
                         continue
-                    col_vals = []
+                    capv = ep.get("chapter_v_by_age") or {}
+                    age_totals = capv.get("age_totals") or {}
+                    subgroups = capv.get("subgroups") or []
                     for sg in subgroups:
-                        cell = next((c for c in (sg.get("ages") or []) if c.get("ageEn") == age_en), None)
-                        col_vals.append(cell.get("count") if cell else 0)
-                    if find_interval_leaks(col_vals, col_tot):
-                        errs.append(f"Snapshot {scope_name} column {age_en} has interval leak")
-    else:
-        errs.append("index.html missing <HARNESS_SNAPSHOT_START/END> markers")
+                        vals = [c.get("count") for c in (sg.get("ages") or [])]
+                        tot = sg.get("total")
+                        if isinstance(tot, int) and find_interval_leaks(vals, tot):
+                            errs.append(f"Snapshot {scope_name} subgroup {sg.get('subgroupKey')} has interval leak")
+                    for age_en, col_tot in age_totals.items():
+                        if not isinstance(col_tot, int):
+                            continue
+                        col_vals = []
+                        for sg in subgroups:
+                            cell = next((c for c in (sg.get("ages") or []) if c.get("ageEn") == age_en), None)
+                            col_vals.append(cell.get("count") if cell else 0)
+                        if find_interval_leaks(col_vals, col_tot):
+                            errs.append(f"Snapshot {scope_name} column {age_en} has interval leak")
+        else:
+            errs.append("index.html missing <HARNESS_SNAPSHOT_START/END> markers")
     return errs
 
 
 def check_privacy(root: Path) -> list[str]:
-    """Dynamic LGPD Art. 14 / ECA Digital child-privacy scan across ALL public text artifacts."""
+    """LGPD Art. 14 / ECA Digital identifier scan across .md/.js/.css/.html/.dax/.sql repo files."""
     errs: list[str] = []
-    public_files: list[Path] = []
-    for name in ("index.html", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"):
-        p = root / name
-        if p.exists():
-            public_files.append(p)
-    for subdir in ("docs", "assets/js", "assets/css"):
-        sub = root / subdir
-        if sub.exists():
-            public_files.extend(_iter_repo_files(sub, (".md", ".js", ".css", ".html")))
-
-    seen: set[Path] = set()
-    for p in public_files:
-        if p in seen:
-            continue
-        seen.add(p)
+    for p in _iter_repo_files(root, (".md", ".js", ".css", ".html", ".dax", ".sql")):
         rel = p.relative_to(root).as_posix()
         findings = audit_public_artifact_privacy(p.read_text(encoding="utf-8", errors="ignore"))
         if findings:
@@ -267,8 +259,8 @@ def main() -> int:
     checks = [
         ("1. SSOT version & lockfile parity", check_ssot_version_and_lock),
         ("2. Active UI hygiene", check_active_ui_hygiene),
-        ("3. Small-cell (<5) & anti-derivation (full repo)", check_small_cell_and_derivation),
-        ("4. Child privacy (LGPD/ECA, full repo)", check_privacy),
+        ("3. Small-cell (<5) & structural leak scan (docs/UI/code/BI)", check_small_cell_and_derivation),
+        ("4. Child privacy IDs (LGPD/ECA: md/js/css/html/dax/sql)", check_privacy),
         ("5. Security guard", check_security),
         ("6. Local Markdown links", check_markdown_links),
         ("7. SHA-256 manifest", check_manifest),
