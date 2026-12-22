@@ -1,6 +1,6 @@
-# Registro de Aprendizado dos Agentes Gêmeos — Juiz Executor & Juiz Auditor
+# Registro de Aprendizado da Tríade de Juízes — Ptah (Executor), Ma'at (Auditor) & Thoth (Assinatura/Expansão/Evidência Pública)
 
-> **Propósito:** Memória técnica versionada, consultável e livre de dados sensíveis, segredos, PINs ou células `1–4` deriváveis. Cada entrada liga erro/acerto → causa raiz → decisão → alternativa rejeitada → evidência → teste que captura o erro → nova regra futura. Nunca reescrevemos o passado para esconder erro: correções referenciam entradas anteriores.
+> **Propósito:** Memória técnica versionada, consultável e livre de dados sensíveis, segredos, PINs ou células `1–4` deriváveis. *(Historicamente iniciado como "Agentes Gêmeos — Juiz Executor & Juiz Auditor"; nomes egípcios oficiais adotados em `2026-12-22` na **Entrada `11`**, preservando Entradas `01–10` intactas.)* Cada entrada liga erro/acerto → causa raiz → decisão → alternativa rejeitada → evidência → teste que captura o erro → nova regra futura. Nunca reescrevemos o passado para esconder erro: correções referenciam entradas anteriores.
 
 ---
 
@@ -198,3 +198,14 @@
 * **Alternativa rejeitada:** *Deflagrar correções de código imediatamente ou manter os fechamentos anteriores como "0 P0 / 0 NÃO VERIFICADOS"* — rejeitada porque viola a parada obrigatória da Etapa 0 e a regra de nunca sustentar afirmação pública mais forte que a evidência.
 * **Nova regra permanente derivada:**
   - `R-EXT-01` (**Auditoria Externa Guiada e Revisada pelo Desenvolvedor**): toda auditoria externa entra no Prompt Mestre seguindo obrigatoriamente os 7 passos (`Registrar → Confrontar em passada cega → Classificar → Aprender → Incorporar → Reportar → Fechar com nova refutação`), nunca sendo arquivada sem confronto nem obedecida sem evidência.
+
+---
+
+## Entrada 11 — `2026-12-22` (`docs/etapa0-external-audit-diary`) · Adoção Oficial das Identidades Egípcias (`Ptah · Ma'at · Thoth`) + Atualização do 3º Juiz (`Thoth`)
+
+* **Decisão do autor (`2026-12-22`):** entre quatro conjuntos mitológicos avaliados e registrados em 1ª pessoa em `docs/AUTHOR_DEVELOPMENT_DIARY.md` (`L676-702` — Grego: *Hefesto/Têmis/Hermes*; Nórdico: *Brokkr/Forseti/Odin*; Egípcio: ***Ptah/Ma'at/Thoth***; Judaico-cristão: *Bezaleel/Salomão/Gabriel*), Gabriel adotou oficialmente o **conjunto egípcio**, sempre acompanhado da função técnica:
+  1. **`Ptah (Executor)`** — constrói, forja e implementa com evidência, testes e contratos de dados.
+  2. **`Ma'at (Auditor)`** — verdade, equilíbrio e justiça; auditor independente com poder de veto/bloqueio, passada cega, refutação adversarial e dona da rubrica `D1–D12`.
+  3. **`Thoth (Assinatura/Expansão/Evidência Pública)`** — escrita, registro, ciência e comunicação; diário, selo (`TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT • VERIFIED EVIDENCE` / `PTAH • MA'AT • THOTH`), proveniência, cards, prova em 60s e expansão modular honesta (mantendo custódia determinística do Harness e design científico acessível).
+* **Arquivos atualizados:** `.agent/rules/twin-judges-protocol.md`, `.agent/rules/triad-harness-designer-judge.md`, `.agent/rules/diary-sync-protocol.md`, `docs/SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md`, `docs/DIARY_SYNC_PROTOCOL.md`, `docs/TWIN_JUDGES_LEARNING_LOG.md`, `docs/RELEASE_NOTES_v5.7.0.md`, `CHANGELOG.md`, `docs/FINAL_AUDIT_INVENTORY_2026_12_21.md` e `tests/test_part4_governance_and_provenance.py`. Entradas históricas `01–10` e `01–43` preservadas sem reescrita.
+* **Lembrete de rigor:** nome mitológico é identidade, **não** evidência científica nem substituto da função técnica. O **`VETO ABSOLUTO` de `Ma'at` (`D1=0`, `D5=0`, `D7=0`) permanece ativo** — nenhum selo `VERIFIED EVIDENCE` está autorizado enquanto houver P0/P1 abertos.

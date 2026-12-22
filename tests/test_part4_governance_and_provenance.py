@@ -52,4 +52,14 @@ def test_part4_provenance_matrix_governance_and_profile_draft() -> None:
     for tok in ("R-DATA-01", "R-VIZ-01", "R-TRIAD-01", "Kahn", "RECORD", "Chartability", "Okabe-Ito"):
         assert tok in triad_rule, f"Missing {tok} in triad-harness-designer-judge.md"
         assert tok in foundations, f"Missing {tok} in SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md"
+
+    for rel_named in (
+        ".agent/rules/twin-judges-protocol.md",
+        ".agent/rules/triad-harness-designer-judge.md",
+        "docs/SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md",
+        "docs/AUTHOR_DEVELOPMENT_DIARY.md",
+    ):
+        txt = Path(rel_named).read_text(encoding="utf-8")
+        for identity in ("Ptah (Executor)", "Ma'at (Auditor)", "Thoth"):
+            assert identity in txt, f"Missing official Triad identity {identity} in {rel_named}"
     assert "merged PR #25" in cl

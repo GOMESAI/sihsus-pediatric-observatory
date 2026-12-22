@@ -56,3 +56,5 @@
 
 ## Decisão de Publicação
 `PR #29` (`b751e23`), `PR #30` (`8092792`) e `PR #31` (`3e37025`) foram mesclados à `main` com `3/3` workflows verdes (`CI`, `CodeQL` e `Pages`) e validados criptograficamente pelos Juízes Gêmeos (`local == origin/main == GitHub == Pages`). A criação de tag/GitHub Release permanece pausada localmente em [`docs/RELEASE_NOTES_v5.7.0.md`](./RELEASE_NOTES_v5.7.0.md) até autorização explícita de Gabriel Gomes da Silva.
+
+> **Nota aditiva de reabertura (`2026-12-22` — Auditoria Externa Guiada Muse):** A passada cega de **`Ma'at (Auditor)`** reabriu achados P0/P1 (ver **Seção 5** de [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./AUTHOR_DEVELOPMENT_DIARY.md) e **Entrada `10`** de [`docs/TWIN_JUDGES_LEARNING_LOG.md`](./TWIN_JUDGES_LEARNING_LOG.md)) e mantém **`VETO ABSOLUTO`** ativo (`D1=0`, `D5=0`, `D7=0`) — portanto **nenhum** status histórico acima autoriza divulgação ampla ou selo `VERIFIED EVIDENCE`. Identidades oficiais vigentes: **`Ptah (Executor)`**, **`Ma'at (Auditor)`** e **`Thoth (Assinatura/Expansão/Evidência Pública)`**.

@@ -37,3 +37,5 @@ Recorded locally for inclusion in the next tag/release update (no tag or GitHub 
 
 ## Publication Gate
 Tagging `v5.7.0` (or `v5.7.1`) and publishing a GitHub Release are intentionally paused pending explicit author authorization.
+
+> **Update (`2026-12-22`, local branch `docs/etapa0-external-audit-diary`):** Following the external guided audit (`Muse`, 21–22/12/2026) and blind refutation, **`Ma'at (Auditor)`** placed an active **`VETO ABSOLUTO`** (`D1=0`, `D5=0`, `D7=0`) against closing, broad disclosure, release, or displaying any `VERIFIED EVIDENCE` seal until P0/P1 findings are remediated. Official Triad identities adopted: **`Ptah (Executor)`**, **`Ma'at (Auditor)`**, and **`Thoth (Assinatura/Expansão/Evidência Pública)`**.
