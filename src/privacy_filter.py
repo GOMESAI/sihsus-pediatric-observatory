@@ -528,6 +528,15 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
             for dk, dv in list(dc.items()):
                 if _is_int(dv) and 0 < dv < threshold:
                     dc[dk] = lt_lbl
+            for cnt_k, pct_k in (
+                ("diagsec1_filled", "diagsec1_pct"),
+                ("st_primary_with_diagsec1", "st_primary_pct"),
+                ("capv_primary_with_any_secondary", "capv_primary_pct"),
+                ("diagsec2_to_9_filled", "diagsec2_to_9_pct"),
+                ("other_primary_with_any_secondary", "other_primary_pct"),
+            ):
+                if _is_suppressed_value(dc.get(cnt_k), threshold):
+                    dc[pct_k] = None
         for sk in ("undetermined_intent_y10_y34", "drug_poisoning_t36_t50"):
             blk = surv.get(sk)
             if isinstance(blk, dict):
@@ -839,6 +848,8 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
                 suppressed_col_totals=b_sup_c,
             )
             for b, mb in zip(blocks, masked_blocks):
+                if b["public_total"].get("suppressed"):
+                    b["pctOfChapterV"] = None
                 b["public_age_cells"] = mb["public_cells"]
                 if isinstance(b.get("ages"), dict):
                     for ab in age_bands:
@@ -1422,10 +1433,10 @@ def apply_public_privacy_filter(snapshot: Dict[str, Any], threshold: int = SMALL
                         yr[k] = _val_to_public(mv, threshold)
                     if tot_sup:
                         yr["chapter_v_aihs"] = SUPPR_LABEL
-                if any(_is_suppressed_value(yr.get(k), threshold) for k in ("chapter_v_aihs",)):
+                if _is_suppressed_value(yr.get("chapter_v_aihs"), threshold):
                     yr["mean_los_cap_v"] = None
                     yr["chapter_v_share_pct"] = None
-                elif any(_is_suppressed_value(yr.get(k), threshold) for k in ("depressive_episodes", "mood_disorders", "other_chapter_v", "self_harm_x60_x84")):
+                elif _is_suppressed_value(yr.get("accepted_aihs"), threshold):
                     yr["chapter_v_share_pct"] = None
             # Across-year column totals check
             _apply_column_totals_to_series(

@@ -2,11 +2,11 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-22T00:50:47+00:00",
+  "release_date": "2026-12-22T02:47:17+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "018b06314d1b41868bd9e1c9ff22564eb0c0db04",
+  "git_commit": "c3b53263092609f256aaf5fa08c697f6a983ac51",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 161,
+  "artifact_count": 168,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -35,8 +35,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size_bytes": 775,
-      "sha256": "f82a67905de6913f33c94b42cd0c6616d5888710fee1b348cfe0f75eeda5737b"
+      "size_bytes": 985,
+      "sha256": "64c9d941594892b8de75635bd29111978576cd303468a817bf8a5660e47e345c"
     },
     {
       "path": ".gitignore",
@@ -105,18 +105,23 @@
     },
     {
       "path": "assets/css/design-system.css",
-      "size_bytes": 13631,
-      "sha256": "59c7d89cfef34ca0f08c54712772b4d58de07ab1e1b553c6f62d942795a3de15"
+      "size_bytes": 13262,
+      "sha256": "e9919f2bb7620ce1a25e2c423445e4e570000c3689a57f0fc1b248325b408603"
+    },
+    {
+      "path": "assets/css/index-core.css",
+      "size_bytes": 22691,
+      "sha256": "d94353c367e7d428394b1a03c8272c4aeea9000a3d8fb980050b0dbdee399c6a"
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 37521,
-      "sha256": "9911af408095ac7ac7458709cf3ae75c4515815771d097f2b2ab3a844a670785"
+      "size_bytes": 37312,
+      "sha256": "0049ece3b542672566e4b9129a514825da256488a2104b9afc34942e391ba769"
     },
     {
       "path": "assets/js/navigation-schema.js",
-      "size_bytes": 30187,
-      "sha256": "bd13720be51fe826539e0087c525a1178972852f006992500dffb5baf94abb57"
+      "size_bytes": 30183,
+      "sha256": "43601602953bb6bcec97e5db0429f40feed6a9fbe5b0c708128fe6948525c624"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -126,22 +131,27 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7476,
-      "sha256": "2768f69e0ca498e70a72d1fdb18b4c491f74650177152d0a43ee72409b4cff06"
+      "sha256": "1b0870894dd409724d25de23ab7291f509307d8c19609fe2b37a8a6a48171ba0"
     },
     {
       "path": "assets/js/scroll-manager.js",
-      "size_bytes": 3606,
-      "sha256": "bc51cfa24c32e059438f7799d668aa93f395396c9c7dbc640b5bea50379672ca"
+      "size_bytes": 4333,
+      "sha256": "286e07e4cfa25b2f4e68194262803e8ceaa6d94859f8dae98ed8b500ae3600a5"
     },
     {
       "path": "assets/js/search-index.js",
-      "size_bytes": 14611,
-      "sha256": "ec49152dc4bdc17b2f477e6934383554a647eebdce748878e6bf505418e986d7"
+      "size_bytes": 22622,
+      "sha256": "86396d701a9b64980aaa1e9ab2daac4647afe1cea7467798570b1aee95242464"
+    },
+    {
+      "path": "assets/js/security-sanitize.js",
+      "size_bytes": 3902,
+      "sha256": "844d830938eaa09f70a04bfb0b3f315d9d322443f736b8b0d0c7e4d69e3b75d8"
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 206028,
-      "sha256": "bf0e2e3f42ef421a11c04b172ebb62f973d3d91f9fbf68191c38af14b0d6ee50"
+      "size_bytes": 229616,
+      "sha256": "3630724ef700084cc26255d5cede44a57da2aa6aa281028665d5e37221403ede"
     },
     {
       "path": "AUTHORS.md",
@@ -246,7 +256,7 @@
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
       "size_bytes": 5555,
-      "sha256": "4e63f2373792fcecf38d47c19fcd27bafff6d7dcdfe59f3b3ca9b0f2b6902fee"
+      "sha256": "2527eb44bd637061f943db9909497f70f15b3afdf3c2a4216d5a8d7ad5e1b4b2"
     },
     {
       "path": "docs/annual_2024_report.md",
@@ -255,13 +265,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 124395,
-      "sha256": "d4cf26d07ac411eac2d667175656a571e86f6dbc32a1ea485a67110b441c3572"
+      "size_bytes": 142157,
+      "sha256": "e0409e58f6a8eedfecc375d71d817f4d93f3b45bd635781b42c5f8f6a3295091"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
-      "size_bytes": 15702,
-      "sha256": "5e60c9d0ba6d814d64c5bf7300dd06f3e2049cc2edf4847a5e596b03755f8e6f"
+      "size_bytes": 15777,
+      "sha256": "c7090847c6bdc043a9b8680cdab330177fc19a163b2972420f8c159b1cc64cf1"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -299,19 +309,24 @@
       "sha256": "d1d6bd2eb5105f8bc90ffd023ab0f69108d9c405b97bc33b349fa856c241dca0"
     },
     {
+      "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_21.md",
+      "size_bytes": 10858,
+      "sha256": "9bc833f51c1de2ee6c1ad1b7691fc48c6a1ad99404006251296ba4cb41e10b30"
+    },
+    {
       "path": "docs/GITHUB_PROFILE_POLISH_PLAN.md",
       "size_bytes": 2397,
       "sha256": "39bb92ab0b465c5e4ca00b79dc07891fba2849a0d8933bb3d9488291265f7fb5"
     },
     {
       "path": "docs/GOVERNANCE_AND_SECURITY_ROUTINE.md",
-      "size_bytes": 2866,
-      "sha256": "11552db5ec65c6ad437da9e1346dd245d952b5558b05c6704a54b0f89d8e6dd2"
+      "size_bytes": 3795,
+      "sha256": "9ef359817479e83e6fe5e28bd8dabd2e64cfdbf6dbd063a9f25c9c636d1036e1"
     },
     {
       "path": "docs/historical_2015_2025_report.md",
-      "size_bytes": 3987,
-      "sha256": "a5f19f1a76d1ad9c1efc200009a774c2f87b6d792ad97dbe29022fc7ace544fb"
+      "size_bytes": 4504,
+      "sha256": "891fd2185ebfa763fc56534b495df435bec24c15d74c104ce021fad0e92021b3"
     },
     {
       "path": "docs/INTEGRATION_AND_AUDIT_REPORT_v4.1.md",
@@ -325,8 +340,8 @@
     },
     {
       "path": "docs/legacy_pages_bridge/README.md",
-      "size_bytes": 1744,
-      "sha256": "5f273b91c4175693ad2318d686722c2ca7e077f36e99ec940ebc403c754f8c43"
+      "size_bytes": 2249,
+      "sha256": "d9e6f691d89c5a72ec1594117019fe559ec0fa8f6793ecf5c785d0a121d701f4"
     },
     {
       "path": "docs/METHODOLOGY.md",
@@ -355,8 +370,8 @@
     },
     {
       "path": "docs/PROVENANCE_MATRIX_ABC.md",
-      "size_bytes": 6689,
-      "sha256": "51ab9e0dff3aec46fecf35ab0cd05118bae5b4cc7ae1cd976ea911067c4dce4b"
+      "size_bytes": 7278,
+      "sha256": "0182ca0ab511ab19b7edddc7e2c2a2ee9b25ccd986c0f7926a5c6ee2b350f2e3"
     },
     {
       "path": "docs/READMISSION_METHODOLOGICAL_BOUNDARY.md",
@@ -390,8 +405,8 @@
     },
     {
       "path": "docs/RELEASE_NOTES_v5.7.0.md",
-      "size_bytes": 2335,
-      "sha256": "85db32f4e97c49a34a32cfc51c05ebf5995c2564f73603aab95d56152186452e"
+      "size_bytes": 2451,
+      "sha256": "33699c1b925d6da0ea3987ee384f0cc829d97682e721ec1bc80a6641f0e794ab"
     },
     {
       "path": "docs/reports/latest_extraction_report.md",
@@ -405,13 +420,13 @@
     },
     {
       "path": "docs/SCIENTIFIC_REVALIDATION_P1.md",
-      "size_bytes": 7492,
-      "sha256": "41685f19d33a565a231cfe3dda2ebb410dbc649c816e51e6ebb86bbcbcaf1234"
+      "size_bytes": 7895,
+      "sha256": "a373a4f8b0702efbc970254b72249ab8aaa00d35cb9809a30ebbe35315e793f3"
     },
     {
       "path": "docs/SECURITY_AUDIT.md",
-      "size_bytes": 9288,
-      "sha256": "86a9524a4e9cb606bacd7d9a81abd94445c3e7050ac849c9acb5411bc5c56386"
+      "size_bytes": 11630,
+      "sha256": "6632445f356af431fa2c046936bfea21086a76163aa3f57d32b46e10035a8a40"
     },
     {
       "path": "docs/study_plan/notes/week-01.md",
@@ -465,8 +480,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 9631,
-      "sha256": "eaf11b31059c95b11ff2dd08cdbb97e53a4ccb1db8fb11bf25d73e1f55b411bb"
+      "size_bytes": 29383,
+      "sha256": "ca5586d3346a3403be3c3ec889ab40af164960ff6355e0db34b7ff584f4f9c02"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -475,8 +490,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 878322,
-      "sha256": "9955812e8e5a73e304714f259c3c08a16289e4fabe085108efd188a5df3dcf00"
+      "size_bytes": 877354,
+      "sha256": "74d0cb37d3579732bf6382405e28d78fdaf53c096c4fbc661781b9aa518707c0"
     },
     {
       "path": "INTELLECTUAL_PROPERTY.md",
@@ -500,8 +515,8 @@
     },
     {
       "path": "PROJECT_ORIGIN.md",
-      "size_bytes": 5775,
-      "sha256": "e01b886407829172735119c9bde81c207c64b7a92fdc6e01d276c8fccb874bc9"
+      "size_bytes": 5847,
+      "sha256": "29f2b96edddd8e9bc441f8b1e715361d2a24a96e2b451566ca8e92eb43abc14f"
     },
     {
       "path": "pyproject.toml",
@@ -510,8 +525,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 45356,
-      "sha256": "fd514c89eda3ff102e792c4ffbfa7d9b1114add6d484dd32ae4a7a38f7b11f93"
+      "size_bytes": 45605,
+      "sha256": "ff199acef72b01f3a140cb11bc53e237f4a595e08825978e46492446231de54f"
     },
     {
       "path": "requirements.txt",
@@ -580,8 +595,8 @@
     },
     {
       "path": "src/historical_analytics.py",
-      "size_bytes": 15334,
-      "sha256": "a26b510a931a46e678043f79ca085b46d0e776ac1957794ae99cd4dab142546e"
+      "size_bytes": 15585,
+      "sha256": "d16126f8058e395343b29b975b3e3bb0836eb1b8d67b8ad17a7fd067402ca21b"
     },
     {
       "path": "src/population_rates.py",
@@ -590,8 +605,8 @@
     },
     {
       "path": "src/privacy_filter.py",
-      "size_bytes": 80829,
-      "sha256": "b190bdf777ff941b4ee2114a473ae157f2529f4dd3f5119d1c1a8441c4c0c91f"
+      "size_bytes": 81311,
+      "sha256": "830388a4b8c8b31654cb931eb9e0a06d3996e14e87685522447bf3f520ce62d8"
     },
     {
       "path": "src/quality_checks.py",
@@ -665,8 +680,8 @@
     },
     {
       "path": "tests/test_adversarial_privacy_audit.py",
-      "size_bytes": 20806,
-      "sha256": "2688614393a9358e1e1afe74e889cfab2780e6ec9c71a2253be58eac8620383f"
+      "size_bytes": 21774,
+      "sha256": "7912b3bbec1e26c19363a737baafa4ce229ee0cb3f0604230c6eedd5258a7c9c"
     },
     {
       "path": "tests/test_annual_analytics.py",
@@ -740,8 +755,8 @@
     },
     {
       "path": "tests/test_p0_ssot_and_privacy.py",
-      "size_bytes": 3658,
-      "sha256": "29202ef5a66ef1304e90e215c607e16e5fb6e76c64f7cad8dfef3f064d09bea2"
+      "size_bytes": 3806,
+      "sha256": "6167c7a2f0a79ba0d6c3bed6e27e8e01e24fcc62e01ce5aab21e72516a526363"
     },
     {
       "path": "tests/test_p1_ibge_rates_and_pages.py",
@@ -749,9 +764,19 @@
       "sha256": "80786258a3df859b23db9df00f85a13ccc4324ba8872dbee5ccf458e5a007f6f"
     },
     {
+      "path": "tests/test_part2_numbers_scope_audit.py",
+      "size_bytes": 9142,
+      "sha256": "00fc077bc8bb35bdb6712ae4276cc3906a52f2ec40306d270c0452d40d195214"
+    },
+    {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "9613793113b21ded5362b28dd67d823da5c521980765a45c62f11b866c4bad29"
+      "sha256": "3840fe9278e88dd7e729afb31f984ebc80541be236d440cec1f8fcd8319fa6b2"
+    },
+    {
+      "path": "tests/test_part3_real_function_controls.py",
+      "size_bytes": 6406,
+      "sha256": "2b67cc148a900559a1cbc37ed807a9b6daae1951019e09b8d03517085812bcc1"
     },
     {
       "path": "tests/test_part3_ui_a11y_and_workbench.py",
@@ -759,14 +784,24 @@
       "sha256": "d19c6dc0a14f69a3ca3e9644ba1ac102757c7b1dc5df293fab880a85b9d21f89"
     },
     {
+      "path": "tests/test_part4_engineering_gates_a11y.py",
+      "size_bytes": 6294,
+      "sha256": "2be54363b2052e02163e4f7c1813aea938e12b02adcf2755adee75f93b7cb2cb"
+    },
+    {
       "path": "tests/test_part4_governance_and_provenance.py",
       "size_bytes": 1615,
-      "sha256": "95080959e51521251fd4149dcadcfdfac1a7e2ece6426cc236feb8c4ddd60663"
+      "sha256": "f7af9cf5c20dd1a0c887343cd4043dd6a85e2bd1c8dd0ac80e48b9d78f0e8685"
     },
     {
       "path": "tests/test_part5_scientific_increments.py",
       "size_bytes": 2754,
       "sha256": "95d871caae58123692e2674d2de1a1c7ceb91f8b82511453825df270be402002"
+    },
+    {
+      "path": "tests/test_part5_text_science_and_final_audit.py",
+      "size_bytes": 2911,
+      "sha256": "e8e1170628e87f3c4e1724f928c490def5c045010cc6cd78b598c5a19fd01088"
     },
     {
       "path": "tests/test_platform_redesign.py",

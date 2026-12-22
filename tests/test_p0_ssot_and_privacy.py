@@ -67,8 +67,10 @@ def test_p0_small_cell_masking_and_honest_empty_state_and_safe_root() -> None:
     assert "Seis gráficos analíticos coloridos" not in nav_js
     assert "Oito gráficos analíticos coloridos" in nav_js
 
-    # Search excerpt uses active language only (no EN+PT title concat)
-    assert "text: isEn ? `${r.descEn || ''} ${r.keywords || ''}` : `${r.descPt || ''} ${r.keywords || ''}`" in search_js
+    # Search displayText uses active language only (no EN+PT concat and no internal keywords leakage — B6)
+    assert "displayText: isEn ? String(r.descEn || '') : String(r.descPt || '')," in search_js
+    assert "${r.descEn || ''} ${r.keywords || ''}" not in search_js
+    assert "${r.descPt || ''} ${r.keywords || ''}" not in search_js
 
     # CI workflows and governance files exist (CodeQL uses GitHub Default Setup to avoid duplicate SARIF uploads)
     for p in (

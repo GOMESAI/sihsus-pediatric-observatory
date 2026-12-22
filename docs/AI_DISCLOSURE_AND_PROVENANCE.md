@@ -2,7 +2,7 @@
 
 **Project:** SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025) *(formerly `Health Data Science & Engineering — SIH/SUS`)* (`Montes Claros/MG, Brazil`)  
 **Sole Author & Guarantor:** Gabriel Gomes da Silva (`GOMESAI`)  
-**Version:** `4.0.1` · **License:** Apache-2.0
+**Version:** `5.7.0` · **License:** Apache-2.0
 
 ---
 
@@ -18,13 +18,13 @@ In strict accordance with international scientific publishing standards (**ICMJE
 | CRediT / Engineering Dimension | Author Responsibility (Gabriel Gomes da Silva) | Assisted Software Generation (Supervised AI Agent) | Independent Verification Artifact |
 | :--- | :--- | :--- | :--- |
 | **Conceptualization & Public Health Methodology** | Formulated research scope (`0–17` yrs, `MUNIC_RES = 314330`, `2015–2025`), `AIH ≠ unique patient` safeguards, and `X60–X84` interpretive restrictions. | Structured rules into machine-readable specifications and documentation. | [docs/METHODOLOGY.md](./METHODOLOGY.md), [config/project_config.yaml](../config/project_config.yaml) |
-| **Software Engineering & ETL Implementation** | Specified modular architecture (`acquisition/`, `src/`, `sql/`, `bi/`), approved CLI acquisition modes (`Mode 1–3`), and governed Git workflow. | Generated and refactored Python modules, SQL Star Schema DDL/views, DAX/Power Query scripts, and HTML/CSS/JS dashboard views under iterative review. | `113` automated `pytest` tests ([tests/](../tests/)), [PROJECT_INTEGRITY_MANIFEST.json](../PROJECT_INTEGRITY_MANIFEST.json) |
+| **Software Engineering & ETL Implementation** | Specified modular architecture (`acquisition/`, `src/`, `sql/`, `bi/`), approved CLI acquisition modes (`Mode 1–3`), and governed Git workflow. | Generated and refactored Python modules, SQL Star Schema DDL/views, DAX/Power Query scripts, and HTML/CSS/JS dashboard views under iterative review. | `135` automated `pytest` tests ([tests/](../tests/)), [PROJECT_INTEGRITY_MANIFEST.json](../PROJECT_INTEGRITY_MANIFEST.json) |
 | **Data Acquisition, Audit & Validation** | Authorized controlled DATASUS FTP acquisition (`RDMG1501..RDMG2512`), performed manual pilot homologation, and identified the anomalous `<1y` depressive-episode coding record *(specific subcode omitted from public layer under LGPD/ECA)* and secondary self-harm gap. | Implemented non-destructive plausibility rules (`AGE_CLINICAL_ANOMALY` / `AGE_REVIEW_REQUIRED`), `DIAGSEC1..9` completeness audit, and factorial profiling. | [docs/historical_2015_2025_report.md](./historical_2015_2025_report.md), [docs/clinical_plausibility_audit_2015_2025.md](./clinical_plausibility_audit_2015_2025.md) |
 | **Validation, Security & Privacy (LGPD)** | Enforced LGPD zero-PII boundaries for public web outputs and SQL/BI exports. | Implemented SHA-256 pseudonymization (`aih_hash_id`) and static `security_guard.py`. | `security-audit` (`0` Critical/High/Medium), `sql_vs_python_reconciled = True` (`10/10`) |
 
 ## 3. Deterministic Computation Proof (Zero LLM-Fabricated Statistics)
 
-**All quantitative outputs reported by this project (`14,308,588` raw MG AIHs → `295,933` Montes Claros → `46,134` accepted pediatric `0–17` AIHs → `715` primary Chapter V AIHs) are deterministic outputs computed strictly from official DATASUS `RD*.dbc` microdata — zero statistical values were generated, estimated, or interpolated by any Large Language Model.**
+**All quantitative outputs reported by this project (`14,430,324` raw MG AIHs → `298,329` Montes Claros → `46,134` accepted pediatric `0–17` AIHs → `715` primary Chapter V AIHs) are deterministic outputs computed strictly from official DATASUS `RD*.dbc` microdata — zero statistical values were generated, estimated, or interpolated by any Large Language Model.**
 
 Reproducibility relies on four independent verification layers:
 1. **Cryptographic Raw Input Traceability:** All `132` source `.dbc` files (`2015-01`..`2025-12`) retain SHA-256 digests and FTP provenance inside local execution manifests (`logs/manifests/` and `logs/execution_history.jsonl`).

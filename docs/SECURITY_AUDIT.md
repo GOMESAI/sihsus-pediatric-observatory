@@ -1,8 +1,8 @@
-# Security Audit Report — SIH/SUS Health Data Engineering & Science (v2.3.0)
+# Security Audit Report — SIH/SUS Pediatric Hospitalization Observatory (baseline v2.3.0; updated v5.7.0 Parte 4)
 
 - **Audited Repository:** `sihsus-pediatric-observatory` *(formerly `refactored--Data-science-in-healthcare-Project-`)*
 - **Project Owner / Author:** Gabriel Gomes da Silva (`GOMESAI`)
-- **Audit Date:** 2026-12-12
+- **Audit Date:** 2026-12-12 *(Parte 3 / `B3` open-export: 2026-12-21 · Parte 4 / `B7–B9` CSP/XSS/Lockfile/7-gate update: 2026-12-21)*
 - **Scope:** Public GitHub repository, static GitHub Pages bundle (`index.html` / `PAINEL_ESTUDOS.html`), Python acquisition harness (`acquisition/`), ETL & epidemiological analytics (`src/`), YAML configuration (`config/`), Git commit history, logs, and dependencies (`requirements.txt`).
 - **Automated Scanner:** [acquisition/services/security_guard.py](../acquisition/services/security_guard.py) (`python -m acquisition.cli security-audit`)
 
@@ -13,7 +13,7 @@
 A full defensive audit was executed across workspace source files, HTML/JavaScript dashboard bundles, Python acquisition/ETL modules, and Git commit history prior to finalizing v2.3.0.
 
 - **Critical Findings in Current `HEAD`:** `0` (`0` cloud/Git tokens, `0` private keys, `0` hardcoded FTP credentials, `0` raw DATASUS microdata committed to Git).
-- **Remediated Issues (`HEAD` v2.3.0):** `5` issues (`2` Medium, `3` Low/Hardening) fixed in working tree code, templates, configuration, and `.gitignore`.
+- **Remediated Issues (`HEAD` v2.3.0 baseline + v5.7.0 updates):** `5` baseline issues (`2` Medium, `3` Low/Hardening) fixed in v2.3.0; `2` additional register entries (`SEC-AUD-06..07`) added in `v5.7.0` Partes 3–4 (open Apache-2.0 exports, XSS/CSP hardening, lockfile CI).
 - **Historical & Architectural Residual Risks:** `2` legacy artifacts present in earlier public Git commits (`5f339e6`, `6dbf915`) and inherent public static client limitations on GitHub Pages (public visibility, client-side JavaScript inspectability).
 
 ---
@@ -28,7 +28,7 @@ A full defensive audit was executed across workspace source files, HTML/JavaScri
 | `SEC-AUD-04` | **LOW** | `acquisition/ui/local_interface.py` | Manual Streamlit `.dbc` upload used `uploaded.name` directly when constructing temporary staging path. | Defense-in-depth path handling risk if a crafted multipart filename included directory traversal separators (`../`). | Line handling temporary file staging inside `local_interface.py` Mode 1 tab. | Normalized uploaded filename with `Path(uploaded.name).name` (strip directory segments) prior to writing temp buffer and invoking `import_dbc_file()`. | Code inspection + `pytest tests/test_acquisition.py` & `tests/test_security.py`. |
 | `SEC-AUD-05` | **LOW** | `.gitignore` (repository root) | Untracked local backup archives (`PAINEL_ESTUDOS_INTERATIVO.zip`, `PAINEL_ESTUDOS_ZIP.zip`, `PAINEL_ESTUDOS_PARA_GOOGLE_DRIVE/`, `PONTO_DE_CONTINUACAO.md`) were not ignored by Git. | Accidental `git add .` could publish redundant offline archive bundles or personal continuation notes to the public remote repository. | Pre-v2.3.0 `git status` reported those 4 untracked local entries. | Added explicit entries to `.gitignore` while continuing to exclude `data/raw/`, `data/processed/`, `data/validated/`, `.venv/`, and local temp caches. | `git check-ignore` / `git status` verification without staging ignored artifacts. |
 | `SEC-AUD-06` | **INFO** | `acquisition/services/acquisition_service.py` | Official DATASUS open-data distribution endpoint (`ftp.datasus.gov.br`) operates over plain anonymous FTP without TLS encryption. | Transport channel is unencrypted (`MITM` tampering theoretically possible on untrusted networks). *No sensitive patient PII is transmitted because DATASUS RD files are public anonymized releases.* | `ftp.datasus.gov.br` host configuration in `config/project_config.yaml` and `ftplib.FTP` client. | Recorded full byte size and `SHA-256` checksum of downloaded artifacts immediately after `.part` promotion (`_meta.json`, `logs/execution_history.jsonl`, and `PROJECT_INTEGRITY_MANIFEST.json`) + `pyreaddbc` decompression integrity validation. | `acquisition/services/integrity_checker.py` + `tests/test_acquisition.py` (`PASSED`). |
-| `SEC-AUD-07` | **INFO** | Client-side UI (`PAINEL_ESTUDOS.html` PIN check) | Static HTML/CSS/JS PIN gate executes purely in browser JavaScript. | **Bypassable by design:** anyone cloning the repository or inspecting browser memory/DOM can view public repository contents. Must **not** be misrepresented as cryptographic confidentiality or DRM. | `SECURITY_PIN_SHA256` evaluation inside browser `<script>`. | Explicitly documented in UI copy, `SECURITY.md`, and `INTELLECTUAL_PROPERTY.md` that the PIN provides presentation friction only—not IP secrecy or DRM. | UI documentation review + removal of misleading copy-protection claims. |
+| `SEC-AUD-07` | **INFO** | Client-side UI (legacy PIN check — **removed in Parte 3 / `B3`**) | Static HTML/CSS/JS PIN gate previously executed purely in browser JavaScript and blocked public downloads/copy without clear documentation. | **Bypassable by design** and unnecessary friction on public Apache-2.0 sanitized aggregates. Must **not** be misrepresented as cryptographic confidentiality or DRM. | Legacy client-side PIN modal removed from `index.html` and `workspace-shell.js` in **Parte 3 (`B3`)**; literal PIN values were never committed. | Removed `copyLockBtn`, `pinModalOverlay`, `requireCopyUnlock`, and client-side copy blocking. Public GitHub Pages contains exclusively sanitized aggregates (`<5` + complementary suppression) openly copyable/exportable under **Apache-2.0**; raw microdata (`data/raw/`) and pipeline writes remain strictly local outside the browser. | `pytest tests/test_part3_real_function_controls.py::test_b3_no_pin_barrier_on_public_downloads_or_copy` (`PASSED`) + Edge CDP 3× open-export check. |
 
 ---
 
@@ -37,7 +37,7 @@ A full defensive audit was executed across workspace source files, HTML/JavaScri
 Earlier commits in the public repository (`5f339e6` containing a local Windows folder string and `6dbf915` containing the legacy default PIN hint comment) remain inspectable in immutable Git commit history until/unless a dedicated history-rewrite maintenance window (`git filter-repo`) is authorized by the repository owner.
 
 - **Constraint Observed:** Historical commits were **not** rewritten or force-pushed during this audit to avoid breaking contributor clones or altering published commit hashes silently.
-- **Recommended Action for Owner:** Rotate the temporary UI PIN (`SECURITY_PIN_SHA256`) at convenience using PowerShell/Python SHA-256 generation as documented in `SECURITY.md`, and decide whether a dedicated `git filter-repo` cleanup of pre-v2.3.0 metadata commits is desired later.
+- **Recommended Action for Owner:** Since **Parte 3 (`B3`)** removed the client-side PIN gate from the public Apache-2.0 dashboard (sanitized aggregates only), no runtime PIN rotation is needed; decide later whether a dedicated `git filter-repo` cleanup of pre-v2.3.0 metadata commits is desired.
 
 ---
 
@@ -60,4 +60,14 @@ Implemented in [acquisition/services/security_guard.py](../acquisition/services/
 
 1. Run static security scan: `python -m acquisition.cli security-audit` (expected exit code `0`, `0 CRITICAL / 0 HIGH`).
 2. Generate cryptographic repository hash manifest: `python -m acquisition.cli build-manifest` → writes `PROJECT_INTEGRITY_MANIFEST.json`.
-3. Execute automated regression & security suite: `pytest -v`.
+3. Execute unified 7-control release gate verifier: `python scripts/verify_release_gates.py` (expected `[SUMMARY] 7/7 release gates PASSED`).
+4. Execute automated regression & security suite: `pytest -q -p no:cacheprovider`.
+
+---
+
+## 6. Incremental CSP, XSS & Monolith Reduction Roadmap (`Parte 4 / B9`)
+
+- **Completed (Stage 1 — `assets/css/index-core.css`):** Extracted the entire inline `<style>` block (~816 lines / ~22 KB) from `index.html` to a versioned external stylesheet (`?v=5.7.0`), loaded prior to `design-system.css` and `workspace.css`.
+- **Completed (Stage 2 — `assets/js/security-sanitize.js`):** Extracted centralized HTML escaping (`escapeHtml`), prototype-pollution stripping (`stripDangerousKeys`, `safeJsonParse`), allowlist-validated backup import sanitization (`sanitizeImportedState`), and URL-scheme blocking (`sanitizeUrl`, blocking `javascript:`, `data:`, `vbscript:`, `file:`) wired into `localStorage` loading, JSON import, and dynamic `githubAuditUrl` links.
+- **CSP Hardening Applied:** `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';` — blocking all outbound `fetch`/`XHR`/`WebSocket` traffic (`connect-src 'none'`) and untrusted fonts.
+- **Remaining Deliberate Deferral:** `'unsafe-inline'` remains temporarily solely for the legacy inline `<script>` block inside `index.html` while preserving compatibility with the 18 automated regression tests that parse `index.html`. Full removal of `'unsafe-inline'` requires migrating the remaining inline bootstrap script into an external module in a dedicated future major refactor.

@@ -5,7 +5,7 @@ from pathlib import Path
 
 def test_part4_provenance_matrix_governance_and_profile_draft() -> None:
     prov = Path("docs/PROVENANCE_MATRIX_ABC.md").read_text(encoding="utf-8")
-    for token in ("14.308.588", "46.134", "715", "F32–F33 = 282", "F012 = 17", "97.905", "416", "4.517.400", "150", "3,32/100k", "RACA_COR"):
+    for token in ("14.430.324", "46.134", "715", "F32–F33 = 282", "F012 = 17", "97.905", "416", "4.517.400", "150", "3,32/100k", "RACA_COR"):
         assert token in prov, f"Missing provenance token: {token}"
 
     gov = Path("docs/GOVERNANCE_AND_SECURITY_ROUTINE.md").read_text(encoding="utf-8")

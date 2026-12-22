@@ -12,8 +12,8 @@
 4. **Parte 2 (`fix/part2-ssot-semantics-bridge`):** Unified SSOT version (`v5.7.0`), test count (`106`), diary entry count (`31`), official title (`SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)` / PT-BR equivalent) across HTML `<title>`, `docTitle`, `README.md`, `BUILD_JOURNAL.md`, `AI_DISCLOSURE_AND_PROVENANCE.md`, and governance headers; fixed `"Peak Prevalence Months"` / `"Epidemiological Prevalence Highlights"` and unverified `"Quantum Research Workspace"` active jargon; added ready-to-deploy `docs/legacy_pages_bridge/` kit (not deployed without authorization).
 
 ## Verification Gates (Local)
-- `scripts/verify_release_gates.py`: `6/6 PASS`
-- `pytest -q -p no:cacheprovider`: `106/106 PASS`
+- `scripts/verify_release_gates.py`: `7/7 PASS`
+- `pytest -q -p no:cacheprovider`: `135/135 PASS` *(updated locally in Parte 5 — `fix/part5-text-science-final-audit`; historical Parte 2 `05e6a7d` ran `106/106`)*
 - Scientific guardrails enforced: `AIH ≠ unique patient` · `X60–X84 ≠ confirmed suicide attempt` · `MUNIC_RES ≠ MUNIC_MOV` · `inpatient AIH count ≠ incidence/prevalence`.
 
 ## Publication Gate

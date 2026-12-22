@@ -49,3 +49,100 @@
 * **Pendência transparente encaminhada à Parte 2 (não bloqueante para privacidade):**
   - **`P2-1`:** `ms132[2024-01]` registra `raw_rows=407, after_munic_res=407` em vez de `122.143 / 2.803` (sem impacto de privacidade `<5`; será investigado e corrigido na **Parte 2 — Verdade dos Números e Escopo**).
   - *Endurecimento opcional futuro (Parte 5):* checagem de contração forte (`hi - lo == 1`) em somas cruzadas esparsas e supressão temporal complementar quando só `1` mês do ano contém `<5`.
+
+---
+
+## Entrada 03 — `2026-12-21` (`fix/part2-numbers-scope-ssot`) · Fechamento da Parte 2 (`A2, A5, A7, A8, B4` + `P2-1`): Ciclo `Juiz Executor → Juiz Auditor (R1 BLOQUEIO → R2 APROVADO)`
+
+* **Resultado final da Parte 2:** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1, `0` P2 pendentes; rubrica `9,4–9,6/10` nas 7 dimensões; `6/6` gates `verify_release_gates.py`, `118/118` testes `pytest`, `162` artefatos SHA-256, Edge CDP desktop `1440×900` e mobile `390×844` com `final_errors: []`, `overflowX <= 0`, `0` `NaN`/`null%`). Branch mantida estritamente local — sem `push`, merge ou início da Parte 3 até autorização explícita de Gabriel.
+* **Causas raiz corrigidas (`P2-1`, `A2`, `A5`, `A7`, `A8`, `B4`):**
+  1. **`P2-1` (bug de ordem newest-first em `_latest_passing_runs_by_comp`):** `read_execution_history()` retorna eventos do mais recente para o mais antigo, mas o loop sobrescrevia `out[comp]` mantendo a execução inicial de `2026-12-09` (sem `reconciliation`). *Evidência da correção:* `2024-01` reconciliado (`122.143 / 2.803 / 407`), `2024` anual idêntico a `annual_analytics` (`1.558.079 / 34.454 / 5.281`), e acumulado `2015–2025` atualizado de `14.308.588 / 295.933` para **`14.430.324 / 298.329 / 46.134`** (`reconciliation_balanced = True`; zero contagens clínicas alteradas).
+  2. **`pct` em células suprimidas vs. totais públicos (`src/privacy_filter.py`):** zerado `pctOfChapterV = None` em blocos suprimidos (`F50-F59`, `F70-F79`, `F99`) e `capv_primary_pct`/`diagsec2_to_9_pct = None` quando numerador suprimido; restaurado `yearly_series[*].chapter_v_share_pct` em todos os 11 anos (`2024 = 2,18%`, `2025 = 2,32%`) pois ambos os totais são públicos.
+  3. **`A5` (spread contaminado no Sandbox):** `{ ...recSingle, ...historical/annual }` herdava `after_age_0_17 = 504` e categorias de `2025-12`, produzindo `46.134 − 0 = 504`. Substituído por `buildScopeRec()`, com reconciliação e SHA-256 por escopo (`132/132`, `12/12`, mês único).
+  4. **`A7` e `A8` (escopo `MOC` vs `MG` e paridade de nichos):** rótulos explícitos `Montes Claros/MG (MUNIC_RES 314330)` em `scopeTag`, `scopeBadgeLbl`, cabeçalhos e `chartMetaBarHtml`; aviso explícito de paridade Executivo/Técnico e sincronização EN/PT dos Nichos A/B/C (`715`, `416`, `150`, `Scorpionism · T63.2`, `COVID-19 · B34.2`).
+  5. **`B4` (consistência e SSOT):** retenção `>99% (supr.)` / `>99% (suppr.)` (zero `0%`), `ESPEC` exibindo todas as 5 especialidades (`100%` de `715`), denominador dinâmico no Gráfico 1 (`55 F32–F33 AIHs`), alerta `INCONSISTENCIA_PROVAVEL` em `F01`/`F012` nos rankings e Gráfico 3, nota `DIAGSEC` (`4.792` AIHs únicas vs `4.794` linhas técnicas em `DIAGSEC1..9`), equivalências `/100k` (`117,46` e `436,68`) com nota de escalas distintas no Government Brief e `SCIENTIFIC_REVALIDATION_P1.md`, e remoção de `136 SHA-256` / `(29 entries)` fixos.
+* **Por que a revisão independente do `Juiz Auditor` foi decisiva (R1 `DIVERGÊNCIA / BLOQUEIO` → R2 `APROVADO`):**
+  - **P0-A:** `README.md:329` e cópias EN/PT embutidas em `index.html:1354,1701` ainda expunham `F32` em `15–17a` (`2024`) aberto — alinhados a `suppr.` / `supr.` sem `%`, espelhando `docs/annual_2024_report.md:41`.
+  - **P0-B:** `CHANGELOG.md:28,53,63` ainda continha valores `<5` / equações residuais das revisões antigas — redigidos pontualmente com referência às Entradas `37` e `38`.
+  - **P2-A..D:** corrigidos `PROVENANCE_MATRIX_ABC.md` (linha `50 → 52`), rótulo `DIAS_PERM` suprimido (`index.html:18548-18549`), cabeçalho `AI_DISCLOSURE_AND_PROVENANCE.md` (`4.0.1 → 5.7.0`) e descrição honesta da diferença técnica `4.792 vs 4.794` na Entrada `38`.
+* **Novas regras permanentes derivadas (`R-NUM-01..05` & `R-PRIV-10`):**
+  - `R-NUM-01`: Ao consumir históricos ordenados *newest-first*, nunca sobrescrever a entrada mais recente válida com entradas antigas; exigir o registro mais recente com `reconciliation.raw_rows`.
+  - `R-NUM-02`: Nunca usar spread (`{ ...base, ...override }`) entre escopos distintos de reconciliação; construir cada escopo explicitamente via `buildScopeRec()`.
+  - `R-NUM-03`: Todo percentual cujo numerador seja suprimido recebe `None` (`supr.`/`suppr.`); percentuais calculados apenas entre dois totais públicos `>= 5` permanecem exibidos.
+  - `R-NUM-04`: Taxas em bases distintas (`/10k` vs `/100k`) sempre exibem badge de base e equivalente numérico na escala comum com aviso de não comparabilidade direta.
+  - `R-NUM-05`: Toda contagem de artefatos, testes e entradas de diário na UI é lida dinamicamente de `PROJECT_PROFILE_CONFIG` (zero `136`/`29` hardcoded).
+  - `R-PRIV-10`: Toda redação de valor `<5` ou equação residual aprovada em `docs/*.md` e no diário é obrigatoriamente replicada em `README.md`, nas cópias EN/PT embutidas em `index.html` e no `CHANGELOG.md`, com trava automatizada em `tests/test_adversarial_privacy_audit.py`.
+
+---
+
+## Entrada 04 — `2026-12-21` (`fix/part3-real-function-controls`) · Fechamento da Parte 3 (`B1, B2, B3, B5, B6`): Função Real, Open Exports Apache-2.0, Páginas Distintas & Busca Limpa
+
+* **Resultado final da Parte 3:** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1, `4` micro-achados P2 corrigidos imediatamente antes do commit; rubrica `9,3–9,6/10` nas 7 dimensões; `6/6` gates `verify_release_gates.py`, `124/124` testes `pytest`, `163` artefatos SHA-256, `39` entradas no diário, Edge headless CDP 3× PT/EN `47/47` rotas com `errors: []` e `mobile_cover_overflow: 0`). Branch mantida estritamente local — sem `push`, merge ou início da Parte 4 até autorização explícita de Gabriel.
+* **Causas raiz corrigidas (`B1, B2, B3, B5, B6`):**
+  1. **`B1` (botões silenciosamente inertes):** `opHarnessStageIdx` inicializava em `9` e `menuEspecialSimStep` em `6`, fazendo `+1` e `Run All` parecerem mortos. *Correção:* inicializadores em `3/9` e `2/5`, efeito imediato `1/6` no Replay, wrap de ciclo, `opRunCount` e banners `role="status"` em PT e EN.
+  2. **`B2` (filtros parciais):** drill-down `1.1`, `1.6` e `DIAS_PERM` não seguiam busca CID-10/faixa etária, e `% Proporção` não atingia KPIs nem drill-down. *Correção:* filtragem integrada + KPIs anuais em `2015–2025`, avisos explícitos de escopo nas seções não estratificadas, restauração completa de `epiFilter` + `analyticsMode='count'` no `Reset`, e restauração de `#epiExplorerTable` preservando a mensagem LGPD/ECA em modo público.
+  3. **`B3` (bloqueio de PIN em observatório público):** downloads `.json`/`.md` e cópia exigiam PIN sem documentação. *Correção:* removidos `copyLockBtn`, `pinModalOverlay`, `SECURITY_PIN_SHA256`, `requireCopyUnlock` e bloqueio global de cópia; downloads/cópia abertos sob **Apache-2.0** (apenas agregados sanitizados `<5` suprimidos), documentado em `docs/SECURITY_AUDIT.md`.
+  4. **`B5` (páginas duplicadas, ordem, semana e modo público):** `annual-cohort` e `age-distribution` espelhavam `charts-indicators`; `docs/weeks/w1` abria com `quickLogCard` e estado editável público; `renderAnalytics()` estava fora de ordem numérica; Capa Executiva mostrava `Technical Architecture`. *Correção:* páginas dedicadas distintas, sincronização estrita `docs/weeks/w1..w4`, modo somente leitura público padrão com toggle *Rascunho Local*, ordem crescente `1.0/1.0b → 1.1 → 1.1b → 1.2 → 1.3 → 1.4a/b → 1.5 → 1.6 → 2. → 3.`, separação da Capa Executiva e `14.3M → 14.4M` em `navigation-schema.js`.
+  5. **`B6` (busca incompleta e vazamento):** substring exata falhava em `"CID-10 J18"` / `"pneumonia"`, `doc.text` misturava `keywords` e PT+EN, e a consulta persistia ao trocar idioma. *Correção:* `displayText` separado de `keywords` (estritamente no idioma ativo), matching multi-token normalizado, entrada honesta de escopo para `CID-10 J18`/pneumonia (sem inventar contagens), `depressão` com/sem acento e limpeza automática em EN↔PT.
+* **Micro-achados P2 do `Juiz Auditor` corrigidos antes do commit:**
+  - `P2-1` (`index.html`): `activeSubDenom.n` trocado de `Number(...)` para `fmtNum(...)`, evitando `n=NaN` ao isolar subgrupo suprimido (`<5`/`suppr.`).
+  - `P2-2` (`assets/js/navigation-schema.js`): removida keyword órfã `'pin'` em `audit/exports`.
+  - `P2-3` (`docs/SECURITY_AUDIT.md`): atualizado cabeçalho para referenciar `v5.7.0 Parte 3 (2026-12-21)`.
+  - `P2-4` (`tests/test_part2_ssot_and_semantics.py`): atualizado comentário `106/31 → 124/39`.
+* **Novas regras permanentes derivadas (`R-FUNC-01..05`):**
+  - `R-FUNC-01`: Todo simulador/step-through inicializa em estágio intermediário (nunca no máximo) e mantém feedback `role="status"` que muda visivelmente a cada clique.
+  - `R-FUNC-02`: Ao formatar denominadores ou totais possivelmente suprimidos (`<5`/`suppr.`) em subtítulos ou filtros, usar sempre `fmtNum()` / `fmtPub()` — nunca `Number()` cru (evita `n=NaN`).
+  - `R-FUNC-03`: Superfícies públicas de observatório Apache-2.0 com agregados sanitizados nunca aplicam bloqueio de cópia/PIN no cliente; proteção real reside na remoção de microdados e supressão `<5` na origem.
+  - `R-FUNC-04`: Em busca bilíngue, `displayText` e `keywords` são sempre campos distintos: `keywords` nunca entra no `excerpt` e `displayText` contém exclusivamente o idioma ativo; trocar idioma sempre limpa a consulta.
+  - `R-FUNC-05`: Toda página de catálogo (`research/*`, `docs/weeks/*`) deve ter verificação automatizada de unicidade de conteúdo e sincronização rota ↔ formulário; formulários públicos abrem em modo somente leitura por padrão.
+
+---
+
+## Entrada 05 — `2026-12-21` (`fix/part4-engineering-gates-a11y`) · Fechamento da Parte 4 (`B7–B10`): Gate Real `7/7`, CI Lockfile, Extração CSP/XSS & WCAG AA
+
+* **Resultado final da Parte 4:** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1, achados `P2-1..P2-3` corrigidos imediatamente antes do commit; rubrica **`9,0–10,0/10`** nas 7 dimensões; **`7/7` release gates PASS**, **`130/130` testes `pytest`**, **`166` artefatos SHA-256**, **`40` entradas no diário**, Edge headless CDP Parte 4 `100% PASS` e regressão Parte 3 `47/47` rotas PT/EN com `errors: []`). Branch mantida estritamente local — sem `push`, merge ou início da Parte 5 até autorização explícita de Gabriel.
+* **Causas raiz corrigidas (`B7–B10`):**
+  1. **`B7` (gate prometia 7, executava 6, com lista fixa):** `scripts/verify_release_gates.py` reestruturado com `7` funções explícitas (`check_ssot_version_and_lock`, `check_active_ui_hygiene`, `check_small_cell_and_derivation`, `check_privacy`, `check_security`, `check_markdown_links`, `check_manifest`), varredura dinâmica de repositório inteiro (`_iter_repo_files()`), `find_interval_leaks()` no snapshot embutido e verificação `artifact_count == len(artifacts)`.
+  2. **`B8` (CI sem lockfile):** `.github/workflows/ci.yml` atualizado para `cache-dependency-path: requirements.lock`, `pip install --no-cache-dir -r requirements.lock` e `pip check`. Evidência registrada em `docs/GOVERNANCE_AND_SECURITY_ROUTINE.md` (`10/10` pacotes alinhados, `No broken requirements found`).
+  3. **`B9` (superfície `unsafe-inline` / monólito):** `<style>` (~816 linhas / ~22 KB) extraído para `assets/css/index-core.css?v=5.7.0` (`index.html` reduzido para `18.388` linhas); lógica de sanitização extraída para `assets/js/security-sanitize.js?v=5.7.0` (`escapeHtml`, `stripDangerousKeys`, `safeJsonParse`, `sanitizeImportedState`, `sanitizeUrl`) conectada a `localStorage` (`V3`, `V2`, `V1`), importação JSON e links `githubAuditUrl`; CSP endurecida com `connect-src 'none'; font-src 'self' data:;`.
+  4. **`B10` (WCAG AA parcial):** removidos os 3 `<article role="button">` da Capa em favor de `<button type="button" class="ws-niche-cta-btn">` nativos; hierarquia única de `<h1>` (`1` visível por rota); `skip-to-content`; `aria-label` explícito na busca; `role="dialog" aria-modal="true"` + focus trap `Tab`/`Shift+Tab` + retorno de foco no Search Modal, Drawer e Modal de Auditoria; contraste AA no tema claro (`#0e7490`, `#047857`, `#0f766e`, `#92400e`, `#7e22ce`, `#be123c`); `.table-wrap` acessível por teclado (`tabindex="0"`, `role="region"`, `aria-label` dinâmico PT/EN).
+* **Micro-achados P2 do `Juiz Auditor` corrigidos antes do commit:**
+  - `P2-1` (`assets/css/design-system.css`): `--warning` e `--viz-amber` escurecidos no tema claro de `#b45309` para `#92400e` (com `--warning-soft` `rgba(146,64,14,0.10)`), mantendo AA `>= 4,5:1` mesmo em badges translúcidos.
+  - `P2-2` (`assets/js/workspace-shell.js`, `index.html`, `assets/js/scroll-manager.js`): retorno de foco no `Escape` para Drawer e Modal de Auditoria, `CSS.escape(retId)` no seletor de foco e `aria-label` dinâmico em `.table-wrap` ao trocar EN↔PT.
+  - `P2-3` (`README.md`, `docs/RELEASE_NOTES_v5.7.0.md`): sincronizado `6/6 → 7/7` release gates; `JSON.parse` legado em `V1/V2` trocado por `safeJsonParse` em `index.html`.
+* **Novas regras permanentes derivadas (`R-ENG-01..04`):**
+  - `R-ENG-01`: Todo gate de release deve ter correspondência 1-para-1 entre contagem prometida na docstring e funções executadas, varrendo o repositório dinamicamente (nunca lista fixa).
+  - `R-ENG-02`: Contraste WCAG AA (`>= 4,5:1`) deve ser validado sobre fundos **reais compostos** (incluindo badges translúcidos `rgba(...)`), não apenas sobre `#ffffff` puro.
+  - `R-ENG-03`: Todos os caminhos de fechamento de modais/drawers (`Close`, `Backdrop`, `Escape`) devem restaurar o foco ao elemento acionador.
+  - `R-ENG-04`: Contagem de release gates (`7/7`) entra no mesmo radar SSOT de `automatedTestCount`, `manifestArtifactCount` e `diaryEntryCount`.
+
+---
+
+## Entrada 06 — `2026-12-21` (`fix/part5-text-science-final-audit`) · Fechamento da Parte 5 (`A6, C1–C5`) & Auditoria Final do Inventário (`23/23`): Consenso `APROVADO`
+
+* **Resultado final da Parte 5 e do ciclo completo (`Partes 1–5`):** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1, `2` micro-achados `P2` cosméticos corrigidos imediatamente antes do commit; rubrica **`9,6–10,0/10`** nas 7 dimensões; **`7/7` release gates PASS**, **`135/135` testes `pytest`**, **`168` artefatos SHA-256**, **`41` entradas no diário**, Edge headless CDP `part3_func_matrix_report.json` `47/47` PT/EN e `part4_a11y_report.json` `100% PASS` com `errors: []`). Inventário final em [`docs/FINAL_AUDIT_INVENTORY_2026_12_21.md`](./FINAL_AUDIT_INVENTORY_2026_12_21.md): **`22` FECHADOS · `1` PARCIAL INTENCIONAL (`B9`) · `0` NÃO VERIFICADOS**. Branch mantida estritamente local — sem `push`, merge, tag ou release até autorização explícita de Gabriel.
+* **Causas raiz corrigidas (`A6, C1–C5`) + fechamento dos `P2`:**
+  1. **`A6` (mancha decorativa sobre o herói):** `.ws-cover-aurora`, `.pub-hero::before`, `.pub-card::after` e `.q-card.glow::after` desativados em `assets/css/workspace.css` e `assets/css/design-system.css`; gradientes radiais substituídos por `var(--surface)` sólido. Confirmado nos **4 screenshots reais** (`dark/light × PT/EN`) e em `part5_perf_after.json` (`heroOverlaysActive: true → false`).
+  2. **`C1` (concordância PT-BR, vazamentos PT↔EN, locale numérico e mojibake):** corrigidos `'0–17 Anos Estrito' → 'Faixa Estrita de 0 a 17 Anos'`, `'132 DBCs Únicos' → '132 arquivos DBC'`, `'In Preparation' / 'Pending' / 'In Development'` em PT, `'Menu Especial' → 'Protocol Review Gate'` na UI EN, `'Barreira 1' → 'Barrier 1'` em EN; localizadas **`132` chamadas `.toLocaleString()`** (`38` em `assets/js/workspace-shell.js` + `94` em `index.html`) com `isEn ? 'en-US' : 'pt-BR'`; varredura mojibake: **`0` hits**.
+  3. **`C2` e `C3` (semântica epidemiológica e protótipos honestos):** confirmado `docs/CID10_SEMANTIC_AND_F01_REPORT.md:58` com `"volume de AIHs do Capítulo V"` (zero `prevalência`); `'Quantum UI / BI'` substituído por `'Web Observatory & BI'` e comentários explicitam que `.q-*` é apenas token visual; itens científicos não executados permanecem rotulados honestamente como protótipo/bloqueio.
+  4. **`C4` (decisão Pages antigo):** registrada em `docs/legacy_pages_bridge/README.md` (`Opção A` escolhida pelo autor, `DECISION RECORDED`, `NOT DEPLOYED`).
+  5. **`C5` (performance mobile medida `BEFORE → AFTER` em `390×844@2x`, mediana de 3 execuções):** `animatedElementsCount`: **`18 → 4` (-77,8%)**, `domContentLoadedMs`: **`906,6 → 883,5 ms`**, `loadEventMs`: **`908,6 → 885,1 ms`**, `firstContentfulPaintMs`: **`952 → 940 ms`**, `routeSwitchAvgMs`: **`126,9 → 126,8 ms`**, `mobileOverflowX`: **`0`**, `heroOverlaysActive`: **`true → false`**.
+  6. **Micro-achados `P2` do `Juiz Auditor` corrigidos antes do commit:** removido `@keyframes obsAuroraDrift` morto (`assets/css/workspace.css`), removido `|` excedente em `docs/BUILD_JOURNAL.md:36` e esclarecida a contagem histórica `v2.3.0` (`5`) vs `SEC-AUD-06..07` em `docs/SECURITY_AUDIT.md:16`.
+* **Novas regras permanentes derivadas (`R-TXT-01..03` & `R-PERF-01`):**
+  - `R-TXT-01`: Nenhum `.toLocaleString()` sem locale explícito (`isEn ? 'en-US' : 'pt-BR'`) é permitido em superfícies bilíngues.
+  - `R-TXT-02`: Testes de vazamento PT↔EN devem ancorar-se no contexto do idioma alvo (ex.: bloco EN) para não disparar falso positivo em rótulos legítimos da versão PT-BR.
+  - `R-TXT-03`: Um residual **PARCIAL INTENCIONAL** transparente com roadmap documentado (`B9` `'unsafe-inline'`) é sempre preferível a declarar fechamento cosmético não comprovado.
+  - `R-PERF-01`: Toda otimização mobile deve registrar `runs` brutos + mediana em cenários `BEFORE`/`AFTER` comparáveis, reportando ganhos estruturais determinísticos (elementos animados, overlays, overflow) sem exagerar ruído de latência.
+* **Aceite formal & autorização (`2026-12-21`):** Gabriel Gomes da Silva **aceitou formalmente o residual intencional `B9`** (`'unsafe-inline'` no `<script>` legado até refatoração modular futura) e autorizou a **Opção A** (`git push` da branch `fix/part5-text-science-final-audit` para o GitHub, sem merge, tag ou release).
+
+---
+
+## Entrada 07 — `2026-12-21` (`fix/part5-text-science-final-audit`) · Correção Pós-Push do YAML de CI (`.github/workflows/ci.yml:37`, Ref. Entrada `05` / `6a1b548`)
+
+* **Causa raiz detectada na verificação remota do GitHub Actions:** os runs `50951373920` (Parte 4, `6a1b548`) e `50955159600` (Parte 5, `c3b5326`) falharam imediatamente (`jobs: []`) com erro de parse YAML porque o valor de `name:` em `.github/workflows/ci.yml:37` continha `: ` sem aspas (`controls: SSOT+Lock`), disparando `yaml.scanner.ScannerError`. O teste `test_b8_ci_installs_from_requirements_lock_and_all_deps_pinned()` checava apenas substrings de texto e não parseava o YAML.
+* **Correção aplicada:**
+  1. Aspas duplas adicionadas ao `name:` da linha `37` em `.github/workflows/ci.yml`.
+  2. `test_b8_ci_installs_from_requirements_lock_and_all_deps_pinned()` (`tests/test_part4_engineering_gates_a11y.py`) reforçado com `yaml.safe_load()` sobre `ci.yml` (`isinstance(parsed_ci, dict) and "jobs" in parsed_ci`) e sobre todos os `*.yml`/`*.yaml` em `.github/`. Total de testes mantido em **`135`**.
+* **Alternativa rejeitada:** *Remover o texto descritivo dos 7 controles do nome do step* — rejeitada por perder rastreabilidade visual no log do GitHub Actions; citar o valor entre aspas preserva clareza e validade YAML.
+* **Nova regra permanente derivada:**
+  - `R-ENG-05`: Todo arquivo YAML de workflow/configuração em `.github/` editado deve ser validado via `yaml.safe_load()` em `pytest` antes de qualquer `push` — checagem por substring nunca substitui parse estrutural.
