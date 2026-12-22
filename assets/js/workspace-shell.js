@@ -2052,18 +2052,18 @@
           <section class="pub-hero">
             <p class="pub-kicker">${isEn ? '03. Data Engineering · Quality Assurance' : '03. Engenharia de Dados · Garantia de Qualidade'}</p>
             <h2 class="pub-title">${isEn ? 'Automated Pytest suite, CI & release gates' : 'Suíte Pytest, CI e portões de qualidade'}</h2>
-            <p class="pub-lead">${isEn ? `Every pull request runs ${qaCount} automated Pytest checks, 6 deterministic release gates, and GitHub Default CodeQL analysis before reaching main.` : `Cada pull request executa ${qaCount} testes automatizados Pytest, 6 portões determinísticos de release e análise CodeQL nativa antes de entrar em main.`}</p>
+            <p class="pub-lead">${isEn ? `Every pull request runs ${qaCount} automated Pytest checks, 7 deterministic release gates, and GitHub Default CodeQL analysis before reaching main.` : `Cada pull request executa ${qaCount} testes automatizados Pytest, 7 portões determinísticos de release e análise CodeQL nativa antes de entrar em main.`}</p>
             <div class="ws-kpi-grid" style="margin-top:14px; position:relative;">
               <div class="kpi-tile accent-emerald"><p class="kpi-lbl">Pytest QA</p><p class="kpi-num mono">${qaCount}</p><p class="muted">${isEn ? 'Passing checks' : 'Testes aprovados'}</p></div>
-              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">Release Gates</p><p class="kpi-num mono">6/6</p><p class="muted">verify_release_gates.py</p></div>
+              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">Release Gates</p><p class="kpi-num mono">7/7</p><p class="muted">verify_release_gates.py</p></div>
               <div class="kpi-tile accent-indigo"><p class="kpi-lbl">CodeQL</p><p class="kpi-num mono">Active</p><p class="muted">Python &amp; Actions</p></div>
               <div class="kpi-tile accent-violet"><p class="kpi-lbl">SQL == Python</p><p class="kpi-num mono">${whFb.sql_vs_python_reconciled ? 'PASS' : 'Check'}</p><p class="muted">10 queries · 7 views</p></div>
             </div>
           </section>
           <article class="pub-card is-emerald">
-            <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Six deterministic release gates' : 'Seis portões determinísticos no CI'}</h3><p class="pub-sec-sub">scripts/verify_release_gates.py</p></div></div>
+            <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Seven deterministic release gates' : 'Sete portões determinísticos no CI'}</h3><p class="pub-sec-sub">scripts/verify_release_gates.py</p></div></div>
             <ul class="pub-list" style="margin-bottom:14px;">
-              <li><strong>SSOT &amp; Active UI Hygiene:</strong> ${isEn ? 'Blocks stale versions, outdated references, and internal meta-labels.' : 'Bloqueia versões antigas, referências obsoletas e rótulos internos.'}</li>
+              <li><strong>SSOT, Lockfile &amp; Active UI Hygiene:</strong> ${isEn ? 'Blocks stale versions, outdated references, and internal meta-labels.' : 'Bloqueia versões antigas, referências obsoletas e rótulos internos.'}</li>
               <li><strong>LGPD/ECA Child Privacy &amp; Adversarial Audit:</strong> ${isEn ? 'Verifies zero raw 1–4 counts, complementary suppression, and zero child PII in public HTML/MD.' : 'Garante zero contagens 1–4 puras, supressão complementar e zero PII infantil no HTML/MD público.'}</li>
               <li><strong>Security Guard, Links &amp; SHA-256 Manifest:</strong> ${isEn ? `Validates relative Markdown links and checksums across ${artCount} tracked repository artifacts.` : `Valida links relativos Markdown e hashes SHA-256 nos ${artCount} artefatos rastreados.`}</li>
             </ul>
