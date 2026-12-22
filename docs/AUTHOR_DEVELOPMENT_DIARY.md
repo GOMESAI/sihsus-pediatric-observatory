@@ -610,3 +610,66 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 ## 4. Procedimento Permanente — Sincronização Contínua do Diário
 
 Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos** descritos em [`docs/DIARY_SYNC_PROTOCOL.md`](./DIARY_SYNC_PROTOCOL.md) (módulos, pipeline, correções, validação, investigação científica, SQL/BI, controles de privacidade, testes, CI/merges, marcos de release ou documentação) **deve** atualizar este diário **em primeira pessoa e ao final da execução verificada** (regra bloqueante **`R-DIARY-01`**), vinculando evidências reais, mantendo zero dados identificáveis e respeitando o princípio de nunca registrar entregas planejadas como concluídas.
+
+---
+
+## 5. Auditoria Externa Guiada e Revisada pelo Desenvolvedor — Didática & Etapa 0 (`2026-12-22`)
+
+> **Protocolo Permanente (`R-EXT-01`):** A partir de `2026-12-22`, toda auditoria externa realizada pelo canal **Muse** (ou outra encaminhada por mim) entra neste registro como **“Auditoria Externa Guiada e Revisada pelo Desenvolvedor”** — nunca como ordem cega nem verdade final, mas como evidência a confrontar em passada cega pelo **Juiz 2 (`Juiz Auditor`)**, classificar (`confirmado` / `não reproduzido` / `não verificado` / `achado novo`), transformar em aprendizado e regressão da classe, e encerrar somente com refutação independente falhada. **Nenhum valor protegido `1–4`, subcódigo raro identificável ou equação-oráculo é registrado aqui.**
+
+### Conferência Inicial da Didática pelo Juiz 2 (Antes desta Inserção)
+
+* **Total verificado nas Entradas `01–43` (`L1–612`):** **`0` presentes completos · `7` parciais · `6` ausentes**. *(As Entradas `01–43` permanecem intactas neste registro de Etapa 0 — somente leitura no código; eventuais redações P0 em entradas antigas, como a classe identificada em `L386`, ficam agendadas para a **Etapa 1**.)*
+
+| # | Item Didático (Auditorias Externas 21–22/12/2026) | Antes | Após Etapa 0 |
+| :-: | :--- | :---: | :---: |
+| 1 | `<5` numa tabela não basta (derivação por subtração/resíduo/%/barra/ranking/plausibilidade/doc/teste/gate = vazamento) | parcial | **inserido** |
+| 2 | Teste adversarial e gate podem virar oráculo (fixture sintética e verificador genérico) | ausente | **inserido** |
+| 3 | QA declarar "zero células 1–4" sem prova global cruzando todas as superfícies é afirmação falsa | ausente | **inserido** |
+| 4 | Filtro de privacidade precisa ser allowlist de publicação (bloco novo/desconhecido não passa sem sanitização) | ausente | **inserido** |
+| 5 | Importar estado sem remáscara, misturar demo com real e confiar em flag do arquivo contorna privacidade | ausente | **inserido** |
+| 6 | Exportação "sanitizada" exige inspeção campo a campo (backup privado ≠ export público) | ausente | **inserido** |
+| 7 | Número público duplicado sem SSOT derivado diverge e fallback nunca pode exibir número antigo | parcial | **inserido** |
+| 8 | Filtro parcial silencioso e Reset incompleto enganam mais que erro visível | parcial | **inserido** |
+| 9 | Trocar lente/idioma perdendo contexto é bug | parcial | **inserido** |
+| 10 | Conteúdo genérico/duplicado/em branco e checkbox mutável em somente leitura quebram confiança | parcial | **inserido** |
+| 11 | Contraste/foco/teclado/leitor de tela/mobile só existem com prova ao vivo (sem prova = teto de nota e zero WCAG AA) | ausente | **inserido** |
+| 12 | Limite honesto declarado vale mais que cobertura inflada ("não verificado" é resultado) | parcial | **inserido** |
+| 13 | Problema reincidente exige causa raiz e regressão da classe, não remendo no sintoma | parcial | **inserido** |
+
+#### Registro em 1ª Pessoa — Etapa 0 (`2026-12-22` · `main` `adc6fa8` · branch local `docs/etapa0-external-audit-diary`)
+
+*(Registrado provisoriamente em `####` para manter `ZERO` alteração em código/SSOT durante a Etapa 0 somente leitura; será promovido a `### Entrada 44` junto com a sincronia SSOT na Etapa 1.)*
+
+* **Data/etapa:** `2026-12-22` · **Etapa 0 — Diário e Revalidação** *(Auditoria Externa Guiada — canal Muse, 21 e 22/12/2026)* `[Registro original do autor]`
+* **Papel:** Tríade (`Juiz 1 — Executor` · `Juiz 2 — Auditor independente fortalecido` · `Juiz 3 — Harness & Design Científico`)
+* **Eu tentei:** Confrontar em passada cega (sem passar conclusões prévias ao Auditor) o Prompt Mestre Final de `22/12/2026`, revalidar `main` (`adc6fa8`), rodar a suíte e o gate atuais, sondar ao vivo os comportamentos críticos no site publicado e conferir item a item se toda a didática das auditorias externas de 21 e 22/12/2026 já estava registrada neste diário. `[Registro original do autor]` `[Registro técnico verificado]`
+* **Eu observei (evidência — apenas classes e `arquivo:linha`, zero valor protegido):**
+  - O **`Juiz 2` (`juiz-auditor-v2`) emitiu `VETO ABSOLUTO`** sobre fechamento, divulgação ampla e release (`D1 = 0`, `D2 = 1`, `D3 = 1`, `D5 = 0`, `D7 = 0`).
+  - **Privacidade `<5` e oráculos confirmados (incluindo novos achados P0):** oráculos e autoexclusões em `tests/test_adversarial_privacy_audit.py` (`L34, 75-78, 225, 367...`), `scripts/verify_release_gates.py:136-151` e `tests/test_p0_ssot_and_privacy.py:51, 55`; argumento `<5` hardcoded em `src/population_rates.py:125`; derivação `raw` vs `plausible_only` em `index.html:5501-5515`, `src/privacy_filter.py:448-466` e `bi/dax_measures.dax:121-128`; reconstrução via percentual Top-2 CNES em `index.html:5948-5986`; dois totais em `DIAGSEC` (`README.md:202, 335`, `index.html:15532, 15785, 17683`); contração estreita / destinos IBGE `<5` em múltiplos blocos do snapshot (`index.html:14230-14243`, entre outros); `src/privacy_filter.py` operando por chaves conhecidas (não allowlist); e classe textual não redigida na `L386` deste diário.
+  - **Segurança de estado, import/export e XSS:** `handleHarnessImport` sem remáscara `<5`, spread DEMO+REAL (`index.html:17083-17126`), confiança cega em `reconciliation_balanced`, campos presumidos numéricos interpolados em `innerHTML` (64 sinks `innerHTML` no total: 31 em `index.html` + 33 em `assets/js/workspace-shell.js`) com CSP `unsafe-inline`, exportação `"Export Backup JSON"` despejando estado completo (22 chaves de topo) sob rótulo `"public sanitized aggregates"` (confirmado ao vivo), e textos obsoletos de PIN em `index.html:561, 902`.
+  - **SSOT, contraste e UX:** `--border-strong` indefinida (`16` usos); fallbacks antigos (`118/162/161/38`) em `workspace-shell.js`; `7 vs 8` pilares; `mode3_locked: false` vs textos `LOCKED/BLOQUEADO`; `4.793 vs 4.794`; violações de contraste em código nos dois temas; **ao vivo:** `Reset` não restaura `Scope / Period` (`Annual 2024` permanece ativo), `Year = 2025` não filtra sub-KPIs nem seções `1.1–3`, busca global `Ctrl+K` sem `role="combobox"` e com truncamento no meio de palavras.
+  - **Não reproduzidos na sondagem ao vivo (a vigiar para não regredir):** troca de lente `Executive ↔ Technical` manteve a rota ativa; checkboxes em modo somente leitura (`#docs/checklists`, `#docs/deliverables`) estavam `disabled`; scroll resetou para o topo ao trocar de rota; foco do input de busca em `#research/epidemiology` permaneceu ativo ao digitar `'F32'`; barras `<5`/`suppr.` nos Gráficos 1–4 e 6 estavam com larguras/alturas fixas uniformes; e XSS sintético em `logs`/`customTasks` renderizou escapado na UI testada (`imgCount=0`, `svgXssCount=0`).
+  - **Execução local read-only:** `Windows 11`, `Python 3.12.10`, `main adc6fa8` (`<clean>`), `verify_release_gates.py` (`7/7` — **ressalvando P0-3/P1-7: gate não prova ausência global de `<5`**), `pytest` (`135 passed in 39.31s`). `[Registro técnico verificado]`
+* **Eu errei/acertei porque (causa raiz):**
+  - *Erro estrutural:* eu vinha declarando fechamento (`0 P0`, `0 NÃO VERIFICADOS`, `WCAG AA`, `zero células 1–4`) confiando em gates com exclusões/regexes de lista fixa, em checagem de tokens em vez de contraste composto real em todos os elementos, e em filtros `deepcopy` + patch por chave em vez de allowlist e solver global de privacidade.
+  - *Acerto estrutural:* instituir a passada cega do `Juiz 2` com poder de veto revelou classes P0 reais que a minha revisão anterior havia perdido — provando que reabrir e vetar não é derrota, é o sistema funcionando. `[Registro técnico verificado]`
+* **Os 13 aprendizados didáticos incorporados em 1ª pessoa:**
+  1. Eu aprendi que supressão `<5` numa tabela não basta: célula derivável por subtração, resíduo, percentual, barra, ranking, plausibilidade, documento, teste ou gate é vazamento igual a exibir o valor.
+  2. Eu aprendi que o teste adversarial e o gate podem virar oráculo e publicar o que deveriam proteger; fixture é sintética e verificador é genérico.
+  3. Eu aprendi que QA declarar `"zero células 1–4"` sem prova global cruzando todas as superfícies é afirmação falsa, mesmo com boa intenção.
+  4. Eu aprendi que filtro de privacidade precisa ser allowlist de publicação: bloco novo/desconhecido não passa sem sanitização.
+  5. Eu aprendi que importar estado sem remáscara, misturar demo com real e confiar em flag do arquivo contorna a privacidade pela porta dos fundos.
+  6. Eu aprendi que exportação `"sanitizada"` precisa ser inspecionada campo a campo; backup privado e export público são coisas diferentes.
+  7. Eu aprendi que número público duplicado sem SSOT derivado sempre diverge (e fallback nunca pode exibir número antigo).
+  8. Eu aprendi que filtro parcial silencioso e Reset incompleto enganam mais que erro visível: controle declara escopo e cumpre, ou diz onde não cumpre.
+  9. Eu aprendi que trocar lente/idioma perdendo contexto é bug, não detalhe.
+  10. Eu aprendi que conteúdo genérico/duplicado/em branco e checkbox mutável em somente leitura quebram a confiança do observatório auditável.
+  11. Eu aprendi que contraste, foco, teclado, leitor de tela e mobile só existem com prova ao vivo; sem prova, teto de nota e nenhuma afirmação WCAG AA.
+  12. Eu aprendi que limite honesto declarado vale mais que cobertura inflada: `"não verificado"` é resultado, com plano para fechar.
+  13. Eu aprendi que problema reincidente exige causa raiz e regressão da classe, não remendo no sintoma. `[Registro original do autor]` `[Registro técnico verificado]`
+* **O teste/cheque que teria capturado:** solver global linear sobre todas as superfícies (incluindo `clinical_plausibility`, `top2_cnes_share_pct`, `territorial_flow`, `DIAGSEC`, `bi/dax_measures.dax` e `src/population_rates.py`), gate sem autoexclusão e com fixtures sintéticas, teste de importação hostil + remáscara obrigatória e auditoria de contraste computado em browser real nas 48 páginas.
+* **Regra nova ou ajuste:** instituída **`R-EXT-01`** (*Protocolo Permanente de Auditoria Externa Guiada e Revisada pelo Desenvolvedor* — 7 passos) em `docs/TWIN_JUDGES_LEARNING_LOG.md` (**Entrada `10`**) e fortalecimento do **`Juiz 2`** com passada cega, poder de veto e rubrica **D1–D12 (0–3)**.
+* **O que eu não verifiquei:** EN das 42 páginas não centrais, Executivo/tema claro página a página (48/48), mobile real `360/390/768px`, leitor de tela (NVDA/VoiceOver), zoom real `200/400%`, LCP/INP/CLS em Lighthouse, matriz cross-browser (Chrome/Firefox/Safari), verdade externa DATASUS por reextração amostral, matriz pairwise exaustiva de filtros, varredura completa de todos os arquivos para `715 vs 716` / `205537 vs 205540` e solver global de viabilidade.
+* **Tokens:** `não medido/não exportável` (ambiente sem telemetria exportável de tokens).
+* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória.** Aguardo autorização explícita para iniciar a **Etapa 1 — P0 Privacidade Exata em Todas as Superfícies** em branch dedicada local (sem push, merge, tag ou release). `[Registro original do autor]`

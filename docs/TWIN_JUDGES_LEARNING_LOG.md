@@ -180,3 +180,21 @@
   - `R-VIZ-02`: *Wilke* + *WHO Data Design Language* + iluminação segura (`A6`, zero *chart junk*, denominadores e IC 95% visíveis).
   - `R-VIZ-03`: Separação rígida entre camada Executiva/Pública e camada Técnica/Científica.
   - `R-TRIAD-01`: *NIST AI RMF* + independência estrita da Tríade (nem Juiz 1 nem Juiz 3 se autoaprovam; divergência = parada; `R-DIARY-01` obrigatória para os 3).
+
+---
+
+## Entrada 10 — `2026-12-22` (`main` `adc6fa8` → branch local `docs/etapa0-external-audit-diary`) · Etapa 0: Auditoria Externa Guiada (Muse 21–22/12/2026), Fortalecimento do Juiz 2 (`VETO ABSOLUTO`) & Didática no Diário
+
+* **Origem e escopo:** recebimento do **Prompt Mestre Final (`22/12/2026`)**, consolidando as auditorias externas guiadas e revisadas pelo desenvolvedor (canal **Muse**, `21` e `22/12/2026`, comparando `018b063` → `adc6fa8`). Etapa 0 executada estritamente **somente leitura no código** (zero edição em `src/`, `assets/`, `index.html`, `scripts/`, `tests/`, `.github/`, `bi/`, `sql/`).
+* **Fortalecimento do `Juiz 2` (`juiz-auditor-v2`) e veredito:** passada cega obrigatória (sem conclusões do Executor), poder de veto, autoridade de reabertura e rubrica **`D1–D12` (0–3)**. **Veredito da Etapa 0: `VETO ABSOLUTO`** contra fechamento, divulgação ampla ou release (`D1 = 0`, `D2 = 1`, `D3 = 1`, `D5 = 0`, `D7 = 0`).
+* **Novos achados P0 descobertos pela passada cega (somente classe e `arquivo:linha`, zero valor protegido):**
+  1. `src/population_rates.py:125`: argumento inteiro `<5` hardcoded em código de produção antes do mascaramento de saída.
+  2. `index.html:5948-5986`: quebra de supressão complementar via `chapter_v_top2_cnes_share_pct` em `ward_specialty_and_network`.
+  3. `index.html:5501-5515`, `src/privacy_filter.py:448-466`, `bi/dax_measures.dax:121-128`: derivação exata entre pares `raw` e `plausible_only`.
+  4. `index.html:14230-14243` (e blocos análogos do snapshot): exposição de destinos IBGE específicos com `<5` e contração estreita de subcélulas `<5`.
+  5. `docs/AUTHOR_DEVELOPMENT_DIARY.md:386`: classe textual não redigida na Entrada `30` (agendada para redação rastreável na **Etapa 1**).
+  6. Confirmação dos P0-2/P0-3/P0-4/P0-5 reportados pelo Muse (`tests/test_adversarial_privacy_audit.py`, `scripts/verify_release_gates.py:136-151`, `tests/test_p0_ssot_and_privacy.py:51,55`, `DIAGSEC`, `handleHarnessImport` sem remáscara + spread DEMO+REAL + `innerHTML` sem escape + export `...state` rotulado `"public sanitized aggregates"`).
+* **Conferência da didática no Diário (`docs/AUTHOR_DEVELOPMENT_DIARY.md`):** antes da Etapa 0, `0` presentes completos · `7` parciais · `6` ausentes. Todos os **13 itens didáticos** foram inseridos na nova **Seção 5** do Diário em 1ª pessoa (sem alterar código nem SSOT durante a Etapa 0).
+* **Alternativa rejeitada:** *Deflagrar correções de código imediatamente ou manter os fechamentos anteriores como "0 P0 / 0 NÃO VERIFICADOS"* — rejeitada porque viola a parada obrigatória da Etapa 0 e a regra de nunca sustentar afirmação pública mais forte que a evidência.
+* **Nova regra permanente derivada:**
+  - `R-EXT-01` (**Auditoria Externa Guiada e Revisada pelo Desenvolvedor**): toda auditoria externa entra no Prompt Mestre seguindo obrigatoriamente os 7 passos (`Registrar → Confrontar em passada cega → Classificar → Aprender → Incorporar → Reportar → Fechar com nova refutação`), nunca sendo arquivada sem confronto nem obedecida sem evidência.
