@@ -1116,7 +1116,7 @@
           lead: 'Before drawing any quantitative conclusion, every step must verify:',
           items: [
             '<strong>Clear delimitation:</strong> problem, population (0–17), territory (Montes Claros/MG), period (2015–2025), source (SIH/SUS), and hospital-only care scope.',
-            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (113 tests).',
+            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (118 tests).',
             '<strong>Epidemiological Rigor (Stage 2):</strong> Distinguish hospitalizations, AIHs (<code>IDENT</code>), and unique patients; compute month-by-month evolution, peak month, dominant age stratum, and leading Chapter V pathology accurately; never infer suicide attempts from <code>X60–X84</code>.',
             '<strong>BI, Security &amp; Integrity (Stages 3 &amp; 4):</strong> Interactive Power BI / Web charts, defensive static scanner (<code>security_guard.py</code>), SHA-256 artifact manifest (<code>PROJECT_INTEGRITY_MANIFEST.json</code>), and technical reports (<code>docs/annual_2024_report.md</code>) with explicit limitations.'
           ]
@@ -1153,7 +1153,7 @@
         scheduleHeaders: ['Week / Stage', 'Engineering Focus', 'Stack', 'Planned Deliverables & Milestones'],
         scheduleRows: [
           { id: 'w1', label: 'Week 1', focus: 'Delimitation, Pilot & 12-Month Reference Config', tool: 'DATASUS · Python', meta: 'Study SIH/SUS, validate 10+3 fields, configure 2024 annual cohort in config/project_config.yaml, audit 12/132 coverage keeping Mode 3 locked.' },
-          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 113 pytest tests.' },
+          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 118 pytest tests.' },
           { id: 'w3', label: 'Week 3 · Stage 2', focus: 'Month-by-Month Analytics & SQL Epidemiology', tool: 'SQL · Python', meta: 'Build sql/schema.sql, sql/epidemiological_queries.sql & src/annual_analytics.py: Jan–Dec peak, dominant age (15–17), F32/F329 ranking & IDENT audit.' },
           { id: 'w4', label: 'Week 4 · Stages 3 & 4', focus: 'BI Charts, Reproducibility, Security & Report', tool: 'Power BI · Streamlit · Report', meta: 'Integrate monthly chart & annual highlights in Panel/BI, publish docs/annual_2024_report.md, verify security-audit & SHA-256 manifest.' }
         ],
@@ -1167,7 +1167,7 @@
         routineBlocks: [
           { title: '1. Official Docs & Data Architecture', pct: '35%', desc: 'Review SIH/SUS dictionaries, ICD-10 tables, and Python/SQL/Power BI patterns while updating docs/.' },
           { title: '2. Hands-On Coding, SQL & BI Execution', pct: '55%', desc: 'Implement Python + Pandas ETL in src/, SQL models/queries in sql/, and Power BI visuals keeping raw files untouched.' },
-          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (113 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
+          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (118 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
         ],
         rigorTitle: '🛡️ Epidemiological Rigor Lens',
         clearRigorBtn: 'Clear checks',
@@ -1227,12 +1227,12 @@
         sourcesTitle: '📚 Official Sources & Technical Stack',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Official ICD-10 Tables', desc: 'Hospital Morbidity module (TabNet & File Transfer <span class="mono">RD</span> microdata) and WHO/DATASUS ICD-10 tables to validate the 10 fields and 2025 coverage.' },
-          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 102 automated <span class="mono">pytest</span> checks.' },
+          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 118 automated <span class="mono">pytest</span> checks.' },
           { title: 'SQLite Star Schema & Power BI (Stage 2 & Stage 3)', desc: 'Verified SQLite Star Schema (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) and Power BI semantic package (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Quick Reference · Python, SQL, Pytest & Integrity',
         cheatSub: 'Practical commands and guardrails across Stages 1 to 4:',
-        cheatBody: `# Setup, Security Audit & Reproducibility Tests (113 tests)
+        cheatBody: `# Setup, Security Audit & Reproducibility Tests (118 tests)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -1351,7 +1351,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
               <li><strong>Annual 12-Month Reconciliation (<code>MG / 2024-01..2024-12</code>, <code>reconciliation_balanced = true</code>):</strong> <code>1,558,079</code> raw MG AIHs → <code>34,454</code> Montes Claros (<code>MUNIC_RES=314330</code>) → <strong><code>5,281</code></strong> accepted <code>0–17</code> AIHs (<code>5,281</code> unique <code>N_AIH</code>, <code>0</code> cross-month repeats; <code>29,173</code> rejected in MOC) → <strong><code>115</code></strong> principal Chapter V (<code>F00–F99</code>) AIHs.</li>
               <li><strong>Peak Admission Months (AIH Volume):</strong> Chapter V (<code>F00–F99</code>) tied between <strong><code>2024-08</code> (August)</strong> and <strong><code>2024-12</code> (December)</strong> with <strong><code>13</code> AIHs (<code>11.3%</code> each)</strong>; all accepted pediatric admissions (<code>0–17</code>) peaked in <strong><code>2024-05</code> (<code>536</code> AIHs, <code>10.1%</code>)</strong>.</li>
               <li><strong>Leading Age Stratum (AIH Volume):</strong> <strong><code>15 to 17 years</code></strong> leads Chapter V admissions (<strong><code>74</code> AIHs = <code>64.3%</code></strong> of annual Cap. V), whereas overall pediatric admissions (<code>0–17</code>) are concentrated in <code>&lt; 1 year</code> (<code>1,806</code> AIHs).</li>
-              <li><strong>Leading Chapter V Pathologies (<code>DIAG_PRINC</code>):</strong> Within the dominant <code>15–17</code> age group: category <strong><code>F32</code></strong> (<em>Depressive episode</em>, <code>34</code> AIHs, <code>45.9%</code>) and specific code <strong><code>F329</code></strong> (<code>13</code> AIHs, <code>17.6%</code>). Across the entire 2024 annual closure (all ages <code>0–17</code>): category <strong><code>F32</code></strong> (<code>49</code> AIHs, <code>42.6%</code>) and specific code <strong><code>F329</code></strong> (<code>20</code> AIHs, <code>17.4%</code>), followed by <code>F01</code> (<code>9</code> — <em>flagged for coding/plausibility review</em>), <code>F20</code> (<code>8</code>), and <code>F33</code> (<code>6</code>). Full report in <code>docs/annual_2024_report.md</code> and <code>docs/CID10_SEMANTIC_AND_F01_REPORT.md</code>.</li>
+              <li><strong>Leading Chapter V Pathologies (<code>DIAG_PRINC</code>):</strong> Within the dominant <code>15–17</code> age group: category <strong><code>F32</code></strong> (<em>Depressive episode</em>, <code>suppr.</code> — complementary suppression protecting <code>F33</code> <code>&lt;5</code> split) and specific code <strong><code>F329</code></strong> (<code>13</code> AIHs, <code>17.6%</code>). Across the entire 2024 annual closure (all ages <code>0–17</code>): category <strong><code>F32</code></strong> (<code>49</code> AIHs, <code>42.6%</code>) and specific code <strong><code>F329</code></strong> (<code>20</code> AIHs, <code>17.4%</code>), followed by <code>F01</code> (<code>9</code> — <em>flagged for coding/plausibility review</em>), <code>F20</code> (<code>8</code>), and <code>F33</code> (<code>6</code>). Full report in <code>docs/annual_2024_report.md</code> and <code>docs/CID10_SEMANTIC_AND_F01_REPORT.md</code>.</li>
             </ul>
 
             <h2>5. 10 Core SIH/SUS Fields + 3 Complementary Structural Fields (<code>docs/data_dictionary.md</code>)</h2>
@@ -1463,7 +1463,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
           lead: 'Antes de qualquer conclusão quantitativa, todas as etapas devem verificar:',
           items: [
             '<strong>Delimitação clara:</strong> problema, população (0–17), território (Montes Claros/MG), período (2015–2025), fonte (SIH/SUS) e escopo apenas hospitalar.',
-            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (113 testes).',
+            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (118 testes).',
             '<strong>Rigor epidemiológico (Etapa 2):</strong> distinguir internações, AIHs (<code>IDENT</code>) e pacientes únicos; apurar evolução mês a mês, mês de pico, faixa etária dominante e CID-10 líder na faixa e no fechamento anual; nunca inferir tentativa de suicídio de <code>X60–X84</code>.',
             '<strong>BI, Segurança &amp; Integridade (Etapas 3 e 4):</strong> gráficos no Power BI e Painel Web, scanner estático defensivo (<code>security_guard.py</code>), manifesto SHA-256 (<code>PROJECT_INTEGRITY_MANIFEST.json</code>) e relatórios (<code>docs/annual_2024_report.md</code>) com limitações explícitas.'
           ]
@@ -1500,7 +1500,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         scheduleHeaders: ['Semana / Etapa', 'Foco de Engenharia', 'Stack', 'Entregáveis e Marcos Planejados'],
         scheduleRows: [
           { id: 'w1', label: 'Semana 1', focus: 'Delimitação, Piloto & Config 12 Meses', tool: 'DATASUS · Python', meta: 'Estudar SIH/SUS, validar 10+3 campos, configurar coorte anual 2024 em config/project_config.yaml e auditar 12/132 na matriz mantendo Modo 3 bloqueado.' },
-          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 113 testes pytest.' },
+          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 118 testes pytest.' },
           { id: 'w3', label: 'Semana 3 · Etapa 2', focus: 'Série Mensal, SQL & Fechamento Anual (AIHs)', tool: 'SQL · Python', meta: 'Estruturar sql/schema.sql, sql/epidemiological_queries.sql e src/annual_analytics.py: pico mensal, faixa dominante (15–17), F32/F329 e auditoria IDENT.' },
           { id: 'w4', label: 'Semana 4 · Etapas 3 e 4', focus: 'BI Mensal, Reprodutibilidade, Segurança & Relatório', tool: 'Power BI · Streamlit · Texto', meta: 'Integrar gráfico mês a mês e 4 destaques no Painel/BI, publicar docs/annual_2024_report.md, validar security-audit e manifesto SHA-256.' }
         ],
@@ -1514,7 +1514,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         routineBlocks: [
           { title: '1. Documentação Oficial & Arquitetura', pct: '35%', desc: 'Consultar dicionário do SIH/SUS, tabela CID-10 oficial e padrões de Python/SQL/Power BI atualizando docs/.' },
           { title: '2. Código, Modelagem SQL & Power BI', pct: '55%', desc: 'Desenvolver ETL Python + Pandas em src/, modelagem e consultas em sql/ e visuais no Power BI preservando dados brutos.' },
-          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (113 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
+          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (118 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
         ],
         rigorTitle: '🛡️ Lente de Rigor Epidemiológico',
         clearRigorBtn: 'Limpar checks',
@@ -1574,12 +1574,12 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         sourcesTitle: '📚 Fontes Oficiais & Stack Técnica',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Tabela Oficial CID-10', desc: 'Módulo de Morbidade Hospitalar (TabNet & Transferência de Arquivos <span class="mono">RD</span>) e tabelas CID-10 (DATASUS/OMS) para validar os 10 campos e cobertura de 2025.' },
-          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 113 testes automatizados (<span class="mono">pytest</span>).' },
+          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 118 testes automatizados (<span class="mono">pytest</span>).' },
           { title: 'SQLite Star Schema & Power BI (Etapa 2 e Etapa 3)', desc: 'Star Schema SQLite verificado (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) e pacote semântico Power BI (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Cola Rápida · Python, SQL, Pytest & Integridade',
         cheatSub: 'Comandos práticos e regras de ouro das Etapas 1 a 4:',
-        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (113 testes)
+        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (118 testes)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -1698,7 +1698,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               <li><strong>Reconciliação Anual (<code>MG / 2024-01..2024-12</code>, <code>reconciliation_balanced = true</code>):</strong> <code>1.558.079</code> AIHs brutas em MG → <code>34.454</code> Montes Claros (<code>MUNIC_RES=314330</code>) → <strong><code>5.281</code></strong> AIHs pediátricas <code>0–17</code> aceitas (<code>5.281</code> <code>N_AIH</code> únicos, <code>0</code> repetições entre meses; <code>29.173</code> rejeitadas em MOC) → <strong><code>115</code></strong> AIHs no Capítulo V (<code>F00–F99</code> principal).</li>
               <li><strong>Mês com Mais AIHs (Volume Hospitalar):</strong> Capítulo V (<code>F00–F99</code>) empatou em <strong><code>2024-08</code> (Agosto)</strong> e <strong><code>2024-12</code> (Dezembro)</strong> com <strong><code>13</code> AIHs (<code>11,3%</code> ao ano cada)</strong>; o total pediátrico geral (<code>0–17</code>) teve pico em <strong><code>2024-05</code> (<code>536</code> AIHs, <code>10,1%</code>)</strong>.</li>
               <li><strong>Faixa Etária com Mais AIHs (Volume Hospitalar):</strong> <strong><code>15 a 17 anos</code></strong> concentra o Capítulo V (<strong><code>74</code> AIHs = <code>64,3%</code></strong> do Cap. V anual), enquanto o total pediátrico (<code>0–17</code>) concentra-se em <code>Menores de 1 ano</code> (<code>1.806</code> AIHs).</li>
-              <li><strong>Patologia / CID-10 Líder (<code>DIAG_PRINC</code>):</strong> Na faixa etária dominante (<code>15–17 anos</code>): categoria <strong><code>F32</code></strong> (<em>Episódio depressivo</em>, <code>34</code> AIHs, <code>45,9%</code>) e subcódigo específico <strong><code>F329</code></strong> (<code>13</code> AIHs, <code>17,6%</code>). No fechamento anual geral do Capítulo V (<code>0–17</code> em 2024): categoria <strong><code>F32</code></strong> (<code>49</code> AIHs, <code>42,6%</code>) e subcódigo <strong><code>F329</code></strong> (<code>20</code> AIHs, <code>17,4%</code>), seguidos de <code>F01</code> (<code>9</code> — <em>sinalizado para auditoria de codificação/plausibilidade</em>), <code>F20</code> (<code>8</code>) e <code>F33</code> (<code>6</code>). Relatório completo em <code>docs/annual_2024_report.md</code> e <code>docs/CID10_SEMANTIC_AND_F01_REPORT.md</code>.</li>
+              <li><strong>Patologia / CID-10 Líder (<code>DIAG_PRINC</code>):</strong> Na faixa etária dominante (<code>15–17 anos</code>): categoria <strong><code>F32</code></strong> (<em>Episódio depressivo</em>, <code>supr.</code> — supressão complementar protegendo recorte <code>F33</code> <code>&lt;5</code>) e subcódigo específico <strong><code>F329</code></strong> (<code>13</code> AIHs, <code>17,6%</code>). No fechamento anual geral do Capítulo V (<code>0–17</code> em 2024): categoria <strong><code>F32</code></strong> (<code>49</code> AIHs, <code>42,6%</code>) e subcódigo <strong><code>F329</code></strong> (<code>20</code> AIHs, <code>17,4%</code>), seguidos de <code>F01</code> (<code>9</code> — <em>sinalizado para auditoria de codificação/plausibilidade</em>), <code>F20</code> (<code>8</code>) e <code>F33</code> (<code>6</code>). Relatório completo em <code>docs/annual_2024_report.md</code> e <code>docs/CID10_SEMANTIC_AND_F01_REPORT.md</code>.</li>
             </ul>
 
             <h2>5. Os 10 Campos Principais do SIH/SUS + 3 Campos Estruturais Complementares (<code>docs/data_dictionary.md</code>)</h2>
@@ -1787,7 +1787,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           { id: 'w2-4', en: 'Apply strict 0–17 filter, create the 5 age strata, and map the 4 ICD-10 groups', pt: 'Aplicar filtro estrito de 0–17 anos, criar as 5 faixas etárias e os 4 grupos CID-10' },
           { id: 'w2-5', en: 'Document all cleaning rules & exclusion counts in docs/transformation_rules.md', pt: 'Documentar todas as regras de limpeza e contagens de exclusão em docs/transformation_rules.md' },
           { id: 'w2-6', en: 'Write and pass automated quality tests in tests/test_data_quality.py (pytest -v)', pt: 'Atualizar e aprovar testes automatizados em tests/test_data_quality.py (pytest -v)' },
-          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 113 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 113 testes pytest' }
+          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 118 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 118 testes pytest' }
         ]
       },
       {
@@ -1840,7 +1840,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       { id: 'rep-4', enTitle: '4. Organized Source & SQL Code', enDesc: 'Modular scripts in src/ and relational SQL in sql/', ptTitle: '4. Código Organizado (Python & SQL)', ptDesc: 'Scripts modulares em src/ e modelagem/queries em sql/' },
       { id: 'rep-5', enTitle: '5. Execution Instructions', enDesc: 'README.md step-by-step commands tested from a clean setup', ptTitle: '5. Instruções de Execução', ptDesc: 'Comandos passo a passo do README.md testados do zero' },
       { id: 'rep-6', enTitle: '6. Pinned Dependencies', enDesc: 'requirements.txt complete and verified in clean virtualenv', ptTitle: '6. Dependências Utilizadas', ptDesc: 'requirements.txt completo e verificado em ambiente virtual limpo' },
-      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 113 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 113 verificações Pytest passando com pytest -v' },
+      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 118 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 118 verificações Pytest passando com pytest -v' },
       { id: 'rep-8', enTitle: '8. Security Audit & SHA-256 Manifest', enDesc: 'security-audit clean & PROJECT_INTEGRITY_MANIFEST.json synced', ptTitle: '8. Auditoria de Segurança & Manifesto SHA-256', ptDesc: 'security-audit limpo e PROJECT_INTEGRITY_MANIFEST.json sincronizado' }
     ];
 
@@ -4261,7 +4261,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               "cautionPt": "Inclui demências (F00–F03, esperadas em idosos) e delirium/transtornos orgânicos (F05–F09).",
               "cautionEn": "Includes dementias (F00–F03, atypical in youth) and organic/delirium disorders (F05–F09).",
               "total": null,
-              "pctOfChapterV": 14.29,
+              "pctOfChapterV": null,
               "ages": {
                 "0-4": 0,
                 "5-9": 0,
@@ -4313,7 +4313,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               "cautionPt": "Em 0–4 anos indica exposição tóxica/perinatal ou erro de codificação.",
               "cautionEn": "In ages 0–4 signals toxic/perinatal exposure or coding error.",
               "total": null,
-              "pctOfChapterV": 7.14,
+              "pctOfChapterV": null,
               "ages": {
                 "0-4": 0,
                 "5-9": 0,
@@ -4365,7 +4365,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               "cautionPt": "Espectro psicótico raro antes dos 10 anos e altamente improvável abaixo dos 5 anos.",
               "cautionEn": "Psychotic spectrum is rare under age 10 and clinically improbable under age 5.",
               "total": null,
-              "pctOfChapterV": 7.14,
+              "pctOfChapterV": null,
               "ages": {
                 "0-4": 0,
                 "5-9": 0,
@@ -6928,7 +6928,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Em 0–4 anos indica exposição tóxica/perinatal ou erro de codificação.",
                 "cautionEn": "In ages 0–4 signals toxic/perinatal exposure or coding error.",
                 "total": null,
-                "pctOfChapterV": 2.61,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": 0,
@@ -7084,7 +7084,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Inclui ansiedade e reações dissociativas/estresse; atípico ou inconsistente em lactentes (<5 anos).",
                 "cautionEn": "Includes anxiety and stress/dissociative reactions; atypical/inconsistent under age 5.",
                 "total": null,
-                "pctOfChapterV": 3.48,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": 0,
@@ -7136,7 +7136,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Inclui transtornos alimentares e do sono.",
                 "cautionEn": "Includes eating and nonorganic sleep disorders.",
                 "total": null,
-                "pctOfChapterV": 0.87,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": 0,
@@ -7240,7 +7240,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Preserva a taxonomia oficial vigente da CID-10 DATASUS mantendo nota terminológica contemporânea.",
                 "cautionEn": "Preserves official DATASUS ICD-10 taxonomy while noting contemporary clinical terminology.",
                 "total": null,
-                "pctOfChapterV": 0.87,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": 0,
@@ -7344,7 +7344,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Grupo pediátrico próprio (TDAH, conduta, tiques); compatível em 0–17 anos.",
                 "cautionEn": "Pediatric-specific group (hyperkinetic, conduct, tic disorders); compatible across 0–17y.",
                 "total": null,
-                "pctOfChapterV": 3.48,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": null,
@@ -9454,7 +9454,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 3496,
             "unique_n_aih": 3496,
             "chapter_v_aihs": 14,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 0.4,
             "depressive_episodes": "<5",
             "mood_disorders": "<5",
             "other_chapter_v": 9,
@@ -9476,7 +9476,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 4062,
             "unique_n_aih": 4062,
             "chapter_v_aihs": 44,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 1.08,
             "depressive_episodes": 11,
             "mood_disorders": "<5",
             "other_chapter_v": "suppr.",
@@ -9498,7 +9498,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 3703,
             "unique_n_aih": 3703,
             "chapter_v_aihs": 42,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 1.13,
             "depressive_episodes": "suppr.",
             "mood_disorders": "<5",
             "other_chapter_v": "suppr.",
@@ -9520,7 +9520,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 3029,
             "unique_n_aih": 3029,
             "chapter_v_aihs": 44,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 1.45,
             "depressive_episodes": 19,
             "mood_disorders": 0,
             "other_chapter_v": 25,
@@ -9564,7 +9564,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 4747,
             "unique_n_aih": 4747,
             "chapter_v_aihs": 95,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 2.0,
             "depressive_episodes": 46,
             "mood_disorders": "<5",
             "other_chapter_v": "suppr.",
@@ -9586,7 +9586,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 4748,
             "unique_n_aih": 4748,
             "chapter_v_aihs": 94,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 1.98,
             "depressive_episodes": 44,
             "mood_disorders": "<5",
             "other_chapter_v": "suppr.",
@@ -9603,12 +9603,12 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "pandemic_phase_key": "post_pandemic",
             "pandemic_phase_en": "Post-Pandemic (2022–2025)",
             "pandemic_phase_pt": "Pós-Pandemia (2022–2025)",
-            "raw_rows": 1436343,
-            "after_munic_res": 32058,
+            "raw_rows": 1558079,
+            "after_munic_res": 34454,
             "accepted_aihs": 5281,
             "unique_n_aih": 5281,
             "chapter_v_aihs": 115,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 2.18,
             "depressive_episodes": 55,
             "mood_disorders": "<5",
             "other_chapter_v": "suppr.",
@@ -9630,7 +9630,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 5389,
             "unique_n_aih": 5389,
             "chapter_v_aihs": 125,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 2.32,
             "depressive_episodes": 61,
             "mood_disorders": 5,
             "other_chapter_v": 59,
@@ -11013,8 +11013,8 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "year": 2024,
             "month": 1,
             "status": "VALIDATED",
-            "raw_rows": 407,
-            "after_munic_res": 407,
+            "raw_rows": 122143,
+            "after_munic_res": 2803,
             "accepted_aihs": 407,
             "chapter_v_aihs": 10,
             "depressive_episodes": "suppr.",
@@ -11302,18 +11302,18 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           }
         ],
         "reconciliation_historical": {
-          "raw_rows": 14308588,
-          "rejected_stage_1_geography": 14012655,
-          "after_munic_res": 295933,
-          "rejected_stage_2_age": 249799,
+          "raw_rows": 14430324,
+          "rejected_stage_1_geography": 14131995,
+          "after_munic_res": 298329,
+          "rejected_stage_2_age": 252195,
           "after_age_0_17": 46134,
           "rejected_stage_3_dates": 0,
           "rejected_stage_4_quality": 0,
           "final_validated": 46134,
           "unique_n_aih_across_series": 46134,
           "cross_month_repeated_n_aih_count": 0,
-          "rejected_target_municipality": 249799,
-          "unique_rejected_records": 14262454,
+          "rejected_target_municipality": 252195,
+          "unique_rejected_records": 14384190,
           "reconciliation_balanced": true
         },
         "highlights_historical": {
@@ -11330,7 +11330,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 5389,
             "unique_n_aih": 5389,
             "chapter_v_aihs": 125,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 2.32,
             "depressive_episodes": 61,
             "mood_disorders": 5,
             "other_chapter_v": 59,
@@ -11352,7 +11352,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             "accepted_aihs": 5389,
             "unique_n_aih": 5389,
             "chapter_v_aihs": 125,
-            "chapter_v_share_pct": null,
+            "chapter_v_share_pct": 2.32,
             "depressive_episodes": 61,
             "mood_disorders": 5,
             "other_chapter_v": 59,
@@ -14798,14 +14798,14 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               "diagsec1_filled": 4792,
               "diagsec1_pct": 10.4,
               "diagsec2_to_9_filled": "<5",
-              "diagsec2_to_9_pct": 0.0,
+              "diagsec2_to_9_pct": null,
               "associated_cols_filled": "<5",
               "st_primary_total": 4371,
               "st_primary_with_diagsec1": 4371,
               "st_primary_pct": 100.0,
               "capv_primary_total": 715,
               "capv_primary_with_any_secondary": "<5",
-              "capv_primary_pct": 0.1,
+              "capv_primary_pct": null,
               "other_primary_total": 41048,
               "other_primary_with_any_secondary": 421,
               "other_primary_pct": 1.0,
@@ -15472,7 +15472,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Inclui transtornos alimentares e do sono.",
                 "cautionEn": "Includes eating and nonorganic sleep disorders.",
                 "total": null,
-                "pctOfChapterV": 0.28,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": 0,
@@ -15576,7 +15576,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Preserva a taxonomia oficial vigente da CID-10 DATASUS mantendo nota terminológica contemporânea.",
                 "cautionEn": "Preserves official DATASUS ICD-10 taxonomy while noting contemporary clinical terminology.",
                 "total": null,
-                "pctOfChapterV": 0.42,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": null,
@@ -15732,7 +15732,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 "cautionPt": "Categoria residual de baixa especificidade diagnóstica; requer atenção quando em idade precoce.",
                 "cautionEn": "Low-specificity residual category; flags review in early childhood.",
                 "total": null,
-                "pctOfChapterV": 0.14,
+                "pctOfChapterV": null,
                 "ages": {
                   "0-4": 0,
                   "5-9": 0,
@@ -16708,27 +16708,37 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         ? pmCv.tied_months.join(' & ')
         : (pmCv.competency || 'N/A');
 
+      const fmtHlPct = v => (v === null || v === undefined || Number.isNaN(Number(v)))
+        ? (isEn ? 'suppr.' : 'supr.')
+        : `${isEn ? Number(v).toFixed(1) : Number(v).toFixed(1).replace('.', ',')}%`;
+      const fmtHlCnt = v => (v === '<5' || v === 'suppr.' || v === 'supr.')
+        ? (v === '<5' ? '<5' : (isEn ? 'suppr.' : 'supr.'))
+        : Number(v || 0).toLocaleString(isEn ? 'en-US' : 'pt-BR');
+      const hlF01Badge = code => /^F0[0-3]/i.test(String(code || ''))
+        ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 5px;">⚠ ${isEn ? 'INCONSISTENCIA_PROVAVEL' : 'INCONSISTENCIA_PROVAVEL'}</span>`
+        : '';
+
       return `
         <div class="grid-4" style="margin-top:12px;">
           <div class="subcard">
             <p class="muted">${isEn ? 'Peak Admission Month (Cap. V AIHs)' : 'Mês com Mais AIHs (Cap. V)'}</p>
             <p class="kpi-value mono">${escapeHtml(tiedStr)}</p>
-            <p class="muted mono">${pmCv.chapter_v_aihs || 0} AIHs (${pmCv.pct_of_annual_capv || 0}%/yr) · ${isEn ? 'All 0–17 peak' : 'Pico Geral 0–17'}: ${escapeHtml(pmAll.competency || '—')} (${pmAll.accepted_aihs || 0})</p>
+            <p class="muted mono">${escapeHtml(fmtHlCnt(pmCv.chapter_v_aihs))} AIHs (${escapeHtml(fmtHlPct(pmCv.pct_of_annual_capv))}/${isEn ? 'yr' : 'ano'}) · ${isEn ? 'All 0–17 peak' : 'Pico Geral 0–17'}: ${escapeHtml(pmAll.competency || '—')} (${escapeHtml(fmtHlCnt(pmAll.accepted_aihs))})</p>
           </div>
           <div class="subcard">
             <p class="muted">${isEn ? 'Leading Age Stratum (Cap. V AIHs)' : 'Faixa Etária com Mais AIHs (Cap. V)'}</p>
             <p class="kpi-value">${escapeHtml(isEn ? (domCv.ageEn || 'N/A') : (domCv.agePt || 'N/A'))}</p>
-            <p class="muted mono">${domCv.count || 0} AIHs (${domCv.pct || 0}% Cap. V) · ${isEn ? 'All 0–17' : 'Geral 0–17'}: ${escapeHtml(isEn ? (domAll.ageEn || '—') : (domAll.agePt || '—'))} (${domAll.count || 0})</p>
+            <p class="muted mono">${escapeHtml(fmtHlCnt(domCv.count))} AIHs (${escapeHtml(fmtHlPct(domCv.pct))} Cap. V) · ${isEn ? 'All 0–17' : 'Geral 0–17'}: ${escapeHtml(isEn ? (domAll.ageEn || '—') : (domAll.agePt || '—'))} (${escapeHtml(fmtHlCnt(domAll.count))})</p>
           </div>
           <div class="subcard">
             <p class="muted">${isEn ? 'Top Pathology in Dominant Age' : 'CID-10 Líder na Faixa Dominante'}</p>
             <p class="kpi-value mono">${escapeHtml(domCat.code || 'N/A')} · ${escapeHtml(domCode.code || 'N/A')}</p>
-            <p class="muted">${escapeHtml(isEn ? (domCat.descEn || 'N/A') : (domCat.descPt || 'N/A'))}: <strong class="mono">${domCat.count || 0}</strong> (${domCat.pct || 0}%) · ${escapeHtml(domCode.code || '')}: <strong class="mono">${domCode.count || 0}</strong> (${domCode.pct || 0}%)</p>
+            <p class="muted">${escapeHtml(isEn ? (domCat.descEn || 'N/A') : (domCat.descPt || 'N/A'))}${hlF01Badge(domCat.code)}: <strong class="mono">${escapeHtml(fmtHlCnt(domCat.count))}</strong> (${escapeHtml(fmtHlPct(domCat.pct))}) · ${escapeHtml(domCode.code || '')}${hlF01Badge(domCode.code)}: <strong class="mono">${escapeHtml(fmtHlCnt(domCode.count))}</strong> (${escapeHtml(fmtHlPct(domCode.pct))})</p>
           </div>
           <div class="subcard">
             <p class="muted">${isEn ? 'Top Cap. V Pathology (Annual Closure)' : 'CID-10 Cap. V Líder (Fechamento Anual)'}</p>
             <p class="kpi-value mono">${escapeHtml(ovCat.code || 'N/A')} · ${escapeHtml(ovCode.code || 'N/A')}</p>
-            <p class="muted">${escapeHtml(isEn ? (ovCat.descEn || 'N/A') : (ovCat.descPt || 'N/A'))}: <strong class="mono">${ovCat.count || 0}</strong> (${ovCat.pct || 0}%) · ${escapeHtml(ovCode.code || '')}: <strong class="mono">${ovCode.count || 0}</strong> (${ovCode.pct || 0}%)</p>
+            <p class="muted">${escapeHtml(isEn ? (ovCat.descEn || 'N/A') : (ovCat.descPt || 'N/A'))}${hlF01Badge(ovCat.code)}: <strong class="mono">${escapeHtml(fmtHlCnt(ovCat.count))}</strong> (${escapeHtml(fmtHlPct(ovCat.pct))}) · ${escapeHtml(ovCode.code || '')}${hlF01Badge(ovCode.code)}: <strong class="mono">${escapeHtml(fmtHlCnt(ovCode.count))}</strong> (${escapeHtml(fmtHlPct(ovCode.pct))})</p>
           </div>
         </div>
       `;
@@ -16758,7 +16768,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         <div style="margin-top:12px;">
           <div class="sec-head" style="border-bottom:none; padding-bottom:0; margin-bottom:4px;">
             <div>
-              <h3 style="margin:0;">${isEn ? `Month-by-Month Evolution & Annual Total (${annual.uf} ${annual.year})` : `Gráfico Mês a Mês & Fechamento Anual (${annual.uf} ${annual.year})`}</h3>
+              <h3 style="margin:0;">${isEn ? `Month-by-Month Evolution & Annual Total (Montes Claros/MG 314330 · ${annual.year})` : `Gráfico Mês a Mês & Fechamento Anual (Montes Claros/MG 314330 · ${annual.year})`}</h3>
               <p class="muted">${isEn ? `${annual.months_validated}/12 months validated · Annual total (${metricLabels[metricKey]}):` : `${annual.months_validated}/12 meses validados · Total anual (${metricLabels[metricKey]}):`} <strong class="mono">${escapeHtml(totalLabel)}</strong> ${isEn ? '(green bar = peak; dashed bar = privacy-suppressed)' : '(barra verde = pico; barra neutra = célula protegida)'}</p>
             </div>
             <div class="btn-row">
@@ -16816,26 +16826,59 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         multiple_rejection_records_target: 0,
         reconciliation_balanced: snap.records_read === (snap.records_processed + snap.rejected_rows)
       };
+      const buildScopeRec = (srcRec) => {
+        const s = srcRec || {};
+        const raw = Number(s.raw_rows || 0);
+        const s1 = Number(s.rejected_stage_1_geography ?? 0);
+        const afterMun = Number(s.after_munic_res ?? Math.max(0, raw - s1));
+        const s2 = Number(s.rejected_stage_2_age ?? 0);
+        const fin = Number(s.final_validated ?? 0);
+        const afterAge = Number(s.after_age_0_17 ?? (s.after_munic_res != null ? Math.max(0, afterMun - s2) : fin));
+        const s3 = Number(s.rejected_stage_3_dates ?? 0);
+        const afterDate = Number(s.after_date_validation ?? Math.max(0, afterAge - s3));
+        const s4 = Number(s.rejected_stage_4_quality ?? 0);
+        const rejTgt = Number(s.rejected_target_municipality ?? (s2 + s3 + s4));
+        const uniqRej = Number(s.unique_rejected_records ?? Math.max(0, raw - fin));
+        const balanced = s.reconciliation_balanced !== undefined ? Boolean(s.reconciliation_balanced) : (raw === (fin + uniqRej) && afterAge - s3 === afterDate && afterDate - s4 === fin);
+        return {
+          raw_rows: raw,
+          rejected_stage_1_geography: s1,
+          after_munic_res: afterMun,
+          rejected_stage_2_age: s2,
+          after_age_0_17: afterAge,
+          rejected_stage_3_dates: s3,
+          after_date_validation: afterDate,
+          rejected_stage_4_quality: s4,
+          final_validated: fin,
+          unique_n_aih_across_series: s.unique_n_aih_across_series,
+          unique_n_aih_across_months: s.unique_n_aih_across_months,
+          rejected_target_municipality: rejTgt,
+          unique_rejected_records: uniqRej,
+          multiple_rejection_records_target: Number(s.multiple_rejection_records_target ?? 0),
+          reconciliation_balanced: balanced,
+          exclusion_categories: s.exclusion_categories || {
+            A_geography: s1,
+            B_age: s2,
+            C_dates: s3,
+            D_data_integrity_quality: s4,
+            E_other_methodological: 0
+          }
+        };
+      };
       const rec = (activeHarnessScope === 'historical' && historical && historical.reconciliation_historical)
-        ? { ...recSingle, ...historical.reconciliation_historical }
+        ? buildScopeRec(historical.reconciliation_historical)
         : ((activeHarnessScope === 'annual' && annual && annual.reconciliation_annual)
-          ? { ...recSingle, ...annual.reconciliation_annual }
-          : recSingle);
+          ? buildScopeRec(annual.reconciliation_annual)
+          : buildScopeRec(recSingle));
       const epActive = (activeHarnessScope === 'historical' && historical && historical.epidemiological_historical)
         ? historical.epidemiological_historical
         : ((activeHarnessScope === 'annual' && annual && annual.epidemiological_annual)
           ? annual.epidemiological_annual
           : snap.epidemiological_analytics);
       const scopeBadgeLbl = activeHarnessScope === 'historical'
-        ? `${historical.uf} · 2015–2025 (${historical.months_validated}/132)`
-        : (activeHarnessScope === 'annual' ? `${annual.uf} · ${annual.year} (${annual.months_validated}/12)` : `${snap.uf} (${snap.competency})`);
-      const cat = rec.exclusion_categories || {
-        A_geography: rec.rejected_stage_1_geography || 0,
-        B_age: rec.rejected_stage_2_age || 0,
-        C_dates: rec.rejected_stage_3_dates || 0,
-        D_data_integrity_quality: rec.rejected_stage_4_quality || 0,
-        E_other_methodological: 0
-      };
+        ? `Montes Claros/MG (314330) · 2015–2025 (${historical.months_validated}/132)`
+        : (activeHarnessScope === 'annual' ? `Montes Claros/MG (314330) · ${annual.year} (${annual.months_validated}/12)` : `Montes Claros/MG (314330) · ${snap.competency}`);
+      const cat = rec.exclusion_categories;
       const cov = snap.coverage_summary || {
         period: '2015-2025',
         total_competencies: 132,
@@ -16949,7 +16992,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               stages: menuEspecialRepoScope === 'pilot'
                 ? [[isEn ? '0. Raw MG (RDMG2401)' : '0. Brutos MG (RDMG2401)', 122143], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 14684], [isEn ? '2. Territory 314330 (MOC)' : '2. Território 314330 (MOC)', 407], [isEn ? '3. Cap. V Primary (F00–F99)' : '3. Cap. V Principal (F00–F99)', 10], [isEn ? '4. Self-Harm X60–X84' : '4. Autolesão X60–X84', 0]]
                 : (menuEspecialRepoScope === 'series2015_2025'
-                  ? [[isEn ? '0. Raw MG (132 DBCs)' : '0. Brutos MG (132 DBCs)', 14308588], [isEn ? '1. Territory 314330 (MOC)' : '1. Território 314330 (MOC)', 295933], [isEn ? '2. Barrier 0–17y (MOC)' : '2. Barreira 0–17a (MOC)', 46134], [isEn ? '3. Cap. V Primary (F00–F99)' : '3. Cap. V Principal (F00–F99)', 715], [isEn ? '4. Self-Harm X60–X84' : '4. Autolesão X60–X84', 28]]
+                  ? [[isEn ? '0. Raw MG (132 DBCs)' : '0. Brutos MG (132 DBCs)', 14430324], [isEn ? '1. Territory 314330 (MOC)' : '1. Território 314330 (MOC)', 298329], [isEn ? '2. Barrier 0–17y (MOC)' : '2. Barreira 0–17a (MOC)', 46134], [isEn ? '3. Cap. V Primary (F00–F99)' : '3. Cap. V Principal (F00–F99)', 715], [isEn ? '4. Self-Harm X60–X84' : '4. Autolesão X60–X84', 28]]
                   : [[isEn ? '0. Raw MG (2024 · 12 DBCs)' : '0. Brutos MG (2024 · 12 DBCs)', 1558079], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 205540], [isEn ? '2. Territory 314330 (MOC)' : '2. Território 314330 (MOC)', 5281], [isEn ? '3. Cap. V Primary (F00–F99)' : '3. Cap. V Principal (F00–F99)', 115], [isEn ? '4. Self-Harm X60–X84 (<5)' : '4. Autolesão X60–X84 (<5)', null]]),
               ageRows: menuEspecialRepoScope === 'pilot'
                 ? [[isEn ? '< 1 year' : 'Menores de 1 ano', 0, '0'], [isEn ? '1 to 4 years' : '1 a 4 anos', 0, '0'], [isEn ? '5 to 9 years' : '5 a 9 anos', null, '<5'], [isEn ? '10 to 14 years' : '10 a 14 anos', null, '<5'], [isEn ? '15 to 17 years' : '15 a 17 anos', 6, '6']]
@@ -17254,7 +17297,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             <p class="muted" style="margin-top:8px;">
               <strong>${isEn ? 'Exclusion Categories (A–E):' : 'Categorias de Exclusão (A–E):'}</strong>
               <span class="mono">A=${cat.A_geography.toLocaleString()} (${isEn ? 'Geo' : 'Geo'}) · B=${cat.B_age.toLocaleString()} (${isEn ? 'Age' : 'Idade'}) · C=${cat.C_dates.toLocaleString()} (${isEn ? 'Dates' : 'Datas'}) · D=${cat.D_data_integrity_quality.toLocaleString()} (${isEn ? 'Integrity' : 'Integridade'}) · E=${cat.E_other_methodological.toLocaleString()} (${isEn ? 'Other' : 'Outras'})</span>
-              · <span class="mono">${isEn ? 'Decompression OK' : 'Descompressão OK'}: ${String(snap.decompression_ok !== false)} · SHA-256: ${escapeHtml((snap.sha256 || '').slice(0, 12))}...</span>
+              · <span class="mono">${isEn ? 'Decompression OK' : 'Descompressão OK'}: ${String(snap.decompression_ok !== false)} · ${activeHarnessScope === 'historical' ? `${historical.months_validated}/132 DBCs SHA-256 ${isEn ? 'verified' : 'verificados'}` : (activeHarnessScope === 'annual' ? `${annual.months_validated}/12 DBCs SHA-256 ${isEn ? 'verified' : 'verificados'}` : `SHA-256: ${escapeHtml((snap.sha256 || '').slice(0, 12))}...`)}</span>
             </p>
             ${(snap.errors && snap.errors.length) || (snap.warnings && snap.warnings.length) ? `
               <div style="margin-top:10px;">
@@ -17860,8 +17903,8 @@ python -m acquisition.cli sync-dashboard</pre>
         ? historical.epidemiological_historical
         : ((useAnnual && annual.epidemiological_annual) ? annual.epidemiological_annual : epSingle);
       const scopeTag = useHistorical
-        ? `${historical.uf} · 2015–2025 (${historical.months_validated}/132m)`
-        : (useAnnual ? `${annual.uf} · ${annual.year} (${annual.months_validated}/12 meses)` : `${snap.uf} · ${snap.competency}`);
+        ? `Montes Claros/MG (MUNIC_RES 314330) · 2015–2025 (${historical.months_validated}/132m)`
+        : (useAnnual ? `Montes Claros/MG (MUNIC_RES 314330) · ${annual.year} (${annual.months_validated}/12m)` : `Montes Claros/MG (MUNIC_RES 314330) · ${snap.competency}`);
 
       if (!ep) {
         container.innerHTML = `<div class="card"><p class="muted">${isEn ? 'Epidemiological expansion data unavailable in this imported snapshot. Run sync-dashboard or restore the audited pilot.' : 'Dados da expansão epidemiológica indisponíveis neste log importado. Execute sync-dashboard ou restaure o piloto auditado.'}</p></div>`;
@@ -18223,7 +18266,7 @@ python -m acquisition.cli sync-dashboard</pre>
           <div class="card" id="annualSeriesCard">
             <div class="sec-head">
               <div>
-                <h2>${isEn ? `1.0 Annual Time Series & AIH Volume Highlights (${annual.uf} · ${annual.year})` : `1.0 Série Mensal & Destaques de Volume de AIHs (${annual.uf} · ${annual.year})`}</h2>
+                <h2>${isEn ? `1.0 Annual Time Series & AIH Volume Highlights (Montes Claros/MG 314330 · ${annual.year})` : `1.0 Série Mensal & Destaques de Volume de AIHs (Montes Claros/MG 314330 · ${annual.year})`}</h2>
                 <p class="muted">${isEn ? 'Consolidated 12-month hospital admissions showing peak AIH month, leading age stratum, and top Chapter V ICD-10 codes (hospital AIHs ≠ population prevalence; <5 suppressed).' : 'Consolidação dos 12 meses trazendo mês com mais AIHs, faixa etária líder e principais códigos CID-10 do Capítulo V (AIHs hospitalares ≠ prevalência populacional; células <5 protegidas).'}</p>
               </div>
               <span class="badge ${annual.coverage_complete_for_year ? 'badge-success' : 'badge-warning'} mono">${annual.months_validated}/12 VALIDATED</span>
@@ -18245,7 +18288,10 @@ python -m acquisition.cli sync-dashboard</pre>
                   <table class="responsive-cards">
                     <thead><tr><th>${isEn ? 'Top ICD-10 in Dominant Age' : 'CID-10 Líder na Faixa Dominante'}</th><th>AIHs</th><th>%</th></tr></thead>
                     <tbody>
-                      ${(domRanking.specific_codes || []).slice(0, 10).map(c => `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`).join('')}
+                      ${(domRanking.specific_codes || []).slice(0, 10).map(c => {
+                        const f01A = /^F0[0-3]/i.test(String(c.code || '')) ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 5px;">⚠ ${isEn ? 'Coding alert (INCONSISTENCIA_PROVAVEL)' : 'Alerta codificação (INCONSISTENCIA_PROVAVEL)'}</span>` : '';
+                        return `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}${f01A}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`;
+                      }).join('')}
                     </tbody>
                   </table>
                 </div>
@@ -18253,7 +18299,10 @@ python -m acquisition.cli sync-dashboard</pre>
                   <table class="responsive-cards">
                     <thead><tr><th>${isEn ? 'Annual Cap. V Ranking (All Ages 0–17)' : 'Ranking Anual Cap. V (Todas as Idades 0–17)'}</th><th>AIHs</th><th>%</th></tr></thead>
                     <tbody>
-                      ${(ovRanking.categories_3char || []).slice(0, 10).map(c => `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`).join('')}
+                      ${(ovRanking.categories_3char || []).slice(0, 10).map(c => {
+                        const f01A = /^F0[0-3]/i.test(String(c.code || '')) ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 5px;">⚠ ${isEn ? 'Coding alert (INCONSISTENCIA_PROVAVEL)' : 'Alerta codificação (INCONSISTENCIA_PROVAVEL)'}</span>` : '';
+                        return `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}${f01A}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`;
+                      }).join('')}
                     </tbody>
                   </table>
                 </div>
@@ -18374,9 +18423,10 @@ python -m acquisition.cli sync-dashboard</pre>
               <strong>${isEn ? 'DIAGSEC1..9 Completeness Scorecard' : 'Scorecard de Completude DIAGSEC1..9'}</strong>
               <p class="muted" style="margin-top:4px; font-size:12px;">
                 ${isEn
-                  ? `DIAGSEC1 filled: ${dsComp.diagsec1_filled || 0}/${dsComp.total_aihs || 0} (${dsComp.diagsec1_pct || 0}%) · Trauma/Poisoning (S/T): ${dsComp.st_primary_with_diagsec1 || 0}/${dsComp.st_primary_total || 0} (${dsComp.st_primary_pct || 0}%) · Cap. V Primary with any secondary: ${dsComp.capv_primary_with_any_secondary || 0}/${dsComp.capv_primary_total || 0} (${dsComp.capv_primary_pct || 0}%) · DIAGSEC2..9 filled: ${dsComp.diagsec2_to_9_filled || 0} (${dsComp.diagsec2_to_9_pct || 0}%).`
-                  : `DIAGSEC1 preenchido: ${dsComp.diagsec1_filled || 0}/${dsComp.total_aihs || 0} (${dsComp.diagsec1_pct || 0}%) · Traumas/Intoxicações (S/T): ${dsComp.st_primary_with_diagsec1 || 0}/${dsComp.st_primary_total || 0} (${dsComp.st_primary_pct || 0}%) · Cap. V Primário com secundário: ${dsComp.capv_primary_with_any_secondary || 0}/${dsComp.capv_primary_total || 0} (${dsComp.capv_primary_pct || 0}%) · DIAGSEC2..9 preenchidos: ${dsComp.diagsec2_to_9_filled || 0} (${dsComp.diagsec2_to_9_pct || 0}%).`}
+                  ? `DIAGSEC1 filled: ${fmtPub(dsComp.diagsec1_filled ?? 0)}/${fmtNum(dsComp.total_aihs ?? 0)} (${fmtPct(dsComp.diagsec1_pct, dsComp.diagsec1_filled)}) · Trauma/Poisoning (S/T): ${fmtPub(dsComp.st_primary_with_diagsec1 ?? 0)}/${fmtNum(dsComp.st_primary_total ?? 0)} (${fmtPct(dsComp.st_primary_pct, dsComp.st_primary_with_diagsec1)}) · Cap. V Primary with any secondary: ${fmtPub(dsComp.capv_primary_with_any_secondary ?? 0)}/${fmtNum(dsComp.capv_primary_total ?? 0)} (${fmtPct(dsComp.capv_primary_pct, dsComp.capv_primary_with_any_secondary)}) · DIAGSEC2..9 filled: ${fmtPub(dsComp.diagsec2_to_9_filled ?? 0)} (${fmtPct(dsComp.diagsec2_to_9_pct, dsComp.diagsec2_to_9_filled)}).`
+                  : `DIAGSEC1 preenchido: ${fmtPub(dsComp.diagsec1_filled ?? 0)}/${fmtNum(dsComp.total_aihs ?? 0)} (${fmtPct(dsComp.diagsec1_pct, dsComp.diagsec1_filled)}) · Traumas/Intoxicações (S/T): ${fmtPub(dsComp.st_primary_with_diagsec1 ?? 0)}/${fmtNum(dsComp.st_primary_total ?? 0)} (${fmtPct(dsComp.st_primary_pct, dsComp.st_primary_with_diagsec1)}) · Cap. V Primário com secundário: ${fmtPub(dsComp.capv_primary_with_any_secondary ?? 0)}/${fmtNum(dsComp.capv_primary_total ?? 0)} (${fmtPct(dsComp.capv_primary_pct, dsComp.capv_primary_with_any_secondary)}) · DIAGSEC2..9 preenchidos: ${fmtPub(dsComp.diagsec2_to_9_filled ?? 0)} (${fmtPct(dsComp.diagsec2_to_9_pct, dsComp.diagsec2_to_9_filled)}).`}
               </p>
+              ${useHistorical ? `<p class="muted" style="margin-top:4px; font-size:11.5px;">${isEn ? 'Unit note: 4,792 refers to unique AIHs with DIAGSEC1 populated (10.4% of 46,134); the SQL table fact_secondary_diagnoses stores 4,794 diagnosis rows (DIAGSEC1 plus <5 rows in DIAGSEC2..9).' : 'Nota de unidade: 4.792 refere-se a AIHs únicas com DIAGSEC1 preenchido (10,4% de 46.134); a tabela SQL fact_secondary_diagnoses armazena 4.794 linhas diagnósticas (DIAGSEC1 mais <5 linhas em DIAGSEC2..9).'}</p>` : ''}
             </div>
             <details style="margin-top:8px;">
               <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? `Secondary Chapter V subgroup & detail (${(sec.detail_rows || []).length} combinations)` : `Subgrupos e tabela detalhada (${(sec.detail_rows || []).length} combinações)`}</summary>
@@ -18495,8 +18545,8 @@ python -m acquisition.cli sync-dashboard</pre>
                 ${losSubgroups.map(r => `
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
-                      <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)} (n=${r.valid_los_count})</span>
-                      <span class="mono">${r.mean_days !== null ? `${r.mean_days} d` : 'N/A (n=0)'}</span>
+                      <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)} (n=${fmtPub(r.valid_los_count)})</span>
+                      <span class="mono">${r.mean_days !== null ? `${r.mean_days} d` : (isSupVal(r.valid_los_count) ? `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>` : (Number(r.valid_los_count || 0) === 0 ? 'N/A (n=0)' : '—'))}</span>
                     </div>
                     <div class="bar-bg sm"><div class="hbar-fill" style="width:${r.mean_days !== null ? Math.round((r.mean_days / maxMeanLos) * 100) : 0}%; background:${colors[r.subgroupKey] || '#3b82f6'};"></div></div>
                   </div>
@@ -18532,6 +18582,8 @@ python -m acquisition.cli sync-dashboard</pre>
           const mortD = fp.mortality || {};
           const qObj = fp.quarterly_seasonality || {};
           const qRows = Array.isArray(qObj.quarters) ? qObj.quarters : [];
+          const isRetSup = (flowD.in_munic_pct === null || flowD.in_munic_pct === undefined) && (flowD.in_munic_count === 'suppr.' || flowD.in_munic_count === 'supr.' || flowD.outside_munic_count === '<5');
+          const retBadgeTxt = isRetSup ? (isEn ? '>99% (suppr.)' : '>99% (supr.)') : fmtPct(flowD.in_munic_pct, flowD.in_munic_count);
           return `
             <div class="card" id="factorialProfileCard">
               <div class="sec-head">
@@ -18539,12 +18591,12 @@ python -m acquisition.cli sync-dashboard</pre>
                   <h2>${isEn ? `1.5 Factorial Care & Network Profile (${scopeTag})` : `1.5 Análise Fatorial Assistencial & Fluxo de Rede (${scopeTag})`}</h2>
                   <p class="muted">${isEn ? 'Sex inversion by age & ICD-10 subgroup, care urgency (CAR_INT), hospital retention (MUNIC_MOV vs MUNIC_RES), CNES concentration, LOS buckets, mortality (MORTE), and quarterly seasonality.' : 'Inversão sexual por faixa etária e CID-10, caráter do atendimento (CAR_INT), retenção local (MUNIC_MOV vs MUNIC_RES), concentração CNES, faixas de permanência, óbitos (MORTE) e sazonalidade trimestral.'}</p>
                 </div>
-                <span class="badge badge-primary mono">H2: ${Number(qObj.chapter_v_h2_share_pct || 0)}% · MOC: ${flowD.in_munic_pct || 0}%</span>
+                <span class="badge badge-primary mono">H2: ${qObj.chapter_v_h2_share_pct == null ? '—' : `${isEn ? Number(qObj.chapter_v_h2_share_pct) : String(Number(qObj.chapter_v_h2_share_pct)).replace('.', ',')}%`} · MOC: ${escapeHtml(retBadgeTxt)}</span>
               </div>
               <div class="grid-4" style="margin-bottom:12px;">
                 <div class="subcard"><p class="muted">${isEn ? 'Sex Inversion (Female Share)' : 'Inversão Sexual (% Feminino)'}</p><p class="kpi-value mono">${fmtPct((sexD.all_pediatric || {}).female_pct)} → ${fmtPct((sexD.chapter_v || {}).female_pct, (sexD.chapter_v || {}).female)} → ${fmtPct((sexD.depressive_f32_f33 || {}).female_pct, (sexD.depressive_f32_f33 || {}).female)}</p><p class="muted">${isEn ? 'All 0–17 → Cap. V → F32–F33' : 'Geral 0–17 → Cap. V → F32–F33'}</p></div>
                 <div class="subcard"><p class="muted">${isEn ? 'Urgency Care (CAR_INT=02)' : 'Caráter Urgência (CAR_INT=02)'}</p><p class="kpi-value mono">${fmtPct(urgD.urgency_pct, urgD.urgency_02)}</p><p class="muted">Cap. V: ${fmtPub(urgD.urgency_02 ?? 0)} (All: ${fmtPct(urgAll.urgency_pct)})</p></div>
-                <div class="subcard"><p class="muted">${isEn ? 'Local Retention (MUNIC_MOV=314330)' : 'Retenção Local (MUNIC_MOV=314330)'}</p><p class="kpi-value mono">${fmtPct(flowD.in_munic_pct, flowD.in_munic_count)}</p><p class="muted">${fmtPub(flowD.in_munic_count ?? 0)} ${isEn ? 'in MOC' : 'em MOC'} · ${fmtPub(flowD.outside_munic_count ?? 0)} ${isEn ? 'referred out' : 'fora'}</p></div>
+                <div class="subcard"><p class="muted">${isEn ? 'Local Retention (MUNIC_MOV=314330)' : 'Retenção Local (MUNIC_MOV=314330)'}</p><p class="kpi-value mono">${escapeHtml(retBadgeTxt)}</p><p class="muted">${fmtPub(flowD.in_munic_count ?? 0)} ${isEn ? 'in MOC' : 'em MOC'} · ${fmtPub(flowD.outside_munic_count ?? 0)} ${isEn ? 'referred out' : 'fora'}</p></div>
                 <div class="subcard"><p class="muted">${isEn ? 'In-Hospital Deaths (MORTE=1)' : 'Óbitos Hospitalares (MORTE=1)'}</p><p class="kpi-value mono">${fmtPub(mortD.chapter_v_deaths ?? 0)} (${fmtPct(mortD.chapter_v_rate_pct, mortD.chapter_v_deaths)})</p><p class="muted">${isEn ? 'All 0–17' : 'Geral 0–17'}: ${fmtPub(mortD.all_pediatric_deaths ?? 0)} (${fmtPct(mortD.all_pediatric_rate_pct, mortD.all_pediatric_deaths)})</p></div>
               </div>
               <div class="grid-2">
@@ -18561,7 +18613,7 @@ python -m acquisition.cli sync-dashboard</pre>
                   <p class="kpi-lbl">${isEn ? 'Ward Specialty (ESPEC) & CNES Concentration' : 'Especialidade (ESPEC) & Rede CNES (Cap. V)'}</p>
                   <p class="muted" style="margin:4px 0 8px;">${isEn ? `Distinct establishments: ${netD.chapter_v_distinct_cnes || 0} CNES · Top-2 concentration: ${fmtPct(netD.chapter_v_top2_cnes_share_pct)}` : `Estabelecimentos distintos: ${netD.chapter_v_distinct_cnes || 0} CNES · Concentração Top-2: ${fmtPct(netD.chapter_v_top2_cnes_share_pct)}`}</p>
                   <div class="btn-row">
-                    ${(netD.chapter_v_specialties || []).slice(0, 4).map(sp => `<span class="badge badge-muted mono">ESPEC ${escapeHtml(sp.code)}: ${fmtPub(sp.count)} (${fmtPct(sp.pct, sp.count)})</span>`).join('')}
+                    ${(netD.chapter_v_specialties || []).map(sp => `<span class="badge badge-muted mono">ESPEC ${escapeHtml(sp.code)}: ${fmtPub(sp.count)} (${fmtPct(sp.pct, sp.count)})</span>`).join('')}
                   </div>
                 </div>
               </div>

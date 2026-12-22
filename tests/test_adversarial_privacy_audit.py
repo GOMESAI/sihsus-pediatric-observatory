@@ -410,3 +410,19 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
     diary = Path("docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
     for bad in ("F328", "`3` `X60–X84`", "`4 → <5`", "`3 → <5`", "[5–9a: 1 (<5)"):
         assert bad not in diary, f"Diary still contains leaking token: {bad}"
+
+    # R-PRIV-10: README.md, embedded README inside index.html (EN/PT), and CHANGELOG.md parity
+    readme = Path("README.md").read_text(encoding="utf-8")
+    assert "(*Depressive episode*, `34` AIHs, `45.9%`)" not in readme
+    assert "F32`** (*Depressive episode*, `suppr.`" in readme
+
+    html_full = Path("index.html").read_text(encoding="utf-8")
+    snap_s = html_full.find("const DEFAULT_HARNESS_SNAPSHOT")
+    snap_e = html_full.find("// <HARNESS_SNAPSHOT_END>")
+    html_prose = html_full[:snap_s] + html_full[snap_e:]
+    assert "<code>34</code> AIHs, <code>45.9%</code>" not in html_prose
+    assert "<code>34</code> AIHs, <code>45,9%</code>" not in html_prose
+
+    changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+    for bad_cl in ("(`3`, `1`, `1`, `3` → `null`)", "`4 → <5`", "`3 → <5`", "5–9y: 1, 10–14y: 3", "block `1+1=2` deduction"):
+        assert bad_cl not in changelog, f"CHANGELOG.md still contains leaking token: {bad_cl}"

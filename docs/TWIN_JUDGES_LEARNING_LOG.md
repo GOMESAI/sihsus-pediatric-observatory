@@ -49,3 +49,26 @@
 * **Pendência transparente encaminhada à Parte 2 (não bloqueante para privacidade):**
   - **`P2-1`:** `ms132[2024-01]` registra `raw_rows=407, after_munic_res=407` em vez de `122.143 / 2.803` (sem impacto de privacidade `<5`; será investigado e corrigido na **Parte 2 — Verdade dos Números e Escopo**).
   - *Endurecimento opcional futuro (Parte 5):* checagem de contração forte (`hi - lo == 1`) em somas cruzadas esparsas e supressão temporal complementar quando só `1` mês do ano contém `<5`.
+
+---
+
+## Entrada 03 — `2026-12-21` (`fix/part2-numbers-scope-ssot`) · Fechamento da Parte 2 (`A2, A5, A7, A8, B4` + `P2-1`): Ciclo `Juiz Executor → Juiz Auditor (R1 BLOQUEIO → R2 APROVADO)`
+
+* **Resultado final da Parte 2:** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1, `0` P2 pendentes; rubrica `9,4–9,6/10` nas 7 dimensões; `6/6` gates `verify_release_gates.py`, `118/118` testes `pytest`, `162` artefatos SHA-256, Edge CDP desktop `1440×900` e mobile `390×844` com `final_errors: []`, `overflowX <= 0`, `0` `NaN`/`null%`). Branch mantida estritamente local — sem `push`, merge ou início da Parte 3 até autorização explícita de Gabriel.
+* **Causas raiz corrigidas (`P2-1`, `A2`, `A5`, `A7`, `A8`, `B4`):**
+  1. **`P2-1` (bug de ordem newest-first em `_latest_passing_runs_by_comp`):** `read_execution_history()` retorna eventos do mais recente para o mais antigo, mas o loop sobrescrevia `out[comp]` mantendo a execução inicial de `2026-12-09` (sem `reconciliation`). *Evidência da correção:* `2024-01` reconciliado (`122.143 / 2.803 / 407`), `2024` anual idêntico a `annual_analytics` (`1.558.079 / 34.454 / 5.281`), e acumulado `2015–2025` atualizado de `14.308.588 / 295.933` para **`14.430.324 / 298.329 / 46.134`** (`reconciliation_balanced = True`; zero contagens clínicas alteradas).
+  2. **`pct` em células suprimidas vs. totais públicos (`src/privacy_filter.py`):** zerado `pctOfChapterV = None` em blocos suprimidos (`F50-F59`, `F70-F79`, `F99`) e `capv_primary_pct`/`diagsec2_to_9_pct = None` quando numerador suprimido; restaurado `yearly_series[*].chapter_v_share_pct` em todos os 11 anos (`2024 = 2,18%`, `2025 = 2,32%`) pois ambos os totais são públicos.
+  3. **`A5` (spread contaminado no Sandbox):** `{ ...recSingle, ...historical/annual }` herdava `after_age_0_17 = 504` e categorias de `2025-12`, produzindo `46.134 − 0 = 504`. Substituído por `buildScopeRec()`, com reconciliação e SHA-256 por escopo (`132/132`, `12/12`, mês único).
+  4. **`A7` e `A8` (escopo `MOC` vs `MG` e paridade de nichos):** rótulos explícitos `Montes Claros/MG (MUNIC_RES 314330)` em `scopeTag`, `scopeBadgeLbl`, cabeçalhos e `chartMetaBarHtml`; aviso explícito de paridade Executivo/Técnico e sincronização EN/PT dos Nichos A/B/C (`715`, `416`, `150`, `Scorpionism · T63.2`, `COVID-19 · B34.2`).
+  5. **`B4` (consistência e SSOT):** retenção `>99% (supr.)` / `>99% (suppr.)` (zero `0%`), `ESPEC` exibindo todas as 5 especialidades (`100%` de `715`), denominador dinâmico no Gráfico 1 (`55 F32–F33 AIHs`), alerta `INCONSISTENCIA_PROVAVEL` em `F01`/`F012` nos rankings e Gráfico 3, nota `DIAGSEC` (`4.792` AIHs únicas vs `4.794` linhas técnicas em `DIAGSEC1..9`), equivalências `/100k` (`117,46` e `436,68`) com nota de escalas distintas no Government Brief e `SCIENTIFIC_REVALIDATION_P1.md`, e remoção de `136 SHA-256` / `(29 entries)` fixos.
+* **Por que a revisão independente do `Juiz Auditor` foi decisiva (R1 `DIVERGÊNCIA / BLOQUEIO` → R2 `APROVADO`):**
+  - **P0-A:** `README.md:329` e cópias EN/PT embutidas em `index.html:1354,1701` ainda expunham `F32` em `15–17a` (`2024`) aberto — alinhados a `suppr.` / `supr.` sem `%`, espelhando `docs/annual_2024_report.md:41`.
+  - **P0-B:** `CHANGELOG.md:28,53,63` ainda continha valores `<5` / equações residuais das revisões antigas — redigidos pontualmente com referência às Entradas `37` e `38`.
+  - **P2-A..D:** corrigidos `PROVENANCE_MATRIX_ABC.md` (linha `50 → 52`), rótulo `DIAS_PERM` suprimido (`index.html:18548-18549`), cabeçalho `AI_DISCLOSURE_AND_PROVENANCE.md` (`4.0.1 → 5.7.0`) e descrição honesta da diferença técnica `4.792 vs 4.794` na Entrada `38`.
+* **Novas regras permanentes derivadas (`R-NUM-01..05` & `R-PRIV-10`):**
+  - `R-NUM-01`: Ao consumir históricos ordenados *newest-first*, nunca sobrescrever a entrada mais recente válida com entradas antigas; exigir o registro mais recente com `reconciliation.raw_rows`.
+  - `R-NUM-02`: Nunca usar spread (`{ ...base, ...override }`) entre escopos distintos de reconciliação; construir cada escopo explicitamente via `buildScopeRec()`.
+  - `R-NUM-03`: Todo percentual cujo numerador seja suprimido recebe `None` (`supr.`/`suppr.`); percentuais calculados apenas entre dois totais públicos `>= 5` permanecem exibidos.
+  - `R-NUM-04`: Taxas em bases distintas (`/10k` vs `/100k`) sempre exibem badge de base e equivalente numérico na escala comum com aviso de não comparabilidade direta.
+  - `R-NUM-05`: Toda contagem de artefatos, testes e entradas de diário na UI é lida dinamicamente de `PROJECT_PROFILE_CONFIG` (zero `136`/`29` hardcoded).
+  - `R-PRIV-10`: Toda redação de valor `<5` ou equação residual aprovada em `docs/*.md` e no diário é obrigatoriamente replicada em `README.md`, nas cópias EN/PT embutidas em `index.html` e no `CHANGELOG.md`, com trava automatizada em `tests/test_adversarial_privacy_audit.py`.

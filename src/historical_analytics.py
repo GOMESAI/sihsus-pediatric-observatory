@@ -46,7 +46,12 @@ def _latest_passing_runs_by_comp(
         if str(event.get("uf", target_uf)).upper() != target_uf:
             continue
         comp = str(event.get("competency", ""))
-        if comp:
+        if not comp:
+            continue
+        has_rec = bool((event.get("reconciliation") or {}).get("raw_rows"))
+        if comp not in out:
+            out[comp] = event
+        elif not bool((out[comp].get("reconciliation") or {}).get("raw_rows")) and has_rec:
             out[comp] = event
     return out
 

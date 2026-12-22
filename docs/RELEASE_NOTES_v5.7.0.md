@@ -13,7 +13,7 @@
 
 ## Verification Gates (Local)
 - `scripts/verify_release_gates.py`: `6/6 PASS`
-- `pytest -q -p no:cacheprovider`: `106/106 PASS`
+- `pytest -q -p no:cacheprovider`: `118/118 PASS` *(updated locally in Parte 2 — `fix/part2-numbers-scope-ssot`; historical Parte 2 `05e6a7d` ran `106/106`)*
 - Scientific guardrails enforced: `AIH ≠ unique patient` · `X60–X84 ≠ confirmed suicide attempt` · `MUNIC_RES ≠ MUNIC_MOV` · `inpatient AIH count ≠ incidence/prevalence`.
 
 ## Publication Gate

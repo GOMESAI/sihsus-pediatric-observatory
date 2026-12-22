@@ -19,15 +19,17 @@
 
 ## 2. Taxas Exploratórias `2024` com IC 95% Exato de Poisson (Garwood)
 
-| Nicho | Recorte (`2024`, `0–17a`) | Eventos (AIHs) | População (`Censo 2022`) | Base | Taxa | IC 95% |
-| :--- | :--- | ---: | ---: | :--- | ---: | :--- |
-| **A · Saúde Mental** | Montes Claros · Cap. V (`F00–F99`) | `115` | `97.905` | `/10.000` | **`11,75`** | `9,70 – 14,10` |
-| **A · Saúde Mental** | Montes Claros · `15–17a` Cap. V | `74` | `16.946` | `/10.000` | **`43,67`** | `34,29 – 54,82` |
-| **A · Saúde Mental** | Montes Claros · `X60–X84` (`2024`) | `<5` | `97.905` | `/10.000` | `<5` | suprimido (`<5`) |
-| **B · Escorpionismo** | Minas Gerais · `T63.2` primário | `416` | `4.517.400` | `/100.000` | **`9,21`** | `8,35 – 10,14` |
-| **B · Escorpionismo** | Minas Gerais · `1–4a` `T63.2` | `221` | `963.622` | `/100.000` | **`22,93`** | `20,01 – 26,17` |
-| **C · COVID-19** | Minas Gerais · `B34.2` união | `150` | `4.517.400` | `/100.000` | **`3,32`** | `2,81 – 3,90` |
-| **C · COVID-19** | Minas Gerais · `<1a` `B34.2` | `97` | `223.402` | `/100.000` | **`43,42`** | `35,21 – 52,97` |
+| Nicho | Recorte (`2024`, `0–17a`) | Eventos (AIHs) | População (`Censo 2022`) | Base | Taxa | Equiv. `/100.000` | IC 95% (na base) |
+| :--- | :--- | ---: | ---: | :--- | ---: | ---: | :--- |
+| **A · Saúde Mental** | Montes Claros · Cap. V (`F00–F99`) | `115` | `97.905` | `/10.000` | **`11,75`** | `117,46` | `9,70 – 14,10` |
+| **A · Saúde Mental** | Montes Claros · `15–17a` Cap. V | `74` | `16.946` | `/10.000` | **`43,67`** | `436,68` | `34,29 – 54,82` |
+| **A · Saúde Mental** | Montes Claros · `X60–X84` (`2024`) | `<5` | `97.905` | `/10.000` | `<5` | `<5` | suprimido (`<5`) |
+| **B · Escorpionismo** | Minas Gerais · `T63.2` primário | `416` | `4.517.400` | `/100.000` | **`9,21`** | `9,21` | `8,35 – 10,14` |
+| **B · Escorpionismo** | Minas Gerais · `1–4a` `T63.2` | `221` | `963.622` | `/100.000` | **`22,93`** | `22,93` | `20,01 – 26,17` |
+| **C · COVID-19** | Minas Gerais · `B34.2` união | `150` | `4.517.400` | `/100.000` | **`3,32`** | `3,32` | `2,81 – 3,90` |
+| **C · COVID-19** | Minas Gerais · `<1a` `B34.2` | `97` | `223.402` | `/100.000` | **`43,42`** | `43,42` | `35,21 – 52,97` |
+
+> **Nota de escala (não comparabilidade direta):** O Nicho A utiliza escala municipal `/10.000` (Montes Claros), enquanto os Nichos B e C utilizam escala estadual `/100.000` (Minas Gerais). Nunca compare os números brutos entre `/10.000` e `/100.000` sem utilizar a coluna **Equiv. `/100.000`**.
 
 ---
 
