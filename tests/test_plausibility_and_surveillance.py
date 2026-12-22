@@ -301,7 +301,8 @@ def test_lgpd_sanitization_strips_pii_from_public_payload_and_audit_doc(tmp_path
     assert "2024-05" not in dumped
     assert sanitized["research_explorer_records"] == []
     assert sanitized["clinical_plausibility"]["flagged_records"] == []
-    assert sanitized["clinical_plausibility"]["flagged_records_count_preserved"] == 3
+    # LGPD/ECA v2.0.0: small flagged count (<5) must be masked in public sanitized payload (raw 3 stays in local audit)
+    assert sanitized["clinical_plausibility"]["flagged_records_count_preserved"] == "<5"
 
     local_csv = tmp_path / "audit_local.csv"
     public_md = tmp_path / "audit_public.md"

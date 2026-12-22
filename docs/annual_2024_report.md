@@ -1,27 +1,27 @@
 # Annual Cohort Extraction Report — MG / 2024 (12-Month Controlled Pilot)
 
 - **Reference Scope:** `MG / 2024` (`12/12` monthly competencies validated)
-- **Full Year Complete:** `True` (Mode 3 2015–2025 remains **LOCKED**)
+- **Full Year Complete:** `True` (`12/12` months validated; full `2015–2025` series consolidated in [docs/historical_2015_2025_report.md](./historical_2015_2025_report.md))
 - **Analytics Engine:** `annual_analytics v1.0.0`
 
 ## 1. Month-by-Month Consolidated Table (`2024-01` .. `2024-12`)
 
 | Competency | Status | Raw MG AIHs | MOC `314330` | Accepted `0–17` | Cap. V (`F00–F99`) | `F32–F33` | Cap. V Mean LOS | All `0–17` Mean LOS |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `2024-01` (Jan) | `VALIDATED` | 122,143 | 2,803 | 407 | 10 | 7 | 4.20 | 5.88 |
+| `2024-01` (Jan) | `VALIDATED` | 122,143 | 2,803 | 407 | 10 | supr. | 4.20 | 5.88 |
 | `2024-02` (Fev) | `VALIDATED` | 122,371 | 2,825 | 508 | 11 | 5 | 6.00 | 4.93 |
 | `2024-03` (Mar) | `VALIDATED` | 131,254 | 2,925 | 435 | <5 | <5 | — | 4.61 |
 | `2024-04` (Abr) | `VALIDATED` | 139,135 | 3,298 | 514 | supr. | <5 | — | 5.34 |
 | `2024-05` (Mai) | `VALIDATED` | 133,685 | 2,987 | 536 | 12 | 6 | 3.42 | 5.07 |
 | `2024-06` (Jun) | `VALIDATED` | 128,533 | 2,957 | 449 | 9 | <5 | 3.67 | 4.87 |
-| `2024-07` (Jul) | `VALIDATED` | 132,337 | 2,619 | 411 | 9 | 6 | 3.00 | 5.25 |
-| `2024-08` (Ago) | `VALIDATED` | 134,161 | 2,766 | 395 | 13 | 9 | 5.23 | 4.68 |
+| `2024-07` (Jul) | `VALIDATED` | 132,337 | 2,619 | 411 | 9 | supr. | 3.00 | 5.25 |
+| `2024-08` (Ago) | `VALIDATED` | 134,161 | 2,766 | 395 | 13 | supr. | 5.23 | 4.68 |
 | `2024-09` (Set) | `VALIDATED` | 131,953 | 2,378 | 325 | 9 | <5 | 8.78 | 5.70 |
 | `2024-10` (Out) | `VALIDATED` | 132,844 | 2,873 | 400 | 12 | <5 | 3.50 | 5.94 |
 | `2024-11` (Nov) | `VALIDATED` | 126,661 | 3,150 | 467 | 8 | <5 | 3.38 | 4.59 |
 | `2024-12` (Dez) | `VALIDATED` | 123,002 | 2,873 | 434 | 13 | <5 | 5.62 | 4.58 |
 
-> **LGPD / ECA Privacy Note:** Primary small-cell (`<5`), complementary (`supr.` on `2024-04`), and suppressed-row Mean LOS masking (`—`) applied to prevent indirect reconstruction of `1–4` cells (including floating-point mean back-calculation).
+> **LGPD / ECA Privacy Note:** Primary small-cell (`<5`), complementary (`supr.` on `2024-04` Cap. V and on `F32–F33` in `2024-01`, `2024-07`, `2024-08` to block `<5` `other_chapter_v` subtraction, matching `DEFAULT_HARNESS_SNAPSHOT`), and suppressed-row Mean LOS masking (`—`) applied to prevent indirect reconstruction of `1–4` cells (including floating-point mean back-calculation).
 
 ## 2. Annual Reconciliation Totals (`2024`)
 
@@ -38,10 +38,10 @@
 1. **Peak Month (Chapter V `F00–F99`):** `2024-08` (Agosto) — `13` AIHs (`11.3%` of annual Cap. V; ties: `['2024-08', '2024-12']`)
 2. **Peak Month (All Pediatric `0–17`):** `2024-05` — `536` AIHs (`10.1%`)
 3. **Dominant Age Group (Chapter V):** `15 a 17 anos` (`15 to 17 years`) — `74` AIHs (`64.3%` of Cap. V; All `0–17` dominant: `Menores de 1 ano` with `1806`)
-4. **Top Pathology in Dominant Cap. V Age Group (`15 a 17 anos`):** Category `F32` (*Episódio depressivo*, `34` AIHs / `45.9%`); Specific ICD-10 `F329` (*Episódio depressivo não especificado*, `13` AIHs / `17.6%`)
+4. **Top Pathology in Dominant Cap. V Age Group (`15 a 17 anos`):** Category `F32` (*Episódio depressivo*, `supr.` AIHs — complementary suppression applied to prevent `F33` age-band subtraction against `F32–F33` `15–17y = 37`); Specific ICD-10 `F329` (*Episódio depressivo não especificado*, `13` AIHs / `17.6%`)
 5. **Top Pathology Overall (Annual Chapter V Closing):** Category `F32` (*Episódio depressivo*, `49` AIHs / `42.6%`); Specific ICD-10 `F329` (*Episódio depressivo não especificado*, `20` AIHs / `17.4%`)
 
-## 4. Chapter V 3-Character Category Ranking (`DIAG_PRINC`, `2024`)
+## 4. Top-15 Chapter V 3-Character Category Ranking — Partial Display (`DIAG_PRINC`, `2024`)
 
 | ICD-10 | Description | AIHs | Share of Cap. V |
 | :--- | :--- | ---: | ---: |
@@ -60,6 +60,8 @@
 | `F91` | Distúrbios de conduta (Conduct disorders) | <5 | — |
 | `F22` | Transtornos delirantes persistentes (Persistent delusional disorders) | <5 | — |
 | `F29` | Psicose não orgânica não especificada (Unspecified nonorganic psychosis) | <5 | — |
+
+> **Partial Ranking Note:** Table displays only the **Top-15** 3-character categories; remaining rare `<5` categories outside the Top-15 are omitted so individual `<5` counts cannot be bounded from the `n = 115` residual.
 
 ## 5. Clinical-Age Plausibility & Secondary Surveillance (`analytics v1.1.0`)
 

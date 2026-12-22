@@ -98,8 +98,9 @@ def test_build_snapshot_and_update_html(tmp_path: Path) -> None:
     assert snap["records_processed"] == 3
     assert snap["rejected_rows"] == 2
     assert snap["mode3_locked"] is True
-    assert {s["labelEn"]: s["count"] for s in snap["age_strata"]}["< 1 year"] == 1
-    assert {g["count"] for g in snap["icd10_groups"]} == {0, 1}
+    # LGPD/ECA v2.0.0: small cells (1..4) in public snapshot must be masked as '<5'
+    assert {s["labelEn"]: s["count"] for s in snap["age_strata"]}["< 1 year"] == "<5"
+    assert {g["count"] for g in snap["icd10_groups"]} == {0, "<5"}
 
     updated_html = html_file.read_text(encoding="utf-8")
     assert '"execution_id": "exec-test-999"' in updated_html

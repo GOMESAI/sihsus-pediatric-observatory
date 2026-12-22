@@ -59,4 +59,4 @@ Cálculo determinístico executado via [src/scientific_increments.py](../src/sci
 ---
 
 ## 6. Correção Adicional de Privacidade (`RACA_COR`, Parte 4 → Parte 5)
-Aplicada supressão complementar em **`02 Preta` (`11 → supr.`)** em [SCIENTIFIC_REVALIDATION_P1.md](./SCIENTIFIC_REVALIDATION_P1.md), impedindo dedução `715 − 712 = 3` para `04 Amarela (<5)`.
+Aplicada supressão complementar em **`02 Preta` (`supr.`)** em [SCIENTIFIC_REVALIDATION_P1.md](./SCIENTIFIC_REVALIDATION_P1.md), impedindo dedução residual de `04 Amarela (<5)`. *(Equação residual e valor bruto removidos na revisão P0 de privacidade — ver Entrada `37` do diário.)*

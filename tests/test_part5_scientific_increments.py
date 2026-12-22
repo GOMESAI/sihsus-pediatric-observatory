@@ -1,6 +1,7 @@
 """Parte 5 tests: isolated scientific-increment prototypes (zero mutation of A/B/C), RACA_COR fix & blockers."""
 
 from pathlib import Path
+import re
 
 from src.scientific_increments import (
     build_exploratory_annual_pediatric_denominators,
@@ -48,7 +49,7 @@ def test_part5_scientific_increment_prototypes_and_raca_cor_suppression() -> Non
     # 4. RACA_COR complementary suppression applied in SCIENTIFIC_REVALIDATION_P1.md
     sci = Path("docs/SCIENTIFIC_REVALIDATION_P1.md").read_text(encoding="utf-8")
     assert "`02 Preta = supr.`" in sci
-    assert "`02 Preta = 11`" not in sci
+    assert not re.search(r"`02 Preta\s*=\s*\d+`", sci)
 
     # 5. Blueprint doc lists all 5 Parte 5 increments & B/C 132-month local disk readiness honestly
     bp = Path("docs/PART5_SCIENTIFIC_INCREMENTS_AND_BLOCKERS.md").read_text(encoding="utf-8")

@@ -40,7 +40,7 @@
 ---
 
 ## 4. Nota de Auditoria Honesta (`RACA_COR` em `SCIENTIFIC_REVALIDATION_P1.md`)
-Na linha 50 de [SCIENTIFIC_REVALIDATION_P1.md](./SCIENTIFIC_REVALIDATION_P1.md) (`n = 715`: `563 + 75 + 63 + 11 = 712`), o resíduo `3` coincide com `04 Amarela = <5` porque `05 Indígena = 0`. Este achado fica registrado para **aplicação de supressão complementar (`supr.` em `02 Preta`) na revisão científica da Parte 5** ou na próxima rodada de privacidade, sem alterar nenhum número validado.
+Na linha 50 de [SCIENTIFIC_REVALIDATION_P1.md](./SCIENTIFIC_REVALIDATION_P1.md) (`n = 715`), a categoria `04 Amarela` permanece suprimida (`<5`) e `02 Preta` recebe **supressão complementar (`supr.`)** para impedir reconstrução residual; nenhum número validado da base local foi alterado. *(Valores brutos e equações residuais removidos na revisão P0 de privacidade — ver Entrada `37` do diário.)*
 
 ## 5. Verificação Reprodutível
 ```powershell
