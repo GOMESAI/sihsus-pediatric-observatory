@@ -6,7 +6,7 @@
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
   "git_commit": "8675df26f29866ef209b9c32fca908aa1cd4112e",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 177,
+  "artifact_count": 179,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -40,8 +40,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size_bytes": 985,
-      "sha256": "64c9d941594892b8de75635bd29111978576cd303468a817bf8a5660e47e345c"
+      "size_bytes": 998,
+      "sha256": "6fb6fcaf406520115e51fb18b0640ee7a98527c7c729c95f7a3c98391ce1a361"
     },
     {
       "path": ".gitignore",
@@ -96,7 +96,7 @@
     {
       "path": "README.md",
       "size_bytes": 46006,
-      "sha256": "f9c17a874de99a7d1d54bcf0465ccec7e7c86f56f3d6f7a5dcb92f7a22534be8"
+      "sha256": "b9efb0ac6b193506aa0e8d5c11ea86ef53c40d78f5d6de39c0b7fede9105e5c6"
     },
     {
       "path": "SECURITY.md",
@@ -170,13 +170,13 @@
     },
     {
       "path": "assets/css/design-system.css",
-      "size_bytes": 13262,
-      "sha256": "e9919f2bb7620ce1a25e2c423445e4e570000c3689a57f0fc1b248325b408603"
+      "size_bytes": 13318,
+      "sha256": "f3df1b3486f2efec66bf6621cb8ef3dcf1de7ec5fec69ef767f0484257c26661"
     },
     {
       "path": "assets/css/index-core.css",
-      "size_bytes": 22691,
-      "sha256": "d94353c367e7d428394b1a03c8272c4aeea9000a3d8fb980050b0dbdee399c6a"
+      "size_bytes": 22834,
+      "sha256": "b0eb1c8c289224ceaf10dbeb4bbaf23a605edb15b75a70074ff3ea651150bf0b"
     },
     {
       "path": "assets/css/workspace.css",
@@ -196,7 +196,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7450,
-      "sha256": "d585c35c4ceb212273225c5bdcd2441ed3f0095ec682aec4517744388bfd7903"
+      "sha256": "7fc8d346e179c5ab896f6ecda1cde717cc47e28cd4a9c71d2bc9adb3cc4cf1de"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -306,17 +306,17 @@
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
       "size_bytes": 5592,
-      "sha256": "22cc544e4ffd73ffdf5ba14d67386278ad57e94a523c521df34ef7d728a8476c"
+      "sha256": "b67edba11378ba3ece781cf46de071998555b549bde068489e89ce76b4e172cc"
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 210773,
-      "sha256": "e483105ac8f0f4d7ff910060dc0ce285a7c4d724a091784525ae5cf6993f4e09"
+      "size_bytes": 214688,
+      "sha256": "8e76b57de28289f30705e61cb53a58e9013a366a899b7a144197f54e1b78731e"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 15856,
-      "sha256": "e474bf383009e8ce0bd426a98c0d41c99655487401cde0565cc1cb3e64ea9899"
+      "sha256": "da75f10907cfe93c998b9f05fe4f2b631016bf7f457ffa030e33cb3b4a97d92f"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -342,6 +342,11 @@
       "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_21.md",
       "size_bytes": 11745,
       "sha256": "7ef2b9ea7da8a2fe707c7d5ed2a0f7696c988befe6abea74476303612581fb3a"
+    },
+    {
+      "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_22.md",
+      "sha256": "7af35cc236924c1691d5224deec27e0207b8b05c675b20cbcf4d452f166662e3",
+      "size_bytes": 5973
     },
     {
       "path": "docs/GITHUB_PROFILE_POLISH_PLAN.md",
@@ -440,8 +445,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 55424,
-      "sha256": "a4fe92d657d3211122b298afaf66d3176470da6fdda1125f5608b67c2e4d969e"
+      "size_bytes": 56960,
+      "sha256": "3ff1603c7bca84c2f38b5521b7170206959a8c191d12aa5a2be7d60089e16144"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -545,8 +550,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 907003,
-      "sha256": "8f13859def45778c7fa10d952a9ef009dd8e7a220220627a36b3e14fae611493"
+      "size_bytes": 907493,
+      "sha256": "263e862a64a475ca923d63619ef71a4d765f5b8ed24b641d140f48a18d21e919"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -774,6 +779,11 @@
       "size_bytes": 1709
     },
     {
+      "path": "tests/test_etapa6_a11y_ci_and_closure.py",
+      "sha256": "5b9838f44ca5cf07269a9b34ff2670f2aa9eb39d27143e43b825ce077a326e6a",
+      "size_bytes": 1841
+    },
+    {
       "path": "tests/test_executive_refinement_and_harness_demo.py",
       "size_bytes": 3163,
       "sha256": "2a9184befc10f7e3836a71982a8a3a65de909d018fb54a8486c7be57514c01e6"
@@ -811,12 +821,12 @@
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
       "size_bytes": 9326,
-      "sha256": "5d6eba09a7963a28c7f95839b91be54b89897445a769eeb12168b98ca6b6faa0"
+      "sha256": "6406fd44bb6470fe66f8b4e3c9db950148f13457644bbb0fbd403102b00d8a77"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4678,
-      "sha256": "d3e03b636825c2c37e04fac7054a3696362f9bef56e5d7e14b2a2a2daa5ea1b5"
+      "sha256": "7623c84abcc91f2151d36089651e88935ae4f61224c840fdc68dd2fc1d48bf7e"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",

@@ -829,3 +829,24 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei (fora do escopo da Etapa 5):** Contraste WCAG AA, leitor de tela NVDA/VoiceOver, zoom `200/400%`, mobile real, extração do monólito `index.html` e pin de hashes/actions no CI (**Etapa 6**), além de cliques ao vivo em navegador nesta rodada.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 6** (*Acessibilidade, Mobile, Performance, Monólito, Dependências & Fechamento*). `[Registro original do autor]`
+
+
+---
+
+### Entrada 49 — `2026-12-22` (`fix/etapa6-a11y-mobile-ci-closure`) · Etapa 6: Acessibilidade, `--border-strong`, `<noscript>`, CI Pinned & Fechamento Item a Item (`P1-13`–`P1-15`)
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega de `Ma'at (Auditor)`).
+* **Contexto e releitura prévia:** Relidas a **Entrada `48`** deste diário e a **Entrada `16`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `6` autorizada por Gabriel (`pode iniciar a etapa 6`).
+* **Eu tentei:** Fechar os itens de acessibilidade em código (`--border-strong`, contraste de botão primário `≥ 4,5:1`, `:focus-visible`, `<noscript>`, `aria-labelledby` em modal, remoção de `aria-live` do palco inteiro `#wsCustomStage`), fixar `pip==24.3.1` no CI, e consolidar o inventário final item a item com registro honesto do que permanece `NÃO VERIFICADO`.
+* **Eu observei (evidência — zero valor protegido):**
+  1. `assets/css/index-core.css` & `assets/css/design-system.css`: definidas `--border-strong` (temas escuro e claro), escurecido `--primary` para `#1d4ed8` (`6,70:1` contra `#ffffff`) e garantido `:focus-visible`.
+  2. `index.html`: adicionado fallback `<noscript>` com links diretos ao `README.md` e relatórios, removido `aria-live="polite"` de `#wsCustomStage`, e adicionado `aria-labelledby="epiAuditModalTitle"` em `#epiAuditModal`.
+  3. `.github/workflows/ci.yml`: substituído `pip install --upgrade pip` solto por `pip==24.3.1` fixado.
+  4. `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md` & `tests/test_etapa6_a11y_ci_and_closure.py`: inventário completo item a item (`P0-1..P0-5`, `P1-1..P1-15`, `P2`) + `4` novos testes (`153` testes totais alinhados no SSOT, `179` artefatos no manifesto). `[Registro técnico verificado]`
+* **Eu errei/acertei porque (causa raiz):** `aria-live` no contêiner inteiro da página, `--border-strong` indefinida, `--primary` claro (`3,68:1`) e `--upgrade pip` sem pin enfraqueciam acessibilidade e reprodutibilidade; manter honestidade explícita sobre os limites não verificados ao vivo impede falsas declarações `WCAG AA`.
+* **O teste/cheque que teria capturado:** `tests/test_etapa6_a11y_ci_and_closure.py`.
+* **Regra nova ou ajuste:** **`R-A11Y-01`** (*Tokens de Contraste & Limites ao Vivo Declarados*) em `docs/TWIN_JUDGES_LEARNING_LOG.md` (**Entrada `17`**).
+* **Passada cega de `Ma'at (Auditor)`:** Concluída de forma independente (`3735c1de-f253-4298-8919-2abfa69140f8`, somente leitura, sem shell/browser) sobre `fix/etapa6-a11y-mobile-ci-closure`. Confirmados `--border-strong`, `--primary: #1d4ed8`, `:focus-visible`, `<noscript>`, `wsCustomStage` sem `aria-live`, `#epiAuditModal` com `aria-labelledby`, `pip==24.3.1` fixado no CI e `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md` (typo `178`→`179` corrigido no ato). Notas finais: `D1=2/3`, `D2=2/3`, `D3=2/3`, `D4=2/3`, `D5=2/3` (`1/3` runtime JS/browser), `D6=2/3`, `D7=1/3` (teto sem prova ao vivo de NVDA/VoiceOver/zoom/mobile/Lighthouse), `D8=2/3`, `D9=2/3` (após este registro), `D10=2/3`, `D11=2/3`, `D12=1/3`. **Etapa 6 (fechamento estático/código) APROVADA**; **VETO GERAL** (`push`/`merge`/`tag`/`release`/selo `VERIFIED EVIDENCE`/afirmação `WCAG AA`) **MANTIDO ATIVO** até autorização de Gabriel e prova ao vivo.
+* **O que eu não verifiquei (limites remanescentes):** Leitor de tela (NVDA/VoiceOver), zoom `200/400%`, mobile real (`360/390/768px`), Lighthouse (LCP/INP/CLS) e cliques completos do shell/runtime JS (detalhados em `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md`).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar decisão explícita de Gabriel sobre `push`, `merge`, `tag`/`release` `v5.7.0`, Pages antigo ou verificação ao vivo em servidor externo. `[Registro original do autor]`

@@ -269,3 +269,14 @@
 * **Nova regra permanente derivada:**
   - **`R-UX-01` (Preservação de Contexto na Troca de Lente, Reset Integral & Combobox ARIA):** trocar lente (`Executivo`/`Técnico`) ou idioma nunca descarta a rota ativa; botões de Reset restauram escopo, métrica, período e filtros; inputs de busca global seguem padrão `combobox`/`listbox`/`option` com `aria-live` e debounce.
 * **Passada cega de `Ma'at (Auditor)`:** Concluída (`0cdad970-8d08-4622-bf76-71b9f096826a`, somente leitura) sobre `fix/etapa5-function-filters-search-content`. Reset completo, preservação de rota nas lentes, busca `combobox`/`listbox`/`option`/`aria-live` com debounce e deduplicação por `routeId` confirmados em código (`D2=2/3`, `D6=2/3`, `D7=0/3` Etapa 6). Drift P2 em `docs/BUILD_JOURNAL.md:36` corrigido (`149`). **VETO da Etapa 5 levantado** para avançar à Etapa 6; **VETO GERAL** mantido até Etapa 6.
+
+
+---
+
+## Entrada 17 — `2026-12-22` (`fix/etapa6-a11y-mobile-ci-closure`) · Etapa 6: Acessibilidade, CI Pinned & Inventário Final (`P1-13`–`P1-15`)
+
+* **Escopo:** definição de `--border-strong` (claro/escuro), ajuste de `--primary: #1d4ed8` (`6,70:1` vs `#ffffff`), `:focus-visible`, `<noscript>` fallback, remoção de `aria-live="polite"` de `#wsCustomStage`, `aria-labelledby` em `#epiAuditModal`, pin `pip==24.3.1` em `.github/workflows/ci.yml`, `tests/test_etapa6_a11y_ci_and_closure.py` e `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md`.
+* **Alternativa rejeitada:** *Declarar conformidade WCAG AA apenas por ajuste de CSS* — rejeitada pelo invariante 6 do Prompt Mestre (sem prova ao vivo em navegador, leitor de tela, zoom e mobile, não há afirmação WCAG AA).
+* **Nova regra permanente derivada:**
+  - **`R-A11Y-01` (Tokens de Contraste & Limites ao Vivo Declarados):** `aria-live` aplica-se apenas a regiões de status dedicadas (nunca ao palco inteiro); nenhuma afirmação `WCAG AA` é publicada sem prova ao vivo em navegador, teclado e leitor de tela.
+* **Passada cega de `Ma'at (Auditor)`:** Concluída (`3735c1de-f253-4298-8919-2abfa69140f8`, somente leitura) sobre `fix/etapa6-a11y-mobile-ci-closure`. Tokens CSS, `<noscript>`, `aria-labelledby`, remoção de `aria-live` em `#wsCustomStage`, `pip==24.3.1` no CI e inventário final confirmados (`D7=1/3` teto sem prova ao vivo, `D12=1/3`; typo `178→179` corrigido). **Etapa 6 APROVADA**; **VETO GERAL** mantido até autorização de Gabriel e prova ao vivo.
