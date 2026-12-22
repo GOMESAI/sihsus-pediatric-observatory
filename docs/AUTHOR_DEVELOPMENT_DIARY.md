@@ -673,3 +673,30 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei:** EN das 42 páginas não centrais, Executivo/tema claro página a página (48/48), mobile real `360/390/768px`, leitor de tela (NVDA/VoiceOver), zoom real `200/400%`, LCP/INP/CLS em Lighthouse, matriz cross-browser (Chrome/Firefox/Safari), verdade externa DATASUS por reextração amostral, matriz pairwise exaustiva de filtros, varredura completa de todos os arquivos para `715 vs 716` / `205537 vs 205540` e solver global de viabilidade.
 * **Tokens:** `não medido/não exportável` (ambiente sem telemetria exportável de tokens).
 * **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória.** Aguardo autorização explícita para iniciar a **Etapa 1 — P0 Privacidade Exata em Todas as Superfícies** em branch dedicada local (sem push, merge, tag ou release). `[Registro original do autor]`
+
+#### Registro em 1ª Pessoa — Marco de Identidade da Tríade (`2026-12-22` · Etapa 1): Avaliação de 4 Conjuntos Mitológicos e Escolha Egípcia (`Ptah · Ma'at · Thoth`)
+
+*(Registrado em `####` nesta etapa estritamente documental para manter `ZERO` edição em código/SSOT enquanto a sincronia de `diaryEntryCount` permanece agendada junto à etapa de código; zero valor protegido `1–4` ou equação-oráculo.)*
+
+* **Data/etapa:** `2026-12-22` · **Etapa 1 — Identidade da Tríade Permanente** (branch local `docs/etapa0-external-audit-diary`, sobre `421d214`, `main` intacta em `adc6fa8`) `[Registro original do autor]`
+* **Papel:** `Thoth (Assinatura/Expansão/Evidência Pública)` — registro · `Ma'at (Auditor)` — checagem de veracidade e limites · `Ptah (Executor)` — validação técnica
+* **Eu tentei:** Definir nomes próprios permanentes e coerentes para os três juízes da Tríade, avaliando quatro conjuntos culturais/mitológicos sem apagar as alternativas descartadas, sem transformar metáfora em fato científico e mantendo sempre os nomes funcionais técnicos ao lado dos nomes próprios. `[Registro original do autor]`
+* **As 4 possibilidades avaliadas e os critérios aplicados:**
+  | Conjunto Avaliado | 1º Juiz (Construir / Executor) | 2º Juiz (Julgar a Verdade / Auditor) | 3º Juiz (Registrar e Comunicar / Evidência) | Avaliação pelos Critérios |
+  | :--- | :--- | :--- | :--- | :--- |
+  | **Grego** | Hefesto | Têmis | Hermes | Boa aderência funcional, porém amplamente genérico e muito usado em projetos de software. |
+  | **Nórdico** | Brokkr | Forseti | Odin | Forte ideia de forja e julgamento, mas menor associação imediata com escrita/registro científico rigoroso. |
+  | **Egípcio *(escolhido)*** | **Ptah** | **Ma'at** | **Thoth** | **Maior coerência exata:** **Ptah** (forja/construção precisa), **Ma'at** (verdade, equilíbrio e justiça independente com poder de veto) e **Thoth** (escrita, registro, ciência e comunicação verificável). |
+  | **Judaico-cristão** | Bezaleel | Salomão | Gabriel | Forte simbolismo de autoria/sabedoria/mensageiro, porém descartado para preservar neutralidade institucional e evitar confusão com o meu próprio nome (`Gabriel`). | `[Registro original do autor]`
+* **Identidades oficiais adotadas a partir deste marco:**
+  1. **`Ptah (Executor)`** — constrói, forja e implementa com evidência, testes e contratos de dados.
+  2. **`Ma'at (Auditor)`** — verdade, equilíbrio e justiça; auditor independente com poder de veto/bloqueio, passada cega, refutação adversarial e dono da rubrica `D1–D12`. Nenhum selo, card ou afirmação pública sem evidência passa por `Ma'at`.
+  3. **`Thoth (Assinatura/Expansão/Evidência Pública)`** — escrita, registro, ciência e comunicação; diário, selo, proveniência, cards, prova em 60 segundos e expansão modular honesta. `[Registro original do autor]`
+* **Eu observei (evidência):** Inventário somente leitura da Etapa 0 confirmou `0` ocorrências anteriores de `Ptah`/`Ma'at`/`Thoth` e `12` arquivos relevantes de documentação/regras/testes que citam os juízes (`0` ocorrências em código Python/SQL/BI/JS/HTML de produção). A imagem de rascunho enviada como direção visual para o selo trazia erro de IA (`VERIIENCE`) e repetia `AIH ≠ PATIENT`, sendo registrada **apenas como direção estética** para redesenho vetorial SVG limpo na Etapa 3 com `"TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT • VERIFIED EVIDENCE"` e `"PTAH • MA'AT • THOTH"`. `[Registro técnico verificado]`
+* **Eu errei/acertei porque (causa raiz):** Acertei ao preservar todas as 4 alternativas avaliadas no registro, manter sempre o nome funcional técnico ao lado do nome próprio (clareza para recrutadores e engenheiros) e separar simbolismo de evidência técnica. `[Registro original do autor]`
+* **O que essa escolha NÃO prova:** `[Limitação documental]` Dar nomes egípcios aos três juízes é **identidade simbólica e organizacional** — **não** transforma metáfora em fato científico, **não** substitui descrição técnica, **não** comprova privacidade `<5`, **não** fecha nenhum P0/P1 aberto, **não** derruba o **`VETO ABSOLUTO` ativo de `Ma'at` (`D1=0`, `D5=0`, `D7=0`)** e **não** autoriza o selo `VERIFIED EVIDENCE` no painel hoje.
+* **O teste/cheque que teria capturado:** na Etapa 2 (nomenclatura), `test_part4_governance_and_provenance.py` será atualizado para verificar consistência de `Ptah (Executor)`, `Ma'at (Auditor)` e `Thoth` nos documentos de governança ativos.
+* **Regra nova ou ajuste:** padronização nominal permanente **`Ptah / Ma'at / Thoth` + função** em toda documentação, código novo, comentários, rubrica, diário, painel e relatórios — sem reescrever historicamente as Entradas `01–43`.
+* **O que eu não verifiquei:** atualização textual dos demais documentos/regras (Etapa 2), protótipos vetoriais SVG do selo (Etapa 3) e correção dos P0 de privacidade/segurança (`D1`, `D5`, `D7`).
+* **Tokens:** `não medido/não exportável` (sem telemetria exportável de tokens neste ambiente).
+* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória.** Aguardo aprovação deste registro e autorização para a **Etapa 2 (Nomenclatura)** ou para priorizar primeiro os **P0 de privacidade** (Etapa 1 do Prompt Mestre Final). `[Registro original do autor]`
