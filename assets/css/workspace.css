@@ -474,11 +474,11 @@ html, body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.08) 55%, var(--surface));
-  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 15px;
   padding: 18px 22px;
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 10px 26px rgba(14, 165, 233, 0.08);
+  box-shadow: var(--shadow);
 }
 
 .ws-page-header::before {
@@ -499,11 +499,7 @@ html, body {
   text-wrap: balance;
 }
 
-/* Project Cover Hero & Observatory Lighting System (v5.1.0) */
-@keyframes obsAuroraDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
-  50% { transform: translate3d(-12px, 10px, 0) scale(1.06); opacity: 0.95; }
-}
+/* Project Cover Hero & Observatory Lighting System (v5.1.0; decorative aurora disabled in v5.7.0 Parte 5) */
 @keyframes icoPulseNode {
   0%, 100% { opacity: 0.45; transform: scale(0.95); }
   50% { opacity: 1; transform: scale(1.18); }
@@ -543,11 +539,7 @@ html, body {
   position: relative;
   overflow: hidden;
   background-color: var(--surface);
-  background-image:
-    radial-gradient(circle at 86% 12%, rgba(34, 211, 238, 0.16), transparent 44%),
-    radial-gradient(circle at 10% 88%, rgba(99, 102, 241, 0.15), transparent 42%),
-    radial-gradient(var(--obs-dot) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 22px 22px;
+  background-image: none;
   border: 1px solid rgba(34, 211, 238, 0.34);
   border-radius: 18px;
   padding: clamp(24px, 3.4vw, 38px) clamp(20px, 3vw, 34px);
@@ -572,8 +564,9 @@ html, body {
   height: 360px;
   border-radius: 999px;
   background: radial-gradient(circle, rgba(34, 211, 238, 0.18), rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+  display: none;
   pointer-events: none;
-  animation: obsAuroraDrift 14s ease-in-out infinite;
+  animation: none;
 }
 
 .ws-cover-hero > *:not(.ws-cover-aurora) {
@@ -748,10 +741,7 @@ html[data-theme="light"] .ws-flow-strip {
   border-radius: 16px;
   padding: 22px 24px;
   background-color: var(--surface);
-  background-image:
-    radial-gradient(circle at 90% 18%, var(--nc-soft), transparent 50%),
-    radial-gradient(var(--obs-dot) 1px, transparent 1px);
-  background-size: 100% 100%, 20px 20px;
+  background-image: none;
   border: 1px solid var(--nc-1);
   box-shadow: 0 0 0 1px var(--nc-soft), var(--shadow);
   margin-bottom: 14px;
@@ -1397,20 +1387,14 @@ details.readme-section-details:not([open]) > summary::after {
   overflow: hidden;
   padding: 28px 26px;
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(14, 165, 233, 0.12), var(--surface) 55%, rgba(99, 102, 241, 0.10));
-  border: 1px solid rgba(34, 211, 238, 0.34);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.12), 0 14px 36px rgba(14, 165, 233, 0.12);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
 .pub-hero::before {
-  content: "";
-  position: absolute;
-  inset: -40% -15% auto auto;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.24) 0%, rgba(99, 102, 241, 0.08) 48%, transparent 72%);
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 
 .pub-kicker {
@@ -1473,15 +1457,8 @@ details.readme-section-details:not([open]) > summary::after {
 }
 
 .pub-card::after {
-  content: "";
-  position: absolute;
-  top: -70px;
-  right: -70px;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--pub-glow, rgba(34, 211, 238, 0.14)) 0%, transparent 70%);
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 
 .pub-card:hover {
@@ -1668,4 +1645,20 @@ details.readme-section-details:not([open]) > summary::after {
   border-color: var(--viz-cyan);
   outline: 2px solid var(--viz-cyan);
   outline-offset: 2px;
+}
+
+/* Part 5 (A6 & C5) — Mobile Paint/Animation Optimizations */
+@media (max-width: 600px) {
+  .ico-pulse-node,
+  .ico-pulse-stroke,
+  .ico-slow-spin,
+  .ico-amber-sweep,
+  .ico-shield-glow {
+    animation: none !important;
+  }
+  .q-card,
+  .pub-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 280px;
+  }
 }

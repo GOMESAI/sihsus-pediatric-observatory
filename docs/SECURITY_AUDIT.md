@@ -13,7 +13,7 @@
 A full defensive audit was executed across workspace source files, HTML/JavaScript dashboard bundles, Python acquisition/ETL modules, and Git commit history prior to finalizing v2.3.0.
 
 - **Critical Findings in Current `HEAD`:** `0` (`0` cloud/Git tokens, `0` private keys, `0` hardcoded FTP credentials, `0` raw DATASUS microdata committed to Git).
-- **Remediated Issues (`HEAD` v2.3.0):** `5` issues (`2` Medium, `3` Low/Hardening) fixed in working tree code, templates, configuration, and `.gitignore`.
+- **Remediated Issues (`HEAD` v2.3.0 baseline + v5.7.0 updates):** `5` baseline issues (`2` Medium, `3` Low/Hardening) fixed in v2.3.0; `2` additional register entries (`SEC-AUD-06..07`) added in `v5.7.0` Partes 3–4 (open Apache-2.0 exports, XSS/CSP hardening, lockfile CI).
 - **Historical & Architectural Residual Risks:** `2` legacy artifacts present in earlier public Git commits (`5f339e6`, `6dbf915`) and inherent public static client limitations on GitHub Pages (public visibility, client-side JavaScript inspectability).
 
 ---

@@ -1,6 +1,10 @@
 # Legacy GitHub Pages Bridge Kit (Pending Author Authorization)
 
-**Status:** **PREPARED LOCALLY — NOT DEPLOYED** *(requires explicit authorization from Gabriel Gomes da Silva before creating any new public repository).*
+**Status:** **DECISION RECORDED (Option A Selected by Author) — NOT DEPLOYED** *(bridge kit archived locally only; zero extra stub repository will be created).*
+
+## Author Decision (`C4` — Recorded `2026-12-21`)
+- **Decision by Gabriel Gomes da Silva (`GOMESAI`):** **Option A** confirmed. Keep only the canonical repository `sihsus-pediatric-observatory` (`https://gomesai.github.io/sihsus-pediatric-observatory/`), preserving GitHub's native repository-level redirect from the former code URL.
+- **No stub repo created or deployed.** This folder remains archived purely as rollback documentation in case external printed links ever require Option B later.
 
 ## Context
 - **Former Pages URL (`HTTP 404 Site not found`):** `https://gomesai.github.io/refactored--Data-science-in-healthcare-Project-/`
