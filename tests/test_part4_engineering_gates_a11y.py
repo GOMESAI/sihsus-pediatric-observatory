@@ -40,6 +40,15 @@ def test_b7_verify_release_gates_executes_all_7_controls_dynamically() -> None:
     assert "_iter_repo_files(" in src
     assert "find_interval_leaks(" in src
 
+    ws = _read("assets/js/workspace-shell.js")
+    assert ">7/7<" in ws
+    assert "7 deterministic release gates" in ws
+    assert "Seven deterministic release gates" in ws
+    assert "Sete portões determinísticos no CI" in ws
+    assert "Six deterministic release gates" not in ws
+    assert "Seis portões determinísticos" not in ws
+    assert '<p class="kpi-lbl">Release Gates</p><p class="kpi-num mono">6/6</p>' not in ws
+
 
 def test_b8_ci_installs_from_requirements_lock_and_all_deps_pinned() -> None:
     ci = _read(".github/workflows/ci.yml")

@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-22T02:47:17+00:00",
+  "release_date": "2026-12-22T03:15:11+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "c3b53263092609f256aaf5fa08c697f6a983ac51",
+  "git_commit": "80927923339c1b7ed2335285119db2daaf92027c",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 168,
   "artifacts": [
@@ -150,8 +150,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 229616,
-      "sha256": "3630724ef700084cc26255d5cede44a57da2aa6aa281028665d5e37221403ede"
+      "size_bytes": 229628,
+      "sha256": "5206406cd21dc98f0819941d25a4239ba78e64c3c236e2741f2aea366fd66b50"
     },
     {
       "path": "AUTHORS.md",
@@ -785,8 +785,8 @@
     },
     {
       "path": "tests/test_part4_engineering_gates_a11y.py",
-      "size_bytes": 6294,
-      "sha256": "2be54363b2052e02163e4f7c1813aea938e12b02adcf2755adee75f93b7cb2cb"
+      "size_bytes": 6725,
+      "sha256": "e70471949440c0acde87d3f2b0100bf056d0136b875a15a9bc6372d9e4f6593e"
     },
     {
       "path": "tests/test_part4_governance_and_provenance.py",
