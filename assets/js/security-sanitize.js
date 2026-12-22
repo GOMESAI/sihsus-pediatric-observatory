@@ -182,7 +182,7 @@
     if (masked.f01_audit && typeof masked.f01_audit === 'object') {
       const f01 = { ...masked.f01_audit };
       delete f01.f01_cnes_list;
-      if (typeof f01.f01_distinct_cnes_count === 'number' && f01.f01_distinct_cnes_count < 5) {
+      if (f01.f01_distinct_cnes_count === '<5' || f01.f01_distinct_cnes_count === 'suppr.' || (typeof f01.f01_distinct_cnes_count === 'number' && f01.f01_distinct_cnes_count < 5)) {
         f01.f01_distinct_cnes_count = null;
       }
       if (f01.f01_single_establishment_anonymized || (typeof f01.f01_total_series === 'number' && f01.f01_total_series < 30)) {
