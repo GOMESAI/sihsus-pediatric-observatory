@@ -45,4 +45,11 @@ def test_part4_provenance_matrix_governance_and_profile_draft() -> None:
     diary = Path("docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
     assert "MARCO HISTÓRICO DO OBSERVATÓRIO" in diary
     assert "### Entrada 42" in diary
+    assert "### Entrada 43" in diary
+
+    triad_rule = Path(".agent/rules/triad-harness-designer-judge.md").read_text(encoding="utf-8")
+    foundations = Path("docs/SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md").read_text(encoding="utf-8")
+    for tok in ("R-DATA-01", "R-VIZ-01", "R-TRIAD-01", "Kahn", "RECORD", "Chartability", "Okabe-Ito"):
+        assert tok in triad_rule, f"Missing {tok} in triad-harness-designer-judge.md"
+        assert tok in foundations, f"Missing {tok} in SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md"
     assert "merged PR #25" in cl

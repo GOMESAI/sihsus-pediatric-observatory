@@ -160,3 +160,23 @@
 * **Nova regra permanente derivada:**
   - `R-INT-01`: Toda conclusão de ciclo/merge exige validação criptográfica tripla (`local HEAD^{tree}` == `GitHub API commit/tree` == bytes publicados no `Pages`), além de inspeção visual ao vivo da rota de QA/SSOT e conferência explícita do escopo de `generate_project_integrity_manifest()`.
   - `R-DIARY-01`: Toda alteração verificada (código, pipeline, UI, testes, CI, privacidade, segurança, governança, merges ou marcos de release) exige registro rigoroso em primeira pessoa em `docs/AUTHOR_DEVELOPMENT_DIARY.md` (com etiquetas de proveniência, zero PII/`1–4`/caminhos locais e `diaryEntryCount` sincronizado no SSOT) — condição bloqueante para aprovação do `Juiz Auditor` (ver `.agent/rules/diary-sync-protocol.md`, `.agent/rules/twin-judges-protocol.md` e `docs/DIARY_SYNC_PROTOCOL.md`). Registrada na **Entrada `42`** (Marco Histórico do Observatório & primeiro passo estrutural para um futuro agente real de IA).
+
+---
+
+## Entrada 09 — `2026-12-21` (`docs/local-release-milestone-2026-12-21`) · Evolução para a Tríade Permanente (`3º Juiz — Harness & Design Científico`), Fundações Científicas Verificadas & `38` Regras Permanentes
+
+* **Decisão do autor (`Opção A` aprovada em `2026-12-21`):** integrar os aprendizados dos dois Juízes Gêmeos (`Entradas 01–08`, `31` regras) ao Harness principal de coleta/processamento transformando-o no **3º Juiz permanente** (`JUIZ HARNESS & DESIGN CIENTÍFICO`), com foco em extração/processamento determinístico de micro e macro dados públicos e web design científico iluminado e acessível, além de atualizar os **Juízes 1 e 2** com literatura científica revisada por pares e padrões de repositórios sêniores.
+* **Artefatos criados/atualizados:**
+  1. [`.agent/rules/triad-harness-designer-judge.md`](../.agent/rules/triad-harness-designer-judge.md) (`trigger: always_on`): definição completa do 3º Juiz e das regras `R-DATA-01..03`, `R-VIZ-01..03` e `R-TRIAD-01`.
+  2. [`docs/SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md`](./SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md): consolidação das **10 referências científicas/institucionais** (*RECORD* 2015, *Datasheets for Datasets* 2021, *Kahn DQA* 2016, *FAIR* 2016, *CDC/NCHS & Eurostat SDC*, *WHO Data Design Language*, *Chartability / IEEE VIS*, *Bang Wong / Okabe-Ito* 2011, *Claus Wilke*, *NIST AI RMF / NEJM AI / Nature Medicine*) e **6 repositórios/referências open-source sêniores** (`AlertaDengue/PySUS`, Fiocruz/`CIDACS`, `OHDSI/DataQualityDashboard`, `unionai-oss/pandera` + `duckdb/duckdb`, `sdcTools/sdcTable`, `vega/vega-lite`).
+  3. [`.agent/rules/twin-judges-protocol.md`](../.agent/rules/twin-judges-protocol.md): evolução formal para a **Tríade Permanente** (upgrades no Juiz 1 e 3 novas lentes independentes no Juiz 2 sobre os Juízes 1 e 3).
+  4. **Cumprimento de `R-DIARY-01`:** **Entrada `43`** registrada em ordem cronológica dentro do Marco Histórico de [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./AUTHOR_DEVELOPMENT_DIARY.md) (`diaryEntryCount: 43`).
+* **Alternativa rejeitada:** *Substituir o cálculo determinístico Python/SQL do Harness por geração probabilística ou adicionar novas dependências externas ao `requirements.lock` / CDN ao GitHub Pages* — rejeitada por violar determinismo, privacidade `<5` e a arquitetura estática auditável.
+* **`+7` novas regras permanentes derivadas (`31 → 38`):**
+  - `R-DATA-01`: Contratos explícitos *Conformance / Completeness / Plausibility* (Kahn + `Pandera` `lazy=True`) em toda nova extração pública.
+  - `R-DATA-02`: *RECORD* + *Datasheets for Datasets* + *FAIR* (fonte, versão, `latin-1`/drift DATASUS e limites explícitos).
+  - `R-DATA-03`: Verificação anti-diferenciação hierárquica (CDC/Eurostat SDC) em toda nova agregação.
+  - `R-VIZ-01`: *Chartability* + paleta *Okabe-Ito* (nunca depender só de cor, AA `>= 4,5:1`, teclado e alternativa tabular/textual).
+  - `R-VIZ-02`: *Wilke* + *WHO Data Design Language* + iluminação segura (`A6`, zero *chart junk*, denominadores e IC 95% visíveis).
+  - `R-VIZ-03`: Separação rígida entre camada Executiva/Pública e camada Técnica/Científica.
+  - `R-TRIAD-01`: *NIST AI RMF* + independência estrita da Tríade (nem Juiz 1 nem Juiz 3 se autoaprovam; divergência = parada; `R-DIARY-01` obrigatória para os 3).
