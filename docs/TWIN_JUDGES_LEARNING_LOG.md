@@ -133,3 +133,4 @@
   - `R-TXT-02`: Testes de vazamento PT↔EN devem ancorar-se no contexto do idioma alvo (ex.: bloco EN) para não disparar falso positivo em rótulos legítimos da versão PT-BR.
   - `R-TXT-03`: Um residual **PARCIAL INTENCIONAL** transparente com roadmap documentado (`B9` `'unsafe-inline'`) é sempre preferível a declarar fechamento cosmético não comprovado.
   - `R-PERF-01`: Toda otimização mobile deve registrar `runs` brutos + mediana em cenários `BEFORE`/`AFTER` comparáveis, reportando ganhos estruturais determinísticos (elementos animados, overlays, overflow) sem exagerar ruído de latência.
+* **Aceite formal & autorização (`2026-12-21`):** Gabriel Gomes da Silva **aceitou formalmente o residual intencional `B9`** (`'unsafe-inline'` no `<script>` legado até refatoração modular futura) e autorizou a **Opção A** (`git push` da branch `fix/part5-text-science-final-audit` para o GitHub, sem merge, tag ou release).
