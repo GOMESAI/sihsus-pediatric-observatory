@@ -11,10 +11,27 @@
 3. **Parte 1 (`fix/part1-doc-privacy-hardening`, `44ffe1e`):** P0 public documentation & UI privacy hardening (`<5` primary + `supr.` complementary suppression, cleared derivable `%` and `DIAS_PERM` means, removed rare individual ICD-10 alert codes across 18 public docs/JS + `index.html` outside snapshot, added adversarial Markdown test, Diary Entry 30 + LGPD/ECA Additive Errata).
 4. **Parte 2 (`fix/part2-ssot-semantics-bridge`):** Unified SSOT version (`v5.7.0`), test count (`106`), diary entry count (`31`), official title (`SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)` / PT-BR equivalent) across HTML `<title>`, `docTitle`, `README.md`, `BUILD_JOURNAL.md`, `AI_DISCLOSURE_AND_PROVENANCE.md`, and governance headers; fixed `"Peak Prevalence Months"` / `"Epidemiological Prevalence Highlights"` and unverified `"Quantum Research Workspace"` active jargon; added ready-to-deploy `docs/legacy_pages_bridge/` kit (not deployed without authorization).
 
-## Verification Gates (Local)
+## Audited Remediation Milestone — `2026-12-21` *(Merged on `main` `3e37025` · Local Release Record)*
+Recorded locally for inclusion in the next tag/release update (no tag or GitHub Release published yet):
+1. **[PR #29](https://github.com/GOMESAI/sihsus-pediatric-observatory/pull/29) (`b751e23`) — Parte 1 (`A1–A4`):** Privacy filter `v2.0.0` (strict `"<5"` primary vs `"suppr."` complementary suppression, linear interval-feasibility checking, rebuilt `drilldown_rows`, zero raw `1–4` payloads, cross-surface anti-derivation parity across JSON/Markdown/Diary).
+2. **[PR #30](https://github.com/GOMESAI/sihsus-pediatric-observatory/pull/30) (`8092792`) — Partes 2–5 (`A2, A5–A8, B1–B10, C1–C5` + `P2-1`):**
+   - `2024-01` newest-first log reconciliation (`14,430,324 / 298,329 / 46,134`), `MOC 314330` scope, niche parity & SSOT (`36f6083`).
+   - Real Sandbox controls, integrated filters, open Apache-2.0 exports, distinct pages & clean bilingual search (`3de95b6`).
+   - `7/7` dynamic repo-wide release gates, CI `requirements.lock`, CSS/XSS extraction, hardened CSP & WCAG AA (`6a1b548`).
+   - Hero legibility (dark/light × PT/EN), bilingual concordance (`132` localized `.toLocaleString()`), mobile perf (`animatedElements 18→4`, `heroOverlaysActive true→false`), `docs/legacy_pages_bridge/README.md` Option A decision & final 23-item inventory (`62bb561`).
+   - Formal author acceptance of intentional residual **`B9`** (`c3b5326`) & CI YAML step-name quoting fix + `yaml.safe_load()` test hardening (`4bc8af5`).
+3. **[PR #31](https://github.com/GOMESAI/sihsus-pediatric-observatory/pull/31) (`3e37025`) — Pós-Merge Live Pages Fix:** Aligned Quality Assurance UI release-gates badge & copy (`6/6 → 7/7`, `Six/Seis → Seven/Sete`, `SSOT, Lockfile & Active UI Hygiene`) in `assets/js/workspace-shell.js` with regression assertion in `tests/test_part4_engineering_gates_a11y.py`.
+4. **Twin Judges Post-Merge Cryptographic Audit (`main` `3e37025`):**
+   - Verdict: **`APROVADO`** (`0` P0 · `0` P1 · rubric **`9.7–10.0/10`** across all 7 dimensions).
+   - Parity confirmed: `local main == origin/main == GitHub API == Live Pages` (`3e37025952eecfde4426f3aa2d5298c3cb3f23a0`, tree `f88d27f7a67bdb2dd4f74fcf11b2e94f7bd66fa6`, `181/181` tracked files, `168/168` SHA-256 manifest hashes, `9/9` `raw.githubusercontent.com` + `5/5` `gomesai.github.io` byte-for-byte matches, zero microdata/secrets).
+   - GitHub Actions `3/3` `completed / success`: `CI — Quality, Privacy & Security` (`50961780060`), `Push on main`/CodeQL (`50961778808`), and `pages build and deployment` (`50961778723`).
+   - Inventory (`docs/FINAL_AUDIT_INVENTORY_2026_12_21.md`): **`22` CLOSED · `1` INTENTIONAL PARTIAL ACCEPTED (`B9`) · `0` UNVERIFIED**.
+5. **Backlog Recorded for Future Version (`P2`):** Expand `generate_project_integrity_manifest()` allowlist in `acquisition/services/security_guard.py` (`scripts/`, `requirements.lock`, `CHANGELOG.md`, `CITATION.cff`, `CONTRIBUTING.md`) and plan modular extraction of the legacy inline `<script>` bootstrap to remove `'unsafe-inline'` (`B9`).
+
+## Verification Gates (Local & `main` `3e37025`)
 - `scripts/verify_release_gates.py`: `7/7 PASS`
-- `pytest -q -p no:cacheprovider`: `135/135 PASS` *(updated locally in Parte 5 — `fix/part5-text-science-final-audit`; historical Parte 2 `05e6a7d` ran `106/106`)*
+- `pytest -q -p no:cacheprovider`: `135/135 PASS` *(merged on `main` `3e37025`; historical Parte 2 `05e6a7d` ran `106/106`)*
 - Scientific guardrails enforced: `AIH ≠ unique patient` · `X60–X84 ≠ confirmed suicide attempt` · `MUNIC_RES ≠ MUNIC_MOV` · `inpatient AIH count ≠ incidence/prevalence`.
 
 ## Publication Gate
-Tagging `v5.7.0` and publishing a GitHub Release are intentionally paused pending explicit author authorization.
+Tagging `v5.7.0` (or `v5.7.1`) and publishing a GitHub Release are intentionally paused pending explicit author authorization.

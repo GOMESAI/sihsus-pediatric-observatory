@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-22T03:15:11+00:00",
+  "release_date": "2026-12-22T03:29:42+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "80927923339c1b7ed2335285119db2daaf92027c",
+  "git_commit": "3e37025952eecfde4426f3aa2d5298c3cb3f23a0",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 168,
   "artifacts": [
@@ -310,8 +310,8 @@
     },
     {
       "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_21.md",
-      "size_bytes": 10858,
-      "sha256": "9bc833f51c1de2ee6c1ad1b7691fc48c6a1ad99404006251296ba4cb41e10b30"
+      "size_bytes": 11062,
+      "sha256": "3423d46664f2cfffaf14facfdbcb44c3837476816d95e2e1fbc7d6c7de4ecf90"
     },
     {
       "path": "docs/GITHUB_PROFILE_POLISH_PLAN.md",
@@ -405,8 +405,8 @@
     },
     {
       "path": "docs/RELEASE_NOTES_v5.7.0.md",
-      "size_bytes": 2451,
-      "sha256": "33699c1b925d6da0ea3987ee384f0cc829d97682e721ec1bc80a6641f0e794ab"
+      "size_bytes": 5547,
+      "sha256": "3644c8dbeaf7d6bfaaa323437750f990238e1baee7646628307f904f2476335f"
     },
     {
       "path": "docs/reports/latest_extraction_report.md",
@@ -480,8 +480,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 29383,
-      "sha256": "ca5586d3346a3403be3c3ec889ab40af164960ff6355e0db34b7ff584f4f9c02"
+      "size_bytes": 31863,
+      "sha256": "a6e2e560db5cb4ecc8df636c9e771717a1190ccaeeecaaa9bbdaddf56b3fbde1"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -790,8 +790,8 @@
     },
     {
       "path": "tests/test_part4_governance_and_provenance.py",
-      "size_bytes": 1615,
-      "sha256": "f7af9cf5c20dd1a0c887343cd4043dd6a85e2bd1c8dd0ac80e48b9d78f0e8685"
+      "size_bytes": 1649,
+      "sha256": "4b55819a6d5b1b44bfa4bb55a6d6ccc7c15fbdbbf5bd73b62c334d73ee181a4d"
     },
     {
       "path": "tests/test_part5_scientific_increments.py",

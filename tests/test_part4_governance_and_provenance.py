@@ -31,5 +31,6 @@ def test_part4_provenance_matrix_governance_and_profile_draft() -> None:
     assert "permissions:\n  contents: read" in ci
 
     cl = Path("CHANGELOG.md").read_text(encoding="utf-8")
-    assert "Unreleased — Local Branches, Pending Push/PR" in cl
+    assert "Unreleased — Merged on `main` `3e37025`" in cl
+    assert "Pending Tag/Release" in cl
     assert "merged PR #25" in cl

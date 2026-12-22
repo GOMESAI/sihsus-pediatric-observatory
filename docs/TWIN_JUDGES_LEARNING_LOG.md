@@ -146,3 +146,16 @@
 * **Alternativa rejeitada:** *Remover o texto descritivo dos 7 controles do nome do step* — rejeitada por perder rastreabilidade visual no log do GitHub Actions; citar o valor entre aspas preserva clareza e validade YAML.
 * **Nova regra permanente derivada:**
   - `R-ENG-05`: Todo arquivo YAML de workflow/configuração em `.github/` editado deve ser validado via `yaml.safe_load()` em `pytest` antes de qualquer `push` — checagem por substring nunca substitui parse estrutural.
+
+---
+
+## Entrada 08 — `2026-12-21` (`main` `3e37025` → `docs/local-release-milestone-2026-12-21`) · Fechamento Pós-Merge (`PR #29/#30/#31`), Auditoria Criptográfica & Marco Local
+
+* **Resultado final em `main` (`3e37025`):** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1; rubrica **`9,7–10,0/10`** nas 7 dimensões). Paridade comprovada em `final_local_vs_github_integrity_audit.json`: `local_head == origin_head == github_head == 3e37025952eecfde4426f3aa2d5298c3cb3f23a0`, `local_tree == github_tree == f88d27f7a67bdb2dd4f74fcf11b2e94f7bd66fa6` (`181/181` arquivos idênticos, zero microdados/segredos), `168/168` hashes SHA-256 válidos, `9/9` `raw.githubusercontent.com` + `5/5` `gomesai.github.io` idênticos byte a byte, e **`3/3` workflows pós-merge verdes** (`CI` `50961780060`, `CodeQL / Push on main` `50961778808`, `pages build and deployment` `50961778723`).
+* **O que a verificação ao vivo pós-merge (`PR #30` → `PR #31`) ensinou:**
+  1. Mesmo após `7/7` em `README.md` e `RELEASE_NOTES_v5.7.0.md`, a página `qa-testing` em `assets/js/workspace-shell.js:2055-2066` ainda exibia `6/6` / `Six deterministic release gates` — detectado na inspeção ao vivo do GitHub Pages e fechado imediatamente no **`PR #31`** (`3e37025`) com trava permanente em `test_b7_*`.
+  2. Diferença `168` (manifesto) vs `181` (Git tree) verificada diretamente em `acquisition/services/security_guard.py:245-286`: os `13` arquivos fora do manifesto são legítimos (próprio manifesto, `.gitkeep` e arquivos ainda fora da allowlist — `P2-1` anotado para inclusão futura de `scripts/`, `requirements.lock`, `CHANGELOG.md`, `CITATION.cff`, `CONTRIBUTING.md`).
+  3. Achado `P2-2` (`FINAL_AUDIT_INVENTORY_2026_12_21.md:58` com frase pré-merge) corrigido neste registro local; `P2-3` registrado (em scripts de auditoria futuros, ler `stdout` final de `pytest`, não `stderr` de teste negativo).
+* **Marco local:** registrado sem `push`, tag ou GitHub Release na branch local `docs/local-release-milestone-2026-12-21` (`docs/RELEASE_NOTES_v5.7.0.md`, `CHANGELOG.md`, `docs/FINAL_AUDIT_INVENTORY_2026_12_21.md`).
+* **Nova regra permanente derivada:**
+  - `R-INT-01`: Toda conclusão de ciclo/merge exige validação criptográfica tripla (`local HEAD^{tree}` == `GitHub API commit/tree` == bytes publicados no `Pages`), além de inspeção visual ao vivo da rota de QA/SSOT e conferência explícita do escopo de `generate_project_integrity_manifest()`.

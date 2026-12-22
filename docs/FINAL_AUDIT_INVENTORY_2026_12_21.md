@@ -55,4 +55,4 @@
 ---
 
 ## Decisão de Publicação
-Nenhuma alteração foi mesclada à `main` nem publicada como tag/release. Aguarda autorização explícita de Gabriel Gomes da Silva para `push`, revisão/merge dos PRs das Partes 1–5 e eventual publicação de release.
+`PR #29` (`b751e23`), `PR #30` (`8092792`) e `PR #31` (`3e37025`) foram mesclados à `main` com `3/3` workflows verdes (`CI`, `CodeQL` e `Pages`) e validados criptograficamente pelos Juízes Gêmeos (`local == origin/main == GitHub == Pages`). A criação de tag/GitHub Release permanece pausada localmente em [`docs/RELEASE_NOTES_v5.7.0.md`](./RELEASE_NOTES_v5.7.0.md) até autorização explícita de Gabriel Gomes da Silva.
