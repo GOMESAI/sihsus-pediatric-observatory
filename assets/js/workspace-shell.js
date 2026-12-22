@@ -312,24 +312,44 @@
               denominator: `n=${m.annualCapV}`
             })}
             <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
-              ${subgroups.map(sg => `
+              ${subgroups.map(sg => {
+                const isSuppr = sg.total === 'suppr.' || sg.total === 'supr.';
+                const isLt5 = sg.total === '<5';
+                const sgNum = safeNum(sg.total);
+                const sgSup = isSuppr || isLt5 || (sgNum > 0 && sgNum < 5);
+                const sgDisp = isSuppr ? (isEn ? 'suppr.' : 'supr.') : (sgSup ? '<5' : String(sgNum));
+                const pctTxt = (!sgSup && sg.pctOfChapterV !== null && sg.pctOfChapterV !== undefined)
+                  ? ` (${isEn ? sg.pctOfChapterV : String(sg.pctOfChapterV).replace('.', ',')}%)`
+                  : '';
+                const barW = sgSup ? 12 : Math.round((sgNum / Math.max(1, m.annualCapV)) * 100);
+                return `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12px;">
                     <span>${esc(isEn ? sg.labelEn : sg.labelPt)}</span>
-                    <strong class="mono">${sg.total} (${sg.pctOfChapterV}%)</strong>
+                    <strong class="mono">${esc(sgDisp)}${esc(pctTxt)}</strong>
                   </div>
-                  <div class="bar-bg sm"><div class="hbar-fill ${sg.subgroupKey === 'depressive_episodes' ? 'bar-indigo' : sg.subgroupKey === 'mood_disorders' ? 'bar-amber' : 'bar-teal'}" style="width:${Math.round((sg.total / Math.max(1, m.annualCapV)) * 100)}%;"></div></div>
+                  <div class="bar-bg sm"><div class="hbar-fill ${sg.subgroupKey === 'depressive_episodes' ? 'bar-indigo' : sg.subgroupKey === 'mood_disorders' ? 'bar-amber' : 'bar-teal'}" style="width:${barW}%;${sgSup ? 'opacity:0.45;' : ''}"></div></div>
                 </div>
-              `).join('')}
+              `; }).join('')}
             </div>
             <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; flex-direction:column; gap:6px;">
-              ${topCats.slice(0, 4).map(c => `
+              ${topCats.slice(0, 4).map(c => {
+                const isSuppr = c.count === 'suppr.' || c.count === 'supr.';
+                const isLt5 = c.count === '<5';
+                const cNum = safeNum(c.count);
+                const cSup = isSuppr || isLt5 || (cNum > 0 && cNum < 5);
+                const cDisp = isSuppr ? (isEn ? 'suppr.' : 'supr.') : (cSup ? '<5' : String(cNum));
+                const cPct = (!cSup && c.pct !== null && c.pct !== undefined)
+                  ? ` (${isEn ? c.pct : String(c.pct).replace('.', ',')}%)`
+                  : '';
+                const cW = cSup ? 12 : Math.round((cNum / maxCat) * 100);
+                return `
                 <div style="display:flex; justify-content:space-between; font-size:12px;">
                   <span><strong class="mono" style="color:var(--viz-cyan);">${esc(c.code)}</strong> · ${esc(isEn ? c.descEn : c.descPt)}</span>
-                  <span class="mono">${c.count} (${c.pct}%)</span>
+                  <span class="mono">${esc(cDisp)}${esc(cPct)}</span>
                 </div>
-                <div class="bar-bg sm"><div class="hbar-fill bar-cyan" style="width:${Math.round((c.count / maxCat) * 100)}%;"></div></div>
-              `).join('')}
+                <div class="bar-bg sm"><div class="hbar-fill bar-cyan" style="width:${cW}%;${cSup ? 'opacity:0.45;' : ''}"></div></div>
+              `; }).join('')}
             </div>
           </div>
         </div>
@@ -1797,7 +1817,7 @@
     // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
     const cfgP = global.PROJECT_PROFILE_CONFIG || {};
     const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
-    const artCount = Number(cfgP.manifestArtifactCount || 159);
+    const artCount = Number(cfgP.manifestArtifactCount || 161);
     const qaCount = Number(cfgP.automatedTestCount || 110);
     const whFb = m.warehouseSummary || {};
 

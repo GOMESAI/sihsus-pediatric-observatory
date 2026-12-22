@@ -62,7 +62,8 @@ def test_adversarial_zero_small_cells_and_complementary_suppression_in_public_sn
     ann_at = snap["annual_analytics"]["epidemiological_annual"]["chapter_v_by_age"]["age_totals"]
     assert ann_at["< 1 year"] == "<5"
     assert ann_at["1 to 4 years"] == "<5"
-    assert ann_at["5 to 9 years"] == "suppr.", "5-9y must be complementary-suppressed to block 115-(5+34+74)=2 -> (1,1)"
+    assert ann_at["5 to 9 years"] == "suppr.", "5-9y and 10-14y must be complementary-suppressed to block residual subtraction of <5 age cells"
+    assert ann_at["10 to 14 years"] == "suppr."
 
     ms_cv = [r["chapter_v_aihs"] for r in snap["annual_analytics"]["monthly_series"]]
     assert ms_cv.count("<5") >= 1 and "suppr." in ms_cv, "2024 monthly Cap. V requires complementary suppression"
@@ -73,6 +74,8 @@ def test_adversarial_zero_small_cells_and_complementary_suppression_in_public_sn
     # 4. Sandbox JS source must not leak hardcoded raw 3, 1, 1, 3 counts
     assert "[isEn ? '4. Self-Harm X60–X84' : '4. Autolesão X60–X84', 3]" not in html
     assert "[isEn ? '< 1 year' : 'Menores de 1 ano', 1, '<5']" not in html
+    assert "[isEn ? '10 to 14 years' : '10 a 14 anos', 34, '34']" not in html
+    assert "[isEn ? '5 to 9 years' : '5 a 9 anos', 5, '5']" not in html
 
     # 5. Zero stale UI versions, stale test counts, or prevalence/incidence mislabeling
     ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
@@ -198,3 +201,212 @@ def test_part1_public_docs_and_ui_have_no_small_cell_or_individual_code_leaks() 
     assert "`supr.` AIHs faturaram" in f01
 
     assert violations == [], "Public artifact privacy violations:\n" + "\n".join(violations)
+
+
+def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
+    """P0 Parte 1 (A1-A4): mathematical interval-bound audit, cross-surface parity & full-repo doc/test derivation scan."""
+    import os
+    from src.privacy_filter import apply_public_privacy_filter, find_interval_leaks
+
+    html = Path("index.html").read_text(encoding="utf-8")
+    snap = _load_snapshot(html)
+
+    # 1. Privacy filter v2.0.0 metadata & strict idempotency
+    assert snap["privacy_governance"]["privacy_filter_version"] == "2.0.0"
+    assert snap["privacy_governance"]["complementary_label"] == "suppr."
+    assert apply_public_privacy_filter(snap) == snap, "DEFAULT_HARNESS_SNAPSHOT must be a fixed point of v2.0.0 filter"
+
+    # 2. Zero raw 1..4 integer count fields anywhere (including monthly_series, highlights, cid10 levels, reconciliation)
+    meta_skip = META_SKIP + ("months_validated", "months_expected", "years")
+    raw_leaks = []
+
+    def walk_raw(obj, path="$"):
+        if isinstance(obj, dict):
+            if any(seg in path for seg in ("privacy_governance", "warehouse_summary", "coverage_summary", "source_url")):
+                return
+            for k, v in obj.items():
+                kl = k.lower()
+                if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 4:
+                    if not any(sk in kl for sk in meta_skip):
+                        raw_leaks.append((f"{path}.{k}", v))
+                else:
+                    walk_raw(v, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, it in enumerate(obj):
+                walk_raw(it, f"{path}[{i}]")
+
+    walk_raw(snap)
+    assert raw_leaks == [], f"Raw 1-4 count(s) leaked: {raw_leaks[:15]}"
+
+    # 3. Mathematical interval feasibility check across all vectors/matrices/series
+    leaks = []
+
+    def check(label, vals, tot):
+        if isinstance(tot, int) and not isinstance(tot, bool):
+            lk = find_interval_leaks(vals, tot, threshold=5)
+            if lk:
+                leaks.append((label, tot, vals, lk))
+
+    check("top.icd10_groups", [g["count"] for g in snap["icd10_groups"]], snap["records_processed"])
+    check("top.age_strata", [a["count"] for a in snap["age_strata"]], snap["records_processed"])
+
+    ms24 = snap["annual_analytics"]["monthly_series"]
+    check("ms24.capV_col", [r["chapter_v_aihs"] for r in ms24], 115)
+    check("ms24.dep_col", [r["depressive_episodes"] for r in ms24], 55)
+    for r in ms24:
+        assert "chapter_v_display" not in r and "depressive_display" not in r
+        check(f"ms24[{r['competency']}].sub", [r["depressive_episodes"], r["mood_disorders"], r["other_chapter_v"]], r["chapter_v_aihs"])
+        check(f"ms24[{r['competency']}].age_cv", list((r.get("age_counts_chapter_v") or {}).values()), r["chapter_v_aihs"])
+        if r["chapter_v_aihs"] in ("<5", "suppr."):
+            assert r.get("mean_los_cap_v") is None
+
+    ys = snap["historical_analytics"]["yearly_series"]
+    check("ys.capV_col", [r["chapter_v_aihs"] for r in ys], 715)
+    check("ys.dep_col", [r["depressive_episodes"] for r in ys], 282)
+    check("ys.mood_col", [r["mood_disorders"] for r in ys], 32)
+    check("ys.xh_col", [r["self_harm_x60_x84"] for r in ys], 28)
+    for r in ys:
+        check(f"ys[{r['year']}].sub", [r["depressive_episodes"], r["mood_disorders"], r["other_chapter_v"]], r["chapter_v_aihs"])
+
+    # Cross-surface parity ms24 <-> ms132 & zero implicit residuals in ms132 (esp. 2025-12)
+    ms132 = snap["historical_analytics"]["monthly_series"]
+    ms24_map = {r["competency"]: r for r in ms24}
+    ys_map = {str(y["year"]): y for y in ys}
+    by_yr = {}
+    for r in ms132:
+        by_yr.setdefault(r["competency"][:4], []).append(r)
+        cv_v, dep_v = r.get("chapter_v_aihs"), r.get("depressive_episodes")
+        if isinstance(cv_v, int) and isinstance(dep_v, int):
+            assert not (0 < cv_v - dep_v < 5), f"Implicit 1-4 residual in ms132 {r['competency']}"
+        if r["competency"] in ms24_map:
+            for fk in ("chapter_v_aihs", "depressive_episodes", "self_harm_x60_x84"):
+                assert r.get(fk) == ms24_map[r["competency"]].get(fk), f"ms132/ms24 mismatch {r['competency']}.{fk}"
+    for yr, rows in by_yr.items():
+        yt = ys_map.get(yr, {})
+        for field in ("chapter_v_aihs", "depressive_episodes", "self_harm_x60_x84"):
+            check(f"ms132[{yr}].{field}", [r[field] for r in rows], yt.get(field))
+
+    # Highlights mirror checks
+    assert snap["annual_analytics"]["highlights"]["top_subgroup_chapter_v"]["total"] == "suppr."
+    pm_h = snap["historical_analytics"]["highlights_historical"]["peak_month_chapter_v"]
+    assert pm_h["depressive_episodes"] == "suppr."
+
+    # Epidemiological blocks: chapter_v_by_age, drilldown parity, LOS, cid10_semantic, f01_audit, factorial
+    for scope, ep, acc in (
+        ("pilot", snap["epidemiological_analytics"], snap["records_processed"]),
+        ("annual", snap["annual_analytics"]["epidemiological_annual"], 5281),
+        ("hist", snap["historical_analytics"]["epidemiological_historical"], 46134),
+    ):
+        cv = ep["chapter_v_by_age"]
+        tot_cv = cv["total_chapter_v_primary_aihs"]
+        sgs = cv["subgroups"]
+        at = cv["age_totals"]
+        check(f"{scope}.sg_totals", [s["total"] for s in sgs], tot_cv)
+        check(f"{scope}.age_totals", list(at.values()), tot_cv)
+        for s in sgs:
+            check(f"{scope}.sg[{s['subgroupKey']}]", [a["count"] for a in s["ages"]], s["total"])
+            for a in s["ages"]:
+                if a.get("suppressed"):
+                    assert a["display"] == a["count"] and a["publicCount"] is None
+                    reason = a["suppressionReason"]
+                    assert (reason == "small_cell" and a["display"] == "<5") or (reason == "complementary" and a["display"] == "suppr.")
+        for ak in at:
+            check(f"{scope}.col[{ak}]", [next(a["count"] for a in s["ages"] if a["ageEn"] == ak) for s in sgs], at[ak])
+        # Drill-down 100% parity
+        dd_map = {(r["subgroupKey"], r["ageEn"]): (r["aihCount"], r["pctWithinSubgroup"]) for r in cv["drilldown_rows"]}
+        for s in sgs:
+            for a in s["ages"]:
+                key = (s["subgroupKey"], a["ageEn"])
+                if a["count"] == 0:
+                    assert key not in dd_map
+                else:
+                    assert dd_map.get(key) == (a["count"], a["pctWithinSubgroup"]), f"{scope} drilldown mismatch {key}"
+        # LOS cohorts & subgroups
+        co = ep["length_of_stay"]["cohorts"]
+        pks = [k for k in ("principal_chapter_v", "secondary_chapter_v", "self_harm_with_chapter_v", "self_harm_without_chapter_v", "remaining_non_chapv_non_x") if k in co]
+        check(f"{scope}.los_cohorts", [co[k]["aih_count"] for k in pks], co["all_accepted_aihs"]["aih_count"])
+        check(f"{scope}.los_zero_day", [co[k]["zero_day_los_count"] if co[k]["zero_day_los_count"] is not None else "suppr." for k in pks], co["all_accepted_aihs"]["zero_day_los_count"])
+        for x in ep["length_of_stay"]["by_chapter_v_subgroup"]:
+            if x["aih_count"] in ("<5", "suppr."):
+                assert x["mean_days"] is None and x["total_days"] is None
+        # F01 & CID-10 levels
+        sem = ep.get("cid10_semantic") or {}
+        f01 = sem.get("f01_audit") or {}
+        if f01:
+            for fk in ("f01_by_year", "f01_procedures", "f01_sex_counts", "f01_espec_counts"):
+                if isinstance(f01.get(fk), dict):
+                    pm = f01.get(f"public_{fk}") or {}
+                    vals = [pm[k]["display"] if pm.get(k, {}).get("suppressed") else f01[fk][k] for k in f01[fk]]
+                    check(f"{scope}.{fk}", vals, f01.get("f01_total_series"))
+        for b in sem.get("blocks_summary") or []:
+            if isinstance(b.get("levels"), dict):
+                check(f"{scope}.cid10.levels[{b['block']}]", list(b["levels"].values()), b["total"])
+
+    assert leaks == [], f"Interval-bound leaks found: {leaks[:15]}"
+
+    # 4. Dynamic full-repo scan (ALL tracked text files, NOT a fixed list!) for forbidden derivation equations
+    forbidden_deriv = (
+        r"715\s*[−\-]\s*712",
+        r"563\s*\+\s*75\s*\+\s*63\s*\+\s*11",
+        r"115\s*[−\-]\s*\(\s*5\s*\+\s*34\s*\+\s*74",
+        r"->\s*\(1,\s*1\)",
+        r"res[íi]duo\s+`?3`?",
+        r"11\s*[→\-]>\s*supr\.",
+        r"712\s*/\s*715",
+        r"99[.,]58%\s*`?\s*\)?\s*Cap\.\s*V",
+        r"02 Preta\s*=\s*11",
+        r"self_harm_x60_x84:\s*[1-4]\b",
+        r"\[0,1,1,1,0\]",
+        r"all_pediatric_deaths:\s*2\b",
+        r"99[.,]6%`?\s*(?:local|in-municipality|Cap\.\s*V)",
+    )
+    doc_violations = []
+    for root, dirs, files in os.walk("."):
+        dirs[:] = [d for d in dirs if d not in (".git", "data", "logs", "__pycache__", ".pytest_cache")]
+        for fn in files:
+            if not fn.endswith((".md", ".py", ".js", ".html")) or fn == "test_adversarial_privacy_audit.py":
+                continue
+            fp = Path(root) / fn
+            txt = fp.read_text(encoding="utf-8", errors="replace")
+            for pat in forbidden_deriv:
+                mm = re.search(pat, txt, re.IGNORECASE)
+                if mm:
+                    doc_violations.append(f"{fp}: matched {pat!r} -> {mm.group(0)!r}")
+    assert doc_violations == [], "Full-repo derivation leaks:\n" + "\n".join(doc_violations)
+
+    # 5. Juiz Auditor Round-2 regression guards (P0-1, P0-2, P0-3, P1-1, P1-2, P2-2, P2-3)
+    assert snap["epidemiological_analytics"]["factorial_profile"]["sex_distribution"]["depressive_f32_f33"]["total"] == "suppr."
+    f01_s = snap["annual_analytics"]["epidemiological_annual"]["cid10_semantic"]["f01_audit"]["public_f01_sex_counts"]
+    assert f01_s["male"]["display"] == "<5" and f01_s["female"]["display"] == "suppr."
+
+    # Every suppressed age marginal in chapter_v_by_age must have >=1 suppressed cell inside that column (P1-2)
+    for scope, ep in (
+        ("annual", snap["annual_analytics"]["epidemiological_annual"]),
+        ("hist", snap["historical_analytics"]["epidemiological_historical"]),
+    ):
+        cv = ep["chapter_v_by_age"]
+        for ak, at_val in cv["age_totals"].items():
+            if at_val in ("<5", "suppr."):
+                col_vals = [next(a["count"] for a in s["ages"] if a["ageEn"] == ak) for s in cv["subgroups"]]
+                assert any(v in ("<5", "suppr.") for v in col_vals), f"{scope} suppressed col {ak} has no suppressed cell"
+
+    # Cross-surface Markdown <-> JSON parity checks (P0-2)
+    ann_md = Path("docs/annual_2024_report.md").read_text(encoding="utf-8")
+    for comp in ("2024-01", "2024-07", "2024-08"):
+        line = next(l for l in ann_md.splitlines() if l.startswith(f"| `{comp}`"))
+        assert "| supr. |" in line, f"docs/annual_2024_report.md missing supr. parity on {comp}"
+    assert "Category `F32` (*Episódio depressivo*, `34` AIHs" not in ann_md
+    assert "Top-15" in ann_md
+    assert "Mode 3 2015–2025 remains **LOCKED**" not in ann_md
+
+    exp_md = Path("docs/EPIDEMIOLOGICAL_EXPANSION.md").read_text(encoding="utf-8")
+    assert "'2'=2" not in exp_md
+
+    f01_md = Path("docs/CID10_SEMANTIC_AND_F01_REPORT.md").read_text(encoding="utf-8")
+    assert "apenas `<5` AIH apresentou" not in f01_md
+    assert "prevalência do Capítulo V" not in f01_md
+
+    # Diary completeness check (P0-3)
+    diary = Path("docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
+    for bad in ("F328", "`3` `X60–X84`", "`4 → <5`", "`3 → <5`", "[5–9a: 1 (<5)"):
+        assert bad not in diary, f"Diary still contains leaking token: {bad}"

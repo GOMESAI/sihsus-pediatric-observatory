@@ -21,7 +21,7 @@ Cross-tabulation of all `10` accepted AIHs whose principal diagnosis (`DIAG_PRIN
 - **Inspected Schema Positions:** `DIAGSEC1..DIAGSEC9`, `CID_ASSO`, `CID_MORTE`, `CID_NOTIF`, plus `DIAG_SECUN` (verified `'0000'` zero-filled across all rows per `IT_SIHSUS_1603.pdf`).
 - **Real Pilot Findings (`RDMG2401_validated.parquet`):**
   - *AIHs with secondary mental and behavioral disorder diagnoses (`F00–F99`):* **`0`** (0%)
-  - *AIHs with recorded non-Chapter-V secondary diagnoses (`DIAGSEC1`):* **`42`** (10.6%, e.g., `X588`, `W199`, `X220`, `Y838`, `I500`; `TPDISEC1`: `'1'=40`, `'2'=2`)
+  - *AIHs with recorded non-Chapter-V secondary diagnoses (`DIAGSEC1`):* **`42`** (10.6%, e.g., `X588`, `W199`, `X220`, `Y838`, `I500`; `TPDISEC1`: `'1'=supr.`, `'2'=<5`)
   - *AIHs with no secondary diagnosis recorded:* **`355`** among non-Chapter-V AIHs (`365` across all `407`)
   - *Unavailable secondary schema:* **`0`** (`DIAGSEC1..9` present across all rows)
 - **Methodological Guardrail:** When multi-year extractions yield secondary Chapter V codes, each AIH is counted once in the unique aggregate (`N_AIH`), never double-counted when multiple `DIAGSEC*` columns hold `F`-codes, and never labeled as a primary psychiatric admission.

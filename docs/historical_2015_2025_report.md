@@ -38,7 +38,7 @@
 - **Top 3-Char Chapter V Category Overall:** `F32` — *Depressive episode* (`263` AIHs, `36.8%`)
 - **Clinical-Age Plausibility Sensitivity:** Raw Cap. V `715` vs. Plausible `709` (`23` HIGH anomalies, `6` REVIEW flags preserved without deletion)
 - **Secondary Surveillance (Separate Dimensions):** `X60–X84` = `28` · `Y10–Y34` = `21` · `T36–T50` = `155`
-- **Factorial Care Profile (Chapter V):** Female share `63.1%` · Urgency admissions (`CAR_INT=02`) `93.8%` · In-municipality retention (`MUNIC_MOV=314330`) `99.6%`
+- **Factorial Care Profile (Chapter V):** Female share `63.1%` · Urgency admissions (`CAR_INT=02`) `93.8%` · In-municipality retention (`MUNIC_MOV=314330`) `>99%` *(outside-municipality `<5` & complementary `suppr.` protected)*
 
 ## 4. Descriptive Period Comparison (Pre-Pandemic vs. Pandemic vs. Post-Pandemic)
 
