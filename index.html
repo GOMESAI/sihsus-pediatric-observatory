@@ -851,7 +851,6 @@
             <button id="langEnBtn" type="button" class="active">EN</button>
             <button id="langPtBtn" type="button">PT</button>
           </div>
-          <button id="copyLockBtn" type="button"></button>
           <button id="themeBtn" type="button"></button>
           <button id="printPdfBtn" type="button"></button>
           <button id="exportJsonBtn" type="button"></button>
@@ -1031,19 +1030,6 @@
   <div id="wsMobileDrawerWrap"></div>
   <div id="wsSearchModalWrap"></div>
 
-  <div id="pinModalOverlay" class="pin-modal-backdrop hidden">
-    <div class="pin-modal-card">
-      <h3 id="pinModalTitle" style="margin:0;"></h3>
-      <p id="pinModalDesc" class="muted" style="margin:0;"></p>
-      <input id="pinModalInput" type="password" autocomplete="off" />
-      <p id="pinModalError" class="muted hidden" style="margin:0; color:var(--danger);"></p>
-      <div class="btn-row" style="justify-content:flex-end;">
-        <button id="pinModalCancel" type="button"></button>
-        <button id="pinModalConfirm" type="button" class="btn-primary"></button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY_V3 = 'sih_sus_montes_claros_painel_v3';
     const STORAGE_KEY_V2 = 'sih_sus_montes_claros_painel_v2';
@@ -1116,7 +1102,7 @@
           lead: 'Before drawing any quantitative conclusion, every step must verify:',
           items: [
             '<strong>Clear delimitation:</strong> problem, population (0–17), territory (Montes Claros/MG), period (2015–2025), source (SIH/SUS), and hospital-only care scope.',
-            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (118 tests).',
+            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (124 tests).',
             '<strong>Epidemiological Rigor (Stage 2):</strong> Distinguish hospitalizations, AIHs (<code>IDENT</code>), and unique patients; compute month-by-month evolution, peak month, dominant age stratum, and leading Chapter V pathology accurately; never infer suicide attempts from <code>X60–X84</code>.',
             '<strong>BI, Security &amp; Integrity (Stages 3 &amp; 4):</strong> Interactive Power BI / Web charts, defensive static scanner (<code>security_guard.py</code>), SHA-256 artifact manifest (<code>PROJECT_INTEGRITY_MANIFEST.json</code>), and technical reports (<code>docs/annual_2024_report.md</code>) with explicit limitations.'
           ]
@@ -1153,7 +1139,7 @@
         scheduleHeaders: ['Week / Stage', 'Engineering Focus', 'Stack', 'Planned Deliverables & Milestones'],
         scheduleRows: [
           { id: 'w1', label: 'Week 1', focus: 'Delimitation, Pilot & 12-Month Reference Config', tool: 'DATASUS · Python', meta: 'Study SIH/SUS, validate 10+3 fields, configure 2024 annual cohort in config/project_config.yaml, audit 12/132 coverage keeping Mode 3 locked.' },
-          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 118 pytest tests.' },
+          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 124 pytest tests.' },
           { id: 'w3', label: 'Week 3 · Stage 2', focus: 'Month-by-Month Analytics & SQL Epidemiology', tool: 'SQL · Python', meta: 'Build sql/schema.sql, sql/epidemiological_queries.sql & src/annual_analytics.py: Jan–Dec peak, dominant age (15–17), F32/F329 ranking & IDENT audit.' },
           { id: 'w4', label: 'Week 4 · Stages 3 & 4', focus: 'BI Charts, Reproducibility, Security & Report', tool: 'Power BI · Streamlit · Report', meta: 'Integrate monthly chart & annual highlights in Panel/BI, publish docs/annual_2024_report.md, verify security-audit & SHA-256 manifest.' }
         ],
@@ -1167,7 +1153,7 @@
         routineBlocks: [
           { title: '1. Official Docs & Data Architecture', pct: '35%', desc: 'Review SIH/SUS dictionaries, ICD-10 tables, and Python/SQL/Power BI patterns while updating docs/.' },
           { title: '2. Hands-On Coding, SQL & BI Execution', pct: '55%', desc: 'Implement Python + Pandas ETL in src/, SQL models/queries in sql/, and Power BI visuals keeping raw files untouched.' },
-          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (118 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
+          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (124 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
         ],
         rigorTitle: '🛡️ Epidemiological Rigor Lens',
         clearRigorBtn: 'Clear checks',
@@ -1227,12 +1213,12 @@
         sourcesTitle: '📚 Official Sources & Technical Stack',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Official ICD-10 Tables', desc: 'Hospital Morbidity module (TabNet & File Transfer <span class="mono">RD</span> microdata) and WHO/DATASUS ICD-10 tables to validate the 10 fields and 2025 coverage.' },
-          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 118 automated <span class="mono">pytest</span> checks.' },
+          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 124 automated <span class="mono">pytest</span> checks.' },
           { title: 'SQLite Star Schema & Power BI (Stage 2 & Stage 3)', desc: 'Verified SQLite Star Schema (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) and Power BI semantic package (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Quick Reference · Python, SQL, Pytest & Integrity',
         cheatSub: 'Practical commands and guardrails across Stages 1 to 4:',
-        cheatBody: `# Setup, Security Audit & Reproducibility Tests (118 tests)
+        cheatBody: `# Setup, Security Audit & Reproducibility Tests (124 tests)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -1261,15 +1247,9 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
           mdTitle: '## DATA ACQUISITION & EXTRACTION AUTOMATION'
         },
         security: {
-          lockedBtn: '🔒 Copy Locked',
-          unlockedBtn: '🔓 Copy Unlocked',
-          modalTitle: 'Security Code Required',
-          modalDesc: 'Client-side UI deterrence PIN to prevent accidental copying/exporting during this browser session (not strong server cryptographic protection; configurable via SECURITY_PIN_SHA256).',
-          modalPh: 'Enter PIN...',
-          unlockBtn: 'Unlock',
-          cancelBtn: 'Cancel',
-          wrongPin: 'Invalid PIN. Try again.',
-          copyBlockedToast: '🔒 Copying disabled while panel is locked. Click Copy Locked to enter PIN.'
+          publicNotice: 'Open public aggregates (Apache-2.0 · <5 suppressed)',
+          downloadToast: '✓ Public file downloaded.',
+          copiedToastOpen: '✓ Copied to clipboard (public aggregate report).'
         },
         importOk: '✓ Backup imported!',
         importErr: 'Invalid JSON file.',
@@ -1463,7 +1443,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
           lead: 'Antes de qualquer conclusão quantitativa, todas as etapas devem verificar:',
           items: [
             '<strong>Delimitação clara:</strong> problema, população (0–17), território (Montes Claros/MG), período (2015–2025), fonte (SIH/SUS) e escopo apenas hospitalar.',
-            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (118 testes).',
+            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (124 testes).',
             '<strong>Rigor epidemiológico (Etapa 2):</strong> distinguir internações, AIHs (<code>IDENT</code>) e pacientes únicos; apurar evolução mês a mês, mês de pico, faixa etária dominante e CID-10 líder na faixa e no fechamento anual; nunca inferir tentativa de suicídio de <code>X60–X84</code>.',
             '<strong>BI, Segurança &amp; Integridade (Etapas 3 e 4):</strong> gráficos no Power BI e Painel Web, scanner estático defensivo (<code>security_guard.py</code>), manifesto SHA-256 (<code>PROJECT_INTEGRITY_MANIFEST.json</code>) e relatórios (<code>docs/annual_2024_report.md</code>) com limitações explícitas.'
           ]
@@ -1500,7 +1480,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         scheduleHeaders: ['Semana / Etapa', 'Foco de Engenharia', 'Stack', 'Entregáveis e Marcos Planejados'],
         scheduleRows: [
           { id: 'w1', label: 'Semana 1', focus: 'Delimitação, Piloto & Config 12 Meses', tool: 'DATASUS · Python', meta: 'Estudar SIH/SUS, validar 10+3 campos, configurar coorte anual 2024 em config/project_config.yaml e auditar 12/132 na matriz mantendo Modo 3 bloqueado.' },
-          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 118 testes pytest.' },
+          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 124 testes pytest.' },
           { id: 'w3', label: 'Semana 3 · Etapa 2', focus: 'Série Mensal, SQL & Fechamento Anual (AIHs)', tool: 'SQL · Python', meta: 'Estruturar sql/schema.sql, sql/epidemiological_queries.sql e src/annual_analytics.py: pico mensal, faixa dominante (15–17), F32/F329 e auditoria IDENT.' },
           { id: 'w4', label: 'Semana 4 · Etapas 3 e 4', focus: 'BI Mensal, Reprodutibilidade, Segurança & Relatório', tool: 'Power BI · Streamlit · Texto', meta: 'Integrar gráfico mês a mês e 4 destaques no Painel/BI, publicar docs/annual_2024_report.md, validar security-audit e manifesto SHA-256.' }
         ],
@@ -1514,7 +1494,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         routineBlocks: [
           { title: '1. Documentação Oficial & Arquitetura', pct: '35%', desc: 'Consultar dicionário do SIH/SUS, tabela CID-10 oficial e padrões de Python/SQL/Power BI atualizando docs/.' },
           { title: '2. Código, Modelagem SQL & Power BI', pct: '55%', desc: 'Desenvolver ETL Python + Pandas em src/, modelagem e consultas em sql/ e visuais no Power BI preservando dados brutos.' },
-          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (118 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
+          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (124 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
         ],
         rigorTitle: '🛡️ Lente de Rigor Epidemiológico',
         clearRigorBtn: 'Limpar checks',
@@ -1574,12 +1554,12 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         sourcesTitle: '📚 Fontes Oficiais & Stack Técnica',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Tabela Oficial CID-10', desc: 'Módulo de Morbidade Hospitalar (TabNet & Transferência de Arquivos <span class="mono">RD</span>) e tabelas CID-10 (DATASUS/OMS) para validar os 10 campos e cobertura de 2025.' },
-          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 118 testes automatizados (<span class="mono">pytest</span>).' },
+          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 124 testes automatizados (<span class="mono">pytest</span>).' },
           { title: 'SQLite Star Schema & Power BI (Etapa 2 e Etapa 3)', desc: 'Star Schema SQLite verificado (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) e pacote semântico Power BI (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Cola Rápida · Python, SQL, Pytest & Integridade',
         cheatSub: 'Comandos práticos e regras de ouro das Etapas 1 a 4:',
-        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (118 testes)
+        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (124 testes)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -1608,15 +1588,9 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           mdTitle: '## DATA ACQUISITION & EXTRACTION AUTOMATION'
         },
         security: {
-          lockedBtn: '🔒 Cópia Bloqueada',
-          unlockedBtn: '🔓 Cópia Liberada',
-          modalTitle: 'Código de Segurança Necessário',
-          modalDesc: 'PIN local de dissuasão de cópia/exportação nesta sessão do navegador (proteção visual client-side; alterável via SECURITY_PIN_SHA256).',
-          modalPh: 'Digite o PIN...',
-          unlockBtn: 'Desbloquear',
-          cancelBtn: 'Cancelar',
-          wrongPin: 'PIN incorreto. Tente novamente.',
-          copyBlockedToast: '🔒 Cópia bloqueada. Clique em Cópia Bloqueada e informe o PIN.'
+          publicNotice: 'Agregados públicos abertos (Apache-2.0 · <5 suprimidos)',
+          downloadToast: '✓ Arquivo público baixado.',
+          copiedToastOpen: '✓ Copiado para a área de transferência (relatório público).'
         },
         importOk: '✓ Backup importado!',
         importErr: 'Arquivo JSON inválido.',
@@ -1787,7 +1761,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           { id: 'w2-4', en: 'Apply strict 0–17 filter, create the 5 age strata, and map the 4 ICD-10 groups', pt: 'Aplicar filtro estrito de 0–17 anos, criar as 5 faixas etárias e os 4 grupos CID-10' },
           { id: 'w2-5', en: 'Document all cleaning rules & exclusion counts in docs/transformation_rules.md', pt: 'Documentar todas as regras de limpeza e contagens de exclusão em docs/transformation_rules.md' },
           { id: 'w2-6', en: 'Write and pass automated quality tests in tests/test_data_quality.py (pytest -v)', pt: 'Atualizar e aprovar testes automatizados em tests/test_data_quality.py (pytest -v)' },
-          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 118 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 118 testes pytest' }
+          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 124 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 124 testes pytest' }
         ]
       },
       {
@@ -1840,7 +1814,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       { id: 'rep-4', enTitle: '4. Organized Source & SQL Code', enDesc: 'Modular scripts in src/ and relational SQL in sql/', ptTitle: '4. Código Organizado (Python & SQL)', ptDesc: 'Scripts modulares em src/ e modelagem/queries em sql/' },
       { id: 'rep-5', enTitle: '5. Execution Instructions', enDesc: 'README.md step-by-step commands tested from a clean setup', ptTitle: '5. Instruções de Execução', ptDesc: 'Comandos passo a passo do README.md testados do zero' },
       { id: 'rep-6', enTitle: '6. Pinned Dependencies', enDesc: 'requirements.txt complete and verified in clean virtualenv', ptTitle: '6. Dependências Utilizadas', ptDesc: 'requirements.txt completo e verificado em ambiente virtual limpo' },
-      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 118 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 118 verificações Pytest passando com pytest -v' },
+      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 124 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 124 verificações Pytest passando com pytest -v' },
       { id: 'rep-8', enTitle: '8. Security Audit & SHA-256 Manifest', enDesc: 'security-audit clean & PROJECT_INTEGRITY_MANIFEST.json synced', ptTitle: '8. Auditoria de Segurança & Manifesto SHA-256', ptDesc: 'security-audit limpo e PROJECT_INTEGRITY_MANIFEST.json sincronizado' }
     ];
 
@@ -2153,11 +2127,19 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
     let harnessMode3Message = '';
     let harnessImportError = '';
     let opHarnessScenario = 'PASS_VALID';
-    let opHarnessStageIdx = 9;
+    let opHarnessStageIdx = 3;
+    let opRunCount = 0;
+    let opHarnessFeedback = { code: 'init', step: 3, max: 9, run: 0 };
+    let harnessReplayFeedback = { code: 'idle', step: 0, total: 6, run: 0 };
+    let harnessReplayRunCount = 0;
     let menuEspecialRepoScope = 'annual2024';
     let menuEspecialStudy = 'study_a_pediatric_mh';
     let menuEspecialDecision = 'AWAITING_PROTOCOL_REVIEW';
-    let menuEspecialSimStep = 6;
+    let menuEspecialSimStep = 2;
+    let menuEspecialFeedback = { code: 'init', step: 2, cycle: 0 };
+    let menuEspecialCycleCount = 0;
+    let localWorkbenchEdit = false;
+    let epiResetNotice = false;
     window.__openNicheSandbox = function (studyId) {
       menuEspecialStudy = studyId || 'study_a_pediatric_mh';
       menuEspecialRepoScope = 'annual2024';
@@ -2239,7 +2221,6 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       document.getElementById('themeBtn').textContent = state.theme === 'dark' ? tr.themeLight : tr.themeDark;
       const printBtn = document.getElementById('printPdfBtn');
       if (printBtn) printBtn.textContent = tr.printPdf;
-      updateCopyLockUi();
       document.getElementById('exportJsonBtn').textContent = tr.exportJson;
       document.getElementById('importJsonBtn').textContent = tr.importJson;
       if (!document.getElementById('resetBtn').classList.contains('danger-confirm')) {
@@ -2496,9 +2477,39 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       document.getElementById('readmeContainer').innerHTML = t().readmeHtml();
     }
 
+    function renderWorkbenchReadOnlyBar(isEn) {
+      return `
+        <div class="callout info" style="padding:10px 14px; margin-bottom:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <p style="margin:0; font-size:12.5px;">
+            ${localWorkbenchEdit
+              ? (isEn ? '<strong>Local Browser Draft Mode Active:</strong> Edits are stored privately in this browser (<code>localStorage</code>) and never modify the published GitHub repository.' : '<strong>Modo Rascunho Local Ativo:</strong> Alterações ficam salvas apenas no seu navegador (<code>localStorage</code>) e nunca modificam o repositório publicado.')
+              : (isEn ? '<strong>Public Read-Only Publication:</strong> Records below are locked against accidental edits. Enable local browser draft mode to annotate privately.' : '<strong>Publicação Pública em Modo Somente Leitura:</strong> Os registros abaixo estão protegidos contra edições acidentais. Ative o rascunho local se desejar anotar no seu navegador.')}
+          </p>
+          <button type="button" data-toggle-workbench-edit="1" class="${localWorkbenchEdit ? '' : 'btn-primary'}" style="white-space:nowrap;">
+            ${localWorkbenchEdit
+              ? (isEn ? '🔒 Return to Read-Only' : '🔒 Voltar para Somente Leitura')
+              : (isEn ? '✏️ Enable Local Draft' : '✏️ Ativar Rascunho Local')}
+          </button>
+        </div>
+      `;
+    }
+
+    function bindWorkbenchToggle(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('[data-toggle-workbench-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          localWorkbenchEdit = !localWorkbenchEdit;
+          renderChecklist();
+          renderNotebook();
+          renderDeliverables();
+        });
+      });
+    }
+
     function renderChecklist() {
       const tr = t();
-      document.getElementById('checklistSaveHint').textContent = tr.checklistSaveHint;
+      const isEnCl = state.lang === 'en';
+      document.getElementById('checklistSaveHint').textContent = localWorkbenchEdit ? tr.checklistSaveHint : (isEnCl ? 'Public read-only snapshot — enable Local Draft to toggle tasks privately in this browser.' : 'Visualização pública somente leitura — ative o Rascunho Local para marcar tarefas no seu navegador.');
       document.getElementById('checklistFilters').innerHTML = Object.entries(tr.filters).map(([key, label]) =>
         `<button data-filter="${key}" class="filter-btn ${state.filter === key ? 'active' : ''}" type="button">${escapeHtml(label)}</button>`
       ).join('');
@@ -2514,7 +2525,8 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       const visible = SECTIONS_META.filter(s => state.filter === 'all' || s.group === state.filter);
       const container = document.getElementById('checklistContainer');
 
-      container.innerHTML = visible.map(sec => {
+      const disCl = localWorkbenchEdit ? '' : 'disabled';
+      container.innerHTML = renderWorkbenchReadOnlyBar(isEnCl) + visible.map(sec => {
         const items = getAllTasksForSection(sec.id);
         const done = items.filter(i => i.done).length;
         const total = items.length;
@@ -2536,20 +2548,20 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               ${items.map(item => `
                 <div class="check-row">
                   <label class="check-item">
-                    <input type="checkbox" data-sec="${sec.id}" data-item="${escapeHtml(item.id)}" data-custom="${item.custom ? '1' : '0'}" ${item.done ? 'checked' : ''} />
+                    <input type="checkbox" data-sec="${sec.id}" data-item="${escapeHtml(item.id)}" data-custom="${item.custom ? '1' : '0'}" ${item.done ? 'checked' : ''} ${disCl} />
                     <span class="${item.done ? 'done-text' : ''}">
                       ${escapeHtml(item.text)}
                       ${item.custom ? `<span class="badge badge-muted" style="margin-left:6px;">${escapeHtml(tr.customTag)}</span>` : ''}
                     </span>
                   </label>
-                  ${item.custom ? `<button type="button" class="icon-btn" data-del-task="${escapeHtml(item.id)}" title="${escapeHtml(tr.removeTitle)}">✕</button>` : ''}
+                  ${localWorkbenchEdit && item.custom ? `<button type="button" class="icon-btn" data-del-task="${escapeHtml(item.id)}" title="${escapeHtml(tr.removeTitle)}">✕</button>` : ''}
                 </div>
               `).join('')}
             </div>
-            <div class="add-inline">
+            ${localWorkbenchEdit ? `<div class="add-inline">
               <input type="text" data-new-task-input="${sec.id}" placeholder="${escapeHtml(tr.addTaskPlaceholder)}" />
               <button type="button" data-add-task="${sec.id}">${escapeHtml(tr.addTaskBtn)}</button>
-            </div>
+            </div>` : ''}
           </div>
         `;
       }).join('');
@@ -2578,6 +2590,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         });
       });
 
+      bindWorkbenchToggle(container);
       container.querySelectorAll('[data-add-task]').forEach(btn => {
         const addFn = () => {
           const secId = btn.dataset.addTask;
@@ -2769,6 +2782,15 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
 
     function renderQuickLogs() {
       const tr = t();
+      const isEnQl = state.lang === 'en';
+      const el = document.getElementById('quickLogCard');
+      const curRoute = String((state.nav && state.nav.activeRoute) || '');
+      if (/^docs\/weeks\/w[1-4]$/.test(curRoute)) {
+        el.classList.add('hidden');
+        el.innerHTML = '';
+        return;
+      }
+      el.classList.remove('hidden');
       const todayIso = new Date().toISOString().slice(0, 10);
       const stageOptions = SECTIONS_META.map(s => `<option value="${s.id}">${escapeHtml(s.stepTag[state.lang])}</option>`).join('');
 
@@ -2785,7 +2807,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                       <span class="badge badge-muted">${escapeHtml(sec.stepTag[state.lang])}</span>
                       ${lg.source ? `<span class="badge badge-muted mono">${escapeHtml(lg.source)}</span>` : ''}
                     </div>
-                    <button type="button" class="icon-btn" data-del-log="${escapeHtml(lg.id)}" title="${escapeHtml(tr.removeTitle)}">✕</button>
+                    ${localWorkbenchEdit ? `<button type="button" class="icon-btn" data-del-log="${escapeHtml(lg.id)}" title="${escapeHtml(tr.removeTitle)}">✕</button>` : ''}
                   </div>
                   <p style="margin:0; font-size:13px;">${escapeHtml(lg.text)}</p>
                 </div>
@@ -2793,7 +2815,6 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             }).join('')}
           </div>`;
 
-      const el = document.getElementById('quickLogCard');
       el.innerHTML = `
         <div class="sec-head">
           <div>
@@ -2802,6 +2823,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           </div>
           <span class="badge badge-muted mono">${state.logs.length}</span>
         </div>
+        ${localWorkbenchEdit ? `
         <div class="grid-3" style="margin-top:8px;">
           <div>
             <label class="field-lbl">${escapeHtml(tr.quickLogDate)}</label>
@@ -2823,13 +2845,14 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             <button id="qlSaveBtn" type="button" class="btn-primary" style="white-space:nowrap; height:54px;">${escapeHtml(tr.quickLogBtn)}</button>
           </div>
         </div>
+        ` : `<p class="muted" style="margin:6px 0 0; font-size:12px;">${isEnQl ? 'Read-only public log snapshot. Enable Local Draft below to add personal notes in this browser.' : 'Registro público em modo somente leitura. Ative o Rascunho Local abaixo para adicionar anotações privadas neste navegador.'}</p>`}
         ${logsHtml}
       `;
 
-      const activeId = getActiveStageId();
-      document.getElementById('qlStage').value = activeId;
-
-      document.getElementById('qlSaveBtn').addEventListener('click', () => {
+      const qlStageEl = document.getElementById('qlStage');
+      if (qlStageEl) qlStageEl.value = getActiveStageId();
+      const qlSaveBtnEl = document.getElementById('qlSaveBtn');
+      if (qlSaveBtnEl) qlSaveBtnEl.addEventListener('click', () => {
         const text = (document.getElementById('qlText').value || '').trim();
         if (!text) return;
         state.logs.unshift({
@@ -2857,7 +2880,12 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
     function renderNotebook() {
       renderQuickLogs();
       const tr = t();
-      const w = state.activeNoteWeek || 'w1';
+      const isEnNb = state.lang === 'en';
+      const curRouteNb = String((state.nav && state.nav.activeRoute) || '');
+      const routeWkMatch = curRouteNb.match(/^docs\/weeks\/(w[1-4])$/);
+      const w = routeWkMatch ? routeWkMatch[1] : (state.activeNoteWeek || 'w1');
+      if (routeWkMatch && state.activeNoteWeek !== w) state.activeNoteWeek = w;
+      const roAttr = localWorkbenchEdit ? '' : 'readonly';
 
       document.getElementById('noteWeekBtns').innerHTML = Object.entries(tr.noteWeekBtns).map(([wk, label]) =>
         `<button data-note-week="${wk}" type="button" class="note-week-btn ${wk === w ? 'active' : ''}">${escapeHtml(label)}</button>`
@@ -2865,7 +2893,12 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
 
       document.querySelectorAll('.note-week-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.activeNoteWeek = btn.dataset.noteWeek;
+          const targetWk = btn.dataset.noteWeek;
+          state.activeNoteWeek = targetWk;
+          if (/^docs\/weeks\/w[1-4]$/.test(curRouteNb) && window.WS_NAV && typeof window.WS_NAV.navigateTo === 'function') {
+            window.WS_NAV.navigateTo('docs/weeks/' + targetWk);
+            return;
+          }
           saveState();
           renderNotebook();
         });
@@ -2896,20 +2929,20 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               <div class="grid-2">
                 <div>
                   <label class="field-lbl">${escapeHtml(tr.dayDateLbl)}</label>
-                  <input type="text" data-day="${dKey}" data-prop="date" value="${escapeHtml(d.date)}" placeholder="08/12" />
+                  <input type="text" data-day="${dKey}" data-prop="date" value="${escapeHtml(d.date)}" placeholder="08/12" ${roAttr} />
                 </div>
                 <div>
                   <label class="field-lbl">${escapeHtml(tr.daySourceLbl)}</label>
-                  <input type="text" data-day="${dKey}" data-prop="source" value="${escapeHtml(d.source)}" placeholder="${escapeHtml(tr.daySourcePh)}" />
+                  <input type="text" data-day="${dKey}" data-prop="source" value="${escapeHtml(d.source)}" placeholder="${escapeHtml(tr.daySourcePh)}" ${roAttr} />
                 </div>
               </div>
               <div>
                 <label class="field-lbl">${escapeHtml(tr.dayDoneLbl)}</label>
-                <textarea data-day="${dKey}" data-prop="done" placeholder="${escapeHtml(tr.dayDonePh)}">${escapeHtml(d.done)}</textarea>
+                <textarea data-day="${dKey}" data-prop="done" placeholder="${escapeHtml(tr.dayDonePh)}" ${roAttr}>${escapeHtml(d.done)}</textarea>
               </div>
               <div>
                 <label class="field-lbl">${escapeHtml(tr.dayQuestionsLbl)}</label>
-                <input type="text" data-day="${dKey}" data-prop="questions" value="${escapeHtml(d.questions)}" placeholder="${escapeHtml(tr.dayQuestionsPh)}" />
+                <input type="text" data-day="${dKey}" data-prop="questions" value="${escapeHtml(d.questions)}" placeholder="${escapeHtml(tr.dayQuestionsPh)}" ${roAttr} />
               </div>
             </div>
           </details>
@@ -2917,19 +2950,20 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       }).join('');
 
       container.innerHTML = `
-        <div class="card">
+        ${renderWorkbenchReadOnlyBar(isEnNb)}
+        <div class="card" id="notebookActiveWeekCard" data-active-week="${escapeHtml(w)}">
           <div class="sec-head">
             <div>
               <h2>${escapeHtml(schema.title[state.lang])}</h2>
               <p class="muted" style="margin-top:2px;">${escapeHtml(schema.subtitle[state.lang])}</p>
             </div>
-            <span class="badge badge-muted mono">${escapeHtml(tr.autoSavedBadge)}</span>
+            <span class="badge ${localWorkbenchEdit ? 'badge-warning' : 'badge-success'} mono">${localWorkbenchEdit ? escapeHtml(tr.autoSavedBadge) : (isEnNb ? 'READ-ONLY SNAPSHOT' : 'SOMENTE LEITURA')}</span>
           </div>
           <div class="grid-2" style="margin-top:10px;">
             ${schema.techFields.map(f => `
               <div>
                 <label class="field-lbl">${escapeHtml(f[state.lang])}</label>
-                <textarea data-tech="${escapeHtml(f.key)}" placeholder="${escapeHtml(state.lang === 'en' ? f.phEn : f.phPt)}">${escapeHtml(nb.tech[f.key] || '')}</textarea>
+                <textarea data-tech="${escapeHtml(f.key)}" placeholder="${escapeHtml(state.lang === 'en' ? f.phEn : f.phPt)}" ${roAttr}>${escapeHtml(nb.tech[f.key] || '')}</textarea>
               </div>
             `).join('')}
           </div>
@@ -2950,20 +2984,21 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           <div class="grid-3" style="margin-top:8px;">
             <div>
               <label class="field-lbl">${escapeHtml(tr.retroValidatedLbl)}</label>
-              <textarea data-retro="validated" placeholder="${escapeHtml(tr.retroValidatedPh)}">${escapeHtml(nb.retro.validated || '')}</textarea>
+              <textarea data-retro="validated" placeholder="${escapeHtml(tr.retroValidatedPh)}" ${roAttr}>${escapeHtml(nb.retro.validated || '')}</textarea>
             </div>
             <div>
               <label class="field-lbl">${escapeHtml(tr.retroPendingLbl)}</label>
-              <textarea data-retro="pending" placeholder="${escapeHtml(tr.retroPendingPh)}">${escapeHtml(nb.retro.pending || '')}</textarea>
+              <textarea data-retro="pending" placeholder="${escapeHtml(tr.retroPendingPh)}" ${roAttr}>${escapeHtml(nb.retro.pending || '')}</textarea>
             </div>
             <div>
               <label class="field-lbl">${escapeHtml(tr.retroEvidenceLbl)}</label>
-              <textarea data-retro="evidence" placeholder="${escapeHtml(tr.retroEvidencePh)}">${escapeHtml(nb.retro.evidence || '')}</textarea>
+              <textarea data-retro="evidence" placeholder="${escapeHtml(tr.retroEvidencePh)}" ${roAttr}>${escapeHtml(nb.retro.evidence || '')}</textarea>
             </div>
           </div>
         </div>
       `;
 
+      bindWorkbenchToggle(container);
       container.querySelectorAll('textarea[data-tech]').forEach(ta => {
         ta.addEventListener('input', e => {
           state.notebooks[w].tech[e.target.dataset.tech] = e.target.value;
@@ -3089,8 +3124,12 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         ...state.customDeliverables.map(d => ({ ...d, hint: 'path/or/url', custom: true }))
       ];
 
+      const disDel = localWorkbenchEdit ? '' : 'disabled';
+      const roDel = localWorkbenchEdit ? '' : 'readonly';
+      const addInlineEl = document.getElementById('addDelBtn')?.closest('.add-inline');
+      if (addInlineEl) addInlineEl.classList.toggle('hidden', !localWorkbenchEdit);
       const container = document.getElementById('deliverablesCards');
-      container.innerHTML = allDeliverables.map(d => `
+      container.innerHTML = `<div style="grid-column:1 / -1;">${renderWorkbenchReadOnlyBar(state.lang === 'en')}</div>` + allDeliverables.map(d => `
         <div class="subcard">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
@@ -3098,16 +3137,17 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               <h3 style="margin-top:2px;" class="${d.done ? 'done-text' : ''}">${escapeHtml(d.title)}</h3>
             </div>
             <div class="btn-row">
-              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer; white-space:nowrap;">
-                <input type="checkbox" data-del-check="${escapeHtml(d.id)}" data-custom="${d.custom ? '1' : '0'}" ${d.done ? 'checked' : ''} style="width:15px; height:15px; accent-color:var(--primary); cursor:pointer;" />
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:${localWorkbenchEdit ? 'pointer' : 'default'}; white-space:nowrap;">
+                <input type="checkbox" data-del-check="${escapeHtml(d.id)}" data-custom="${d.custom ? '1' : '0'}" ${d.done ? 'checked' : ''} ${disDel} style="width:15px; height:15px; accent-color:var(--primary);" />
                 <span>${escapeHtml(tr.completedLbl)}</span>
               </label>
-              ${d.custom ? `<button type="button" class="icon-btn" data-del-remove="${escapeHtml(d.id)}" title="${escapeHtml(tr.removeTitle)}">✕</button>` : ''}
+              ${localWorkbenchEdit && d.custom ? `<button type="button" class="icon-btn" data-del-remove="${escapeHtml(d.id)}" title="${escapeHtml(tr.removeTitle)}">✕</button>` : ''}
             </div>
           </div>
-          <input type="text" data-del-path="${escapeHtml(d.id)}" data-custom="${d.custom ? '1' : '0'}" value="${escapeHtml(d.path)}" placeholder="${escapeHtml(d.hint)}" />
+          <input type="text" data-del-path="${escapeHtml(d.id)}" data-custom="${d.custom ? '1' : '0'}" value="${escapeHtml(d.path)}" placeholder="${escapeHtml(d.hint)}" ${roDel} />
         </div>
       `).join('');
+      bindWorkbenchToggle(container);
 
       container.querySelectorAll('input[data-del-check]').forEach(cb => {
         cb.addEventListener('change', e => {
@@ -17062,10 +17102,21 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               study_id: curCfg.id,
               scope: menuEspecialRepoScope,
               territory: curCfg.territory,
+              simulated_stage: `${simActiveCount}/${curCfg.stages.length}`,
               gate_action: menuEspecialDecision,
+              cycle_count: menuEspecialCycleCount,
               adults_included: 0,
               result: menuEspecialDecision === 'REVIEW_AND_PROCEED' ? curCfg.resultJson : (menuEspecialDecision === 'ABORT_AFTER_REVIEW' ? { status: 'ABORTED_CLEANLY', writes_performed: 0 } : { status: 'AWAITING_HUMAN_REVIEW' })
             };
+            const meFeedbackMap = {
+              init: isEn ? `Ready at stage ${simActiveCount}/${curCfg.stages.length}. Click Simulate Stage +1 or choose a gate action.` : `Pronto na etapa ${simActiveCount}/${curCfg.stages.length}. Clique em Simular Etapa +1 ou escolha uma ação de revisão.`,
+              step: isEn ? `Advanced to stage ${simActiveCount}/${curCfg.stages.length} (step #${menuEspecialCycleCount}).` : `Avançou para a etapa ${simActiveCount}/${curCfg.stages.length} (ação #${menuEspecialCycleCount}).`,
+              wrap: isEn ? `Cycle restarted at stage ${simActiveCount}/${curCfg.stages.length} (step #${menuEspecialCycleCount}).` : `Ciclo reiniciado na etapa ${simActiveCount}/${curCfg.stages.length} (ação #${menuEspecialCycleCount}).`,
+              proceed: isEn ? `Approved: REVIEW_AND_PROCEED — all ${curCfg.stages.length}/${curCfg.stages.length} stages active (action #${menuEspecialCycleCount}).` : `Aprovado: REVIEW_AND_PROCEED — todas as ${curCfg.stages.length}/${curCfg.stages.length} etapas ativas (ação #${menuEspecialCycleCount}).`,
+              abort: isEn ? `Halted: ABORT_AFTER_REVIEW — 0 writes performed (action #${menuEspecialCycleCount}).` : `Interrompido: ABORT_AFTER_REVIEW — 0 gravações executadas (ação #${menuEspecialCycleCount}).`,
+              reset: isEn ? `Reset complete: stage 0/${curCfg.stages.length}, awaiting protocol review (action #${menuEspecialCycleCount}).` : `Zerado com sucesso: etapa 0/${curCfg.stages.length}, aguardando revisão (ação #${menuEspecialCycleCount}).`
+            };
+            const meFbText = meFeedbackMap[menuEspecialFeedback.code] || meFeedbackMap.init;
             return `
               <div class="sec-head">
                 <div style="display:flex; align-items:center; gap:12px;">
@@ -17093,12 +17144,14 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
 
               ${curCfg.scopeNote ? `<div class="callout info" style="padding:10px 12px; margin-bottom:10px;"><p style="margin:0; font-size:12px;">${escapeHtml(curCfg.scopeNote)}</p></div>` : ''}
               <div class="subcard" style="margin-bottom:12px;">
-                <div class="btn-row" style="margin-bottom:8px;">
+                <div class="btn-row" style="margin-bottom:8px; align-items:center;">
                   <button type="button" id="meSimStepBtn" class="btn-primary">${isEn ? '▶ Simulate Stage +1' : '▶ Simular Etapa +1'}</button>
                   <button type="button" id="meProceedBtn" style="border-color:var(--success); color:var(--success);">${isEn ? '✅ Review & Proceed' : '✅ Revisar e Prosseguir'}</button>
                   <button type="button" id="meAbortBtn">${isEn ? '🛑 Abort After Review' : '🛑 Abortar Após Revisão'}</button>
                   <button type="button" id="meResetGateBtn">${isEn ? '↺ Reset' : '↺ Zerar'}</button>
+                  <span id="meStageCounter" class="badge badge-muted mono">${isEn ? 'Stage' : 'Etapa'} ${simActiveCount}/${curCfg.stages.length}</span>
                 </div>
+                <p id="meGateFeedback" class="muted mono" role="status" style="margin:0 0 8px; font-size:11.5px; color:${menuEspecialFeedback.code === 'proceed' ? 'var(--success)' : (menuEspecialFeedback.code === 'abort' ? 'var(--danger)' : 'var(--text)')};">${escapeHtml(meFbText)}</p>
                 <div style="display:flex; flex-direction:column; gap:6px;">
                   ${curCfg.stages.map(([stLbl, stVal], idx) => {
                     const active = idx < simActiveCount;
@@ -17217,7 +17270,19 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               }
               <button id="harnessResetDemoBtn" type="button">${isEn ? '↺ Restart Replay' : '↺ Reiniciar Simulação'}</button>
               <span class="badge badge-muted mono">${escapeHtml(snap.uf)} · ${escapeHtml(snap.competency)} · ${escapeHtml(snap.execution_id)}</span>
+              <span id="harnessReplayCounter" class="badge badge-cyan mono">${isEn ? 'Step' : 'Etapa'} ${isRealLog ? steps.length : harnessDemoStep}/${steps.length}</span>
             </div>
+            <p id="harnessReplayFeedback" class="muted mono" role="status" style="margin:8px 0 0; font-size:11.5px;">${escapeHtml(
+              harnessReplayFeedback.code === 'locked'
+                ? (isEn ? `Mode 3 safety lock triggered (action #${harnessReplayRunCount}).` : `Trava de segurança do Modo 3 acionada (ação #${harnessReplayRunCount}).`)
+                : (harnessReplayFeedback.code === 'running'
+                  ? (isEn ? `Replaying stage ${harnessDemoStep}/${steps.length} (run #${harnessReplayRunCount})...` : `Executando etapa ${harnessDemoStep}/${steps.length} (execução #${harnessReplayRunCount})...`)
+                  : (harnessReplayFeedback.code === 'done'
+                    ? (isEn ? `Replay completed: ${steps.length}/${steps.length} stages passed (run #${harnessReplayRunCount}).` : `Simulação concluída: ${steps.length}/${steps.length} etapas verificadas (execução #${harnessReplayRunCount}).`)
+                    : (harnessReplayFeedback.code === 'reset'
+                      ? (isEn ? `Replay reset to 0/${steps.length} — awaiting execution (action #${harnessReplayRunCount}).` : `Simulação reiniciada para 0/${steps.length} — aguardando execução (ação #${harnessReplayRunCount}).`)
+                      : (isEn ? `Ready to replay ${steps.length} audited pipeline stages.` : `Pronto para simular ${steps.length} etapas auditadas do pipeline.`))))
+            )}</p>
           </div>
 
           <div class="progress-head">
@@ -17508,18 +17573,32 @@ python -m acquisition.cli sync-dashboard</pre>
               [isEn ? '8. Child Privacy Filter (<5 Suppression)' : '8. Filtro LGPD/ECA (<5 Supressão)', 'privacy_filter.py'],
               [isEn ? '9. JSONL Manifest & Dashboard Sync' : '9. Manifesto JSONL & Sync Público', 'dashboard_sync.py']
             ];
-            const activeCutoff = (sc.failAt >= 0 && opHarnessStageIdx > sc.failAt) ? (sc.failAt + 1) : opHarnessStageIdx;
+            const maxOpStep = sc.failAt >= 0 ? (sc.failAt + 1) : 9;
+            const activeCutoff = Math.min(maxOpStep, opHarnessStageIdx);
             const manifestObj = {
               synthetic_demo: true,
               scenario: opHarnessScenario,
+              run_sequence: opRunCount,
               source_file: sc.file,
               sha256_preview: sc.sha,
               stages_evaluated: activeCutoff,
+              max_stages: maxOpStep,
               validation_status: activeCutoff === 0 ? 'IDLE' : (sc.failAt >= 0 && activeCutoff > sc.failAt ? sc.statusText : (activeCutoff >= 9 ? sc.statusText : 'RUNNING')),
               synthetic_rows_read: activeCutoff >= 4 && sc.failAt < 0 ? sc.rowsRead : 0,
               synthetic_accepted_0_17: activeCutoff >= 6 && sc.failAt < 0 ? sc.rowsOut : 0,
               privacy_filter_applied: activeCutoff >= 8 && sc.failAt < 0
             };
+            const opFbText = opHarnessFeedback.code === 'step'
+              ? (isEn ? `Advanced to stage ${activeCutoff}/${maxOpStep} (action #${opRunCount}).` : `Avançou para a etapa ${activeCutoff}/${maxOpStep} (ação #${opRunCount}).`)
+              : (opHarnessFeedback.code === 'wrap'
+                ? (isEn ? `Cycle restarted at stage ${activeCutoff}/${maxOpStep} (action #${opRunCount}).` : `Ciclo reiniciado na etapa ${activeCutoff}/${maxOpStep} (ação #${opRunCount}).`)
+                : (opHarnessFeedback.code === 'runall'
+                  ? (isEn ? `Executed all reachable stages: ${activeCutoff}/${maxOpStep} (${manifestObj.validation_status} · run #${opRunCount}).` : `Todas as etapas acessíveis executadas: ${activeCutoff}/${maxOpStep} (${manifestObj.validation_status} · execução #${opRunCount}).`)
+                  : (opHarnessFeedback.code === 'reset'
+                    ? (isEn ? `Sandbox reset to 0/${maxOpStep} IDLE (action #${opRunCount}).` : `Sandbox zerado para 0/${maxOpStep} IDLE (ação #${opRunCount}).`)
+                    : (opHarnessFeedback.code === 'scenario'
+                      ? (isEn ? `Scenario switched to ${opHarnessScenario} at stage ${activeCutoff}/${maxOpStep}.` : `Cenário alterado para ${opHarnessScenario} na etapa ${activeCutoff}/${maxOpStep}.`)
+                      : (isEn ? `Ready at stage ${activeCutoff}/${maxOpStep}. Use Step +1, Run All, or Reset.` : `Pronto na etapa ${activeCutoff}/${maxOpStep}. Use Avançar +1, Executar Todas ou Zerar.`)))));
             return `
               <div class="btn-row" style="margin-bottom:10px;">
                 ${Object.entries(opScenarios).map(([k, info]) => `<button type="button" class="filter-btn ${opHarnessScenario === k ? 'active' : ''}" data-op-scenario="${k}">${escapeHtml(isEn ? info.lblEn : info.lblPt)}</button>`).join('')}
@@ -17529,11 +17608,13 @@ python -m acquisition.cli sync-dashboard</pre>
                   <span class="muted" style="color:var(--text);">${escapeHtml(isEn ? sc.noteEn : sc.notePt)}</span>
                   <span class="badge ${sc.statusBadge} mono">${escapeHtml(manifestObj.validation_status)}</span>
                 </div>
-                <div class="btn-row" style="margin-top:10px;">
+                <div class="btn-row" style="margin-top:10px; align-items:center;">
                   <button type="button" id="opNextStepBtn" class="btn-primary">${isEn ? 'Step +1 →' : 'Avançar +1 Etapa →'}</button>
                   <button type="button" id="opRunAllBtn">${isEn ? '▶ Run All Stages' : '▶ Executar Todas'}</button>
                   <button type="button" id="opResetBtn">${isEn ? '↺ Reset Sandbox' : '↺ Zerar Sandbox'}</button>
+                  <span id="opStageCounter" class="badge badge-muted mono">${isEn ? 'Stage' : 'Etapa'} ${activeCutoff}/${maxOpStep}</span>
                 </div>
+                <p id="opSandboxFeedback" class="muted mono" role="status" style="margin:8px 0 0; font-size:11.5px;">${escapeHtml(opFbText)}</p>
               </div>
               <div class="grid-2">
                 <div class="op-stage-list" id="harnessOpStageCard">
@@ -17605,25 +17686,31 @@ python -m acquisition.cli sync-dashboard</pre>
       const runBtn = document.getElementById('harnessRunBtn');
       if (runBtn) {
         runBtn.addEventListener('click', () => {
+          harnessReplayRunCount += 1;
           if (harnessDemoMode === 'mode3' && snap.mode3_locked) {
             harnessMode3Message = '[LOCKED] MODE 3 (FULL_EXTRACTION) is DISABLED until pilot validation & explicit user authorization.';
+            harnessReplayFeedback = { code: 'locked', step: harnessDemoStep, total: steps.length, run: harnessReplayRunCount };
             renderHarness();
             return;
           }
-          if (harnessDemoRunning) return;
           clearInterval(harnessDemoTimer);
-          harnessDemoStep = 0;
+          harnessDemoStep = 1;
           harnessDemoRunning = true;
           harnessMode3Message = '';
+          harnessReplayFeedback = { code: 'running', step: harnessDemoStep, total: steps.length, run: harnessReplayRunCount };
           renderHarness();
           harnessDemoTimer = setInterval(() => {
-            harnessDemoStep++;
+            harnessDemoStep += 1;
             if (harnessDemoStep >= steps.length) {
+              harnessDemoStep = steps.length;
               harnessDemoRunning = false;
               clearInterval(harnessDemoTimer);
+              harnessReplayFeedback = { code: 'done', step: harnessDemoStep, total: steps.length, run: harnessReplayRunCount };
+            } else {
+              harnessReplayFeedback = { code: 'running', step: harnessDemoStep, total: steps.length, run: harnessReplayRunCount };
             }
             renderHarness();
-          }, 360);
+          }, 260);
         });
       }
 
@@ -17631,38 +17718,57 @@ python -m acquisition.cli sync-dashboard</pre>
       if (rstBtn) {
         rstBtn.addEventListener('click', () => {
           clearInterval(harnessDemoTimer);
+          harnessReplayRunCount += 1;
           harnessDemoRunning = false;
           harnessDemoStep = 0;
           harnessMode3Message = '';
+          harnessReplayFeedback = { code: 'reset', step: 0, total: steps.length, run: harnessReplayRunCount };
           renderHarness();
         });
       }
 
+      const opFailMap = { PASS_VALID: -1, FAIL_CORRUPT_DBC: 3, FAIL_DUP_SHA256: 2, WARN_DATE_AGE: -1 };
+      const getOpMax = () => (opFailMap[opHarnessScenario] >= 0 ? (opFailMap[opHarnessScenario] + 1) : 9);
+
       container.querySelectorAll('[data-op-scenario]').forEach(btn => {
         btn.addEventListener('click', () => {
           opHarnessScenario = btn.dataset.opScenario || 'PASS_VALID';
-          opHarnessStageIdx = 9;
+          opHarnessStageIdx = Math.min(3, getOpMax());
+          opHarnessFeedback = { code: 'scenario', step: opHarnessStageIdx, max: getOpMax(), run: opRunCount };
           renderHarness();
         });
       });
       const opNext = document.getElementById('opNextStepBtn');
       if (opNext) {
         opNext.addEventListener('click', () => {
-          if (opHarnessStageIdx < 9) opHarnessStageIdx += 1;
+          const maxSt = getOpMax();
+          opRunCount += 1;
+          if (opHarnessStageIdx >= maxSt) {
+            opHarnessStageIdx = 1;
+            opHarnessFeedback = { code: 'wrap', step: opHarnessStageIdx, max: maxSt, run: opRunCount };
+          } else {
+            opHarnessStageIdx += 1;
+            opHarnessFeedback = { code: 'step', step: opHarnessStageIdx, max: maxSt, run: opRunCount };
+          }
           renderHarness();
         });
       }
       const opRun = document.getElementById('opRunAllBtn');
       if (opRun) {
         opRun.addEventListener('click', () => {
-          opHarnessStageIdx = 9;
+          const maxSt = getOpMax();
+          opRunCount += 1;
+          opHarnessStageIdx = maxSt;
+          opHarnessFeedback = { code: 'runall', step: maxSt, max: maxSt, run: opRunCount };
           renderHarness();
         });
       }
       const opRst = document.getElementById('opResetBtn');
       if (opRst) {
         opRst.addEventListener('click', () => {
+          opRunCount += 1;
           opHarnessStageIdx = 0;
+          opHarnessFeedback = { code: 'reset', step: 0, max: getOpMax(), run: opRunCount };
           renderHarness();
         });
       }
@@ -17670,6 +17776,8 @@ python -m acquisition.cli sync-dashboard</pre>
         btn.addEventListener('click', () => {
           menuEspecialRepoScope = btn.dataset.meRepo || 'annual2024';
           menuEspecialDecision = 'AWAITING_PROTOCOL_REVIEW';
+          menuEspecialCycleCount += 1;
+          menuEspecialFeedback = { code: 'init', step: Math.min(5, menuEspecialSimStep), cycle: menuEspecialCycleCount };
           renderHarness();
         });
       });
@@ -17677,17 +17785,46 @@ python -m acquisition.cli sync-dashboard</pre>
         btn.addEventListener('click', () => {
           menuEspecialStudy = btn.dataset.meStudy || 'study_a_pediatric_mh';
           menuEspecialDecision = 'AWAITING_PROTOCOL_REVIEW';
+          menuEspecialCycleCount += 1;
+          menuEspecialFeedback = { code: 'init', step: Math.min(5, menuEspecialSimStep), cycle: menuEspecialCycleCount };
           renderHarness();
         });
       });
       const meSim = document.getElementById('meSimStepBtn');
-      if (meSim) meSim.addEventListener('click', () => { menuEspecialSimStep = menuEspecialSimStep >= 5 ? 0 : menuEspecialSimStep + 1; renderHarness(); });
+      if (meSim) meSim.addEventListener('click', () => {
+        menuEspecialCycleCount += 1;
+        if (menuEspecialSimStep >= 5) {
+          menuEspecialSimStep = 1;
+          menuEspecialFeedback = { code: 'wrap', step: 1, cycle: menuEspecialCycleCount };
+        } else {
+          menuEspecialSimStep += 1;
+          menuEspecialFeedback = { code: 'step', step: menuEspecialSimStep, cycle: menuEspecialCycleCount };
+        }
+        renderHarness();
+      });
       const meProc = document.getElementById('meProceedBtn');
-      if (meProc) meProc.addEventListener('click', () => { menuEspecialDecision = 'REVIEW_AND_PROCEED'; menuEspecialSimStep = 5; renderHarness(); });
+      if (meProc) meProc.addEventListener('click', () => {
+        menuEspecialCycleCount += 1;
+        menuEspecialDecision = 'REVIEW_AND_PROCEED';
+        menuEspecialSimStep = 5;
+        menuEspecialFeedback = { code: 'proceed', step: 5, cycle: menuEspecialCycleCount };
+        renderHarness();
+      });
       const meAbt = document.getElementById('meAbortBtn');
-      if (meAbt) meAbt.addEventListener('click', () => { menuEspecialDecision = 'ABORT_AFTER_REVIEW'; renderHarness(); });
+      if (meAbt) meAbt.addEventListener('click', () => {
+        menuEspecialCycleCount += 1;
+        menuEspecialDecision = 'ABORT_AFTER_REVIEW';
+        menuEspecialFeedback = { code: 'abort', step: Math.min(5, menuEspecialSimStep), cycle: menuEspecialCycleCount };
+        renderHarness();
+      });
       const meRst = document.getElementById('meResetGateBtn');
-      if (meRst) meRst.addEventListener('click', () => { menuEspecialDecision = 'AWAITING_PROTOCOL_REVIEW'; menuEspecialSimStep = 0; renderHarness(); });
+      if (meRst) meRst.addEventListener('click', () => {
+        menuEspecialCycleCount += 1;
+        menuEspecialDecision = 'AWAITING_PROTOCOL_REVIEW';
+        menuEspecialSimStep = 0;
+        menuEspecialFeedback = { code: 'reset', step: 0, cycle: menuEspecialCycleCount };
+        renderHarness();
+      });
 
       [document.getElementById('harnessOpenAnalyticsBtn'), document.getElementById('harnessOpenAnalyticsTopBtn')].forEach(openAnBtn => {
         if (openAnBtn) {
@@ -17973,169 +18110,264 @@ python -m acquisition.cli sync-dashboard</pre>
       const visibleExplorer = epiFilter.showAll ? filteredExplorer : filteredExplorer.slice(0, 25);
 
       const ageColsFiltered = epiFilter.age === 'all' ? ageCols : ageCols.filter(a => a === epiFilter.age);
+      const cidMatchesSubgroup = (sgKey, q) => {
+        if (!q) return true;
+        if (/\bf3[23]\d?\b/i.test(q)) return sgKey === 'depressive_episodes';
+        if (/\bf3[01489]\d?\b/i.test(q)) return sgKey === 'mood_disorders';
+        if (/\bf([012456789]\d)\d?\b/i.test(q)) return sgKey === 'mental_behavioral_disorders';
+        return false;
+      };
+      const cidMatchesBlock = (blockCode, q) => {
+        if (!q) return true;
+        const b = String(blockCode || '').toUpperCase();
+        if (foldStr(b).includes(q)) return true;
+        const m = q.match(/\bf(\d{2})/);
+        if (!m) return false;
+        const num = Number(m[1]);
+        const rng = b.match(/^F(\d{2})(?:-F(\d{2}))?$/);
+        if (!rng) return false;
+        const lo = Number(rng[1]);
+        const hi = rng[2] ? Number(rng[2]) : lo;
+        return num >= lo && num <= hi;
+      };
       const matchedSubgroups = qLower
-        ? subgroups.filter(sg => foldStr(`${sg.subgroupKey || ''} ${sg.labelEn || ''} ${sg.labelPt || ''}`).includes(qLower) || (qLower.includes('f32') || qLower.includes('f33') ? sg.subgroupKey === 'depressive_episodes' : (qLower.includes('f30') || qLower.includes('f39') ? sg.subgroupKey === 'mood_disorders' : false)))
+        ? subgroups.filter(sg => foldStr(`${sg.subgroupKey || ''} ${sg.labelEn || ''} ${sg.labelPt || ''}`).includes(qLower) || cidMatchesSubgroup(sg.subgroupKey, qLower))
         : subgroups;
-      const visibleSubgroups = matchedSubgroups.length ? matchedSubgroups : subgroups;
+      const queryHasSubgroupMatch = !qLower || matchedSubgroups.length > 0;
+      const visibleSubgroups = queryHasSubgroupMatch ? matchedSubgroups : [];
       const activeSubDenom = qLower && matchedSubgroups.length === 1
-        ? { label: isEn ? matchedSubgroups[0].labelEn : matchedSubgroups[0].labelPt, n: Number(matchedSubgroups[0].total || 0) }
-        : { label: isEn ? 'Chapter V (F00–F99)' : 'Capítulo V (F00–F99)', n: Number(capV.total_chapter_v_primary_aihs || 0) };
+        ? { label: isEn ? matchedSubgroups[0].labelEn : matchedSubgroups[0].labelPt, n: fmtNum(matchedSubgroups[0].total ?? 0) }
+        : { label: isEn ? 'Chapter V (F00–F99)' : 'Capítulo V (F00–F99)', n: fmtNum(capV.total_chapter_v_primary_aihs ?? 0) };
       const numericAgeVals = ageCols.map(a => (capV.age_totals || {})[a]).filter(v => typeof v === 'number' && v >= 5);
       const maxAgeTotal = Math.max(1, ...numericAgeVals);
       const totalCapV = Number(capV.total_chapter_v_primary_aihs || 0);
+      const totalAcceptedNum = Number(ep.total_accepted_aihs || 0);
       const totalRemaining = Math.max(1, Number(sec.total_non_chapter_v_primary_aihs || 0));
-      const losSubgroups = los.by_chapter_v_subgroup || [];
-      const maxMeanLos = Math.max(1, ...losSubgroups.map(r => Number(r.mean_days || 0)), Number(((los.cohorts || {}).all_accepted_aihs || {}).mean_days || 0));
-      const maxMedianLos = Math.max(1, ...losSubgroups.map(r => Number(r.median_days || 0)), Number(((los.cohorts || {}).all_accepted_aihs || {}).median_days || 0));
+
+      const histYrAll = (useHistorical && historical && Array.isArray(historical.yearly_series)) ? historical.yearly_series : [];
+      const selectedYrRow = (useHistorical && epiFilter.year !== 'all')
+        ? (histYrAll.find(y => String(y.year) === String(epiFilter.year)) || null)
+        : null;
+      const kpiAcceptedVal = selectedYrRow ? selectedYrRow.accepted_aihs : (ep.total_accepted_aihs || 0);
+      const kpiCapVVal = selectedYrRow ? selectedYrRow.chapter_v_aihs : totalCapV;
+      const kpiX60Val = selectedYrRow ? selectedYrRow.self_harm_x60_x84 : (xh.total_self_harm_aihs ?? 0);
+      const kpiAcceptedDen = typeof kpiAcceptedVal === 'number' && kpiAcceptedVal > 0 ? kpiAcceptedVal : Math.max(1, totalAcceptedNum);
+      const kpiPct = (num, den) => isSupVal(num) ? (isEn ? 'suppr.' : 'supr.') : fmtPct((Number(num) / Math.max(1, den)) * 100, num);
+
+      const allDrilldownRows = Array.isArray(capV.drilldown_rows) ? capV.drilldown_rows : [];
+      const visSgKeySet = new Set(visibleSubgroups.map(s => s.subgroupKey));
+      const visSgEnSet = new Set(visibleSubgroups.map(s => foldStr(s.labelEn)));
+      const visSgPtSet = new Set(visibleSubgroups.map(s => foldStr(s.labelPt)));
+      const filteredDrilldownRows = allDrilldownRows.filter(r => {
+        if (epiFilter.age !== 'all' && r.ageEn !== epiFilter.age) return false;
+        if (qLower) {
+          const hitText = foldStr(`${r.subgroupKey || ''} ${r.subgroupEn || ''} ${r.subgroupPt || ''} ${r.ageEn || ''} ${r.agePt || ''}`).includes(qLower);
+          const hitSg = (r.subgroupKey && visSgKeySet.has(r.subgroupKey)) || visSgEnSet.has(foldStr(r.subgroupEn)) || visSgPtSet.has(foldStr(r.subgroupPt));
+          if (!hitText && !hitSg) return false;
+        }
+        return true;
+      });
+
+      const losSubgroupsAll = los.by_chapter_v_subgroup || [];
+      const losSubgroups = (qLower && visibleSubgroups.length)
+        ? losSubgroupsAll.filter(r => visSgKeySet.has(r.subgroupKey))
+        : (qLower && !queryHasSubgroupMatch ? [] : losSubgroupsAll);
+      const maxMeanLos = Math.max(1, ...losSubgroupsAll.map(r => Number(r.mean_days || 0)), Number(((los.cohorts || {}).all_accepted_aihs || {}).mean_days || 0));
+      const maxMedianLos = Math.max(1, ...losSubgroupsAll.map(r => Number(r.median_days || 0)), Number(((los.cohorts || {}).all_accepted_aihs || {}).median_days || 0));
+      const hasAnyActiveFilter = epiFilter.dim !== 'all' || epiFilter.plausibility !== 'all' || epiFilter.age !== 'all' || epiFilter.year !== 'all' || Boolean(qRaw);
       const sourceBadgeCls = isRealLog ? 'badge-success' : 'badge-primary';
       const sourceBadgeTxt = isRealLog ? (isEn ? 'REAL · IMPORTED LOG' : 'REAL · LOG IMPORTADO') : (isEn ? 'DEMO · AUDITED COHORT SNAPSHOT' : 'DEMO · SNAPSHOT AUDITADO');
       const ovRanking = (annual && annual.highlights && annual.highlights.overall_chapter_v_ranking) || {};
       const domRanking = (annual && annual.highlights && annual.highlights.top_in_dominant_age_group_chapter_v) || {};
-      const extCauseMapEn = {
-        self_harm_x60_x84: 'Self-Harm (X60–X84)',
-        undetermined_y10_y34: 'Undetermined Intent (Y10–Y34)',
-        accidental_poisoning_x40_x49: 'Accidental Exposure (X40–X49)',
-        other_external_v_y: 'Other External Cause (V–Y)',
-        none: 'No External Code'
-      };
-      const extCauseMapPt = {
-        self_harm_x60_x84: 'Autolesão (X60–X84)',
-        undetermined_y10_y34: 'Intenção Indeterminada (Y10–Y34)',
-        accidental_poisoning_x40_x49: 'Exposição Acidental (X40–X49)',
-        other_external_v_y: 'Outra Causa Externa (V–Y)',
-        none: 'Sem Causa Externa'
-      };
 
-      container.innerHTML = `
-        <div class="card">
-          <div class="sec-head" style="border-bottom:none; padding-bottom:0;">
-            <div>
-              <div class="badges" style="margin-bottom:4px;">
-                <span class="badge ${sourceBadgeCls} mono">${escapeHtml(sourceBadgeTxt)}</span>
-                <span class="badge badge-muted mono">${escapeHtml(scopeTag)} · ${escapeHtml(snap.execution_id)}</span>
-              </div>
-              <h2>${isEn ? 'Epidemiological Expansion — Accepted Inpatient AIHs' : 'Expansão Epidemiológica — AIHs Hospitalares Aceitas'}</h2>
-              <p class="muted">${isEn ? 'Strictly derived from accepted inpatient AIH records (unique N_AIH counts — never equated to unique patients or community prevalence).' : 'Derivado estritamente de AIHs hospitalares aceitas (contagens por N_AIH único — nunca equivalentes a pacientes únicos ou prevalência populacional).'}</p>
-            </div>
-            <div class="btn-row">
-              ${hasHistorical ? `<button type="button" class="filter-btn ${useHistorical ? 'active' : ''}" data-anscope="historical">${isEn ? `📅 2015–2025 (${historical.months_validated}/132m)` : `📅 2015–2025 (${historical.months_validated}/132m)`}</button>` : ''}
-              ${hasAnnual ? `<button type="button" class="filter-btn ${useAnnual ? 'active' : ''}" data-anscope="annual">${isEn ? `📅 Annual ${annual.year} (12m)` : `📅 Ano ${annual.year} (12m)`}</button>` : ''}
-              <button type="button" class="filter-btn ${activeScope === 'single' ? 'active' : ''}" data-anscope="single">${isEn ? `📄 Month (${snap.competency})` : `📄 Mês (${snap.competency})`}</button>
-              <button type="button" id="anModeCountBtn" class="${analyticsMode === 'count' ? 'active' : ''}">${isEn ? 'AIH Counts' : 'Contagens (AIHs)'}</button>
-              <button type="button" id="anModePctBtn" class="${analyticsMode === 'pct' ? 'active' : ''}">${isEn ? '% Share' : '% Proporção'}</button>
-            </div>
-          </div>
-          <div class="grid-4" style="margin-top:12px;">
-            <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Accepted AIHs (Total)' : 'AIHs Aceitas (Total)'}</p><p class="kpi-num mono">${fmtPub(ep.total_accepted_aihs || 0)}</p><p class="muted mono">${isEn ? 'Unique N_AIH' : 'N_AIH únicos'}: ${fmtPub(ep.unique_n_aih_count || 0)}</p></div>
-            <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Chapter V Principal (F00–F99)' : 'Cap. V Principal (F00–F99)'}</p><p class="kpi-num mono">${fmtPub(totalCapV)}</p><p class="muted">${isEn ? 'Plausible sensitivity' : 'Plausíveis'}: ${fmtPub(sens.chapter_v_plausible_only ?? totalCapV)} · ${isEn ? 'Anomalies' : 'Alertas'}: ${fmtPub(sens.chapter_v_flagged_anomaly ?? 0)}</p></div>
-            <div class="kpi-tile accent-violet"><p class="kpi-lbl">${isEn ? 'Secondary Cap. V / Y10–Y34 / T36–T50' : 'Cap. V Sec. / Y10–Y34 / T36–T50'}</p><p class="kpi-num mono">${fmtPub(sec.secondary_chapter_v_aih_count ?? 0)} · ${fmtPub(uiY.total_aihs ?? 0)} · ${fmtPub(dpT.total_aihs ?? 0)}</p><p class="muted">${fmtPub(sec.secondary_non_chapter_v_count ?? 0)} ${isEn ? 'other secondary recorded' : 'outros diagn. sec.'}</p></div>
-            <div class="kpi-tile accent-rose"><p class="kpi-lbl">${isEn ? 'Self-Harm X60–X84 (Separate)' : 'Lesões X60–X84 (Dimensão Separada)'}</p><p class="kpi-num mono">${fmtPub(xh.total_self_harm_aihs ?? 0)}</p><p class="muted">${isEn ? 'Plausible' : 'Plausíveis'}: ${fmtPub(sens.self_harm_plausible_only ?? xh.total_self_harm_aihs ?? 0)} (${isEn ? 'excl. review' : 'sem rev.'}: ${fmtPub(sens.self_harm_excluding_review ?? 0)})</p></div>
-          </div>
-        </div>
-
-        <div class="card" id="epiResearchFilterBar">
-          <div class="sec-head" style="padding-bottom:8px;">
-            <div>
-              <h2>${isEn ? 'Interactive Epidemiological Research Filter & Explorer' : 'Filtro Interativo de Pesquisa Epidemiológica'}</h2>
-              <p class="muted">${isEn ? 'Cross-filter all target cohorts (Cap. V, X60–X84, Y10–Y34, T36–T50) and age-plausibility flags cleanly across authorized local audits; public view operates in aggregated LGPD/ECA shield mode.' : 'Filtre dimensões-alvo (Cap. V, X60–X84, Y10–Y34, T36–T50) e plausibilidade na auditoria local; a versão pública opera em modo agregado protegido (LGPD/ECA).'}</p>
-            </div>
-            <span id="epiFilterCountBadge" class="badge ${publicModeAgg ? 'badge-success' : 'badge-primary'} mono">${publicModeAgg ? (isEn ? `AGGREGATED · DENOM: ${activeSubDenom.label} (n=${activeSubDenom.n})` : `AGREGADO · DENOM.: ${activeSubDenom.label} (n=${activeSubDenom.n})`) : `${filteredExplorer.length} / ${explorerRows.length} ${isEn ? 'matched AIHs' : 'AIHs filtradas'}`}</span>
-          </div>
-          ${privacyProtected && explorerRows.length === 0 ? `
-            <div class="subcard" style="margin-bottom:8px;">
-              <p style="margin:0; font-weight:600;">${isEn ? 'Child & Adolescent Privacy Protection Active (LGPD Art. 14 · ECA Digital · <5 Suppressed)' : 'Proteção Ativa de Crianças e Adolescentes (LGPD Art. 14 · ECA Digital · Supressão <5)'}</p>
-              <p class="muted" style="margin-top:4px;">${isEn ? 'Row-level child/adolescent records and quasi-identifiers (N_AIH, NASC, CNES, CEP) are stripped from public GitHub Pages snapshots. Import an authorized local JSON/JSONL audit log in local environment to inspect row-level drilldowns.' : 'Registros individuais de menores e quase-identificadores (N_AIH, NASC, CNES, CEP) são removidos do painel público no GitHub Pages. Todas as matrizes agregadas abaixo permanecem integrais e reconciliadas.'}</p>
-            </div>
-          ` : ''}
-          <div class="epi-filter-bar" style="margin-bottom:0;">
-            <div class="epi-filter-grid">
-              <div class="epi-filter-field">
-                <label for="epiFilterDim">${isEn ? 'Epidemiological Dimension' : 'Dimensão Epidemiológica'}</label>
-                <select id="epiFilterDim">
-                  <option value="all" ${epiFilter.dim === 'all' ? 'selected' : ''}>${isEn ? 'All Target Dimensions' : 'Todas as Dimensões-Alvo'}</option>
-                  <option value="capv_primary" ${epiFilter.dim === 'capv_primary' ? 'selected' : ''}>${isEn ? 'Chapter V Principal (F00–F99)' : 'Cap. V Principal (F00–F99)'}</option>
-                  <option value="capv_secondary" ${epiFilter.dim === 'capv_secondary' ? 'selected' : ''}>${isEn ? 'Chapter V Secondary' : 'Cap. V Secundário'}</option>
-                  <option value="x60_x84_linked_capv" ${epiFilter.dim === 'x60_x84_linked_capv' ? 'selected' : ''}>${isEn ? 'X60–X84 + Cap. V (Co-occurrence)' : 'X60–X84 + Cap. V (Coocorrência)'}</option>
-                  <option value="x60_x84_isolated" ${epiFilter.dim === 'x60_x84_isolated' ? 'selected' : ''}>${isEn ? 'X60–X84 Isolated (Group B/C)' : 'X60–X84 Isolado (Grupo B/C)'}</option>
-                  <option value="y10_y34_undetermined" ${epiFilter.dim === 'y10_y34_undetermined' ? 'selected' : ''}>${isEn ? 'Undetermined Intent (Y10–Y34)' : 'Intenção Indeterminada (Y10–Y34)'}</option>
-                  <option value="t36_t50_drug_poisoning" ${epiFilter.dim === 't36_t50_drug_poisoning' ? 'selected' : ''}>${isEn ? 'Drug Poisoning (T36–T50)' : 'Intoxicação Medicamentosa (T36–T50)'}</option>
-                </select>
-              </div>
-              <div class="epi-filter-field">
-                <label for="epiFilterPlaus">${isEn ? 'Clinical-Age Plausibility' : 'Plausibilidade Clínico-Etária'}</label>
-                <select id="epiFilterPlaus" ${publicModeAgg ? 'disabled title="' + (isEn ? 'Row-level flags withheld per LGPD/ECA; see aggregate counts in 1.1b' : 'Alertas por linha omitidos (LGPD/ECA); veja totais agregados em 1.1b') + '"' : ''}>
-                  <option value="all" ${epiFilter.plausibility === 'all' ? 'selected' : ''}>${publicModeAgg ? (isEn ? 'Aggregate only (see 1.1b)' : 'Somente agregado (ver 1.1b)') : (isEn ? 'All Accepted Records' : 'Todos os Registros Aceitos')}</option>
-                  ${!publicModeAgg ? `<option value="plausible_only" ${epiFilter.plausibility === 'plausible_only' ? 'selected' : ''}>${isEn ? 'Clinically Plausible Only' : 'Somente Clinicamente Plausíveis'}</option>
-                  <option value="flagged_only" ${epiFilter.plausibility === 'flagged_only' ? 'selected' : ''}>${isEn ? 'Audit Alerts Only (<5y / Review)' : 'Somente Alertas de Auditoria (<5a / Revisão)'}</option>` : ''}
-                </select>
-              </div>
-              <div class="epi-filter-field">
-                <label for="epiFilterAge">${isEn ? 'Normalized Age Stratum' : 'Faixa Etária Normalizada'}</label>
-                <select id="epiFilterAge">
-                  <option value="all" ${epiFilter.age === 'all' ? 'selected' : ''}>${isEn ? 'All Ages (0–17)' : 'Todas as Idades (0–17)'}</option>
-                  ${ageCols.map(a => `<option value="${escapeHtml(a)}" ${epiFilter.age === a ? 'selected' : ''}>${escapeHtml(isEn ? a : agePtMap[a])}</option>`).join('')}
-                </select>
-              </div>
-              <div class="epi-filter-field">
-                <label for="epiFilterYear">${isEn ? 'Year (2015–2025)' : 'Ano (2015–2025)'}</label>
-                <select id="epiFilterYear">
-                  <option value="all" ${epiFilter.year === 'all' ? 'selected' : ''}>${isEn ? 'All Years (2015–2025)' : 'Todos os Anos (2015–2025)'}</option>
-                  ${['2025','2024','2023','2022','2021','2020','2019','2018','2017','2016','2015'].map(y => `<option value="${y}" ${epiFilter.year === y ? 'selected' : ''}>${y}</option>`).join('')}
-                </select>
-              </div>
-              <div class="epi-filter-field">
-                <label for="epiFilterQuery">${isEn ? 'ICD-10 / Competency Search' : 'Buscar CID-10 / Competência'}</label>
-                <div style="display:flex; gap:6px;">
-                  <input id="epiFilterQuery" type="text" value="${escapeHtml(epiFilter.query)}" placeholder="${isEn ? 'e.g. F32, F20, F33, X60–X84' : 'ex.: F32, F20, F33, X60–X84'}" />
-                  <button type="button" id="epiFilterResetBtn" class="btn" style="white-space:nowrap; flex-shrink:0; padding:7px 12px;" title="${isEn ? 'Reset filters' : 'Limpar filtros'}">↺ ${isEn ? 'Reset' : 'Limpar'}</button>
+      const sectionSeriesHtml = (() => {
+        if (useHistorical && historical) {
+          const histYr = epiFilter.year === 'all' ? histYrAll : histYrAll.filter(y => String(y.year) === String(epiFilter.year));
+          const histHl = historical.highlights_historical || {};
+          const histPand = Array.isArray(histHl.pandemic_period_comparison) ? histHl.pandemic_period_comparison : [];
+          const maxYrCv = Math.max(1, ...histYr.map(y => typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0));
+          return `
+            <div class="card" id="historicalSeriesCard">
+              <div class="sec-head">
+                <div>
+                  <h2>${isEn ? `1.0b Multi-Year Historical Series (2015–2025 · ${historical.months_validated}/132 Months)` : `1.0b Série Histórica Multi-Anual (2015–2025 · ${historical.months_validated}/132 Meses)`}</h2>
+                  <p class="muted">${isEn ? 'Consolidated 11-year hospital time series & pre/during/post-pandemic comparison (descriptive AIH counts, non-causal; <5 & complementary suppressed).' : 'Série hospitalar consolidada de 11 anos e recorte pré/durante/pós-pandemia (contagens descritivas de AIHs, sem inferência causal; células <5 e complementares protegidas).'}${epiFilter.year !== 'all' ? ` · <strong>${isEn ? 'Filtered year' : 'Ano filtrado'}: ${escapeHtml(epiFilter.year)}</strong>` : ''}</p>
                 </div>
+                <span class="badge ${historical.full_series_complete ? 'badge-success' : 'badge-warning'} mono">${historical.months_validated}/132 VALIDATED</span>
               </div>
+              <div class="month-chart-wrap" style="grid-template-columns:repeat(${Math.max(1, histYr.length)},minmax(28px,1fr)); gap:6px; margin-bottom:12px;">
+                ${histYr.map(y => {
+                  const sup = isSupVal(y.chapter_v_aihs);
+                  const v = typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0;
+                  const pctH = sup ? 14 : Math.max(8, Math.round((v / maxYrCv) * 100));
+                  const isPk = !sup && v === maxYrCv;
+                  return `
+                    <div class="month-col" title="${y.year}: ${fmtNum(y.chapter_v_aihs)} Cap. V / ${fmtNum(y.accepted_aihs)} 0–17">
+                      <span class="month-val mono">${analyticsMode === 'pct' ? fmtPct(y.chapter_v_share_pct, y.chapter_v_aihs) : fmtPub(y.chapter_v_aihs)}</span>
+                      <div class="month-bar-area"><div class="month-bar ${sup ? 'pending' : (isPk ? 'peak' : '')}" style="height:${pctH}%"></div></div>
+                      <span class="month-lbl mono">${y.year}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              ${histPand.length ? `
+                <div class="grid-3" style="margin-bottom:12px;">
+                  ${histPand.map(p => `
+                    <div class="subcard">
+                      <p class="muted">${escapeHtml(isEn ? p.labelEn : p.labelPt)}</p>
+                      <p class="kpi-value mono">${fmtPub(p.chapter_v_aihs ?? 0)} AIHs <span class="muted" style="font-size:12px;">(${p.mean_annual_cap_v != null ? (isEn ? p.mean_annual_cap_v : String(p.mean_annual_cap_v).replace('.', ',')) : '—'}/yr)</span></p>
+                      <p class="muted mono">${fmtPub(p.accepted_aihs ?? 0)} all 0–17 · ${fmtPct(p.chapter_v_share_pct, p.chapter_v_aihs)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+              <details ${epiFilter.year !== 'all' ? 'open' : ''}>
+                <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? 'Open Year-by-Year Consolidated Table (2015–2025)' : 'Abrir Tabela Consolidada Ano a Ano (2015–2025)'}</summary>
+                <div class="table-wrap" style="margin-top:8px;">
+                  <table class="responsive-cards">
+                    <thead><tr><th>${isEn ? 'Year' : 'Ano'}</th><th>${isEn ? 'Months' : 'Meses'}</th><th>${isEn ? 'Accepted 0–17' : 'Aceitas 0–17'}</th><th>Cap. V</th><th>F32–F33</th><th>X60–X84</th><th>${isEn ? 'Mean LOS Cap. V' : 'Média DIAS_PERM'}</th></tr></thead>
+                    <tbody>
+                      ${histYr.map(y => `<tr><td data-label="Year" class="mono"><strong>${y.year}</strong></td><td data-label="Months" class="mono">${y.months_validated}/12</td><td data-label="0–17" class="mono">${fmtPub(y.accepted_aihs ?? 0)}</td><td data-label="Cap. V" class="mono">${analyticsMode === 'pct' ? fmtPct(y.chapter_v_share_pct, y.chapter_v_aihs) : `<strong>${fmtPub(y.chapter_v_aihs)}</strong> (${fmtPct(y.chapter_v_share_pct, y.chapter_v_aihs)})`}</td><td data-label="F32–F33" class="mono">${fmtPub(y.depressive_episodes ?? 0)}</td><td data-label="X60–X84" class="mono">${fmtPub(y.self_harm_x60_x84 ?? 0)}</td><td data-label="LOS" class="mono">${y.mean_los_cap_v != null ? (isEn ? y.mean_los_cap_v.toFixed(2) : y.mean_los_cap_v.toFixed(2).replace('.', ',')) + 'd' : '—'}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </div>
-            <p class="muted" style="margin:8px 0 0; font-size:11.5px;">${isEn ? 'Privacy note: Sex (SEXO) is reported only in the aggregate factorial profile (never cross-tabbed with ICD-10 × age × year here) to avoid <5 re-identification cells (LGPD Art. 14 / ECA).' : 'Nota de privacidade: Sexo (SEXO) é exibido apenas no perfil fatorial agregado (sem cruzamento livre com CID-10 × idade × ano aqui) para evitar células <5 reidentificáveis (LGPD Art. 14 / ECA).'}</p>
-            <div class="table-wrap" style="margin-top:6px;">
-              <table class="responsive-cards" id="epiExplorerTable">
-                <thead>
+          `;
+        }
+        if (useAnnual) {
+          return `
+            <div class="card" id="annualSeriesCard">
+              <div class="sec-head">
+                <div>
+                  <h2>${isEn ? `1.0 Annual Time Series & AIH Volume Highlights (Montes Claros/MG 314330 · ${annual.year})` : `1.0 Série Mensal & Destaques de Volume de AIHs (Montes Claros/MG 314330 · ${annual.year})`}</h2>
+                  <p class="muted">${isEn ? 'Consolidated 12-month hospital admissions showing peak AIH month, leading age stratum, and top Chapter V ICD-10 codes (hospital AIHs ≠ population prevalence; <5 suppressed).' : 'Consolidação dos 12 meses trazendo mês com mais AIHs, faixa etária líder e principais códigos CID-10 do Capítulo V (AIHs hospitalares ≠ prevalência populacional; células <5 protegidas).'}</p>
+                </div>
+                <span class="badge ${annual.coverage_complete_for_year ? 'badge-success' : 'badge-warning'} mono">${annual.months_validated}/12 VALIDATED</span>
+              </div>
+              ${buildAnnualHighlightsCardsHtml(annual, isEn)}
+              ${buildMonthlyChartBlockHtml(annual, annualChartMetric, isEn, 'data-anchart-metric')}
+              <details style="margin-top:12px;">
+                <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? 'Open Month-by-Month Consolidated Table & Full Chapter V ICD-10 Ranking' : 'Abrir Tabela Mês a Mês Consolidada & Ranking Completo CID-10 Cap. V'}</summary>
+                <div class="table-wrap" style="margin-top:8px;">
+                  <table class="responsive-cards">
+                    <thead><tr><th>${isEn ? 'Competency' : 'Competência'}</th><th>${isEn ? 'Accepted 0–17' : 'Aceitas 0–17'}</th><th>Cap. V</th><th>F32–F33</th><th>${isEn ? 'Mean LOS Cap. V' : 'Média DIAS_PERM Cap. V'}</th></tr></thead>
+                    <tbody>
+                      ${(annual.monthly_series || []).map(m => `<tr><td data-label="Comp." class="mono">${escapeHtml(m.competency)} (${escapeHtml(isEn ? m.shortEn : m.shortPt)})</td><td data-label="0–17" class="mono">${fmtPub(m.accepted_aihs)}</td><td data-label="Cap. V" class="mono"><strong>${fmtPub(m.chapter_v_aihs)}</strong></td><td data-label="F32–F33" class="mono">${fmtPub(m.depressive_episodes)}</td><td data-label="LOS" class="mono">${m.mean_los_cap_v != null ? (isEn ? m.mean_los_cap_v.toFixed(2) : m.mean_los_cap_v.toFixed(2).replace('.', ',')) + 'd' : '—'}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+                <div class="grid-2" style="margin-top:10px;">
+                  <div class="table-wrap">
+                    <table class="responsive-cards">
+                      <thead><tr><th>${isEn ? 'Top ICD-10 in Dominant Age' : 'CID-10 Líder na Faixa Dominante'}</th><th>AIHs</th><th>%</th></tr></thead>
+                      <tbody>
+                        ${(domRanking.specific_codes || []).slice(0, 10).map(c => {
+                          const f01A = /^F0[0-3]/i.test(String(c.code || '')) ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 5px;">⚠ ${isEn ? 'Coding alert (INCONSISTENCIA_PROVAVEL)' : 'Alerta codificação (INCONSISTENCIA_PROVAVEL)'}</span>` : '';
+                          return `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}${f01A}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="responsive-cards">
+                      <thead><tr><th>${isEn ? 'Annual Cap. V Ranking (All Ages 0–17)' : 'Ranking Anual Cap. V (Todas as Idades 0–17)'}</th><th>AIHs</th><th>%</th></tr></thead>
+                      <tbody>
+                        ${(ovRanking.categories_3char || []).slice(0, 10).map(c => {
+                          const f01A = /^F0[0-3]/i.test(String(c.code || '')) ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 5px;">⚠ ${isEn ? 'Coding alert (INCONSISTENCIA_PROVAVEL)' : 'Alerta codificação (INCONSISTENCIA_PROVAVEL)'}</span>` : '';
+                          return `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}${f01A}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </div>
+          `;
+        }
+        return '';
+      })();
+
+      const section11CapVHtml = showCard('capv_primary') ? `<div class="card" id="epiCapVCard">
+          <div class="sec-head">
+            <div>
+              <h2>${isEn ? '1.1 CID-10 Chapter V × Normalized Age Group (COD_IDADE)' : '1.1 Capítulo V (CID-10) × Faixa Etária Normalizada (COD_IDADE)'}</h2>
+              <p class="muted">${isEn ? `Mutually exclusive primary diagnosis subgroups reconciled against Cap. V AIHs. Active denominator: ${activeSubDenom.label} (n=${activeSubDenom.n}). Cells <5 & complementary masked.` : `Subgrupos mutuamente exclusivos no diagnóstico principal. Denominador ativo: ${activeSubDenom.label} (n=${activeSubDenom.n}). Células <5 e complementares protegidas.`}${epiFilter.year !== 'all' && useHistorical ? ` · <strong>${isEn ? 'Aggregate 2015–2025 matrix (not year-split)' : 'Matriz agregada 2015–2025 (não estratificada por ano)'}</strong>` : ''}</p>
+            </div>
+            <span class="badge ${capV.reconciled ? 'badge-success' : 'badge-danger'} mono">${capV.reconciled ? 'RECONCILED' : 'MISMATCH'}</span>
+          </div>
+          ${!queryHasSubgroupMatch ? `<div class="callout info" style="margin-bottom:10px; padding:10px 12px;"><p style="margin:0; font-size:12.5px;">${isEn ? `No Chapter V subgroup matches "${escapeHtml(qRaw)}". Click Reset to restore all subgroups.` : `Nenhum subgrupo do Capítulo V corresponde a "${escapeHtml(qRaw)}". Clique em Limpar para restaurar todos os subgrupos.`}</p></div>` : `
+          <div class="btn-row" style="margin-bottom:10px;">
+            ${visibleSubgroups.map(s => `<span class="badge badge-muted"><span class="seg-dot" style="background:${colors[s.subgroupKey] || '#64748b'};"></span>${escapeHtml(isEn ? s.labelEn : s.labelPt)}: <strong class="mono">${analyticsMode === 'pct' ? fmtPct(s.pctOfChapterV, s.total) : fmtPub(s.total)}</strong></span>`).join('')}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${ageColsFiltered.map(ageEn => {
+              const rawSum = (capV.age_totals || {})[ageEn];
+              const supRow = isSupVal(rawSum);
+              const rowSum = typeof rawSum === 'number' ? rawSum : 0;
+              const pctAll = (!supRow && totalCapV > 0) ? ((rowSum / totalCapV) * 100).toFixed(1) : null;
+              const denom = analyticsMode === 'pct' ? Math.max(1, totalCapV) : maxAgeTotal;
+              return `
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                    <span>${escapeHtml(isEn ? ageEn : agePtMap[ageEn])}</span>
+                    <span class="mono">${supRow ? fmtPub(rawSum) : (analyticsMode === 'pct' ? `${fmtPct(pctAll)} (${fmtNum(rowSum)} AIHs)` : `${fmtNum(rowSum)} AIHs (${fmtPct(pctAll)})`)}</span>
+                  </div>
+                  <div class="stacked-track">
+                    ${supRow ? `<div class="stacked-seg" title="${escapeHtml(isEn ? 'Protected per LGPD/ECA (<5 / complementary)' : 'Protegido LGPD/ECA (<5 / complementar)')}" style="width:12%; background:rgba(148,163,184,0.45); border:1px dashed rgba(148,163,184,0.8);"></div>` : visibleSubgroups.map(sg => {
+                      const cell = (sg.ages || []).find(c => c.ageEn === ageEn);
+                      const rawCnt = cell ? cell.count : 0;
+                      if (isSupVal(rawCnt)) {
+                        return `<div class="stacked-seg" title="${escapeHtml(`${isEn ? sg.labelEn : sg.labelPt} (${ageEn}): ${fmtNum(rawCnt)}`)}" style="width:8%; background:rgba(148,163,184,0.45); border:1px dashed rgba(148,163,184,0.8);"></div>`;
+                      }
+                      const cnt = Number(rawCnt || 0);
+                      const w = (cnt / denom) * 100;
+                      const tip = `${isEn ? sg.labelEn : sg.labelPt} (${ageEn}): ${fmtNum(cnt)} AIHs (${fmtPct(cell ? cell.pctWithinChapterV : 0, cnt)} ${isEn ? 'of Cap. V' : 'do Cap. V'})`;
+                      return w > 0 ? `<div class="stacked-seg" title="${escapeHtml(tip)}" style="width:${w.toFixed(1)}%; background:${colors[sg.subgroupKey] || '#64748b'};"></div>` : '';
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="table-wrap" style="margin-top:14px;">
+            <table class="responsive-cards">
+              <thead><tr><th>${isEn ? 'Chapter V Subgroup' : 'Subgrupo Cap. V'}</th>${ageColsFiltered.map(a => `<th>${escapeHtml(isEn ? a : agePtMap[a])}</th>`).join('')}<th>Total (${isEn ? '% of Cap. V' : '% no Cap. V'})</th></tr></thead>
+              <tbody>
+                ${visibleSubgroups.map(sg => `
                   <tr>
-                    <th>Ref</th>
-                    <th>${isEn ? 'Comp.' : 'Comp.'}</th>
-                    <th>${isEn ? 'Age' : 'Idade'}</th>
-                    <th>DIAG_PRINC</th>
-                    <th>DIAGSEC</th>
-                    <th>DIAS_PERM</th>
-                    <th>${isEn ? 'Plausibility & Evidence' : 'Plausibilidade & Evidência'}</th>
+                    <td data-label="${isEn ? 'Subgroup' : 'Subgrupo'}"><strong>${escapeHtml(isEn ? sg.labelEn : sg.labelPt)}</strong> <span class="muted mono" style="font-size:11px;">(n=${fmtNum(sg.total)})</span></td>
+                    ${ageColsFiltered.map(a => {
+                      const cell = (sg.ages || []).find(c => c.ageEn === a);
+                      const rawCnt = cell ? cell.count : 0;
+                      const pctVal = cell ? cell.pctWithinSubgroup : 0;
+                      if (isSupVal(rawCnt)) {
+                        return `<td data-label="${escapeHtml(isEn ? a : agePtMap[a])}" class="mono">${fmtPub(rawCnt)}</td>`;
+                      }
+                      return `<td data-label="${escapeHtml(isEn ? a : agePtMap[a])}" class="mono">${analyticsMode === 'pct' ? `${fmtPct(pctVal, rawCnt)}` : `${fmtNum(rawCnt)}`} <span class="muted" style="font-size:11px;">(${analyticsMode === 'pct' ? fmtNum(rawCnt) : fmtPct(pctVal, rawCnt)})</span></td>`;
+                    }).join('')}
+                    <td data-label="Total (%)" class="mono"><strong>${analyticsMode === 'pct' ? fmtPct(sg.pctOfChapterV, sg.total) : fmtPub(sg.total)}</strong> (${analyticsMode === 'pct' ? fmtPub(sg.total) : fmtPct(sg.pctOfChapterV, sg.total)})</td>
                   </tr>
-                </thead>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`}
+          <details id="epiCapVDrilldown" style="margin-top:10px;" ${hasAnyActiveFilter ? 'open' : ''}>
+            <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? `View filtered age × subgroup drill-down rows (${filteredDrilldownRows.length} / ${allDrilldownRows.length})` : `Abrir detalhamento filtrado por faixa etária × subgrupo (${filteredDrilldownRows.length} / ${allDrilldownRows.length})`}</summary>
+            <div class="table-wrap">
+              <table class="responsive-cards">
+                <thead><tr><th>${isEn ? 'Diagnostic Subgroup' : 'Subgrupo Diagnóstico'}</th><th>${isEn ? 'Age Group' : 'Faixa Etária'}</th><th>${analyticsMode === 'pct' ? (isEn ? '% in Subgroup' : '% no Subgrupo') : (isEn ? 'AIH Count' : 'AIHs')}</th><th>${analyticsMode === 'pct' ? (isEn ? 'AIH Count' : 'AIHs') : (isEn ? '% in Subgroup' : '% no Subgrupo')}</th></tr></thead>
                 <tbody>
-                  ${visibleExplorer.length
-                    ? visibleExplorer.map(r => `
-                      <tr>
-                        <td data-label="Ref" class="mono">${escapeHtml(r.recordRef || '—')}</td>
-                        <td data-label="Comp." class="mono">${escapeHtml(r.competency || '—')}</td>
-                        <td data-label="${isEn ? 'Age' : 'Idade'}">${escapeHtml(isEn ? r.ageStratum : (agePtMap[r.ageStratum] || r.ageStratum))} (${r.idadeAnos != null ? r.idadeAnos + (isEn ? 'y' : 'a') : '—'})</td>
-                        <td data-label="DIAG_PRINC" class="mono"><strong>${escapeHtml(r.diagPrinc || '—')}</strong></td>
-                        <td data-label="DIAGSEC" class="mono">${escapeHtml((r.secondaryDiagnoses || []).join(', ') || '—')}</td>
-                        <td data-label="DIAS_PERM" class="mono">${r.diasPerm != null ? `${r.diasPerm}d` : '—'}</td>
-                        <td data-label="${isEn ? 'Plausibility' : 'Plausibilidade'}">
-                          <span class="btn-row" style="gap:6px;">
-                            ${renderPlausibilityBadge(r.plausibilityFlag, isEn)}
-                            ${r.alertId ? `<button type="button" class="btn-primary" data-inspect-alert="${escapeHtml(r.alertId)}" style="padding:3px 9px; font-size:11.5px;">🔍 ${isEn ? 'Inspect Evidence' : 'Inspecionar Evidência'}</button>` : ''}
-                          </span>
-                        </td>
-                      </tr>
-                    `).join('')
-                    : `<tr><td colspan="7" class="muted" style="text-align:center;">${privacyProtected && explorerRows.length === 0 ? (isEn ? 'Individual child records are withheld in the public version for privacy protection (LGPD Art. 14 · ECA Digital · <5 suppression). Aggregated matrices below remain complete.' : 'Registros individuais de menores são omitidos na versão pública para proteção de privacidade (LGPD Art. 14 · ECA Digital · supressão <5). As matrizes agregadas abaixo permanecem completas.') : (isEn ? 'No records match the active filter combination.' : 'Nenhum registro corresponde aos filtros selecionados.')}</td></tr>`
-                  }
+                  ${filteredDrilldownRows.length
+                    ? filteredDrilldownRows.map(r => `<tr><td data-label="${isEn ? 'Subgroup' : 'Subgrupo'}">${escapeHtml(isEn ? r.subgroupEn : r.subgroupPt)}</td><td data-label="${isEn ? 'Age' : 'Faixa'}">${escapeHtml(isEn ? r.ageEn : r.agePt)}</td><td data-label="${analyticsMode === 'pct' ? '%' : 'AIHs'}" class="mono">${analyticsMode === 'pct' ? fmtPct(r.pctWithinSubgroup, r.aihCount) : fmtPub(r.aihCount)}</td><td data-label="${analyticsMode === 'pct' ? 'AIHs' : '%'}" class="mono">${analyticsMode === 'pct' ? fmtPub(r.aihCount) : fmtPct(r.pctWithinSubgroup, r.aihCount)}</td></tr>`).join('')
+                    : `<tr><td colspan="4" class="muted" style="text-align:center;">${isEn ? 'No drill-down rows match the active filters.' : 'Nenhuma linha de detalhamento corresponde aos filtros ativos.'}</td></tr>`}
                 </tbody>
               </table>
             </div>
-            ${filteredExplorer.length > 25 ? `
-              <div style="display:flex; justify-content:flex-end;">
-                <button type="button" id="epiFilterShowAllBtn">${epiFilter.showAll ? (isEn ? 'Show first 25 rows' : 'Mostrar primeiras 25 linhas') : (isEn ? `Show all ${filteredExplorer.length} rows` : `Mostrar todas as ${filteredExplorer.length} linhas`)}</button>
-              </div>
-            ` : ''}
-          </div>
-        </div>
+          </details>
+        </div>` : '';
 
+      const section11bPlausHtml = `
         <div class="card" id="epiPlausibilityCard">
           <div class="sec-head">
             <div>
@@ -18205,189 +18437,9 @@ python -m acquisition.cli sync-dashboard</pre>
             </div>
           ` : ''}
         </div>
+      `;
 
-        ${useHistorical && historical ? (() => {
-          const histYrAll = Array.isArray(historical.yearly_series) ? historical.yearly_series : [];
-          const histYr = epiFilter.year === 'all' ? histYrAll : histYrAll.filter(y => String(y.year) === String(epiFilter.year));
-          const histHl = historical.highlights_historical || {};
-          const histPand = Array.isArray(histHl.pandemic_period_comparison) ? histHl.pandemic_period_comparison : [];
-          const maxYrCv = Math.max(1, ...histYr.map(y => typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0));
-          return `
-            <div class="card" id="historicalSeriesCard">
-              <div class="sec-head">
-                <div>
-                  <h2>${isEn ? `1.0b Multi-Year Historical Series (2015–2025 · ${historical.months_validated}/132 Months)` : `1.0b Série Histórica Multi-Anual (2015–2025 · ${historical.months_validated}/132 Meses)`}</h2>
-                  <p class="muted">${isEn ? 'Consolidated 11-year hospital time series & pre/during/post-pandemic comparison (descriptive AIH counts, non-causal; <5 & complementary suppressed).' : 'Série hospitalar consolidada de 11 anos e recorte pré/durante/pós-pandemia (contagens descritivas de AIHs, sem inferência causal; células <5 e complementares protegidas).'}${epiFilter.year !== 'all' ? ` · <strong>${isEn ? 'Filtered year' : 'Ano filtrado'}: ${escapeHtml(epiFilter.year)}</strong>` : ''}</p>
-                </div>
-                <span class="badge ${historical.full_series_complete ? 'badge-success' : 'badge-warning'} mono">${historical.months_validated}/132 VALIDATED</span>
-              </div>
-              <div class="month-chart-wrap" style="grid-template-columns:repeat(${Math.max(1, histYr.length)},minmax(28px,1fr)); gap:6px; margin-bottom:12px;">
-                ${histYr.map(y => {
-                  const sup = isSupVal(y.chapter_v_aihs);
-                  const v = typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0;
-                  const pctH = sup ? 14 : Math.max(8, Math.round((v / maxYrCv) * 100));
-                  const isPk = !sup && v === maxYrCv;
-                  return `
-                    <div class="month-col" title="${y.year}: ${fmtNum(y.chapter_v_aihs)} Cap. V / ${fmtNum(y.accepted_aihs)} 0–17">
-                      <span class="month-val mono">${fmtPub(y.chapter_v_aihs)}</span>
-                      <div class="month-bar-area"><div class="month-bar ${sup ? 'pending' : (isPk ? 'peak' : '')}" style="height:${pctH}%"></div></div>
-                      <span class="month-lbl mono">${y.year}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              ${histPand.length ? `
-                <div class="grid-3" style="margin-bottom:12px;">
-                  ${histPand.map(p => `
-                    <div class="subcard">
-                      <p class="muted">${escapeHtml(isEn ? p.labelEn : p.labelPt)}</p>
-                      <p class="kpi-value mono">${fmtPub(p.chapter_v_aihs ?? 0)} AIHs <span class="muted" style="font-size:12px;">(${p.mean_annual_cap_v != null ? (isEn ? p.mean_annual_cap_v : String(p.mean_annual_cap_v).replace('.', ',')) : '—'}/yr)</span></p>
-                      <p class="muted mono">${fmtPub(p.accepted_aihs ?? 0)} all 0–17 · ${fmtPct(p.chapter_v_share_pct, p.chapter_v_aihs)}</p>
-                    </div>
-                  `).join('')}
-                </div>
-              ` : ''}
-              <details ${epiFilter.year !== 'all' ? 'open' : ''}>
-                <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? 'Open Year-by-Year Consolidated Table (2015–2025)' : 'Abrir Tabela Consolidada Ano a Ano (2015–2025)'}</summary>
-                <div class="table-wrap" style="margin-top:8px;">
-                  <table class="responsive-cards">
-                    <thead><tr><th>${isEn ? 'Year' : 'Ano'}</th><th>${isEn ? 'Months' : 'Meses'}</th><th>${isEn ? 'Accepted 0–17' : 'Aceitas 0–17'}</th><th>Cap. V</th><th>F32–F33</th><th>X60–X84</th><th>${isEn ? 'Mean LOS Cap. V' : 'Média DIAS_PERM'}</th></tr></thead>
-                    <tbody>
-                      ${histYr.map(y => `<tr><td data-label="Year" class="mono"><strong>${y.year}</strong></td><td data-label="Months" class="mono">${y.months_validated}/12</td><td data-label="0–17" class="mono">${fmtPub(y.accepted_aihs ?? 0)}</td><td data-label="Cap. V" class="mono">${analyticsMode === 'pct' ? fmtPct(y.chapter_v_share_pct, y.chapter_v_aihs) : `<strong>${fmtPub(y.chapter_v_aihs)}</strong> (${fmtPct(y.chapter_v_share_pct, y.chapter_v_aihs)})`}</td><td data-label="F32–F33" class="mono">${fmtPub(y.depressive_episodes ?? 0)}</td><td data-label="X60–X84" class="mono">${fmtPub(y.self_harm_x60_x84 ?? 0)}</td><td data-label="LOS" class="mono">${y.mean_los_cap_v != null ? (isEn ? y.mean_los_cap_v.toFixed(2) : y.mean_los_cap_v.toFixed(2).replace('.', ',')) + 'd' : '—'}</td></tr>`).join('')}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
-            </div>
-          `;
-        })() : ''}
-
-        ${useAnnual ? `
-          <div class="card" id="annualSeriesCard">
-            <div class="sec-head">
-              <div>
-                <h2>${isEn ? `1.0 Annual Time Series & AIH Volume Highlights (Montes Claros/MG 314330 · ${annual.year})` : `1.0 Série Mensal & Destaques de Volume de AIHs (Montes Claros/MG 314330 · ${annual.year})`}</h2>
-                <p class="muted">${isEn ? 'Consolidated 12-month hospital admissions showing peak AIH month, leading age stratum, and top Chapter V ICD-10 codes (hospital AIHs ≠ population prevalence; <5 suppressed).' : 'Consolidação dos 12 meses trazendo mês com mais AIHs, faixa etária líder e principais códigos CID-10 do Capítulo V (AIHs hospitalares ≠ prevalência populacional; células <5 protegidas).'}</p>
-              </div>
-              <span class="badge ${annual.coverage_complete_for_year ? 'badge-success' : 'badge-warning'} mono">${annual.months_validated}/12 VALIDATED</span>
-            </div>
-            ${buildAnnualHighlightsCardsHtml(annual, isEn)}
-            ${buildMonthlyChartBlockHtml(annual, annualChartMetric, isEn, 'data-anchart-metric')}
-            <details style="margin-top:12px;">
-              <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? 'Open Month-by-Month Consolidated Table & Full Chapter V ICD-10 Ranking' : 'Abrir Tabela Mês a Mês Consolidada & Ranking Completo CID-10 Cap. V'}</summary>
-              <div class="table-wrap" style="margin-top:8px;">
-                <table class="responsive-cards">
-                  <thead><tr><th>${isEn ? 'Competency' : 'Competência'}</th><th>${isEn ? 'Accepted 0–17' : 'Aceitas 0–17'}</th><th>Cap. V</th><th>F32–F33</th><th>${isEn ? 'Mean LOS Cap. V' : 'Média DIAS_PERM Cap. V'}</th></tr></thead>
-                  <tbody>
-                    ${(annual.monthly_series || []).map(m => `<tr><td data-label="Comp." class="mono">${escapeHtml(m.competency)} (${escapeHtml(isEn ? m.shortEn : m.shortPt)})</td><td data-label="0–17" class="mono">${fmtPub(m.accepted_aihs)}</td><td data-label="Cap. V" class="mono"><strong>${fmtPub(m.chapter_v_aihs)}</strong></td><td data-label="F32–F33" class="mono">${fmtPub(m.depressive_episodes)}</td><td data-label="LOS" class="mono">${m.mean_los_cap_v != null ? (isEn ? m.mean_los_cap_v.toFixed(2) : m.mean_los_cap_v.toFixed(2).replace('.', ',')) + 'd' : '—'}</td></tr>`).join('')}
-                  </tbody>
-                </table>
-              </div>
-              <div class="grid-2" style="margin-top:10px;">
-                <div class="table-wrap">
-                  <table class="responsive-cards">
-                    <thead><tr><th>${isEn ? 'Top ICD-10 in Dominant Age' : 'CID-10 Líder na Faixa Dominante'}</th><th>AIHs</th><th>%</th></tr></thead>
-                    <tbody>
-                      ${(domRanking.specific_codes || []).slice(0, 10).map(c => {
-                        const f01A = /^F0[0-3]/i.test(String(c.code || '')) ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 5px;">⚠ ${isEn ? 'Coding alert (INCONSISTENCIA_PROVAVEL)' : 'Alerta codificação (INCONSISTENCIA_PROVAVEL)'}</span>` : '';
-                        return `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}${f01A}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`;
-                      }).join('')}
-                    </tbody>
-                  </table>
-                </div>
-                <div class="table-wrap">
-                  <table class="responsive-cards">
-                    <thead><tr><th>${isEn ? 'Annual Cap. V Ranking (All Ages 0–17)' : 'Ranking Anual Cap. V (Todas as Idades 0–17)'}</th><th>AIHs</th><th>%</th></tr></thead>
-                    <tbody>
-                      ${(ovRanking.categories_3char || []).slice(0, 10).map(c => {
-                        const f01A = /^F0[0-3]/i.test(String(c.code || '')) ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 5px;">⚠ ${isEn ? 'Coding alert (INCONSISTENCIA_PROVAVEL)' : 'Alerta codificação (INCONSISTENCIA_PROVAVEL)'}</span>` : '';
-                        return `<tr><td data-label="CID-10"><span class="mono"><strong>${escapeHtml(c.code)}</strong></span> · ${escapeHtml(isEn ? c.descEn : c.descPt)}${f01A}</td><td data-label="AIHs" class="mono">${fmtPub(c.count)}</td><td data-label="%" class="mono">${fmtPct(c.pct, c.count)}</td></tr>`;
-                      }).join('')}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </details>
-          </div>
-        ` : ''}
-
-        ${showCard('capv_primary') ? `<div class="card" id="epiCapVCard">
-          <div class="sec-head">
-            <div>
-              <h2>${isEn ? '1.1 CID-10 Chapter V × Normalized Age Group (COD_IDADE)' : '1.1 Capítulo V (CID-10) × Faixa Etária Normalizada (COD_IDADE)'}</h2>
-              <p class="muted">${isEn ? `Mutually exclusive primary diagnosis subgroups reconciled against Cap. V AIHs. Active denominator: ${activeSubDenom.label} (n=${activeSubDenom.n}). Cells <5 & complementary masked.` : `Subgrupos mutuamente exclusivos no diagnóstico principal. Denominador ativo: ${activeSubDenom.label} (n=${activeSubDenom.n}). Células <5 e complementares protegidas.`}</p>
-            </div>
-            <span class="badge ${capV.reconciled ? 'badge-success' : 'badge-danger'} mono">${capV.reconciled ? 'RECONCILED' : 'MISMATCH'}</span>
-          </div>
-          <div class="btn-row" style="margin-bottom:10px;">
-            ${visibleSubgroups.map(s => `<span class="badge badge-muted"><span class="seg-dot" style="background:${colors[s.subgroupKey] || '#64748b'};"></span>${escapeHtml(isEn ? s.labelEn : s.labelPt)}: <strong class="mono">${fmtPub(s.total)}</strong></span>`).join('')}
-          </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            ${ageColsFiltered.map(ageEn => {
-              const rawSum = (capV.age_totals || {})[ageEn];
-              const supRow = isSupVal(rawSum);
-              const rowSum = typeof rawSum === 'number' ? rawSum : 0;
-              const pctAll = (!supRow && totalCapV > 0) ? ((rowSum / totalCapV) * 100).toFixed(1) : null;
-              const denom = analyticsMode === 'pct' ? Math.max(1, totalCapV) : maxAgeTotal;
-              return `
-                <div>
-                  <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
-                    <span>${escapeHtml(isEn ? ageEn : agePtMap[ageEn])}</span>
-                    <span class="mono">${supRow ? fmtPub(rawSum) : (analyticsMode === 'pct' ? `${fmtPct(pctAll)} (${fmtNum(rowSum)} AIHs)` : `${fmtNum(rowSum)} AIHs (${fmtPct(pctAll)})`)}</span>
-                  </div>
-                  <div class="stacked-track">
-                    ${supRow ? `<div class="stacked-seg" title="${escapeHtml(isEn ? 'Protected per LGPD/ECA (<5 / complementary)' : 'Protegido LGPD/ECA (<5 / complementar)')}" style="width:12%; background:rgba(148,163,184,0.45); border:1px dashed rgba(148,163,184,0.8);"></div>` : visibleSubgroups.map(sg => {
-                      const cell = (sg.ages || []).find(c => c.ageEn === ageEn);
-                      const rawCnt = cell ? cell.count : 0;
-                      if (isSupVal(rawCnt)) {
-                        return `<div class="stacked-seg" title="${escapeHtml(`${isEn ? sg.labelEn : sg.labelPt} (${ageEn}): ${fmtNum(rawCnt)}`)}" style="width:8%; background:rgba(148,163,184,0.45); border:1px dashed rgba(148,163,184,0.8);"></div>`;
-                      }
-                      const cnt = Number(rawCnt || 0);
-                      const w = (cnt / denom) * 100;
-                      const tip = `${isEn ? sg.labelEn : sg.labelPt} (${ageEn}): ${fmtNum(cnt)} AIHs (${fmtPct(cell ? cell.pctWithinChapterV : 0, cnt)} ${isEn ? 'of Cap. V' : 'do Cap. V'})`;
-                      return w > 0 ? `<div class="stacked-seg" title="${escapeHtml(tip)}" style="width:${w.toFixed(1)}%; background:${colors[sg.subgroupKey] || '#64748b'};"></div>` : '';
-                    }).join('')}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-          <div class="table-wrap" style="margin-top:14px;">
-            <table class="responsive-cards">
-              <thead><tr><th>${isEn ? 'Chapter V Subgroup' : 'Subgrupo Cap. V'}</th>${ageColsFiltered.map(a => `<th>${escapeHtml(isEn ? a : agePtMap[a])}</th>`).join('')}<th>Total (${isEn ? '% of Cap. V' : '% no Cap. V'})</th></tr></thead>
-              <tbody>
-                ${visibleSubgroups.map(sg => `
-                  <tr>
-                    <td data-label="${isEn ? 'Subgroup' : 'Subgrupo'}"><strong>${escapeHtml(isEn ? sg.labelEn : sg.labelPt)}</strong> <span class="muted mono" style="font-size:11px;">(n=${fmtNum(sg.total)})</span></td>
-                    ${ageColsFiltered.map(a => {
-                      const cell = (sg.ages || []).find(c => c.ageEn === a);
-                      const rawCnt = cell ? cell.count : 0;
-                      const pctVal = cell ? cell.pctWithinSubgroup : 0;
-                      if (isSupVal(rawCnt)) {
-                        return `<td data-label="${escapeHtml(isEn ? a : agePtMap[a])}" class="mono">${fmtPub(rawCnt)}</td>`;
-                      }
-                      return `<td data-label="${escapeHtml(isEn ? a : agePtMap[a])}" class="mono">${analyticsMode === 'pct' ? `${fmtPct(pctVal, rawCnt)}` : `${fmtNum(rawCnt)}`} <span class="muted" style="font-size:11px;">(${analyticsMode === 'pct' ? fmtNum(rawCnt) : fmtPct(pctVal, rawCnt)})</span></td>`;
-                    }).join('')}
-                    <td data-label="Total (%)" class="mono"><strong>${fmtPub(sg.total)}</strong> (${fmtPct(sg.pctOfChapterV, sg.total)})</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-          <details style="margin-top:10px;">
-            <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? 'View non-zero age × subgroup drill-down rows' : 'Abrir detalhamento por faixa etária × subgrupo'}</summary>
-            <div class="table-wrap">
-              <table class="responsive-cards">
-                <thead><tr><th>${isEn ? 'Diagnostic Subgroup' : 'Subgrupo Diagnóstico'}</th><th>${isEn ? 'Age Group' : 'Faixa Etária'}</th><th>${isEn ? 'AIH Count' : 'AIHs'}</th><th>${isEn ? '% in Subgroup' : '% no Subgrupo'}</th></tr></thead>
-                <tbody>
-                  ${(capV.drilldown_rows || []).map(r => `<tr><td data-label="${isEn ? 'Subgroup' : 'Subgrupo'}">${escapeHtml(isEn ? r.subgroupEn : r.subgroupPt)}</td><td data-label="${isEn ? 'Age' : 'Faixa'}">${escapeHtml(isEn ? r.ageEn : r.agePt)}</td><td data-label="AIHs" class="mono">${fmtPub(r.aihCount)}</td><td data-label="%" class="mono">${fmtPct(r.pctWithinSubgroup, r.aihCount)}</td></tr>`).join('')}
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </div>` : ''}
-
-        ${showCard('capv_secondary', 'x60_x84_linked_capv', 'x60_x84_isolated') ? `<div class="grid-2">
+      const section12_13Html = showCard('capv_secondary', 'x60_x84_linked_capv', 'x60_x84_isolated') ? `<div class="grid-2">
           <div class="card">
             <div class="sec-head">
               <div>
@@ -18408,7 +18460,7 @@ python -m acquisition.cli sync-dashboard</pre>
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
                     <span>${escapeHtml(item.lbl)}</span>
-                    <span class="mono"><strong>${fmtPub(item.cnt)}</strong> (${escapeHtml(pctStr)})</span>
+                    <span class="mono">${analyticsMode === 'pct' ? `<strong>${escapeHtml(pctStr)}</strong> (${fmtPub(item.cnt)})` : `<strong>${fmtPub(item.cnt)}</strong> (${escapeHtml(pctStr)})`}</span>
                   </div>
                   <div class="bar-bg sm"><div class="hbar-fill" style="width:${w}%; background:${sup ? 'rgba(148,163,184,0.5)' : item.cls};"></div></div>
                 </div>
@@ -18463,23 +18515,10 @@ python -m acquisition.cli sync-dashboard</pre>
               <p class="callout-title">${isEn ? 'Methodological Safeguard (X60–X84)' : 'Salvaguarda Metodológica (X60–X84)'}</p>
               <p class="muted" style="color:var(--text);">${isEn ? 'X60–X84 codes never automatically imply suicide attempt or establish psychiatric diagnosis without clinical/SINAN confirmation. Kept separate from Chapter V primary counts.' : 'Códigos X60–X84 não equivalem automaticamente a tentativa de suicídio ou autoextermínio, nem estabelecem diagnóstico psiquiátrico sem confirmação clínica/SINAN. Dimensão mantida separada do Cap. V principal.'}</p>
             </div>
-            ${Number(xh.total_self_harm_aihs || 0) > 0 && Array.isArray(xh.detail_rows) && xh.detail_rows.length ? `
-              <details style="margin-top:8px;">
-                <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? `View ${xh.detail_rows.length} anonymized X60–X84 records (plausibility, age & LOS)` : `Ver ${xh.detail_rows.length} registros X60–X84 anonimizados (plausibilidade, idade e permanência)`}</summary>
-                <div class="table-wrap" style="margin-top:6px;">
-                  <table class="responsive-cards">
-                    <thead><tr><th>Ref</th><th>${isEn ? 'Group' : 'Grupo'}</th><th>${isEn ? 'Age' : 'Faixa'}</th><th>DIAG_PRINC</th><th>X60–X84</th><th>${isEn ? 'Plausibility' : 'Plausibilidade'}</th></tr></thead>
-                    <tbody>
-                      ${xh.detail_rows.map(r => `<tr><td data-label="Ref" class="mono">${escapeHtml(r.recordRef || '—')}</td><td data-label="${isEn ? 'Group' : 'Grupo'}" class="mono">${escapeHtml(r.group)}</td><td data-label="${isEn ? 'Age' : 'Faixa'}">${escapeHtml(isEn ? r.ageStratum : (agePtMap[r.ageStratum] || r.ageStratum))}</td><td data-label="DIAG_PRINC" class="mono">${escapeHtml(r.diagPrinc || '—')}</td><td data-label="X60–X84" class="mono">${escapeHtml((r.x60X84Codes || []).join(', '))}</td><td data-label="${isEn ? 'Plausibility' : 'Plausibilidade'}">${renderPlausibilityBadge(r.plausibilityFlag, isEn)} ${r.alertId ? `<button type="button" data-inspect-alert="${escapeHtml(r.alertId)}" style="padding:2px 7px; font-size:11px; margin-left:4px;">🔍</button>` : ''}</td></tr>`).join('')}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
-            ` : ''}
           </div>
-        </div>` : ''}
+        </div>` : '';
 
-        ${showCard('y10_y34_undetermined', 't36_t50_drug_poisoning') ? `<div class="grid-2">
+      const section14Html = showCard('y10_y34_undetermined', 't36_t50_drug_poisoning') ? `<div class="grid-2">
           <div class="card">
             <div class="sec-head">
               <div>
@@ -18488,16 +18527,7 @@ python -m acquisition.cli sync-dashboard</pre>
               </div>
               <span class="badge badge-primary mono">${fmtPub(uiY.total_aihs ?? 0)} AIHs</span>
             </div>
-            ${Array.isArray(uiY.detail_rows) && uiY.detail_rows.length ? `
-              <div class="table-wrap">
-                <table class="responsive-cards">
-                  <thead><tr><th>Ref</th><th>Comp.</th><th>${isEn ? 'Age' : 'Idade'}</th><th>DIAG_PRINC</th><th>Y10–Y34</th><th>DIAS_PERM</th></tr></thead>
-                  <tbody>
-                    ${uiY.detail_rows.map(r => `<tr><td data-label="Ref" class="mono">${escapeHtml(r.recordRef)}</td><td data-label="Comp." class="mono">${escapeHtml(r.competency)}</td><td data-label="${isEn ? 'Age' : 'Idade'}">${escapeHtml(isEn ? r.ageStratum : (agePtMap[r.ageStratum] || r.ageStratum))}</td><td data-label="DIAG_PRINC" class="mono">${escapeHtml(r.diagPrinc)}</td><td data-label="Y10–Y34" class="mono"><strong>${escapeHtml((r.y10Y34Codes || []).join(', '))}</strong></td><td data-label="DIAS_PERM" class="mono">${r.diasPerm != null ? `${r.diasPerm}d` : '—'}</td></tr>`).join('')}
-                  </tbody>
-                </table>
-              </div>
-            ` : `<p class="muted">${uiY.total_aihs !== 0 ? (isEn ? `Aggregated total preserved (${fmtNum(uiY.total_aihs)} AIHs); row-level details stripped for child privacy (LGPD Art. 14 / ECA Digital).` : `Total agregado preservado (${fmtNum(uiY.total_aihs)} AIHs); detalhes por linha protegidos conforme LGPD Art. 14 / ECA Digital.`) : (isEn ? 'No Y10–Y34 records in this scope.' : 'Sem registros Y10–Y34 neste recorte.')}</p>`}
+            <p class="muted">${uiY.total_aihs !== 0 ? (isEn ? `Aggregated total preserved (${fmtNum(uiY.total_aihs)} AIHs); row-level details stripped for child privacy (LGPD Art. 14 / ECA Digital).` : `Total agregado preservado (${fmtNum(uiY.total_aihs)} AIHs); detalhes por linha protegidos conforme LGPD Art. 14 / ECA Digital.`) : (isEn ? 'No Y10–Y34 records in this scope.' : 'Sem registros Y10–Y34 neste recorte.')}</p>
           </div>
 
           <div class="card">
@@ -18508,29 +18538,133 @@ python -m acquisition.cli sync-dashboard</pre>
               </div>
               <span class="badge badge-primary mono">${fmtPub(dpT.total_aihs ?? 0)} AIHs</span>
             </div>
-            ${Array.isArray(dpT.detail_rows) && dpT.detail_rows.length ? `
-              <details open>
-                <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? `Inspect ${dpT.detail_rows.length} anonymized T36–T50 AIHs + external cause` : `Ver ${dpT.detail_rows.length} AIHs T36–T50 anonimizadas + causa externa`}</summary>
-                <div class="table-wrap" style="margin-top:6px;">
-                  <table class="responsive-cards">
-                    <thead><tr><th>Ref</th><th>Comp.</th><th>${isEn ? 'Age' : 'Idade'}</th><th>DIAG_PRINC</th><th>DIAGSEC</th><th>${isEn ? 'Intent Group' : 'Intenção'}</th></tr></thead>
-                    <tbody>
-                      ${dpT.detail_rows.map(r => `<tr><td data-label="Ref" class="mono">${escapeHtml(r.recordRef)}</td><td data-label="Comp." class="mono">${escapeHtml(r.competency)}</td><td data-label="${isEn ? 'Age' : 'Idade'}">${escapeHtml(isEn ? r.ageStratum : (agePtMap[r.ageStratum] || r.ageStratum))}</td><td data-label="DIAG_PRINC" class="mono">${escapeHtml(r.diagPrinc)}</td><td data-label="DIAGSEC" class="mono">${escapeHtml((r.secondaryDiagnoses || []).join(', ') || '—')}</td><td data-label="${isEn ? 'Intent' : 'Intenção'}">${escapeHtml((isEn ? extCauseMapEn : extCauseMapPt)[r.externalCauseGroup] || r.externalCauseGroup)}</td></tr>`).join('')}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
-            ` : `<p class="muted">${dpT.total_aihs !== 0 ? (isEn ? `Aggregated total preserved (${fmtNum(dpT.total_aihs)} AIHs); row-level details stripped for child privacy (LGPD Art. 14 / ECA Digital).` : `Total agregado preservado (${fmtNum(dpT.total_aihs)} AIHs); detalhes por linha protegidos conforme LGPD Art. 14 / ECA Digital.`) : (isEn ? 'No T36–T50 records in this scope.' : 'Sem registros T36–T50 neste recorte.')}</p>`}
+            <p class="muted">${dpT.total_aihs !== 0 ? (isEn ? `Aggregated total preserved (${fmtNum(dpT.total_aihs)} AIHs); row-level details stripped for child privacy (LGPD Art. 14 / ECA Digital).` : `Total agregado preservado (${fmtNum(dpT.total_aihs)} AIHs); detalhes por linha protegidos conforme LGPD Art. 14 / ECA Digital.`) : (isEn ? 'No T36–T50 records in this scope.' : 'Sem registros T36–T50 neste recorte.')}</p>
           </div>
-        </div>` : ''}
+        </div>` : '';
 
-        <div class="card">
+      const section15FactorialHtml = ep.factorial_profile ? (() => {
+        const fp = ep.factorial_profile;
+        const sexD = fp.sex_distribution || {};
+        const urgD = (fp.care_urgency || {}).chapter_v || {};
+        const urgAll = (fp.care_urgency || {}).all_pediatric || {};
+        const flowD = (fp.territorial_flow || {}).chapter_v || {};
+        const netD = fp.ward_specialty_and_network || {};
+        const losBkts = (fp.los_buckets || {}).chapter_v || [];
+        const mortD = fp.mortality || {};
+        const qObj = fp.quarterly_seasonality || {};
+        const qRows = Array.isArray(qObj.quarters) ? qObj.quarters : [];
+        const isRetSup = (flowD.in_munic_pct === null || flowD.in_munic_pct === undefined) && (flowD.in_munic_count === 'suppr.' || flowD.in_munic_count === 'supr.' || flowD.outside_munic_count === '<5');
+        const retBadgeTxt = isRetSup ? (isEn ? '>99% (suppr.)' : '>99% (supr.)') : fmtPct(flowD.in_munic_pct, flowD.in_munic_count);
+        return `
+          <div class="card" id="factorialProfileCard">
+            <div class="sec-head">
+              <div>
+                <h2>${isEn ? `1.5 Factorial Care & Network Profile (${scopeTag})` : `1.5 Análise Fatorial Assistencial & Fluxo de Rede (${scopeTag})`}</h2>
+                <p class="muted">${isEn ? 'Sex inversion by age & ICD-10 subgroup, care urgency (CAR_INT), hospital retention (MUNIC_MOV vs MUNIC_RES), CNES concentration, LOS buckets, mortality (MORTE), and quarterly seasonality.' : 'Inversão sexual por faixa etária e CID-10, caráter do atendimento (CAR_INT), retenção local (MUNIC_MOV vs MUNIC_RES), concentração CNES, faixas de permanência, óbitos (MORTE) e sazonalidade trimestral.'}</p>
+              </div>
+              <div class="btn-row">
+                ${hasAnyActiveFilter ? `<span class="badge badge-warning mono">${isEn ? 'Full cohort scope — not subgroup-filtered' : 'Escopo completo da coorte — não filtrado por subgrupo'}</span>` : ''}
+                <span class="badge badge-primary mono">H2: ${qObj.chapter_v_h2_share_pct == null ? '—' : `${isEn ? Number(qObj.chapter_v_h2_share_pct) : String(Number(qObj.chapter_v_h2_share_pct)).replace('.', ',')}%`} · MOC: ${escapeHtml(retBadgeTxt)}</span>
+              </div>
+            </div>
+            <div class="grid-4" style="margin-bottom:12px;">
+              <div class="subcard"><p class="muted">${isEn ? 'Sex Inversion (Female Share)' : 'Inversão Sexual (% Feminino)'}</p><p class="kpi-value mono">${fmtPct((sexD.all_pediatric || {}).female_pct)} → ${fmtPct((sexD.chapter_v || {}).female_pct, (sexD.chapter_v || {}).female)} → ${fmtPct((sexD.depressive_f32_f33 || {}).female_pct, (sexD.depressive_f32_f33 || {}).female)}</p><p class="muted">${isEn ? 'All 0–17 → Cap. V → F32–F33' : 'Geral 0–17 → Cap. V → F32–F33'}</p></div>
+              <div class="subcard"><p class="muted">${isEn ? 'Urgency Care (CAR_INT=02)' : 'Caráter Urgência (CAR_INT=02)'}</p><p class="kpi-value mono">${fmtPct(urgD.urgency_pct, urgD.urgency_02)}</p><p class="muted">Cap. V: ${fmtPub(urgD.urgency_02 ?? 0)} (All: ${fmtPct(urgAll.urgency_pct)})</p></div>
+              <div class="subcard"><p class="muted">${isEn ? 'Local Retention (MUNIC_MOV=314330)' : 'Retenção Local (MUNIC_MOV=314330)'}</p><p class="kpi-value mono">${escapeHtml(retBadgeTxt)}</p><p class="muted">${fmtPub(flowD.in_munic_count ?? 0)} ${isEn ? 'in MOC' : 'em MOC'} · ${fmtPub(flowD.outside_munic_count ?? 0)} ${isEn ? 'referred out' : 'fora'}</p></div>
+              <div class="subcard"><p class="muted">${isEn ? 'In-Hospital Deaths (MORTE=1)' : 'Óbitos Hospitalares (MORTE=1)'}</p><p class="kpi-value mono">${fmtPub(mortD.chapter_v_deaths ?? 0)} (${fmtPct(mortD.chapter_v_rate_pct, mortD.chapter_v_deaths)})</p><p class="muted">${isEn ? 'All 0–17' : 'Geral 0–17'}: ${fmtPub(mortD.all_pediatric_deaths ?? 0)} (${fmtPct(mortD.all_pediatric_rate_pct, mortD.all_pediatric_deaths)})</p></div>
+            </div>
+            <div class="grid-2">
+              <div class="subcard">
+                <p class="kpi-lbl">${isEn ? 'Quarterly Seasonality & LOS Buckets (Cap. V)' : 'Sazonalidade Trimestral & Faixas DIAS_PERM (Cap. V)'}</p>
+                <div class="btn-row" style="margin:6px 0 10px;">
+                  ${qRows.map(q => `<span class="badge badge-muted mono">${escapeHtml(isEn ? q.labelEn : q.labelPt)}: <strong>${fmtPub(q.chapter_v_aihs)}</strong> (${fmtPct(q.chapter_v_pct, q.chapter_v_aihs)})</span>`).join('')}
+                </div>
+                <div class="btn-row">
+                  ${losBkts.map(b => `<span class="badge badge-primary mono">${escapeHtml(b.bucket)}: ${fmtPub(b.count)} (${fmtPct(b.pct, b.count)})</span>`).join('')}
+                </div>
+              </div>
+              <div class="subcard">
+                <p class="kpi-lbl">${isEn ? 'Ward Specialty (ESPEC) & CNES Concentration' : 'Especialidade (ESPEC) & Rede CNES (Cap. V)'}</p>
+                <p class="muted" style="margin:4px 0 8px;">${isEn ? `Distinct establishments: ${netD.chapter_v_distinct_cnes || 0} CNES · Top-2 concentration: ${fmtPct(netD.chapter_v_top2_cnes_share_pct)}` : `Estabelecimentos distintos: ${netD.chapter_v_distinct_cnes || 0} CNES · Concentração Top-2: ${fmtPct(netD.chapter_v_top2_cnes_share_pct)}`}</p>
+                <div class="btn-row">
+                  ${(netD.chapter_v_specialties || []).map(sp => `<span class="badge badge-muted mono">ESPEC ${escapeHtml(sp.code)}: ${fmtPub(sp.count)} (${fmtPct(sp.pct, sp.count)})</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      })() : '';
+
+      const section16SemanticHtml = (() => {
+        const sem = ep.cid10_semantic || null;
+        if (!sem) return '';
+        const sBlocksAll = Array.isArray(sem.blocks_summary) ? sem.blocks_summary : [];
+        const sBlocks = qLower
+          ? sBlocksAll.filter(b => foldStr(`${b.block || ''} ${b.labelEn || ''} ${b.labelPt || ''}`).includes(qLower) || cidMatchesBlock(b.block, qLower))
+          : sBlocksAll;
+        const sPlaus = sem.plausibility_levels_summary || {};
+        const f01 = sem.f01_audit || {};
+        const unit = sem.unit_of_analysis || {};
+        const sBandsAll = ['0-4', '5-9', '10-14', '15-17'];
+        const sBands = epiFilter.age === 'all' ? sBandsAll : (
+          (epiFilter.age === '< 1 year' || epiFilter.age === '1 to 4 years') ? ['0-4'] : (
+            epiFilter.age === '5 to 9 years' ? ['5-9'] : (
+              epiFilter.age === '10 to 14 years' ? ['10-14'] : ['15-17']
+            )
+          )
+        );
+        const fmtSem = (c) => {
+          if (c && typeof c === 'object') {
+            const rawD = c.display || '<5';
+            const locD = (rawD === 'suppr.' || rawD === 'supr.') ? (isEn ? 'suppr.' : 'supr.') : rawD;
+            return c.suppressed ? `<span class="privacy-cell-suppressed">${escapeHtml(locD)}</span>` : `<strong class="mono">${escapeHtml(String(c.display ?? c.count ?? 0))}</strong>`;
+          }
+          if (c === 'suppr.' || c === 'supr.') return `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>`;
+          return c == null ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `<strong class="mono">${escapeHtml(String(c))}</strong>`;
+        };
+        return `
+          <div class="card" id="epiSemanticCid10Section">
+            <div class="sec-head">
+              <div>
+                <h2>${isEn ? '1.6 Semantic ICD-10 Chapter V (11 Blocks), 4-Band Plausibility & F01 Investigation' : '1.6 Matriz Semântica CID-10 (11 Blocos), Plausibilidade em 4 Faixas & Auditoria F01'}</h2>
+                <p class="muted">${isEn ? `Public cells <5 are protected automatically · Total Cap. V: ${Number(sem.chapter_v_total || 0)} · Invalid F-codes: ${Object.keys(sem.invalid_f_codes || {}).length}` : `Células públicas <5 protegidas automaticamente · Total Cap. V: ${Number(sem.chapter_v_total || 0)} · Códigos F inválidos: ${Object.keys(sem.invalid_f_codes || {}).length}`}${qLower ? ` · <strong>${sBlocks.length}/${sBlocksAll.length} ${isEn ? 'blocks matched' : 'blocos filtrados'}</strong>` : ''}</p>
+              </div>
+              <span class="badge badge-success mono">LGPD Art. 14 · &lt;5 MASKED</span>
+            </div>
+            <div class="grid-4" style="margin-bottom:12px;">
+              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">COMPATIVEL</p><p class="kpi-num mono">${fmtPub(sPlaus.COMPATIVEL ?? 0)}</p><p class="muted">${isEn ? 'Consistent coding' : 'Codificação compatível'}</p></div>
+              <div class="kpi-tile accent-amber"><p class="kpi-lbl">ATIPICO</p><p class="kpi-num mono">${fmtPub(sPlaus.ATIPICO ?? 0)}</p><p class="muted">${isEn ? 'Requires clinical review' : 'Requer revisão clínica'}</p></div>
+              <div class="kpi-tile accent-amber"><p class="kpi-lbl">INCONSISTENCIA_PROVAVEL</p><p class="kpi-num mono">${fmtPub(sPlaus.INCONSISTENCIA_PROVAVEL ?? 0)}</p><p class="muted">F01 / F00–F03 / &lt;5y</p></div>
+              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">F01 Audit · IDENT</p><p class="kpi-num mono">${fmtPub(f01.f01_total_series ?? 0)} <span style="font-size:12px;">(2024: ${fmtPub(f01.f01_2024_count ?? 0)})</span></p><p class="muted">IDENT=1: ${fmtPub(unit.initial_aih_ident_1 ?? 0)} · IDENT=5: ${fmtPub(unit.continuation_aih_ident_5 ?? 0)}</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="responsive-cards">
+                <thead><tr><th>${isEn ? 'Block' : 'Bloco'}</th><th>${isEn ? 'Description' : 'Descrição'}</th><th>${analyticsMode === 'pct' ? '%' : 'Total'}</th><th>${analyticsMode === 'pct' ? 'Total' : '%'}</th>${sBands.map(b => `<th>${b}y</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${sBlocks.length
+                    ? sBlocks.map(b => {
+                      const pc = b.public_age_cells || b.ages || {};
+                      return `<tr><td data-label="Block" class="mono"><strong>${escapeHtml(b.block)}</strong></td><td data-label="Desc">${escapeHtml(isEn ? b.labelEn : b.labelPt)}</td><td data-label="${analyticsMode === 'pct' ? '%' : 'Total'}" class="mono">${analyticsMode === 'pct' ? fmtPct(b.pctOfChapterV, b.total) : fmtSem(b.public_total ?? b.total)}</td><td data-label="${analyticsMode === 'pct' ? 'Total' : '%'}" class="mono muted">${analyticsMode === 'pct' ? fmtSem(b.public_total ?? b.total) : fmtPct(b.pctOfChapterV, b.total)}</td>${sBands.map(bd => `<td data-label="${bd}y">${fmtSem(pc[bd] ?? 0)}</td>`).join('')}</tr>`;
+                    }).join('')
+                    : `<tr><td colspan="${4 + sBands.length}" class="muted" style="text-align:center;">${isEn ? `No ICD-10 Chapter V block matches "${escapeHtml(qRaw)}".` : `Nenhum bloco CID-10 do Capítulo V corresponde a "${escapeHtml(qRaw)}".`}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      })();
+
+      const section2LosHtml = `
+        <div class="card" id="epiLosSection">
           <div class="sec-head">
             <div>
               <h2>${isEn ? '2. Length of Stay Analysis (DIAS_PERM)' : '2. Análise de Tempo de Permanência Hospitalar (DIAS_PERM)'}</h2>
               <p class="muted">${isEn ? 'Administrative SIH/SUS stay days (validated 100% matching DT_SAIDA − DT_INTER in pilot; outliers & 0-day stays preserved without silent removal).' : 'Dias administrativos de permanência (100% compatível com DT_SAIDA − DT_INTER no piloto; extremos e 0 dias preservados sem remoção silenciosa).'}</p>
             </div>
-            <span class="badge badge-muted mono">dt_diff_mismatch: ${Number(los.dt_diff_mismatch_count || 0)}</span>
+            <div class="btn-row">
+              ${(epiFilter.age !== 'all' || epiFilter.year !== 'all') ? `<span class="badge badge-warning mono">${isEn ? 'Cohort scope — not age/year-split' : 'Escopo da coorte — não estratificado por ano/idade'}</span>` : ''}
+              <span class="badge badge-muted mono">dt_diff_mismatch: ${Number(los.dt_diff_mismatch_count || 0)}</span>
+            </div>
           </div>
           <div class="grid-3">
             ${['principal_chapter_v', 'any_chapter_v_unique', 'all_accepted_aihs'].map(k => {
@@ -18542,7 +18676,7 @@ python -m acquisition.cli sync-dashboard</pre>
             <div>
               <h3>${isEn ? 'Mean Length of Stay by Chapter V Subgroup (Days)' : 'Média de Permanência por Subgrupo do Cap. V (Dias)'}</h3>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
-                ${losSubgroups.map(r => `
+                ${losSubgroups.length ? losSubgroups.map(r => `
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
                       <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)} (n=${fmtPub(r.valid_los_count)})</span>
@@ -18550,13 +18684,13 @@ python -m acquisition.cli sync-dashboard</pre>
                     </div>
                     <div class="bar-bg sm"><div class="hbar-fill" style="width:${r.mean_days !== null ? Math.round((r.mean_days / maxMeanLos) * 100) : 0}%; background:${colors[r.subgroupKey] || '#3b82f6'};"></div></div>
                   </div>
-                `).join('')}
+                `).join('') : `<p class="muted">${isEn ? 'No subgroup matches the active search filter.' : 'Nenhum subgrupo corresponde ao filtro de busca.'}</p>`}
               </div>
             </div>
             <div>
               <h3>${isEn ? 'Median & Range Comparison (Min / Median / Max · Std)' : 'Mediana & Amplitude (Mín / Mediana / Máx · DP)'}</h3>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
-                ${losSubgroups.map(r => `
+                ${losSubgroups.length ? losSubgroups.map(r => `
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
                       <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)}</span>
@@ -18564,111 +18698,16 @@ python -m acquisition.cli sync-dashboard</pre>
                     </div>
                     <div class="bar-bg sm"><div class="hbar-fill" style="width:${r.median_days !== null ? Math.round((r.median_days / maxMedianLos) * 100) : 0}%; background:var(--success);"></div></div>
                   </div>
-                `).join('')}
+                `).join('') : `<p class="muted">${isEn ? 'No subgroup matches the active search filter.' : 'Nenhum subgrupo corresponde ao filtro de busca.'}</p>`}
               </div>
             </div>
           </div>
           <p class="muted" style="margin-top:10px;">${isEn ? `Administrative LOS caution: DIAS_PERM reflects SIH/SUS hospital billing cycles (0-day admissions represent same-day discharge/transfer; secondary Chapter V n=${fmtNum(sec.secondary_chapter_v_aih_count ?? 0)} and X60–X84 n=${fmtNum(xh.total_self_harm_aihs ?? 0)} in this scope).` : `Nota metodológica sobre DIAS_PERM: reflete ciclos administrativos de faturamento SIH/SUS (internações de 0 dia indicam alta/transferência no mesmo dia; nesta visão Cap. V secundário n=${fmtNum(sec.secondary_chapter_v_aih_count ?? 0)} e X60–X84 n=${fmtNum(xh.total_self_harm_aihs ?? 0)}).`}</p>
         </div>
+      `;
 
-        ${ep.factorial_profile ? (() => {
-          const fp = ep.factorial_profile;
-          const sexD = fp.sex_distribution || {};
-          const urgD = (fp.care_urgency || {}).chapter_v || {};
-          const urgAll = (fp.care_urgency || {}).all_pediatric || {};
-          const flowD = (fp.territorial_flow || {}).chapter_v || {};
-          const netD = fp.ward_specialty_and_network || {};
-          const losBkts = (fp.los_buckets || {}).chapter_v || [];
-          const mortD = fp.mortality || {};
-          const qObj = fp.quarterly_seasonality || {};
-          const qRows = Array.isArray(qObj.quarters) ? qObj.quarters : [];
-          const isRetSup = (flowD.in_munic_pct === null || flowD.in_munic_pct === undefined) && (flowD.in_munic_count === 'suppr.' || flowD.in_munic_count === 'supr.' || flowD.outside_munic_count === '<5');
-          const retBadgeTxt = isRetSup ? (isEn ? '>99% (suppr.)' : '>99% (supr.)') : fmtPct(flowD.in_munic_pct, flowD.in_munic_count);
-          return `
-            <div class="card" id="factorialProfileCard">
-              <div class="sec-head">
-                <div>
-                  <h2>${isEn ? `1.5 Factorial Care & Network Profile (${scopeTag})` : `1.5 Análise Fatorial Assistencial & Fluxo de Rede (${scopeTag})`}</h2>
-                  <p class="muted">${isEn ? 'Sex inversion by age & ICD-10 subgroup, care urgency (CAR_INT), hospital retention (MUNIC_MOV vs MUNIC_RES), CNES concentration, LOS buckets, mortality (MORTE), and quarterly seasonality.' : 'Inversão sexual por faixa etária e CID-10, caráter do atendimento (CAR_INT), retenção local (MUNIC_MOV vs MUNIC_RES), concentração CNES, faixas de permanência, óbitos (MORTE) e sazonalidade trimestral.'}</p>
-                </div>
-                <span class="badge badge-primary mono">H2: ${qObj.chapter_v_h2_share_pct == null ? '—' : `${isEn ? Number(qObj.chapter_v_h2_share_pct) : String(Number(qObj.chapter_v_h2_share_pct)).replace('.', ',')}%`} · MOC: ${escapeHtml(retBadgeTxt)}</span>
-              </div>
-              <div class="grid-4" style="margin-bottom:12px;">
-                <div class="subcard"><p class="muted">${isEn ? 'Sex Inversion (Female Share)' : 'Inversão Sexual (% Feminino)'}</p><p class="kpi-value mono">${fmtPct((sexD.all_pediatric || {}).female_pct)} → ${fmtPct((sexD.chapter_v || {}).female_pct, (sexD.chapter_v || {}).female)} → ${fmtPct((sexD.depressive_f32_f33 || {}).female_pct, (sexD.depressive_f32_f33 || {}).female)}</p><p class="muted">${isEn ? 'All 0–17 → Cap. V → F32–F33' : 'Geral 0–17 → Cap. V → F32–F33'}</p></div>
-                <div class="subcard"><p class="muted">${isEn ? 'Urgency Care (CAR_INT=02)' : 'Caráter Urgência (CAR_INT=02)'}</p><p class="kpi-value mono">${fmtPct(urgD.urgency_pct, urgD.urgency_02)}</p><p class="muted">Cap. V: ${fmtPub(urgD.urgency_02 ?? 0)} (All: ${fmtPct(urgAll.urgency_pct)})</p></div>
-                <div class="subcard"><p class="muted">${isEn ? 'Local Retention (MUNIC_MOV=314330)' : 'Retenção Local (MUNIC_MOV=314330)'}</p><p class="kpi-value mono">${escapeHtml(retBadgeTxt)}</p><p class="muted">${fmtPub(flowD.in_munic_count ?? 0)} ${isEn ? 'in MOC' : 'em MOC'} · ${fmtPub(flowD.outside_munic_count ?? 0)} ${isEn ? 'referred out' : 'fora'}</p></div>
-                <div class="subcard"><p class="muted">${isEn ? 'In-Hospital Deaths (MORTE=1)' : 'Óbitos Hospitalares (MORTE=1)'}</p><p class="kpi-value mono">${fmtPub(mortD.chapter_v_deaths ?? 0)} (${fmtPct(mortD.chapter_v_rate_pct, mortD.chapter_v_deaths)})</p><p class="muted">${isEn ? 'All 0–17' : 'Geral 0–17'}: ${fmtPub(mortD.all_pediatric_deaths ?? 0)} (${fmtPct(mortD.all_pediatric_rate_pct, mortD.all_pediatric_deaths)})</p></div>
-              </div>
-              <div class="grid-2">
-                <div class="subcard">
-                  <p class="kpi-lbl">${isEn ? 'Quarterly Seasonality & LOS Buckets (Cap. V)' : 'Sazonalidade Trimestral & Faixas DIAS_PERM (Cap. V)'}</p>
-                  <div class="btn-row" style="margin:6px 0 10px;">
-                    ${qRows.map(q => `<span class="badge badge-muted mono">${escapeHtml(isEn ? q.labelEn : q.labelPt)}: <strong>${fmtPub(q.chapter_v_aihs)}</strong> (${fmtPct(q.chapter_v_pct, q.chapter_v_aihs)})</span>`).join('')}
-                  </div>
-                  <div class="btn-row">
-                    ${losBkts.map(b => `<span class="badge badge-primary mono">${escapeHtml(b.bucket)}: ${fmtPub(b.count)} (${fmtPct(b.pct, b.count)})</span>`).join('')}
-                  </div>
-                </div>
-                <div class="subcard">
-                  <p class="kpi-lbl">${isEn ? 'Ward Specialty (ESPEC) & CNES Concentration' : 'Especialidade (ESPEC) & Rede CNES (Cap. V)'}</p>
-                  <p class="muted" style="margin:4px 0 8px;">${isEn ? `Distinct establishments: ${netD.chapter_v_distinct_cnes || 0} CNES · Top-2 concentration: ${fmtPct(netD.chapter_v_top2_cnes_share_pct)}` : `Estabelecimentos distintos: ${netD.chapter_v_distinct_cnes || 0} CNES · Concentração Top-2: ${fmtPct(netD.chapter_v_top2_cnes_share_pct)}`}</p>
-                  <div class="btn-row">
-                    ${(netD.chapter_v_specialties || []).map(sp => `<span class="badge badge-muted mono">ESPEC ${escapeHtml(sp.code)}: ${fmtPub(sp.count)} (${fmtPct(sp.pct, sp.count)})</span>`).join('')}
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        })() : ''}
-
-        ${(() => {
-          const sem = ep.cid10_semantic || null;
-          if (!sem) return '';
-          const sBlocks = Array.isArray(sem.blocks_summary) ? sem.blocks_summary : [];
-          const sPlaus = sem.plausibility_levels_summary || {};
-          const f01 = sem.f01_audit || {};
-          const unit = sem.unit_of_analysis || {};
-          const sBands = ['0-4', '5-9', '10-14', '15-17'];
-          const fmtSem = (c) => {
-            if (c && typeof c === 'object') {
-              const rawD = c.display || '<5';
-              const locD = (rawD === 'suppr.' || rawD === 'supr.') ? (isEn ? 'suppr.' : 'supr.') : rawD;
-              return c.suppressed ? `<span class="privacy-cell-suppressed">${escapeHtml(locD)}</span>` : `<strong class="mono">${escapeHtml(String(c.display ?? c.count ?? 0))}</strong>`;
-            }
-            if (c === 'suppr.' || c === 'supr.') return `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>`;
-            return c == null ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `<strong class="mono">${escapeHtml(String(c))}</strong>`;
-          };
-          return `
-            <div class="card" id="epiSemanticCid10Section">
-              <div class="sec-head">
-                <div>
-                  <h2>${isEn ? '1.6 Semantic ICD-10 Chapter V (11 Blocks), 4-Band Plausibility & F01 Investigation' : '1.6 Matriz Semântica CID-10 (11 Blocos), Plausibilidade em 4 Faixas & Auditoria F01'}</h2>
-                  <p class="muted">${isEn ? `Public cells <5 are protected automatically · Total Cap. V: ${Number(sem.chapter_v_total || 0)} · Invalid F-codes: ${Object.keys(sem.invalid_f_codes || {}).length}` : `Células públicas <5 protegidas automaticamente · Total Cap. V: ${Number(sem.chapter_v_total || 0)} · Códigos F inválidos: ${Object.keys(sem.invalid_f_codes || {}).length}`}</p>
-                </div>
-                <span class="badge badge-success mono">LGPD Art. 14 · &lt;5 MASKED</span>
-              </div>
-              <div class="grid-4" style="margin-bottom:12px;">
-                <div class="kpi-tile accent-emerald"><p class="kpi-lbl">COMPATIVEL</p><p class="kpi-num mono">${fmtPub(sPlaus.COMPATIVEL ?? 0)}</p><p class="muted">${isEn ? 'Consistent coding' : 'Codificação compatível'}</p></div>
-                <div class="kpi-tile accent-amber"><p class="kpi-lbl">ATIPICO</p><p class="kpi-num mono">${fmtPub(sPlaus.ATIPICO ?? 0)}</p><p class="muted">${isEn ? 'Requires clinical review' : 'Requer revisão clínica'}</p></div>
-                <div class="kpi-tile accent-amber"><p class="kpi-lbl">INCONSISTENCIA_PROVAVEL</p><p class="kpi-num mono">${fmtPub(sPlaus.INCONSISTENCIA_PROVAVEL ?? 0)}</p><p class="muted">F01 / F00–F03 / &lt;5y</p></div>
-                <div class="kpi-tile accent-cyan"><p class="kpi-lbl">F01 Audit · IDENT</p><p class="kpi-num mono">${fmtPub(f01.f01_total_series ?? 0)} <span style="font-size:12px;">(2024: ${fmtPub(f01.f01_2024_count ?? 0)})</span></p><p class="muted">IDENT=1: ${fmtPub(unit.initial_aih_ident_1 ?? 0)} · IDENT=5: ${fmtPub(unit.continuation_aih_ident_5 ?? 0)}</p></div>
-              </div>
-              <div class="table-wrap">
-                <table class="responsive-cards">
-                  <thead><tr><th>${isEn ? 'Block' : 'Bloco'}</th><th>${isEn ? 'Description' : 'Descrição'}</th><th>Total</th><th>%</th>${sBands.map(b => `<th>${b}y</th>`).join('')}</tr></thead>
-                  <tbody>
-                    ${sBlocks.map(b => {
-                      const pc = b.public_age_cells || b.ages || {};
-                      return `<tr><td data-label="Block" class="mono"><strong>${escapeHtml(b.block)}</strong></td><td data-label="Desc">${escapeHtml(isEn ? b.labelEn : b.labelPt)}</td><td data-label="Total">${fmtSem(b.public_total ?? b.total)}</td><td data-label="%" class="mono muted">${fmtPct(b.pctOfChapterV, b.total)}</td>${sBands.map(bd => `<td data-label="${bd}y">${fmtSem(pc[bd] ?? 0)}</td>`).join('')}</tr>`;
-                    }).join('')}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          `;
-        })()}
-
-        <div class="card">
+      const section3RecHtml = `
+        <div class="card" id="epiReconciliationSection">
           <div class="sec-head">
             <h3>${isEn ? '3. Analytical Reconciliation & Overlap Integrity Check' : '3. Reconciliação Analítica e Integridade de Sobreposições'}</h3>
             <span class="badge ${rec.reconciliation_consistent ? 'badge-success' : 'badge-danger'} mono">${rec.reconciliation_consistent ? 'CONSISTENT' : 'CHECK'}</span>
@@ -18686,6 +18725,150 @@ python -m acquisition.cli sync-dashboard</pre>
             </table>
           </div>
         </div>
+      `;
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="sec-head" style="border-bottom:none; padding-bottom:0;">
+            <div>
+              <div class="badges" style="margin-bottom:4px;">
+                <span class="badge ${sourceBadgeCls} mono">${escapeHtml(sourceBadgeTxt)}</span>
+                <span class="badge badge-muted mono">${escapeHtml(scopeTag)} · ${escapeHtml(snap.execution_id)}</span>
+                ${selectedYrRow ? `<span class="badge badge-cyan mono">${isEn ? 'Filtered year' : 'Ano filtrado'}: ${escapeHtml(epiFilter.year)}</span>` : ''}
+              </div>
+              <h2>${isEn ? 'Epidemiological Expansion — Accepted Inpatient AIHs' : 'Expansão Epidemiológica — AIHs Hospitalares Aceitas'}</h2>
+              <p class="muted">${isEn ? 'Strictly derived from accepted inpatient AIH records (unique N_AIH counts — never equated to unique patients or community prevalence).' : 'Derivado estritamente de AIHs hospitalares aceitas (contagens por N_AIH único — nunca equivalentes a pacientes únicos ou prevalência populacional).'}</p>
+            </div>
+            <div class="btn-row">
+              ${hasHistorical ? `<button type="button" class="filter-btn ${useHistorical ? 'active' : ''}" data-anscope="historical">${isEn ? `📅 2015–2025 (${historical.months_validated}/132m)` : `📅 2015–2025 (${historical.months_validated}/132m)`}</button>` : ''}
+              ${hasAnnual ? `<button type="button" class="filter-btn ${useAnnual ? 'active' : ''}" data-anscope="annual">${isEn ? `📅 Annual ${annual.year} (12m)` : `📅 Ano ${annual.year} (12m)`}</button>` : ''}
+              <button type="button" class="filter-btn ${activeScope === 'single' ? 'active' : ''}" data-anscope="single">${isEn ? `📄 Month (${snap.competency})` : `📄 Mês (${snap.competency})`}</button>
+              <button type="button" id="anModeCountBtn" class="${analyticsMode === 'count' ? 'active' : ''}">${isEn ? 'AIH Counts' : 'Contagens (AIHs)'}</button>
+              <button type="button" id="anModePctBtn" class="${analyticsMode === 'pct' ? 'active' : ''}">${isEn ? '% Share' : '% Proporção'}</button>
+            </div>
+          </div>
+          <div class="grid-4" style="margin-top:12px;">
+            <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Accepted AIHs' : 'AIHs Aceitas'}${selectedYrRow ? ` (${escapeHtml(epiFilter.year)})` : ' (Total)'}</p><p class="kpi-num mono">${analyticsMode === 'pct' ? '100%' : fmtPub(kpiAcceptedVal)}</p><p class="muted mono">${analyticsMode === 'pct' ? `${fmtPub(kpiAcceptedVal)} AIHs` : `${isEn ? 'Unique N_AIH' : 'N_AIH únicos'}: ${selectedYrRow ? fmtPub(kpiAcceptedVal) : fmtPub(ep.unique_n_aih_count || 0)}`}</p></div>
+            <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Chapter V Principal (F00–F99)' : 'Cap. V Principal (F00–F99)'}</p><p class="kpi-num mono">${analyticsMode === 'pct' ? kpiPct(kpiCapVVal, kpiAcceptedDen) : fmtPub(kpiCapVVal)}</p><p class="muted">${analyticsMode === 'pct' ? `${fmtPub(kpiCapVVal)} AIHs · ` : ''}${isEn ? 'Plausible' : 'Plausíveis'}: ${fmtPub(sens.chapter_v_plausible_only ?? totalCapV)} · ${isEn ? 'Anomalies' : 'Alertas'}: ${fmtPub(sens.chapter_v_flagged_anomaly ?? 0)}</p></div>
+            <div class="kpi-tile accent-violet"><p class="kpi-lbl">${isEn ? 'Secondary Cap. V / Y10–Y34 / T36–T50' : 'Cap. V Sec. / Y10–Y34 / T36–T50'}</p><p class="kpi-num mono">${analyticsMode === 'pct' ? `${kpiPct(sec.secondary_chapter_v_aih_count ?? 0, totalAcceptedNum)} · ${kpiPct(uiY.total_aihs ?? 0, totalAcceptedNum)} · ${kpiPct(dpT.total_aihs ?? 0, totalAcceptedNum)}` : `${fmtPub(sec.secondary_chapter_v_aih_count ?? 0)} · ${fmtPub(uiY.total_aihs ?? 0)} · ${fmtPub(dpT.total_aihs ?? 0)}`}</p><p class="muted">${fmtPub(sec.secondary_non_chapter_v_count ?? 0)} ${isEn ? 'other secondary recorded' : 'outros diagn. sec.'}</p></div>
+            <div class="kpi-tile accent-rose"><p class="kpi-lbl">${isEn ? 'Self-Harm X60–X84 (Separate)' : 'Lesões X60–X84 (Dimensão Separada)'}</p><p class="kpi-num mono">${analyticsMode === 'pct' ? kpiPct(kpiX60Val, kpiAcceptedDen) : fmtPub(kpiX60Val)}</p><p class="muted">${analyticsMode === 'pct' ? `${fmtPub(kpiX60Val)} AIHs · ` : ''}${isEn ? 'Plausible' : 'Plausíveis'}: ${fmtPub(sens.self_harm_plausible_only ?? xh.total_self_harm_aihs ?? 0)}</p></div>
+          </div>
+        </div>
+
+        <div class="card" id="epiResearchFilterBar">
+          <div class="sec-head" style="padding-bottom:8px;">
+            <div>
+              <h2>${isEn ? 'Interactive Epidemiological Research Filter & Explorer' : 'Filtro Interativo de Pesquisa Epidemiológica'}</h2>
+              <p class="muted">${isEn ? 'Cross-filter all target cohorts (Cap. V, X60–X84, Y10–Y34, T36–T50) and age-plausibility flags cleanly across authorized local audits; public view operates in aggregated LGPD/ECA shield mode.' : 'Filtre dimensões-alvo (Cap. V, X60–X84, Y10–Y34, T36–T50) e plausibilidade na auditoria local; a versão pública opera em modo agregado protegido (LGPD/ECA).'}</p>
+            </div>
+            <span id="epiFilterCountBadge" class="badge ${publicModeAgg ? 'badge-success' : 'badge-primary'} mono">${publicModeAgg ? (isEn ? `AGGREGATED · DENOM: ${activeSubDenom.label} (n=${activeSubDenom.n})` : `AGREGADO · DENOM.: ${activeSubDenom.label} (n=${activeSubDenom.n})`) : `${filteredExplorer.length} / ${explorerRows.length} ${isEn ? 'matched AIHs' : 'AIHs filtradas'}`}</span>
+          </div>
+          ${epiResetNotice ? `<div id="epiResetFeedback" class="callout info" style="padding:8px 12px; margin-bottom:8px;" role="status"><p style="margin:0; font-size:12px;">${isEn ? '✓ Filters reset to All (counts mode restored).' : '✓ Filtros restaurados para Todos (modo contagens restaurado).'}</p></div>` : ''}
+          ${hasAnyActiveFilter ? `<div id="epiActiveFilterBanner" class="callout info" style="padding:8px 12px; margin-bottom:8px;" role="status"><p style="margin:0; font-size:12px;">${isEn ? `Active filters — Dim: ${escapeHtml(epiFilter.dim)} · Age: ${escapeHtml(epiFilter.age)} · Year: ${escapeHtml(epiFilter.year)} · Query: "${escapeHtml(qRaw || '—')}". Applies to KPIs (year), 1.0b, 1.1 & drill-down (${filteredDrilldownRows.length}), 1.6, and 2. LOS.` : `Filtros ativos — Dimensão: ${escapeHtml(epiFilter.dim)} · Idade: ${escapeHtml(epiFilter.age)} · Ano: ${escapeHtml(epiFilter.year)} · Busca: "${escapeHtml(qRaw || '—')}". Aplicado aos KPIs (ano), 1.0b, 1.1 e detalhamento (${filteredDrilldownRows.length}), 1.6 e 2. DIAS_PERM.`}</p></div>` : ''}
+          ${privacyProtected && explorerRows.length === 0 ? `
+            <div class="subcard" style="margin-bottom:8px;">
+              <p style="margin:0; font-weight:600;">${isEn ? 'Child & Adolescent Privacy Protection Active (LGPD Art. 14 · ECA Digital · <5 Suppressed)' : 'Proteção Ativa de Crianças e Adolescentes (LGPD Art. 14 · ECA Digital · Supressão <5)'}</p>
+              <p class="muted" style="margin-top:4px;">${isEn ? 'Row-level child/adolescent records and quasi-identifiers (N_AIH, NASC, CNES, CEP) are stripped from public GitHub Pages snapshots. Import an authorized local JSON/JSONL audit log in local environment to inspect row-level drilldowns.' : 'Registros individuais de menores e quase-identificadores (N_AIH, NASC, CNES, CEP) são removidos do painel público no GitHub Pages. Todas as matrizes agregadas abaixo permanecem integrais e reconciliadas.'}</p>
+            </div>
+          ` : ''}
+          <div class="epi-filter-bar" style="margin-bottom:0;">
+            <div class="epi-filter-grid">
+              <div class="epi-filter-field">
+                <label for="epiFilterDim">${isEn ? 'Epidemiological Dimension' : 'Dimensão Epidemiológica'}</label>
+                <select id="epiFilterDim">
+                  <option value="all" ${epiFilter.dim === 'all' ? 'selected' : ''}>${isEn ? 'All Target Dimensions' : 'Todas as Dimensões-Alvo'}</option>
+                  <option value="capv_primary" ${epiFilter.dim === 'capv_primary' ? 'selected' : ''}>${isEn ? 'Chapter V Principal (F00–F99)' : 'Cap. V Principal (F00–F99)'}</option>
+                  <option value="capv_secondary" ${epiFilter.dim === 'capv_secondary' ? 'selected' : ''}>${isEn ? 'Chapter V Secondary' : 'Cap. V Secundário'}</option>
+                  <option value="x60_x84_linked_capv" ${epiFilter.dim === 'x60_x84_linked_capv' ? 'selected' : ''}>${isEn ? 'X60–X84 + Cap. V (Co-occurrence)' : 'X60–X84 + Cap. V (Coocorrência)'}</option>
+                  <option value="x60_x84_isolated" ${epiFilter.dim === 'x60_x84_isolated' ? 'selected' : ''}>${isEn ? 'X60–X84 Isolated (Group B/C)' : 'X60–X84 Isolado (Grupo B/C)'}</option>
+                  <option value="y10_y34_undetermined" ${epiFilter.dim === 'y10_y34_undetermined' ? 'selected' : ''}>${isEn ? 'Undetermined Intent (Y10–Y34)' : 'Intenção Indeterminada (Y10–Y34)'}</option>
+                  <option value="t36_t50_drug_poisoning" ${epiFilter.dim === 't36_t50_drug_poisoning' ? 'selected' : ''}>${isEn ? 'Drug Poisoning (T36–T50)' : 'Intoxicação Medicamentosa (T36–T50)'}</option>
+                </select>
+              </div>
+              <div class="epi-filter-field">
+                <label for="epiFilterPlaus">${isEn ? 'Clinical-Age Plausibility' : 'Plausibilidade Clínico-Etária'}</label>
+                <select id="epiFilterPlaus" ${publicModeAgg ? 'disabled title="' + (isEn ? 'Row-level flags withheld per LGPD/ECA; see aggregate counts in 1.1b' : 'Alertas por linha omitidos (LGPD/ECA); veja totais agregados em 1.1b') + '"' : ''}>
+                  <option value="all" ${epiFilter.plausibility === 'all' ? 'selected' : ''}>${publicModeAgg ? (isEn ? 'Aggregate only (see 1.1b)' : 'Somente agregado (ver 1.1b)') : (isEn ? 'All Accepted Records' : 'Todos os Registros Aceitos')}</option>
+                  ${!publicModeAgg ? `<option value="plausible_only" ${epiFilter.plausibility === 'plausible_only' ? 'selected' : ''}>${isEn ? 'Clinically Plausible Only' : 'Somente Clinicamente Plausíveis'}</option>
+                  <option value="flagged_only" ${epiFilter.plausibility === 'flagged_only' ? 'selected' : ''}>${isEn ? 'Audit Alerts Only (<5y / Review)' : 'Somente Alertas de Auditoria (<5a / Revisão)'}</option>` : ''}
+                </select>
+              </div>
+              <div class="epi-filter-field">
+                <label for="epiFilterAge">${isEn ? 'Normalized Age Stratum' : 'Faixa Etária Normalizada'}</label>
+                <select id="epiFilterAge">
+                  <option value="all" ${epiFilter.age === 'all' ? 'selected' : ''}>${isEn ? 'All Ages (0–17)' : 'Todas as Idades (0–17)'}</option>
+                  ${ageCols.map(a => `<option value="${escapeHtml(a)}" ${epiFilter.age === a ? 'selected' : ''}>${escapeHtml(isEn ? a : agePtMap[a])}</option>`).join('')}
+                </select>
+              </div>
+              <div class="epi-filter-field">
+                <label for="epiFilterYear">${isEn ? 'Year (2015–2025)' : 'Ano (2015–2025)'}</label>
+                <select id="epiFilterYear">
+                  <option value="all" ${epiFilter.year === 'all' ? 'selected' : ''}>${isEn ? 'All Years (2015–2025)' : 'Todos os Anos (2015–2025)'}</option>
+                  ${['2025','2024','2023','2022','2021','2020','2019','2018','2017','2016','2015'].map(y => `<option value="${y}" ${epiFilter.year === y ? 'selected' : ''}>${y}</option>`).join('')}
+                </select>
+              </div>
+              <div class="epi-filter-field">
+                <label for="epiFilterQuery">${isEn ? 'ICD-10 / Competency Search' : 'Buscar CID-10 / Competência'}</label>
+                <div style="display:flex; gap:6px;">
+                  <input id="epiFilterQuery" type="text" value="${escapeHtml(epiFilter.query)}" placeholder="${isEn ? 'e.g. F32, F20, F33, X60–X84' : 'ex.: F32, F20, F33, X60–X84'}" />
+                  <button type="button" id="epiFilterResetBtn" class="btn" style="white-space:nowrap; flex-shrink:0; padding:7px 12px;" title="${isEn ? 'Reset filters' : 'Limpar filtros'}">↺ ${isEn ? 'Reset' : 'Limpar'}</button>
+                </div>
+              </div>
+            </div>
+            <p class="muted" style="margin:8px 0 0; font-size:11.5px;">${isEn ? 'Privacy note: Sex (SEXO) is reported only in the aggregate factorial profile (never cross-tabbed with ICD-10 × age × year here) to avoid <5 re-identification cells (LGPD Art. 14 / ECA).' : 'Nota de privacidade: Sexo (SEXO) é exibido apenas no perfil fatorial agregado (sem cruzamento livre com CID-10 × idade × ano aqui) para evitar células <5 reidentificáveis (LGPD Art. 14 / ECA).'}</p>
+            <div class="table-wrap" style="margin-top:6px;">
+              <table class="responsive-cards" id="epiExplorerTable">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Comp.</th>
+                    <th>${isEn ? 'Age' : 'Idade'}</th>
+                    <th>DIAG_PRINC</th>
+                    <th>DIAGSEC</th>
+                    <th>DIAS_PERM</th>
+                    <th>${isEn ? 'Plausibility & Evidence' : 'Plausibilidade & Evidência'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${visibleExplorer.length
+                    ? visibleExplorer.map(r => `
+                      <tr>
+                        <td data-label="Ref" class="mono">${escapeHtml(r.recordRef || '—')}</td>
+                        <td data-label="Comp." class="mono">${escapeHtml(r.competency || '—')}</td>
+                        <td data-label="${isEn ? 'Age' : 'Idade'}">${escapeHtml(isEn ? r.ageStratum : (agePtMap[r.ageStratum] || r.ageStratum))} (${r.idadeAnos != null ? r.idadeAnos + (isEn ? 'y' : 'a') : '—'})</td>
+                        <td data-label="DIAG_PRINC" class="mono"><strong>${escapeHtml(r.diagPrinc || '—')}</strong></td>
+                        <td data-label="DIAGSEC" class="mono">${escapeHtml((r.secondaryDiagnoses || []).join(', ') || '—')}</td>
+                        <td data-label="DIAS_PERM" class="mono">${r.diasPerm != null ? `${r.diasPerm}d` : '—'}</td>
+                        <td data-label="${isEn ? 'Plausibility' : 'Plausibilidade'}">
+                          <span class="btn-row" style="gap:6px;">
+                            ${renderPlausibilityBadge(r.plausibilityFlag, isEn)}
+                            ${r.alertId ? `<button type="button" class="btn-primary" data-inspect-alert="${escapeHtml(r.alertId)}" style="padding:3px 9px; font-size:11.5px;">🔍 ${isEn ? 'Inspect Evidence' : 'Inspecionar Evidência'}</button>` : ''}
+                          </span>
+                        </td>
+                      </tr>
+                    `).join('')
+                    : `<tr><td colspan="7" class="muted" style="text-align:center;">${privacyProtected && explorerRows.length === 0 ? (isEn ? 'Individual child records are withheld in the public version for privacy protection (LGPD Art. 14 · ECA Digital · <5 suppression). Aggregated matrices below remain complete.' : 'Registros individuais de menores são omitidos na versão pública para proteção de privacidade (LGPD Art. 14 · ECA Digital · supressão <5). As matrizes agregadas abaixo permanecem completas.') : (isEn ? 'No records match the active filter combination.' : 'Nenhum registro corresponde aos filtros selecionados.')}</td></tr>`
+                  }
+                </tbody>
+              </table>
+            </div>
+            ${filteredExplorer.length > 25 ? `
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" id="epiFilterShowAllBtn">${epiFilter.showAll ? (isEn ? 'Show first 25 rows' : 'Mostrar primeiras 25 linhas') : (isEn ? `Show all ${filteredExplorer.length} rows` : `Mostrar todas as ${filteredExplorer.length} linhas`)}</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        ${sectionSeriesHtml}
+        ${section11CapVHtml}
+        ${section11bPlausHtml}
+        ${section12_13Html}
+        ${section14Html}
+        ${section15FactorialHtml}
+        ${section16SemanticHtml}
+        ${section2LosHtml}
+        ${section3RecHtml}
         ${renderAuditEvidenceModal(flaggedRecords, isEn)}
       `;
 
@@ -18707,13 +18890,14 @@ python -m acquisition.cli sync-dashboard</pre>
       const qInp = document.getElementById('epiFilterQuery');
       const rstFilterBtn = document.getElementById('epiFilterResetBtn');
       const showAllBtn = document.getElementById('epiFilterShowAllBtn');
-      if (dimSel) dimSel.addEventListener('change', () => { epiFilter.dim = dimSel.value; epiFilter.showAll = false; renderAnalytics(); });
-      if (plausSel) plausSel.addEventListener('change', () => { epiFilter.plausibility = plausSel.value; epiFilter.showAll = false; renderAnalytics(); });
-      if (ageSel) ageSel.addEventListener('change', () => { epiFilter.age = ageSel.value; epiFilter.showAll = false; renderAnalytics(); });
-      if (yearSel) yearSel.addEventListener('change', () => { epiFilter.year = yearSel.value; epiFilter.showAll = false; renderAnalytics(); });
+      if (dimSel) dimSel.addEventListener('change', () => { epiResetNotice = false; epiFilter.dim = dimSel.value; epiFilter.showAll = false; renderAnalytics(); });
+      if (plausSel) plausSel.addEventListener('change', () => { epiResetNotice = false; epiFilter.plausibility = plausSel.value; epiFilter.showAll = false; renderAnalytics(); });
+      if (ageSel) ageSel.addEventListener('change', () => { epiResetNotice = false; epiFilter.age = ageSel.value; epiFilter.showAll = false; renderAnalytics(); });
+      if (yearSel) yearSel.addEventListener('change', () => { epiResetNotice = false; epiFilter.year = yearSel.value; epiFilter.showAll = false; renderAnalytics(); });
       if (qInp) {
         qInp.addEventListener('input', () => {
           const caret = qInp.selectionStart;
+          epiResetNotice = false;
           epiFilter.query = qInp.value;
           epiFilter.showAll = false;
           renderAnalytics();
@@ -18727,6 +18911,8 @@ python -m acquisition.cli sync-dashboard</pre>
       if (rstFilterBtn) {
         rstFilterBtn.addEventListener('click', () => {
           epiFilter = { dim: 'all', plausibility: 'all', age: 'all', year: 'all', query: '', showAll: false };
+          analyticsMode = 'count';
+          epiResetNotice = true;
           renderAnalytics();
         });
       }
@@ -18816,11 +19002,13 @@ python -m acquisition.cli sync-dashboard</pre>
 
     document.getElementById('langEnBtn').addEventListener('click', () => {
       state.lang = 'en';
+      if (typeof window.__clearWorkspaceSearch === 'function') window.__clearWorkspaceSearch();
       saveState();
       renderAll();
     });
     document.getElementById('langPtBtn').addEventListener('click', () => {
       state.lang = 'pt';
+      if (typeof window.__clearWorkspaceSearch === 'function') window.__clearWorkspaceSearch();
       saveState();
       renderAll();
     });
@@ -18837,19 +19025,18 @@ python -m acquisition.cli sync-dashboard</pre>
     }
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      requireCopyUnlock(() => {
-        const exportPayload = {
-          _authorship: {
-            project: 'SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)',
-            owner: 'Desenvolvedor do Projeto',
-            status: 'Pilot homologated after human literary review; full extraction paused',
-            notice: 'Preliminary draft backup — unauthorized redistribution prohibited',
-            exported_at: new Date().toISOString()
-          },
-          ...state
-        };
-        downloadFile('sih-sus-project-progress.json', JSON.stringify(exportPayload, null, 2), 'application/json');
-      });
+      const exportPayload = {
+        _authorship: {
+          project: 'SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)',
+          owner: 'Gabriel Gomes da Silva (GOMESAI)',
+          license: 'Apache-2.0 (public sanitized aggregates; <5 suppressed)',
+          exported_at: new Date().toISOString()
+        },
+        ...state
+      };
+      downloadFile('sih-sus-project-progress.json', JSON.stringify(exportPayload, null, 2), 'application/json');
+      const badge = document.getElementById('saveStatusBadge');
+      if (badge) badge.textContent = t().security.downloadToast;
     });
 
     document.getElementById('importJsonBtn').addEventListener('click', () => {
@@ -18891,30 +19078,34 @@ python -m acquisition.cli sync-dashboard</pre>
       renderOverview();
     });
 
-    document.getElementById('copyWeekMdBtn').addEventListener('click', () => {
-      requireCopyUnlock(async () => {
-        const md = buildWeekMarkdown(state.activeNoteWeek || 'w1');
-        const toast = document.getElementById('copyWeekToast');
-        toast.textContent = t().copiedToast;
-        try {
-          await navigator.clipboard.writeText(md);
-        } catch (e) {
-          const temp = document.createElement('textarea');
-          temp.value = md;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          document.body.removeChild(temp);
-        }
+    document.getElementById('copyWeekMdBtn').addEventListener('click', async () => {
+      const md = buildWeekMarkdown(state.activeNoteWeek || 'w1');
+      const toast = document.getElementById('copyWeekToast');
+      if (toast) toast.textContent = t().security.copiedToastOpen;
+      try {
+        await navigator.clipboard.writeText(md);
+      } catch (e) {
+        const temp = document.createElement('textarea');
+        temp.value = md;
+        document.body.appendChild(temp);
+        temp.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(temp);
+      }
+      if (toast) {
         toast.classList.remove('hidden');
         setTimeout(() => toast.classList.add('hidden'), 2500);
-      });
+      }
     });
 
     document.getElementById('downloadFullMdBtn').addEventListener('click', () => {
-      requireCopyUnlock(() => {
-        downloadFile('sih-sus-progress-report.md', buildFullMarkdownReport(), 'text/markdown;charset=utf-8');
-      });
+      downloadFile('sih-sus-progress-report.md', buildFullMarkdownReport(), 'text/markdown;charset=utf-8');
+      const toast = document.getElementById('copyWeekToast');
+      if (toast) {
+        toast.textContent = t().security.downloadToast;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      }
     });
 
     document.getElementById('addDelBtn').addEventListener('click', () => {
@@ -18957,131 +19148,7 @@ python -m acquisition.cli sync-dashboard</pre>
       renderAll();
     });
 
-    // Configurable session copy-lock SHA-256 hash (update privately via PowerShell SECURITY_PIN_SHA256; UI deterrence only).
-    const SECURITY_PIN_SHA256 = '66ba11c8b57047bc31dcba9dde802fb5f9d55940b0d98e692d4b47f6eead97ad';
-    let copyUnlocked = false;
-    let pendingCopyAction = null;
-
-    function sha256Hex(asciiStr) {
-      const utf8 = unescape(encodeURIComponent(asciiStr));
-      const words = [];
-      for (let i = 0; i < utf8.length; i++) {
-        words[i >> 2] |= (utf8.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
-      }
-      const bitLen = utf8.length * 8;
-      words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
-      words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
-
-      const K = [
-        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-      ];
-      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-      const rotr = (n, x) => (x >>> n) | (x << (32 - n));
-      const w = new Array(64);
-      for (let i = 0; i < words.length; i += 16) {
-        for (let t = 0; t < 16; t++) w[t] = words[i + t] | 0;
-        for (let t = 16; t < 64; t++) {
-          const s0 = rotr(7, w[t - 15]) ^ rotr(18, w[t - 15]) ^ (w[t - 15] >>> 3);
-          const s1 = rotr(17, w[t - 2]) ^ rotr(19, w[t - 2]) ^ (w[t - 2] >>> 10);
-          w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
-        }
-        let [a, b, c, d, e, f, g, h] = H;
-        for (let t = 0; t < 64; t++) {
-          const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
-          const ch = (e & f) ^ ((~e) & g);
-          const tmp1 = (h + S1 + ch + K[t] + w[t]) | 0;
-          const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
-          const maj = (a & b) ^ (a & c) ^ (b & c);
-          const tmp2 = (S0 + maj) | 0;
-          h = g; g = f; f = e; e = (d + tmp1) | 0; d = c; c = b; b = a; a = (tmp1 + tmp2) | 0;
-        }
-        H = [(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
-      }
-      return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
-    }
-
-    function updateCopyLockUi() {
-      document.body.classList.toggle('copy-locked', !copyUnlocked);
-      const btn = document.getElementById('copyLockBtn');
-      const sec = t().security;
-      if (btn) {
-        btn.textContent = copyUnlocked ? sec.unlockedBtn : sec.lockedBtn;
-        btn.style.borderColor = copyUnlocked ? 'var(--success)' : 'var(--warning)';
-      }
-    }
-
-    function openPinModal(onSuccess) {
-      pendingCopyAction = onSuccess || null;
-      const sec = t().security;
-      document.getElementById('pinModalTitle').textContent = sec.modalTitle;
-      document.getElementById('pinModalDesc').textContent = sec.modalDesc;
-      const inp = document.getElementById('pinModalInput');
-      inp.placeholder = sec.modalPh;
-      inp.value = '';
-      document.getElementById('pinModalError').classList.add('hidden');
-      document.getElementById('pinModalConfirm').textContent = sec.unlockBtn;
-      document.getElementById('pinModalCancel').textContent = sec.cancelBtn;
-      document.getElementById('pinModalOverlay').classList.remove('hidden');
-      setTimeout(() => inp.focus(), 50);
-    }
-
-    function requireCopyUnlock(action) {
-      if (copyUnlocked) {
-        action();
-      } else {
-        openPinModal(action);
-      }
-    }
-
-    document.getElementById('copyLockBtn').addEventListener('click', () => {
-      if (copyUnlocked) {
-        copyUnlocked = false;
-        updateCopyLockUi();
-      } else {
-        openPinModal(null);
-      }
-    });
-
-    document.getElementById('pinModalCancel').addEventListener('click', () => {
-      pendingCopyAction = null;
-      document.getElementById('pinModalOverlay').classList.add('hidden');
-    });
-
-    const submitPin = () => {
-      const val = (document.getElementById('pinModalInput').value || '').trim();
-      if (sha256Hex(val) === SECURITY_PIN_SHA256) {
-        copyUnlocked = true;
-        updateCopyLockUi();
-        document.getElementById('pinModalOverlay').classList.add('hidden');
-        const act = pendingCopyAction;
-        pendingCopyAction = null;
-        if (act) act();
-      } else {
-        const err = document.getElementById('pinModalError');
-        err.textContent = t().security.wrongPin;
-        err.classList.remove('hidden');
-      }
-    };
-    document.getElementById('pinModalConfirm').addEventListener('click', submitPin);
-    document.getElementById('pinModalInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.preventDefault(); submitPin(); }
-      if (e.key === 'Escape') { document.getElementById('pinModalCancel').click(); }
-    });
-
-    document.addEventListener('copy', e => {
-      if (!copyUnlocked && !['INPUT', 'TEXTAREA'].includes((e.target && e.target.tagName) || '')) {
-        e.preventDefault();
-        const badge = document.getElementById('saveStatusBadge');
-        if (badge) badge.textContent = t().security.copyBlockedToast;
-      }
-    });
+    // Public Apache-2.0 observatory: sanitized aggregates (<5 suppressed) are freely copyable/exportable without PIN gates.
 
   </script>
   <script src="assets/js/project-profile.js?v=5.7.0"></script>

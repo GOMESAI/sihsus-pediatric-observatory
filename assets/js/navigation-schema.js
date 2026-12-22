@@ -252,8 +252,8 @@
           id: 'engineering/etl',
           en: 'ETL Pipeline & Funnel',
           pt: 'Pipeline ETL & Funil',
-          descEn: 'Stage 0→4 transformation funnel across 2015–2025 (14.3M MG rows down to 46,134 pediatric AIHs).',
-          descPt: 'Funil Etapas 0→4 na série 2015–2025 (14,3M linhas MG até 46.134 AIHs pediátricas).',
+          descEn: 'Stage 0→4 transformation funnel across 2015–2025 (14.4M MG rows down to 46,134 pediatric AIHs).',
+          descPt: 'Funil Etapas 0→4 na série 2015–2025 (14,4M linhas MG até 46.134 AIHs pediátricas).',
           lens: 'technical',
           renderer: { type: 'custom', key: 'etl-pipeline' },
           keywords: 'etl pyreaddbc parquet csv extract transform clean historical 2015 2025'
@@ -520,7 +520,7 @@
           descPt: 'Gerar PDF A4, exportar/importar backups JSON e baixar relatórios Markdown.',
           lens: 'both',
           renderer: { type: 'custom', key: 'exported-reports' },
-          keywords: 'export pdf json import markdown backup restore pin'
+          keywords: 'export pdf json import markdown backup restore'
         }
       ]
     }

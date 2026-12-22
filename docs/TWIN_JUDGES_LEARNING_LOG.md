@@ -72,3 +72,26 @@
   - `R-NUM-04`: Taxas em bases distintas (`/10k` vs `/100k`) sempre exibem badge de base e equivalente numérico na escala comum com aviso de não comparabilidade direta.
   - `R-NUM-05`: Toda contagem de artefatos, testes e entradas de diário na UI é lida dinamicamente de `PROJECT_PROFILE_CONFIG` (zero `136`/`29` hardcoded).
   - `R-PRIV-10`: Toda redação de valor `<5` ou equação residual aprovada em `docs/*.md` e no diário é obrigatoriamente replicada em `README.md`, nas cópias EN/PT embutidas em `index.html` e no `CHANGELOG.md`, com trava automatizada em `tests/test_adversarial_privacy_audit.py`.
+
+---
+
+## Entrada 04 — `2026-12-21` (`fix/part3-real-function-controls`) · Fechamento da Parte 3 (`B1, B2, B3, B5, B6`): Função Real, Open Exports Apache-2.0, Páginas Distintas & Busca Limpa
+
+* **Resultado final da Parte 3:** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1, `4` micro-achados P2 corrigidos imediatamente antes do commit; rubrica `9,3–9,6/10` nas 7 dimensões; `6/6` gates `verify_release_gates.py`, `124/124` testes `pytest`, `163` artefatos SHA-256, `39` entradas no diário, Edge headless CDP 3× PT/EN `47/47` rotas com `errors: []` e `mobile_cover_overflow: 0`). Branch mantida estritamente local — sem `push`, merge ou início da Parte 4 até autorização explícita de Gabriel.
+* **Causas raiz corrigidas (`B1, B2, B3, B5, B6`):**
+  1. **`B1` (botões silenciosamente inertes):** `opHarnessStageIdx` inicializava em `9` e `menuEspecialSimStep` em `6`, fazendo `+1` e `Run All` parecerem mortos. *Correção:* inicializadores em `3/9` e `2/5`, efeito imediato `1/6` no Replay, wrap de ciclo, `opRunCount` e banners `role="status"` em PT e EN.
+  2. **`B2` (filtros parciais):** drill-down `1.1`, `1.6` e `DIAS_PERM` não seguiam busca CID-10/faixa etária, e `% Proporção` não atingia KPIs nem drill-down. *Correção:* filtragem integrada + KPIs anuais em `2015–2025`, avisos explícitos de escopo nas seções não estratificadas, restauração completa de `epiFilter` + `analyticsMode='count'` no `Reset`, e restauração de `#epiExplorerTable` preservando a mensagem LGPD/ECA em modo público.
+  3. **`B3` (bloqueio de PIN em observatório público):** downloads `.json`/`.md` e cópia exigiam PIN sem documentação. *Correção:* removidos `copyLockBtn`, `pinModalOverlay`, `SECURITY_PIN_SHA256`, `requireCopyUnlock` e bloqueio global de cópia; downloads/cópia abertos sob **Apache-2.0** (apenas agregados sanitizados `<5` suprimidos), documentado em `docs/SECURITY_AUDIT.md`.
+  4. **`B5` (páginas duplicadas, ordem, semana e modo público):** `annual-cohort` e `age-distribution` espelhavam `charts-indicators`; `docs/weeks/w1` abria com `quickLogCard` e estado editável público; `renderAnalytics()` estava fora de ordem numérica; Capa Executiva mostrava `Technical Architecture`. *Correção:* páginas dedicadas distintas, sincronização estrita `docs/weeks/w1..w4`, modo somente leitura público padrão com toggle *Rascunho Local*, ordem crescente `1.0/1.0b → 1.1 → 1.1b → 1.2 → 1.3 → 1.4a/b → 1.5 → 1.6 → 2. → 3.`, separação da Capa Executiva e `14.3M → 14.4M` em `navigation-schema.js`.
+  5. **`B6` (busca incompleta e vazamento):** substring exata falhava em `"CID-10 J18"` / `"pneumonia"`, `doc.text` misturava `keywords` e PT+EN, e a consulta persistia ao trocar idioma. *Correção:* `displayText` separado de `keywords` (estritamente no idioma ativo), matching multi-token normalizado, entrada honesta de escopo para `CID-10 J18`/pneumonia (sem inventar contagens), `depressão` com/sem acento e limpeza automática em EN↔PT.
+* **Micro-achados P2 do `Juiz Auditor` corrigidos antes do commit:**
+  - `P2-1` (`index.html`): `activeSubDenom.n` trocado de `Number(...)` para `fmtNum(...)`, evitando `n=NaN` ao isolar subgrupo suprimido (`<5`/`suppr.`).
+  - `P2-2` (`assets/js/navigation-schema.js`): removida keyword órfã `'pin'` em `audit/exports`.
+  - `P2-3` (`docs/SECURITY_AUDIT.md`): atualizado cabeçalho para referenciar `v5.7.0 Parte 3 (2026-12-21)`.
+  - `P2-4` (`tests/test_part2_ssot_and_semantics.py`): atualizado comentário `106/31 → 124/39`.
+* **Novas regras permanentes derivadas (`R-FUNC-01..05`):**
+  - `R-FUNC-01`: Todo simulador/step-through inicializa em estágio intermediário (nunca no máximo) e mantém feedback `role="status"` que muda visivelmente a cada clique.
+  - `R-FUNC-02`: Ao formatar denominadores ou totais possivelmente suprimidos (`<5`/`suppr.`) em subtítulos ou filtros, usar sempre `fmtNum()` / `fmtPub()` — nunca `Number()` cru (evita `n=NaN`).
+  - `R-FUNC-03`: Superfícies públicas de observatório Apache-2.0 com agregados sanitizados nunca aplicam bloqueio de cópia/PIN no cliente; proteção real reside na remoção de microdados e supressão `<5` na origem.
+  - `R-FUNC-04`: Em busca bilíngue, `displayText` e `keywords` são sempre campos distintos: `keywords` nunca entra no `excerpt` e `displayText` contém exclusivamente o idioma ativo; trocar idioma sempre limpa a consulta.
+  - `R-FUNC-05`: Toda página de catálogo (`research/*`, `docs/weeks/*`) deve ter verificação automatizada de unicidade de conteúdo e sincronização rota ↔ formulário; formulários públicos abrem em modo somente leitura por padrão.
