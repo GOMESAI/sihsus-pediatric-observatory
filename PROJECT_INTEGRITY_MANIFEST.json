@@ -95,8 +95,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 46006,
-      "sha256": "b9efb0ac6b193506aa0e8d5c11ea86ef53c40d78f5d6de39c0b7fede9105e5c6"
+      "size_bytes": 45619,
+      "sha256": "073c44d614d07e9ae50b27b4dad0e18a34bc83fb68b457ac1a4ac9f8f8add8b4"
     },
     {
       "path": "SECURITY.md",
@@ -195,8 +195,8 @@
     },
     {
       "path": "assets/js/project-profile.js",
-      "size_bytes": 7450,
-      "sha256": "7fc8d346e179c5ab896f6ecda1cde717cc47e28cd4a9c71d2bc9adb3cc4cf1de"
+      "size_bytes": 7328,
+      "sha256": "d0ae0f7fd652750fbdc9f60bb968319024dbf528e713697f660954906abb459e"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -305,8 +305,8 @@
     },
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
-      "size_bytes": 5592,
-      "sha256": "b67edba11378ba3ece781cf46de071998555b549bde068489e89ce76b4e172cc"
+      "size_bytes": 5555,
+      "sha256": "200e8ac4aa4abb82b26205d48a072d7f95e189f0d6f293f4d587c2cbcda6f3bf"
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
@@ -315,8 +315,8 @@
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
-      "size_bytes": 15856,
-      "sha256": "da75f10907cfe93c998b9f05fe4f2b631016bf7f457ffa030e33cb3b4a97d92f"
+      "size_bytes": 15777,
+      "sha256": "73ea7fc2f039736a88cb468a268264846b46b7d79aaa5c5aee1c9662fe0f94dd"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -550,8 +550,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 907493,
-      "sha256": "263e862a64a475ca923d63619ef71a4d765f5b8ed24b641d140f48a18d21e919"
+      "size_bytes": 888878,
+      "sha256": "9b187cd3e32d2abc69920d51420a54a667577f2b203b53f3f271e2e02be11962"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -820,13 +820,13 @@
     },
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
-      "size_bytes": 9326,
-      "sha256": "6406fd44bb6470fe66f8b4e3c9db950148f13457644bbb0fbd403102b00d8a77"
+      "size_bytes": 9142,
+      "sha256": "a105b1d0369a25aae3ab210f143f87f42452f6c95df4f75373ee94bd3cb54fb4"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
-      "size_bytes": 4678,
-      "sha256": "7623c84abcc91f2151d36089651e88935ae4f61224c840fdc68dd2fc1d48bf7e"
+      "size_bytes": 4586,
+      "sha256": "a836f54b95f60402b65f5982795ffbe2259b60e8e82111f16e7941e39c9d01e3"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
