@@ -1,8 +1,8 @@
-# Security Audit Report — SIH/SUS Pediatric Hospitalization Observatory (baseline v2.3.0; updated v5.7.0 Parte 3)
+# Security Audit Report — SIH/SUS Pediatric Hospitalization Observatory (baseline v2.3.0; updated v5.7.0 Parte 4)
 
 - **Audited Repository:** `sihsus-pediatric-observatory` *(formerly `refactored--Data-science-in-healthcare-Project-`)*
 - **Project Owner / Author:** Gabriel Gomes da Silva (`GOMESAI`)
-- **Audit Date:** 2026-12-12 *(Parte 3 / `B3` open-export update: 2026-12-21)*
+- **Audit Date:** 2026-12-12 *(Parte 3 / `B3` open-export: 2026-12-21 · Parte 4 / `B7–B9` CSP/XSS/Lockfile/7-gate update: 2026-12-21)*
 - **Scope:** Public GitHub repository, static GitHub Pages bundle (`index.html` / `PAINEL_ESTUDOS.html`), Python acquisition harness (`acquisition/`), ETL & epidemiological analytics (`src/`), YAML configuration (`config/`), Git commit history, logs, and dependencies (`requirements.txt`).
 - **Automated Scanner:** [acquisition/services/security_guard.py](../acquisition/services/security_guard.py) (`python -m acquisition.cli security-audit`)
 
@@ -60,4 +60,14 @@ Implemented in [acquisition/services/security_guard.py](../acquisition/services/
 
 1. Run static security scan: `python -m acquisition.cli security-audit` (expected exit code `0`, `0 CRITICAL / 0 HIGH`).
 2. Generate cryptographic repository hash manifest: `python -m acquisition.cli build-manifest` → writes `PROJECT_INTEGRITY_MANIFEST.json`.
-3. Execute automated regression & security suite: `pytest -v`.
+3. Execute unified 7-control release gate verifier: `python scripts/verify_release_gates.py` (expected `[SUMMARY] 7/7 release gates PASSED`).
+4. Execute automated regression & security suite: `pytest -q -p no:cacheprovider`.
+
+---
+
+## 6. Incremental CSP, XSS & Monolith Reduction Roadmap (`Parte 4 / B9`)
+
+- **Completed (Stage 1 — `assets/css/index-core.css`):** Extracted the entire inline `<style>` block (~816 lines / ~22 KB) from `index.html` to a versioned external stylesheet (`?v=5.7.0`), loaded prior to `design-system.css` and `workspace.css`.
+- **Completed (Stage 2 — `assets/js/security-sanitize.js`):** Extracted centralized HTML escaping (`escapeHtml`), prototype-pollution stripping (`stripDangerousKeys`, `safeJsonParse`), allowlist-validated backup import sanitization (`sanitizeImportedState`), and URL-scheme blocking (`sanitizeUrl`, blocking `javascript:`, `data:`, `vbscript:`, `file:`) wired into `localStorage` loading, JSON import, and dynamic `githubAuditUrl` links.
+- **CSP Hardening Applied:** `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';` — blocking all outbound `fetch`/`XHR`/`WebSocket` traffic (`connect-src 'none'`) and untrusted fonts.
+- **Remaining Deliberate Deferral:** `'unsafe-inline'` remains temporarily solely for the legacy inline `<script>` block inside `index.html` while preserving compatibility with the 18 automated regression tests that parse `index.html`. Full removal of `'unsafe-inline'` requires migrating the remaining inline bootstrap script into an external module in a dedicated future major refactor.

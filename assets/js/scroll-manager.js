@@ -38,6 +38,10 @@
 
     targets.forEach(el => {
       if (el.dataset.hscrollBound === '1') {
+        if (el.classList.contains('table-wrap')) {
+          const isEnUpd = (document.documentElement.lang || 'en').toLowerCase().startsWith('en');
+          el.setAttribute('aria-label', isEnUpd ? 'Scrollable data table' : 'Tabela de dados rolável');
+        }
         const wrap = el.closest('.hscroll-wrap');
         if (wrap) updateEdgeClasses(wrap, el);
         return;
@@ -56,6 +60,14 @@
 
       el.classList.add('hscroll-scroller');
       el.dataset.hscrollBound = '1';
+      if (el.classList.contains('table-wrap')) {
+        const isEnTbl = (document.documentElement.lang || 'en').toLowerCase().startsWith('en');
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+        if (!el.hasAttribute('role')) el.setAttribute('role', 'region');
+        if (!el.hasAttribute('aria-label')) {
+          el.setAttribute('aria-label', isEnTbl ? 'Scrollable data table' : 'Tabela de dados rolável');
+        }
+      }
 
       const sync = () => updateEdgeClasses(wrap, el);
       el.addEventListener('scroll', sync, { passive: true });

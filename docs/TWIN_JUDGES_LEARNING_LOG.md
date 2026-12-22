@@ -95,3 +95,23 @@
   - `R-FUNC-03`: Superfícies públicas de observatório Apache-2.0 com agregados sanitizados nunca aplicam bloqueio de cópia/PIN no cliente; proteção real reside na remoção de microdados e supressão `<5` na origem.
   - `R-FUNC-04`: Em busca bilíngue, `displayText` e `keywords` são sempre campos distintos: `keywords` nunca entra no `excerpt` e `displayText` contém exclusivamente o idioma ativo; trocar idioma sempre limpa a consulta.
   - `R-FUNC-05`: Toda página de catálogo (`research/*`, `docs/weeks/*`) deve ter verificação automatizada de unicidade de conteúdo e sincronização rota ↔ formulário; formulários públicos abrem em modo somente leitura por padrão.
+
+---
+
+## Entrada 05 — `2026-12-21` (`fix/part4-engineering-gates-a11y`) · Fechamento da Parte 4 (`B7–B10`): Gate Real `7/7`, CI Lockfile, Extração CSP/XSS & WCAG AA
+
+* **Resultado final da Parte 4:** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1, achados `P2-1..P2-3` corrigidos imediatamente antes do commit; rubrica **`9,0–10,0/10`** nas 7 dimensões; **`7/7` release gates PASS**, **`130/130` testes `pytest`**, **`166` artefatos SHA-256**, **`40` entradas no diário**, Edge headless CDP Parte 4 `100% PASS` e regressão Parte 3 `47/47` rotas PT/EN com `errors: []`). Branch mantida estritamente local — sem `push`, merge ou início da Parte 5 até autorização explícita de Gabriel.
+* **Causas raiz corrigidas (`B7–B10`):**
+  1. **`B7` (gate prometia 7, executava 6, com lista fixa):** `scripts/verify_release_gates.py` reestruturado com `7` funções explícitas (`check_ssot_version_and_lock`, `check_active_ui_hygiene`, `check_small_cell_and_derivation`, `check_privacy`, `check_security`, `check_markdown_links`, `check_manifest`), varredura dinâmica de repositório inteiro (`_iter_repo_files()`), `find_interval_leaks()` no snapshot embutido e verificação `artifact_count == len(artifacts)`.
+  2. **`B8` (CI sem lockfile):** `.github/workflows/ci.yml` atualizado para `cache-dependency-path: requirements.lock`, `pip install --no-cache-dir -r requirements.lock` e `pip check`. Evidência registrada em `docs/GOVERNANCE_AND_SECURITY_ROUTINE.md` (`10/10` pacotes alinhados, `No broken requirements found`).
+  3. **`B9` (superfície `unsafe-inline` / monólito):** `<style>` (~816 linhas / ~22 KB) extraído para `assets/css/index-core.css?v=5.7.0` (`index.html` reduzido para `18.388` linhas); lógica de sanitização extraída para `assets/js/security-sanitize.js?v=5.7.0` (`escapeHtml`, `stripDangerousKeys`, `safeJsonParse`, `sanitizeImportedState`, `sanitizeUrl`) conectada a `localStorage` (`V3`, `V2`, `V1`), importação JSON e links `githubAuditUrl`; CSP endurecida com `connect-src 'none'; font-src 'self' data:;`.
+  4. **`B10` (WCAG AA parcial):** removidos os 3 `<article role="button">` da Capa em favor de `<button type="button" class="ws-niche-cta-btn">` nativos; hierarquia única de `<h1>` (`1` visível por rota); `skip-to-content`; `aria-label` explícito na busca; `role="dialog" aria-modal="true"` + focus trap `Tab`/`Shift+Tab` + retorno de foco no Search Modal, Drawer e Modal de Auditoria; contraste AA no tema claro (`#0e7490`, `#047857`, `#0f766e`, `#92400e`, `#7e22ce`, `#be123c`); `.table-wrap` acessível por teclado (`tabindex="0"`, `role="region"`, `aria-label` dinâmico PT/EN).
+* **Micro-achados P2 do `Juiz Auditor` corrigidos antes do commit:**
+  - `P2-1` (`assets/css/design-system.css`): `--warning` e `--viz-amber` escurecidos no tema claro de `#b45309` para `#92400e` (com `--warning-soft` `rgba(146,64,14,0.10)`), mantendo AA `>= 4,5:1` mesmo em badges translúcidos.
+  - `P2-2` (`assets/js/workspace-shell.js`, `index.html`, `assets/js/scroll-manager.js`): retorno de foco no `Escape` para Drawer e Modal de Auditoria, `CSS.escape(retId)` no seletor de foco e `aria-label` dinâmico em `.table-wrap` ao trocar EN↔PT.
+  - `P2-3` (`README.md`, `docs/RELEASE_NOTES_v5.7.0.md`): sincronizado `6/6 → 7/7` release gates; `JSON.parse` legado em `V1/V2` trocado por `safeJsonParse` em `index.html`.
+* **Novas regras permanentes derivadas (`R-ENG-01..04`):**
+  - `R-ENG-01`: Todo gate de release deve ter correspondência 1-para-1 entre contagem prometida na docstring e funções executadas, varrendo o repositório dinamicamente (nunca lista fixa).
+  - `R-ENG-02`: Contraste WCAG AA (`>= 4,5:1`) deve ser validado sobre fundos **reais compostos** (incluindo badges translúcidos `rgba(...)`), não apenas sobre `#ffffff` puro.
+  - `R-ENG-03`: Todos os caminhos de fechamento de modais/drawers (`Close`, `Backdrop`, `Escape`) devem restaurar o foco ao elemento acionador.
+  - `R-ENG-04`: Contagem de release gates (`7/7`) entra no mesmo radar SSOT de `automatedTestCount`, `manifestArtifactCount` e `diaryEntryCount`.

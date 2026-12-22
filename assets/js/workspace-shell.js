@@ -11,6 +11,8 @@
   let searchOpen = false;
   let searchQuery = '';
   let searchFocusIdx = -1;
+  let lastFocusedBeforeSearch = null;
+  let lastFocusedBeforeDrawer = null;
   let drawerOpen = false;
   let activePipelineIdx = 0;
   let guidedHarnessStep = 6;
@@ -902,7 +904,7 @@
         </div>
 
         <div class="ws-niche-grid">
-          <article class="ws-niche-card niche-indigo" data-ws-route="research/niche-mental-health" role="button" tabindex="0">
+          <article class="ws-niche-card niche-indigo" data-niche-card-route="research/niche-mental-health">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="ws-niche-orb">${icons.mentalHealth ? icons.mentalHealth(36) : 'A'}</div>
               <span class="badge badge-indigo mono">${isTech ? 'F00–F99 · X60–X84' : (isEn ? 'Mental Health · F00–F99' : 'Saúde Mental · F00–F99')}</span>
@@ -918,11 +920,11 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
               <span class="badge badge-success">${isEn ? '132/132 Validated' : '132/132 Validado'}</span>
-              <span class="ws-niche-cta">${isEn ? (isTech ? 'Inspect Niche A →' : 'Explore Niche A →') : (isTech ? 'Auditar Nicho A →' : 'Explorar Nicho A →')}</span>
+              <button type="button" class="ws-niche-cta ws-niche-cta-btn" data-ws-route="research/niche-mental-health">${isEn ? (isTech ? 'Inspect Niche A →' : 'Explore Niche A →') : (isTech ? 'Auditar Nicho A →' : 'Explorar Nicho A →')}</button>
             </div>
           </article>
 
-          <article class="ws-niche-card niche-amber" data-ws-route="research/niche-scorpionism" role="button" tabindex="0">
+          <article class="ws-niche-card niche-amber" data-niche-card-route="research/niche-scorpionism">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="ws-niche-orb">${icons.scorpionism ? icons.scorpionism(36) : 'B'}</div>
               <span class="badge badge-warning mono">${isTech ? 'T63.2 · X22' : (isEn ? 'Scorpionism · T63.2' : 'Escorpionismo · T63.2')}</span>
@@ -938,11 +940,11 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
               <span class="badge badge-cyan">${isEn ? '2024 Validated' : '2024 Validado'}</span>
-              <span class="ws-niche-cta">${isEn ? (isTech ? 'Inspect Niche B →' : 'Explore Niche B →') : (isTech ? 'Auditar Nicho B →' : 'Explorar Nicho B →')}</span>
+              <button type="button" class="ws-niche-cta ws-niche-cta-btn" data-ws-route="research/niche-scorpionism">${isEn ? (isTech ? 'Inspect Niche B →' : 'Explore Niche B →') : (isTech ? 'Auditar Nicho B →' : 'Explorar Nicho B →')}</button>
             </div>
           </article>
 
-          <article class="ws-niche-card niche-emerald" data-ws-route="research/niche-covid19" role="button" tabindex="0">
+          <article class="ws-niche-card niche-emerald" data-niche-card-route="research/niche-covid19">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div class="ws-niche-orb">${icons.covid19 ? icons.covid19(36) : 'C'}</div>
               <span class="badge badge-teal mono">${isTech ? 'B34.2 · U07.1' : 'COVID-19 · B34.2'}</span>
@@ -958,7 +960,7 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
               <span class="badge badge-cyan">${isEn ? '2024 Validated' : '2024 Validado'}</span>
-              <span class="ws-niche-cta">${isEn ? (isTech ? 'Inspect Niche C →' : 'Explore Niche C →') : (isTech ? 'Auditar Nicho C →' : 'Explorar Nicho C →')}</span>
+              <button type="button" class="ws-niche-cta ws-niche-cta-btn" data-ws-route="research/niche-covid19">${isEn ? (isTech ? 'Inspect Niche C →' : 'Explore Niche C →') : (isTech ? 'Auditar Nicho C →' : 'Explorar Nicho C →')}</button>
             </div>
           </article>
         </div>
@@ -2238,9 +2240,9 @@
       <div class="ws-search-backdrop" id="wsSearchBackdrop" role="dialog" aria-modal="true" aria-label="${isEn ? 'Global Project Search' : 'Busca Global do Projeto'}">
         <div class="ws-search-modal">
           <div class="ws-search-head">
-            <span>🔍</span>
-            <input id="wsSearchInput" type="text" value="${esc(searchQuery)}" placeholder="${isEn ? 'Search destinations, README, weeks, fields, CID-10, metrics...' : 'Buscar destinos, README, semanas, campos, CID-10, métricas...'}" autocomplete="off" />
-            <button type="button" id="wsSearchCloseBtn">Esc</button>
+            <span aria-hidden="true">🔍</span>
+            <input id="wsSearchInput" type="text" aria-label="${isEn ? 'Search query' : 'Termo de busca'}" value="${esc(searchQuery)}" placeholder="${isEn ? 'Search destinations, README, weeks, fields, CID-10, metrics...' : 'Buscar destinos, README, semanas, campos, CID-10, métricas...'}" autocomplete="off" />
+            <button type="button" id="wsSearchCloseBtn" aria-label="${isEn ? 'Close search' : 'Fechar busca'}">Esc</button>
           </div>
           <div class="ws-search-results">
             ${res.total === 0
@@ -2293,9 +2295,9 @@
             </button>
           </div>
           <div class="ws-top-actions">
-            <button type="button" id="wsSearchTriggerBtn" class="ws-search-trigger">
-              <span>🔍 <span class="ws-search-label">${isEn ? 'Search project...' : 'Buscar no projeto...'}</span></span>
-              <span class="ws-kbd">Ctrl K</span>
+            <button type="button" id="wsSearchTriggerBtn" class="ws-search-trigger" aria-label="${isEn ? 'Search project (Ctrl+K)' : 'Buscar no projeto (Ctrl+K)'}">
+              <span><span aria-hidden="true">🔍</span> <span class="ws-search-label">${isEn ? 'Search project...' : 'Buscar no projeto...'}</span></span>
+              <span class="ws-kbd" aria-hidden="true">Ctrl K</span>
             </button>
             <div class="ws-lens-switch" role="group" aria-label="${isEn ? 'Reading lens' : 'Modo de leitura'}">
               <button type="button" id="wsLensExecBtn" class="${nav.lens === 'executive' ? 'active' : ''}">${isEn ? 'Executive' : 'Executivo'}</button>
@@ -2331,7 +2333,7 @@
     if (drawerWrap) {
       drawerWrap.innerHTML = drawerOpen ? `
         <div class="ws-drawer-backdrop" id="wsDrawerBackdrop"></div>
-        <aside class="ws-drawer" aria-label="${isEn ? 'Mobile navigation directory' : 'Diretório móvel'}">
+        <aside class="ws-drawer" id="wsMobileDrawer" role="dialog" aria-modal="true" aria-label="${isEn ? 'Mobile navigation directory' : 'Diretório móvel'}">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--border);">
             <strong style="color:var(--viz-cyan);">${isEn ? 'Project Directory' : 'Diretório do Projeto'}</strong>
             <button type="button" id="wsDrawerCloseBtn" aria-label="${isEn ? 'Close directory' : 'Fechar diretório'}">✕</button>
@@ -2359,6 +2361,7 @@
     if (headerEl) {
       if (!routeMeta) {
         headerEl.classList.add('hidden');
+        headerEl.innerHTML = '';
       } else {
         headerEl.classList.remove('hidden');
         headerEl.innerHTML = `
@@ -2415,6 +2418,13 @@
   function bindWorkspaceEvents(ctx) {
     const { state } = ctx;
     const nav = getNavState(state);
+
+    document.querySelectorAll('[data-niche-card-route]').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('button, a')) return;
+        navigateTo(card.dataset.nicheCardRoute);
+      });
+    });
 
     document.querySelectorAll('[data-ws-route]').forEach(btn => {
       btn.addEventListener('click', () => navigateTo(btn.dataset.wsRoute));
@@ -2483,9 +2493,11 @@
     const mobBtn = document.getElementById('wsMobileMenuBtn');
     if (mobBtn) {
       mobBtn.addEventListener('click', () => {
+        lastFocusedBeforeDrawer = 'wsMobileMenuBtn';
         drawerOpen = true;
         if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(true);
         renderWorkspaceShell();
+        setTimeout(() => document.getElementById('wsDrawerCloseBtn')?.focus(), 20);
       });
     }
 
@@ -2493,6 +2505,9 @@
       drawerOpen = false;
       if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(false);
       renderWorkspaceShell();
+      if (lastFocusedBeforeDrawer) {
+        setTimeout(() => document.getElementById(lastFocusedBeforeDrawer)?.focus(), 20);
+      }
     };
     const drClose = document.getElementById('wsDrawerCloseBtn');
     const drBack = document.getElementById('wsDrawerBackdrop');
@@ -2627,6 +2642,8 @@
   }
 
   function openSearchModal() {
+    const active = document.activeElement;
+    lastFocusedBeforeSearch = (active && active.id) ? active.id : 'wsSearchTriggerBtn';
     searchOpen = true;
     searchFocusIdx = -1;
     if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(true);
@@ -2639,6 +2656,24 @@
     searchOpen = false;
     if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(false);
     renderWorkspaceShell();
+    const targetId = lastFocusedBeforeSearch || 'wsSearchTriggerBtn';
+    setTimeout(() => document.getElementById(targetId)?.focus(), 20);
+  }
+
+  function trapFocusInDialog(e, rootEl) {
+    if (!rootEl || e.key !== 'Tab') return;
+    const focusables = Array.from(rootEl.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !rootEl.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !rootEl.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   document.addEventListener('click', e => {
@@ -2651,6 +2686,11 @@
   document.addEventListener('keydown', e => {
     const tag = (e.target && e.target.tagName) || '';
     const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+    if (e.key === 'Tab') {
+      if (searchOpen) trapFocusInDialog(e, document.getElementById('wsSearchBackdrop'));
+      else if (drawerOpen) trapFocusInDialog(e, document.getElementById('wsMobileDrawer'));
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (searchOpen) closeSearchModal();
@@ -2664,6 +2704,9 @@
         drawerOpen = false;
         if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(false);
         renderWorkspaceShell();
+        if (lastFocusedBeforeDrawer) {
+          setTimeout(() => document.getElementById(lastFocusedBeforeDrawer)?.focus(), 20);
+        }
       } else if (toolsOpen) {
         toolsOpen = false;
         document.getElementById('wsToolsMenu')?.classList.add('hidden');
