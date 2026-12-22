@@ -529,15 +529,18 @@
                 })}
                 <div class="month-chart-wrap" style="grid-template-columns:repeat(11,minmax(24px,1fr)); gap:4px;">
                   ${histYears.map(yr => {
-                    const v = Number(yr.chapter_v_aihs || 0);
-                    const vSup = v > 0 && v < 5;
-                    const vTxt = vSup ? '<5' : String(v);
-                    const hPct = Math.max(8, Math.round((v / maxYearCapV) * 100));
-                    const isPeak = v === maxYearCapV;
+                    const rawV = yr.chapter_v_aihs;
+                    const vNum = typeof rawV === 'number' ? rawV : Number(rawV);
+                    const vIsLabel = typeof rawV === 'string' && (rawV === '<5' || rawV === 'suppr.' || rawV === 'supr.');
+                    const vSup = vIsLabel || (Number.isFinite(vNum) && vNum > 0 && vNum < 5);
+                    const vTxt = vSup ? (rawV === 'suppr.' || rawV === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '<5') : String(Number.isFinite(vNum) ? vNum : 0);
+                    const hPct = vSup ? 14 : Math.max(8, Math.round(((Number.isFinite(vNum) ? vNum : 0) / maxYearCapV) * 100));
+                    const isPeak = !vSup && Number.isFinite(vNum) && vNum === maxYearCapV;
+                    const supStyle = vSup ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
                     return `
                       <div class="month-col" title="${yr.year}: ${vTxt} Cap. V (${yr.accepted_aihs} 0–17)">
-                        <span class="month-val mono" style="font-size:10px; color:${isPeak ? 'var(--viz-emerald)' : 'var(--text)'};">${vSup ? '&lt;5' : v}</span>
-                        <div class="month-bar-area"><div class="month-bar ${isPeak ? 'peak' : ''}" style="height:${hPct}%"></div></div>
+                        <span class="month-val mono" style="font-size:10px; color:${isPeak ? 'var(--viz-emerald)' : 'var(--text)'};">${vTxt === '<5' ? '&lt;5' : esc(vTxt)}</span>
+                        <div class="month-bar-area"><div class="month-bar ${isPeak ? 'peak' : ''}" style="height:${hPct}%; ${supStyle}"></div></div>
                         <span class="month-lbl mono" style="font-size:10px;">${String(yr.year).slice(-2)}</span>
                       </div>
                     `;
@@ -1150,7 +1153,7 @@
         limits: [
           isEn ? 'Hospitalized cases only (mild outpatient stings notified in SINAN are not captured here).' : 'Apenas casos hospitalizados (picadas leves tratadas em pronto-socorro e registradas no SINAN não entram aqui).',
           isEn ? 'External-cause pairing depends on hospital recording completeness (223 of 416 cases carried X22 in 2024).' : 'A confirmação da causa externa depende do preenchimento hospitalar (223 de 416 internações registraram X22 em 2024).',
-          isEn ? 'Deaths between 1 and 4 are masked as <5 to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Óbitos entre 1 e 4 aparecem como <5 para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
+          isEn ? 'Small counts below 5 (when present) are masked as <5 to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Contagens pequenas inferiores a 5 (quando presentes) aparecem como <5 para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
         ],
         extraLinks: ''
       };
@@ -1256,14 +1259,15 @@
           <h3 style="margin:0 0 12px;">${esc(spec.ageTitle)}</h3>
           <div style="display:flex; flex-direction:column; gap:9px;">
             ${spec.ageRows.map(r => {
-              const pct = r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0;
+              const pct = r.suppressed ? 14 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
+              const supStyle = r.suppressed ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
               return `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px;">
                     <span>${esc(r.lbl)}</span>
                     <span class="mono">${r.suppressed ? `<span class="privacy-cell-suppressed">${esc(r.display)}</span>` : `<strong>${esc(r.display)}</strong> AIHs`}</span>
                   </div>
-                  <div class="bar-bg"><div class="hbar-fill ${spec.barCls}" style="width:${pct}%;"></div></div>
+                  <div class="bar-bg"><div class="hbar-fill ${r.suppressed ? '' : spec.barCls}" style="width:${pct}%; ${supStyle}"></div></div>
                 </div>
               `;
             }).join('')}
@@ -1769,6 +1773,14 @@
       const checks = Array.isArray(wh.reconciliation_checks) ? wh.reconciliation_checks : [];
       const tblCounts = wh.table_counts || {};
       const repoBlob = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
+      const fmtTblCnt = v => {
+        if (v === null || v === undefined) return '—';
+        if (typeof v === 'string' && (v === 'suppr.' || v === 'supr.' || v.startsWith('<'))) {
+          return (v === 'suppr.' || v === 'supr.') ? (isEn ? 'suppr.' : 'supr.') : v;
+        }
+        const n = Number(v);
+        return Number.isFinite(n) ? n.toLocaleString(isEn ? 'en-US' : 'pt-BR') : String(v);
+      };
       const starTables = [
         ['dim_calendar', isEn ? 'Monthly/quarterly calendar (2015–2025) & pandemic phase' : 'Calendário mensal/trimestral e fase pandêmica', tblCounts.dim_calendar],
         ['dim_age_stratum', isEn ? '5 normalized pediatric age strata (COD_IDADE)' : '5 faixas etárias pediátricas normalizadas', tblCounts.dim_age_stratum],
@@ -1776,7 +1788,7 @@
         ['dim_aih_type', isEn ? 'Administrative IDENT domain (1 = Normal, 5 = Long-Stay)' : 'Domínio IDENT oficial (1 = Normal, 5 = Longa Perm.)', tblCounts.dim_aih_type],
         ['dim_clinical_plausibility', isEn ? 'Plausibility flags (PLAUSIBLE, ANOMALY, REVIEW)' : 'Sinalizadores clínico-etários sem deleção bruta', tblCounts.dim_clinical_plausibility],
         ['fact_aih_admissions', isEn ? 'LGPD-pseudonymized AIH grain (HMAC-SHA256 key, zero PII)' : 'Tabela fato AIH pseudonimizada (HMAC-SHA256 local, zero PII)', tblCounts.fact_aih_admissions],
-        ['fact_secondary_diagnoses', isEn ? 'Normalized DIAGSEC1..9 & TPDISEC rows (4,792 unique AIHs with DIAGSEC1 + <5 rows in DIAGSEC2..9)' : 'Linhas normalizadas DIAGSEC1..9 e TPDISEC (4.792 AIHs únicas com DIAGSEC1 + <5 linhas em DIAGSEC2..9)', tblCounts.fact_secondary_diagnoses]
+        ['fact_secondary_diagnoses', isEn ? 'Normalized DIAGSEC1..9 & TPDISEC rows (4,792 unique AIHs with DIAGSEC1; row total suppr. to protect <5 in DIAGSEC2..9)' : 'Linhas normalizadas DIAGSEC1..9 e TPDISEC (4.792 AIHs únicas com DIAGSEC1; total de linhas supr. para proteger <5 em DIAGSEC2..9)', tblCounts.fact_secondary_diagnoses]
       ];
       mountEl.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:14px;">
@@ -1791,7 +1803,7 @@
             </div>
             <div class="ws-kpi-grid" style="margin-bottom:14px;">
               <div class="kpi-tile accent-cyan"><p class="kpi-lbl">Star Schema</p><p class="kpi-num mono">5 + 2</p><p class="muted">${isEn ? '5 Dimensions + 2 Fact tables' : '5 Dimensões + 2 Fatos'}</p></div>
-              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">fact_aih_admissions</p><p class="kpi-num mono">${Number(tblCounts.fact_aih_admissions || 0).toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">${Number(tblCounts.fact_secondary_diagnoses || 0).toLocaleString(isEn ? 'en-US' : 'pt-BR')} ${isEn ? 'secondary diag rows (DIAGSEC1..9; 4,792 unique AIHs)' : 'linhas diag. sec. (DIAGSEC1..9; 4.792 AIHs únicas)'}</p></div>
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">fact_aih_admissions</p><p class="kpi-num mono">${fmtTblCnt(tblCounts.fact_aih_admissions || 0)}</p><p class="muted">${esc(fmtTblCnt(tblCounts.fact_secondary_diagnoses))} ${isEn ? 'secondary diag rows (DIAGSEC1..9; 4,792 unique AIHs)' : 'linhas diag. sec. (DIAGSEC1..9; 4.792 AIHs únicas)'}</p></div>
               <div class="kpi-tile accent-teal"><p class="kpi-lbl">Power BI Views</p><p class="kpi-num mono">${(wh.bi_views || []).length || 7}</p><p class="muted">${wh.exported_file_count || 14} Parquet/CSV artifacts</p></div>
               <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'SQL Queries Verified' : 'Queries Validadas'}</p><p class="kpi-num mono">${wh.queries_verified || 10}/10</p><p class="muted">LGPD: ${String(wh.lgpd_pseudonymized !== false)}</p></div>
             </div>
@@ -1799,7 +1811,7 @@
               <table class="responsive-cards">
                 <thead><tr><th>Table</th><th>Role</th><th>Rows</th></tr></thead>
                 <tbody>
-                  ${starTables.map(([tName, tDesc, tCnt]) => `<tr><td data-label="Table" class="mono"><strong>${esc(tName)}</strong></td><td data-label="Role">${esc(tDesc)}</td><td data-label="Rows" class="mono">${tCnt != null ? Number(tCnt).toLocaleString(isEn ? 'en-US' : 'pt-BR') : '—'}</td></tr>`).join('')}
+                  ${starTables.map(([tName, tDesc, tCnt]) => `<tr><td data-label="Table" class="mono"><strong>${esc(tName)}</strong></td><td data-label="Role">${esc(tDesc)}</td><td data-label="Rows" class="mono">${esc(fmtTblCnt(tCnt))}</td></tr>`).join('')}
                 </tbody>
               </table>
             </div>

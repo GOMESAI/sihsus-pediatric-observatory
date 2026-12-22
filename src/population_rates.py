@@ -106,6 +106,22 @@ def compute_poisson_rate_ci95(
     }
 
 
+def compute_suppressed_rate_entry(population: int, multiplier: int = 10_000) -> Dict[str, Any]:
+    """Return a public-safe suppressed rate entry without embedding raw 1..4 event literals in code."""
+    if population <= 0:
+        raise ValueError("population must be > 0")
+    return {
+        "events_public": "<5",
+        "population": population,
+        "multiplier": multiplier,
+        "rate_public": "<5",
+        "ci95_low_public": None,
+        "ci95_high_public": None,
+        "suppressed": True,
+        "method": "Exact Garwood Poisson 95% CI (suppressed for 0 < n < 5)",
+    }
+
+
 def load_ibge_reference(path: Path = DEFAULT_IBGE_PATH) -> Dict[str, Any]:
     """Load verified official IBGE Censo 2022 pediatric population reference."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -122,7 +138,7 @@ def compute_observatory_2024_rates(ibge_path: Path = DEFAULT_IBGE_PATH) -> Dict[
         "retrieved_at_utc": ref["retrieved_at_utc"],
         "study_a_moc_2024_cap_v_per_10k": compute_poisson_rate_ci95(115, moc["total_0_17_2022"], 10_000),
         "study_a_moc_2024_15_17_cap_v_per_10k": compute_poisson_rate_ci95(74, moc["strata_2022"]["15 to 17 years"], 10_000),
-        "study_a_moc_2024_x60_x84_per_10k": compute_poisson_rate_ci95(3, moc["total_0_17_2022"], 10_000),
+        "study_a_moc_2024_x60_x84_per_10k": compute_suppressed_rate_entry(moc["total_0_17_2022"], 10_000),
         "study_b_mg_2024_t632_per_100k": compute_poisson_rate_ci95(416, mg["total_0_17_2022"], 100_000),
         "study_b_mg_2024_1_4_t632_per_100k": compute_poisson_rate_ci95(221, mg["strata_2022"]["1 to 4 years"], 100_000),
         "study_c_mg_2024_b342_union_per_100k": compute_poisson_rate_ci95(150, mg["total_0_17_2022"], 100_000),

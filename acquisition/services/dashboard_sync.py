@@ -21,7 +21,7 @@ from src.annual_analytics import load_annual_analytics_from_disk
 from src.epidemiological_analytics import compute_epidemiological_expansion
 from src.extract_pilot import load_config
 from src.historical_analytics import load_historical_analytics_from_disk
-from src.privacy_filter import _sanitize_epidemio_block, apply_public_privacy_filter
+from src.privacy_filter import _sanitize_epidemio_block, apply_public_privacy_filter, find_global_snapshot_leaks
 
 SNAPSHOT_START_MARKER = "// <HARNESS_SNAPSHOT_START>"
 SNAPSHOT_END_MARKER = "// <HARNESS_SNAPSHOT_END>"
@@ -421,7 +421,11 @@ def build_dashboard_snapshot(
             f"Última execução {src_name} ({comp}) {approval_pt}. {lock_note_pt}"
         ),
     }
-    return apply_public_privacy_filter(snapshot_payload)
+    pub = apply_public_privacy_filter(snapshot_payload)
+    leaks = find_global_snapshot_leaks(pub)
+    if leaks:
+        raise PermissionError(f"PRIVACY_SHIELD_BARRIER blocked dashboard snapshot sync ({len(leaks)} leak(s)): {leaks[:5]}")
+    return pub
 
 
 def _format_js_snapshot_block(snapshot: Dict[str, Any]) -> str:

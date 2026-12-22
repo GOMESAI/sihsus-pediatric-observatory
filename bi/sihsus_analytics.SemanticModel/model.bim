@@ -557,7 +557,7 @@
           },
           {
             "name": "Dynamic Methodological Guardrail Banner",
-            "expression": "VAR SelYear = IF(HASONEVALUE(dim_calendar[year]), SELECTEDVALUE(dim_calendar[year]), \"2015–2025\")\nVAR PlausCnt = [Chapter V Plausible AIHs]\nVAR RawCnt = [Chapter V Primary AIHs]\nRETURN\n\"Scope: Montes Claros/MG (MUNIC_RES 314330, ages 0–17) | Period: \" & SelYear &\n\" | Units: AIH billing events (NOT unique patients). Cap. V=\" & RawCnt &\n\" (Clinically plausible=\" & PlausCnt & \"). X60–X84 never equated automatically to suicide attempts.\""
+            "expression": "VAR SelYear = IF(HASONEVALUE(dim_calendar[year]), SELECTEDVALUE(dim_calendar[year]), \"2015–2025\")\nVAR PlausCnt = [Chapter V Plausible AIHs]\nVAR RawCnt = [Chapter V Primary AIHs]\nVAR DiffCnt = RawCnt - PlausCnt\nVAR RawDisp = IF(RawCnt > 0 && RawCnt < 5, \"<5\", FORMAT(COALESCE(RawCnt, 0), \"#,0\"))\nVAR PlausDisp = IF((PlausCnt > 0 && PlausCnt < 5) || (DiffCnt > 0 && DiffCnt < 5), \"suppr.\", FORMAT(COALESCE(PlausCnt, 0), \"#,0\"))\nRETURN\n\"Scope: Montes Claros/MG (MUNIC_RES 314330, ages 0–17) | Period: \" & SelYear &\n\" | Units: AIH billing events (NOT unique patients). Cap. V=\" & RawDisp &\n\" (Clinically plausible=\" & PlausDisp & \"). X60–X84 never equated automatically to suicide attempts.\""
           },
           {
             "name": "Chapter V AIHs (Public <5 Safe)",

@@ -122,10 +122,13 @@ Dynamic Methodological Guardrail Banner =
     VAR SelYear = IF(HASONEVALUE(dim_calendar[year]), SELECTEDVALUE(dim_calendar[year]), "2015–2025")
     VAR PlausCnt = [Chapter V Plausible AIHs]
     VAR RawCnt = [Chapter V Primary AIHs]
+    VAR DiffCnt = RawCnt - PlausCnt
+    VAR RawDisp = IF(RawCnt > 0 && RawCnt < 5, "<5", FORMAT(COALESCE(RawCnt, 0), "#,0"))
+    VAR PlausDisp = IF((PlausCnt > 0 && PlausCnt < 5) || (DiffCnt > 0 && DiffCnt < 5), "suppr.", FORMAT(COALESCE(PlausCnt, 0), "#,0"))
     RETURN
         "Scope: Montes Claros/MG (MUNIC_RES 314330, ages 0–17) | Period: " & SelYear &
-        " | Units: AIH billing events (NOT unique patients). Cap. V=" & RawCnt &
-        " (Clinically plausible=" & PlausCnt & "). X60–X84 never equated automatically to suicide attempts."
+        " | Units: AIH billing events (NOT unique patients). Cap. V=" & RawDisp &
+        " (Clinically plausible=" & PlausDisp & "). X60–X84 never equated automatically to suicide attempts."
 
 -- 5. Child Privacy Shield (<5 Suppression · LGPD Art. 14 / ECA Digital) & Semantic Governance
 Chapter V AIHs (Public <5 Safe) =
