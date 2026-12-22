@@ -37,3 +37,11 @@ Evaluate and update the diary whenever any of the following occurs:
 9. **Confirm repository consistency** across `README.md`, `index.html` (`sync-dashboard`), `PROJECT_METADATA.json`, `manifests/auditable_files_inventory.json`, and `PROJECT_INTEGRITY_MANIFEST.json`.
 
 **Strict Prohibition:** Never record a planned, partial, or unvalidated feature as completed in the Development Diary.
+
+## Permanent Non-Negotiable Rule — `R-DIARY-01` (Mandatory First-Person Diary Gate)
+
+Effective `2026-12-21` (instituted in Diary **Entry `42`**):
+1. **Every verified change** affecting code, pipeline, UI, tests, CI/workflows, privacy, security, merges, governance rules, or release milestones **MUST** be rigorously documented in first person (`eu`) inside `docs/AUTHOR_DEVELOPMENT_DIARY.md`, following all 13 triggers and the 9-step post-verification protocol above.
+2. **Release / closure gate:** No task, part, version bump, or merge cycle may be declared complete — nor approved by the independent `Juiz Auditor` — without the corresponding verified first-person diary entry and synchronized `diaryEntryCount` SSOT in `assets/js/project-profile.js` (plus tests).
+3. **Immutable provenance & privacy:** Never rewrite past entries to hide mistakes (use additive entries/errata referencing earlier entries), preserve explicit provenance tags (`[Registro original do autor]`, `[Registro técnico verificado]`, `[Reconstrução retrospectiva]`, `[Limitação documental]`), and enforce zero PII, zero local usernames/paths, zero secrets/PINs, and zero derivable `1–4` cells.
+4. **Twin Judges integration:** Cross-referenced in `.agent/rules/twin-judges-protocol.md`, `docs/DIARY_SYNC_PROTOCOL.md`, and `docs/TWIN_JUDGES_LEARNING_LOG.md`.

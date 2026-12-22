@@ -146,3 +146,37 @@
 * **Alternativa rejeitada:** *Remover o texto descritivo dos 7 controles do nome do step* — rejeitada por perder rastreabilidade visual no log do GitHub Actions; citar o valor entre aspas preserva clareza e validade YAML.
 * **Nova regra permanente derivada:**
   - `R-ENG-05`: Todo arquivo YAML de workflow/configuração em `.github/` editado deve ser validado via `yaml.safe_load()` em `pytest` antes de qualquer `push` — checagem por substring nunca substitui parse estrutural.
+
+---
+
+## Entrada 08 — `2026-12-21` (`main` `3e37025` → `docs/local-release-milestone-2026-12-21`) · Fechamento Pós-Merge (`PR #29/#30/#31`), Auditoria Criptográfica & Marco Local
+
+* **Resultado final em `main` (`3e37025`):** **`APROVADO` por consenso dos dois Agentes Gêmeos** (`0` P0, `0` P1; rubrica **`9,7–10,0/10`** nas 7 dimensões). Paridade comprovada em `final_local_vs_github_integrity_audit.json`: `local_head == origin_head == github_head == 3e37025952eecfde4426f3aa2d5298c3cb3f23a0`, `local_tree == github_tree == f88d27f7a67bdb2dd4f74fcf11b2e94f7bd66fa6` (`181/181` arquivos idênticos, zero microdados/segredos), `168/168` hashes SHA-256 válidos, `9/9` `raw.githubusercontent.com` + `5/5` `gomesai.github.io` idênticos byte a byte, e **`3/3` workflows pós-merge verdes** (`CI` `50961780060`, `CodeQL / Push on main` `50961778808`, `pages build and deployment` `50961778723`).
+* **O que a verificação ao vivo pós-merge (`PR #30` → `PR #31`) ensinou:**
+  1. Mesmo após `7/7` em `README.md` e `RELEASE_NOTES_v5.7.0.md`, a página `qa-testing` em `assets/js/workspace-shell.js:2055-2066` ainda exibia `6/6` / `Six deterministic release gates` — detectado na inspeção ao vivo do GitHub Pages e fechado imediatamente no **`PR #31`** (`3e37025`) com trava permanente em `test_b7_*`.
+  2. Diferença `168` (manifesto) vs `181` (Git tree) verificada diretamente em `acquisition/services/security_guard.py:245-286`: os `13` arquivos fora do manifesto são legítimos (próprio manifesto, `.gitkeep` e arquivos ainda fora da allowlist — `P2-1` anotado para inclusão futura de `scripts/`, `requirements.lock`, `CHANGELOG.md`, `CITATION.cff`, `CONTRIBUTING.md`).
+  3. Achado `P2-2` (`FINAL_AUDIT_INVENTORY_2026_12_21.md:58` com frase pré-merge) corrigido neste registro local; `P2-3` registrado (em scripts de auditoria futuros, ler `stdout` final de `pytest`, não `stderr` de teste negativo).
+* **Marco local:** registrado sem `push`, tag ou GitHub Release na branch local `docs/local-release-milestone-2026-12-21` (`docs/RELEASE_NOTES_v5.7.0.md`, `CHANGELOG.md`, `docs/FINAL_AUDIT_INVENTORY_2026_12_21.md`).
+* **Nova regra permanente derivada:**
+  - `R-INT-01`: Toda conclusão de ciclo/merge exige validação criptográfica tripla (`local HEAD^{tree}` == `GitHub API commit/tree` == bytes publicados no `Pages`), além de inspeção visual ao vivo da rota de QA/SSOT e conferência explícita do escopo de `generate_project_integrity_manifest()`.
+  - `R-DIARY-01`: Toda alteração verificada (código, pipeline, UI, testes, CI, privacidade, segurança, governança, merges ou marcos de release) exige registro rigoroso em primeira pessoa em `docs/AUTHOR_DEVELOPMENT_DIARY.md` (com etiquetas de proveniência, zero PII/`1–4`/caminhos locais e `diaryEntryCount` sincronizado no SSOT) — condição bloqueante para aprovação do `Juiz Auditor` (ver `.agent/rules/diary-sync-protocol.md`, `.agent/rules/twin-judges-protocol.md` e `docs/DIARY_SYNC_PROTOCOL.md`). Registrada na **Entrada `42`** (Marco Histórico do Observatório & primeiro passo estrutural para um futuro agente real de IA).
+
+---
+
+## Entrada 09 — `2026-12-21` (`docs/local-release-milestone-2026-12-21`) · Evolução para a Tríade Permanente (`3º Juiz — Harness & Design Científico`), Fundações Científicas Verificadas & `38` Regras Permanentes
+
+* **Decisão do autor (`Opção A` aprovada em `2026-12-21`):** integrar os aprendizados dos dois Juízes Gêmeos (`Entradas 01–08`, `31` regras) ao Harness principal de coleta/processamento transformando-o no **3º Juiz permanente** (`JUIZ HARNESS & DESIGN CIENTÍFICO`), com foco em extração/processamento determinístico de micro e macro dados públicos e web design científico iluminado e acessível, além de atualizar os **Juízes 1 e 2** com literatura científica revisada por pares e padrões de repositórios sêniores.
+* **Artefatos criados/atualizados:**
+  1. [`.agent/rules/triad-harness-designer-judge.md`](../.agent/rules/triad-harness-designer-judge.md) (`trigger: always_on`): definição completa do 3º Juiz e das regras `R-DATA-01..03`, `R-VIZ-01..03` e `R-TRIAD-01`.
+  2. [`docs/SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md`](./SCIENTIFIC_AND_ENGINEERING_FOUNDATIONS_TRIAD.md): consolidação das **10 referências científicas/institucionais** (*RECORD* 2015, *Datasheets for Datasets* 2021, *Kahn DQA* 2016, *FAIR* 2016, *CDC/NCHS & Eurostat SDC*, *WHO Data Design Language*, *Chartability / IEEE VIS*, *Bang Wong / Okabe-Ito* 2011, *Claus Wilke*, *NIST AI RMF / NEJM AI / Nature Medicine*) e **6 repositórios/referências open-source sêniores** (`AlertaDengue/PySUS`, Fiocruz/`CIDACS`, `OHDSI/DataQualityDashboard`, `unionai-oss/pandera` + `duckdb/duckdb`, `sdcTools/sdcTable`, `vega/vega-lite`).
+  3. [`.agent/rules/twin-judges-protocol.md`](../.agent/rules/twin-judges-protocol.md): evolução formal para a **Tríade Permanente** (upgrades no Juiz 1 e 3 novas lentes independentes no Juiz 2 sobre os Juízes 1 e 3).
+  4. **Cumprimento de `R-DIARY-01`:** **Entrada `43`** registrada em ordem cronológica dentro do Marco Histórico de [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./AUTHOR_DEVELOPMENT_DIARY.md) (`diaryEntryCount: 43`).
+* **Alternativa rejeitada:** *Substituir o cálculo determinístico Python/SQL do Harness por geração probabilística ou adicionar novas dependências externas ao `requirements.lock` / CDN ao GitHub Pages* — rejeitada por violar determinismo, privacidade `<5` e a arquitetura estática auditável.
+* **`+7` novas regras permanentes derivadas (`31 → 38`):**
+  - `R-DATA-01`: Contratos explícitos *Conformance / Completeness / Plausibility* (Kahn + `Pandera` `lazy=True`) em toda nova extração pública.
+  - `R-DATA-02`: *RECORD* + *Datasheets for Datasets* + *FAIR* (fonte, versão, `latin-1`/drift DATASUS e limites explícitos).
+  - `R-DATA-03`: Verificação anti-diferenciação hierárquica (CDC/Eurostat SDC) em toda nova agregação.
+  - `R-VIZ-01`: *Chartability* + paleta *Okabe-Ito* (nunca depender só de cor, AA `>= 4,5:1`, teclado e alternativa tabular/textual).
+  - `R-VIZ-02`: *Wilke* + *WHO Data Design Language* + iluminação segura (`A6`, zero *chart junk*, denominadores e IC 95% visíveis).
+  - `R-VIZ-03`: Separação rígida entre camada Executiva/Pública e camada Técnica/Científica.
+  - `R-TRIAD-01`: *NIST AI RMF* + independência estrita da Tríade (nem Juiz 1 nem Juiz 3 se autoaprovam; divergência = parada; `R-DIARY-01` obrigatória para os 3).
