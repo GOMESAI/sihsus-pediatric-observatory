@@ -1921,6 +1921,14 @@ def find_global_snapshot_leaks(
     for k in snapshot:
         if k not in PUBLIC_SNAPSHOT_ALLOWED_KEYS:
             _add("UNKNOWN_UNSANITIZED_BLOCK", f"$.{k}", "top-level key is outside PUBLIC_SNAPSHOT_ALLOWED_KEYS")
+    if isinstance(snapshot.get("annual_analytics"), dict):
+        for k in snapshot["annual_analytics"]:
+            if k not in PUBLIC_ANNUAL_ALLOWED_KEYS:
+                _add("UNKNOWN_UNSANITIZED_BLOCK", f"$.annual_analytics.{k}", "annual key is outside PUBLIC_ANNUAL_ALLOWED_KEYS")
+    if isinstance(snapshot.get("historical_analytics"), dict):
+        for k in snapshot["historical_analytics"]:
+            if k not in PUBLIC_HISTORICAL_ALLOWED_KEYS:
+                _add("UNKNOWN_UNSANITIZED_BLOCK", f"$.historical_analytics.{k}", "historical key is outside PUBLIC_HISTORICAL_ALLOWED_KEYS")
     for sp, ep_obj in (
         ("$.epidemiological_analytics", snapshot.get("epidemiological_analytics")),
         ("$.annual_analytics.epidemiological_annual", (snapshot.get("annual_analytics") or {}).get("epidemiological_annual")),

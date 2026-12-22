@@ -169,12 +169,12 @@ def test_part2_cross_surface_ssot_counts() -> None:
 
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
     assert f"diaryEntryCount: {diary_entries}" in profile
-    assert "automatedTestCount: 137" in profile
+    assert "automatedTestCount: 142" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert "14,430,324" in readme and "298,329" in readme
     assert "102` tests" not in readme and "(`102` tests)" not in readme
-    assert "`137` automated `pytest`" in readme
+    assert "`142` automated `pytest`" in readme
 
     prov = Path("docs/PROVENANCE_MATRIX_ABC.md").read_text(encoding="utf-8")
     assert "14.430.324" in prov and "298.329" in prov

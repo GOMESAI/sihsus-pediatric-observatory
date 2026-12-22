@@ -39,6 +39,7 @@
           <button id="themeBtn" type="button"></button>
           <button id="printPdfBtn" type="button"></button>
           <button id="exportJsonBtn" type="button"></button>
+          <button id="exportBackupBtn" type="button"></button>
           <button id="importJsonBtn" type="button"></button>
           <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
           <button id="resetBtn" type="button"></button>
@@ -325,7 +326,7 @@
         scheduleHeaders: ['Week / Stage', 'Engineering Focus', 'Stack', 'Planned Deliverables & Milestones'],
         scheduleRows: [
           { id: 'w1', label: 'Week 1', focus: 'Delimitation, Pilot & 12-Month Reference Config', tool: 'DATASUS · Python', meta: 'Study SIH/SUS, validate 10+3 fields, configure 2024 annual cohort in config/project_config.yaml, audit 12/132 coverage keeping Mode 3 locked.' },
-          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 137 pytest tests.' },
+          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 142 pytest tests.' },
           { id: 'w3', label: 'Week 3 · Stage 2', focus: 'Month-by-Month Analytics & SQL Epidemiology', tool: 'SQL · Python', meta: 'Build sql/schema.sql, sql/epidemiological_queries.sql & src/annual_analytics.py: Jan–Dec peak, dominant age (15–17), F32/F329 ranking & IDENT audit.' },
           { id: 'w4', label: 'Week 4 · Stages 3 & 4', focus: 'BI Charts, Reproducibility, Security & Report', tool: 'Power BI · Streamlit · Report', meta: 'Integrate monthly chart & annual highlights in Panel/BI, publish docs/annual_2024_report.md, verify security-audit & SHA-256 manifest.' }
         ],
@@ -629,7 +630,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
           lead: 'Antes de qualquer conclusão quantitativa, todas as etapas devem verificar:',
           items: [
             '<strong>Delimitação clara:</strong> problema, população (0–17), território (Montes Claros/MG), período (2015–2025), fonte (SIH/SUS) e escopo apenas hospitalar.',
-            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (137 testes).',
+            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (142 testes).',
             '<strong>Rigor epidemiológico (Etapa 2):</strong> distinguir internações, AIHs (<code>IDENT</code>) e pacientes únicos; apurar evolução mês a mês, mês de pico, faixa etária dominante e CID-10 líder na faixa e no fechamento anual; nunca inferir tentativa de suicídio de <code>X60–X84</code>.',
             '<strong>BI, Segurança &amp; Integridade (Etapas 3 e 4):</strong> gráficos no Power BI e Painel Web, scanner estático defensivo (<code>security_guard.py</code>), manifesto SHA-256 (<code>PROJECT_INTEGRITY_MANIFEST.json</code>) e relatórios (<code>docs/annual_2024_report.md</code>) com limitações explícitas.'
           ]
@@ -666,7 +667,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         scheduleHeaders: ['Semana / Etapa', 'Foco de Engenharia', 'Stack', 'Entregáveis e Marcos Planejados'],
         scheduleRows: [
           { id: 'w1', label: 'Semana 1', focus: 'Delimitação, Piloto & Config 12 Meses', tool: 'DATASUS · Python', meta: 'Estudar SIH/SUS, validar 10+3 campos, configurar coorte anual 2024 em config/project_config.yaml e auditar 12/132 na matriz mantendo Modo 3 bloqueado.' },
-          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 137 testes pytest.' },
+          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 142 testes pytest.' },
           { id: 'w3', label: 'Semana 3 · Etapa 2', focus: 'Série Mensal, SQL & Fechamento Anual (AIHs)', tool: 'SQL · Python', meta: 'Estruturar sql/schema.sql, sql/epidemiological_queries.sql e src/annual_analytics.py: pico mensal, faixa dominante (15–17), F32/F329 e auditoria IDENT.' },
           { id: 'w4', label: 'Semana 4 · Etapas 3 e 4', focus: 'BI Mensal, Reprodutibilidade, Segurança & Relatório', tool: 'Power BI · Streamlit · Texto', meta: 'Integrar gráfico mês a mês e 4 destaques no Painel/BI, publicar docs/annual_2024_report.md, validar security-audit e manifesto SHA-256.' }
         ],
@@ -680,7 +681,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         routineBlocks: [
           { title: '1. Documentação Oficial & Arquitetura', pct: '35%', desc: 'Consultar dicionário do SIH/SUS, tabela CID-10 oficial e padrões de Python/SQL/Power BI atualizando docs/.' },
           { title: '2. Código, Modelagem SQL & Power BI', pct: '55%', desc: 'Desenvolver ETL Python + Pandas em src/, modelagem e consultas em sql/ e visuais no Power BI preservando dados brutos.' },
-          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (137 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
+          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (142 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
         ],
         rigorTitle: '🛡️ Lente de Rigor Epidemiológico',
         clearRigorBtn: 'Limpar checks',
@@ -740,12 +741,12 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         sourcesTitle: '📚 Fontes Oficiais & Stack Técnica',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Tabela Oficial CID-10', desc: 'Módulo de Morbidade Hospitalar (TabNet & Transferência de Arquivos <span class="mono">RD</span>) e tabelas CID-10 (DATASUS/OMS) para validar os 10 campos e cobertura de 2025.' },
-          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 137 testes automatizados (<span class="mono">pytest</span>).' },
+          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 142 testes automatizados (<span class="mono">pytest</span>).' },
           { title: 'SQLite Star Schema & Power BI (Etapa 2 e Etapa 3)', desc: 'Star Schema SQLite verificado (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) e pacote semântico Power BI (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Cola Rápida · Python, SQL, Pytest & Integridade',
         cheatSub: 'Comandos práticos e regras de ouro das Etapas 1 a 4:',
-        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (137 testes)
+        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (142 testes)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -947,7 +948,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           { id: 'w2-4', en: 'Apply strict 0–17 filter, create the 5 age strata, and map the 4 ICD-10 groups', pt: 'Aplicar filtro estrito de 0–17 anos, criar as 5 faixas etárias e os 4 grupos CID-10' },
           { id: 'w2-5', en: 'Document all cleaning rules & exclusion counts in docs/transformation_rules.md', pt: 'Documentar todas as regras de limpeza e contagens de exclusão em docs/transformation_rules.md' },
           { id: 'w2-6', en: 'Write and pass automated quality tests in tests/test_data_quality.py (pytest -v)', pt: 'Atualizar e aprovar testes automatizados em tests/test_data_quality.py (pytest -v)' },
-          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 137 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 137 testes pytest' }
+          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 142 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 142 testes pytest' }
         ]
       },
       {
@@ -1419,7 +1420,9 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       document.getElementById('themeBtn').textContent = state.theme === 'dark' ? tr.themeLight : tr.themeDark;
       const printBtn = document.getElementById('printPdfBtn');
       if (printBtn) printBtn.textContent = tr.printPdf;
-      document.getElementById('exportJsonBtn').textContent = tr.exportJson;
+      document.getElementById('exportJsonBtn').textContent = state.lang === 'en' ? 'Public JSON' : 'JSON Público';
+      const exportBackupBtnEl = document.getElementById('exportBackupBtn');
+      if (exportBackupBtnEl) exportBackupBtnEl.textContent = state.lang === 'en' ? 'Private Backup' : 'Backup Privado';
       document.getElementById('importJsonBtn').textContent = tr.importJson;
       if (!document.getElementById('resetBtn').classList.contains('danger-confirm')) {
         document.getElementById('resetBtn').textContent = tr.reset;
@@ -1812,6 +1815,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       if (autoCard) {
         const autoDoneCount = AUTOMATION_META.filter(a => state.automation && state.automation[a.id]).length;
         const autoPct = Math.round((autoDoneCount / AUTOMATION_META.length) * 100);
+        const autoEditDis = localWorkbenchEdit ? '' : 'disabled';
         autoCard.innerHTML = `
           <div class="sec-head">
             <div>
@@ -1832,7 +1836,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               return `
                 <div class="check-row">
                   <label class="check-item">
-                    <input type="checkbox" data-auto-id="${item.id}" ${done ? 'checked' : ''} />
+                    <input type="checkbox" data-auto-id="${item.id}" ${done ? 'checked' : ''} ${autoEditDis} />
                     <span class="${done ? 'done-text' : ''}">${escapeHtml(item[state.lang])}</span>
                   </label>
                 </div>
@@ -1842,6 +1846,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         `;
         autoCard.querySelectorAll('input[data-auto-id]').forEach(cb => {
           cb.addEventListener('change', e => {
+            if (!localWorkbenchEdit) { e.target.checked = Boolean(state.automation && state.automation[e.target.dataset.autoId]); return; }
             if (!state.automation) state.automation = {};
             state.automation[e.target.dataset.autoId] = e.target.checked;
             saveState();
@@ -1870,14 +1875,17 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       document.getElementById('clearRigorBtn').textContent = tr.clearRigorBtn;
       document.getElementById('rigorHint').textContent = tr.rigorHint;
 
+      const methodDis = localWorkbenchEdit ? '' : 'disabled';
+      const clearRigorEl = document.getElementById('clearRigorBtn');
+      if (clearRigorEl) clearRigorEl.disabled = !localWorkbenchEdit;
       const rigorEl = document.getElementById('rigorList');
       rigorEl.innerHTML = RIGOR_META.map(r => {
         const done = Boolean(state.rigor[r.id]);
         const title = state.lang === 'en' ? r.enTitle : r.ptTitle;
         const desc = state.lang === 'en' ? r.enDesc : r.ptDesc;
         return `
-          <label class="subcard" style="cursor:pointer; flex-direction:row; align-items:flex-start; justify-content:flex-start; gap:10px;">
-            <input type="checkbox" data-rigor="${r.id}" ${done ? 'checked' : ''} style="margin-top:2px; width:16px; height:16px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
+          <label class="subcard" style="cursor:${localWorkbenchEdit ? 'pointer' : 'default'}; flex-direction:row; align-items:flex-start; justify-content:flex-start; gap:10px;">
+            <input type="checkbox" data-rigor="${r.id}" ${done ? 'checked' : ''} ${methodDis} style="margin-top:2px; width:16px; height:16px; accent-color:var(--primary); cursor:${localWorkbenchEdit ? 'pointer' : 'not-allowed'}; flex-shrink:0;" />
             <div>
               <p class="${done ? 'done-text' : ''}" style="margin:0 0 2px; font-weight:600; font-size:13px;">${escapeHtml(title)}</p>
               <p class="muted" style="font-size:12px;">${escapeHtml(desc)}</p>
@@ -1888,6 +1896,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
 
       rigorEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', e => {
+          if (!localWorkbenchEdit) { e.target.checked = Boolean(state.rigor[e.target.dataset.rigor]); return; }
           state.rigor[e.target.dataset.rigor] = e.target.checked;
           saveState();
           renderMethod();
@@ -1906,8 +1915,8 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         const title = state.lang === 'en' ? r.enTitle : r.ptTitle;
         const desc = state.lang === 'en' ? r.enDesc : r.ptDesc;
         return `
-          <label class="subcard" style="cursor:pointer; flex-direction:row; align-items:flex-start; justify-content:flex-start; gap:10px;">
-            <input type="checkbox" data-repro="${r.id}" ${done ? 'checked' : ''} style="margin-top:2px; width:16px; height:16px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
+          <label class="subcard" style="cursor:${localWorkbenchEdit ? 'pointer' : 'default'}; flex-direction:row; align-items:flex-start; justify-content:flex-start; gap:10px;">
+            <input type="checkbox" data-repro="${r.id}" ${done ? 'checked' : ''} ${methodDis} style="margin-top:2px; width:16px; height:16px; accent-color:var(--primary); cursor:${localWorkbenchEdit ? 'pointer' : 'not-allowed'}; flex-shrink:0;" />
             <div>
               <p class="${done ? 'done-text' : ''}" style="margin:0 0 2px; font-weight:600; font-size:13px;">${escapeHtml(title)}</p>
               <p class="muted" style="font-size:12px;">${escapeHtml(desc)}</p>
@@ -1918,6 +1927,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
 
       reproEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', e => {
+          if (!localWorkbenchEdit) { e.target.checked = Boolean(state.repro[e.target.dataset.repro]); return; }
           state.repro[e.target.dataset.repro] = e.target.checked;
           saveState();
           renderMethod();
@@ -1953,13 +1963,13 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             <td data-label="${escapeHtml(tr.fieldsHeaders[0])}" class="mono" style="font-weight:700; color:var(--primary);">${escapeHtml(f.name)}</td>
             <td data-label="${escapeHtml(tr.fieldsHeaders[1])}">${escapeHtml(f[state.lang])}</td>
             <td data-label="${escapeHtml(tr.fieldsHeaders[2])}">
-              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:12px;">
-                <input type="checkbox" data-field-check="${f.id}" ${st.verified ? 'checked' : ''} style="width:15px; height:15px; accent-color:var(--primary); cursor:pointer;" />
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:${localWorkbenchEdit ? 'pointer' : 'default'}; font-size:12px;">
+                <input type="checkbox" data-field-check="${f.id}" ${st.verified ? 'checked' : ''} ${methodDis} style="width:15px; height:15px; accent-color:var(--primary); cursor:${localWorkbenchEdit ? 'pointer' : 'not-allowed'};" />
                 <span>${st.verified ? escapeHtml(tr.yesWord) : escapeHtml(tr.pendingWord)}</span>
               </label>
             </td>
             <td data-label="${escapeHtml(tr.fieldsHeaders[3])}">
-              <input type="text" data-field-note="${f.id}" value="${escapeHtml(st.note)}" placeholder="${escapeHtml(tr.fieldPlaceholder)}" />
+              <input type="text" data-field-note="${f.id}" value="${escapeHtml(st.note)}" placeholder="${escapeHtml(tr.fieldPlaceholder)}" ${localWorkbenchEdit ? '' : 'readonly disabled'} />
             </td>
           </tr>
         `;
@@ -1967,6 +1977,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
 
       tbody.querySelectorAll('input[data-field-check]').forEach(cb => {
         cb.addEventListener('change', e => {
+          if (!localWorkbenchEdit) { e.target.checked = Boolean(state.fields[e.target.dataset.fieldCheck].verified); return; }
           state.fields[e.target.dataset.fieldCheck].verified = e.target.checked;
           saveState();
           renderMethod();
@@ -1975,6 +1986,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       });
       tbody.querySelectorAll('input[data-field-note]').forEach(inp => {
         inp.addEventListener('input', e => {
+          if (!localWorkbenchEdit) { e.target.value = state.fields[e.target.dataset.fieldNote].note || ''; return; }
           state.fields[e.target.dataset.fieldNote].note = e.target.value;
           saveState();
         });
@@ -16224,7 +16236,21 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         const s4 = Number(s.rejected_stage_4_quality ?? 0);
         const rejTgt = Number(s.rejected_target_municipality ?? (s2 + s3 + s4));
         const uniqRej = Number(s.unique_rejected_records ?? Math.max(0, raw - fin));
-        const balanced = s.reconciliation_balanced !== undefined ? Boolean(s.reconciliation_balanced) : (raw === (fin + uniqRej) && afterAge - s3 === afterDate && afterDate - s4 === fin);
+        const arithBalanced = (window.WS_SECURITY && typeof window.WS_SECURITY.verifyReconciliationArithmetic === 'function')
+          ? window.WS_SECURITY.verifyReconciliationArithmetic({
+            raw_rows: raw,
+            rejected_stage_1_geography: s1,
+            after_munic_res: afterMun,
+            rejected_stage_2_age: s2,
+            after_age_0_17: afterAge,
+            rejected_stage_3_dates: s3,
+            after_date_validation: afterDate,
+            rejected_stage_4_quality: s4,
+            final_validated: fin,
+            unique_rejected_records: uniqRej
+          })
+          : (raw === (fin + uniqRej) && afterMun === (raw - s1) && afterAge === (afterMun - s2) && afterDate === (afterAge - s3) && fin === (afterDate - s4));
+        const balanced = s.reconciliation_balanced === false ? false : arithBalanced;
         return {
           raw_rows: raw,
           rejected_stage_1_geography: s1,
@@ -17015,6 +17041,9 @@ python -m acquisition.cli sync-dashboard</pre>
         btn.addEventListener('click', () => {
           harnessDemoMode = btn.dataset.hmode;
           harnessMode3Message = '';
+          harnessDemoRunning = false;
+          harnessDemoStep = 0;
+          if (harnessDemoTimer) { clearInterval(harnessDemoTimer); harnessDemoTimer = null; }
           renderHarness();
         });
       });
@@ -17022,6 +17051,9 @@ python -m acquisition.cli sync-dashboard</pre>
       container.querySelectorAll('[data-hscope]').forEach(btn => {
         btn.addEventListener('click', () => {
           harnessScope = btn.dataset.hscope;
+          harnessDemoRunning = false;
+          harnessDemoStep = 0;
+          if (harnessDemoTimer) { clearInterval(harnessDemoTimer); harnessDemoTimer = null; }
           renderHarness();
         });
       });
@@ -17125,18 +17157,20 @@ python -m acquisition.cli sync-dashboard</pre>
       container.querySelectorAll('[data-me-repo]').forEach(btn => {
         btn.addEventListener('click', () => {
           menuEspecialRepoScope = btn.dataset.meRepo || 'annual2024';
+          menuEspecialSimStep = 1;
           menuEspecialDecision = 'AWAITING_PROTOCOL_REVIEW';
           menuEspecialCycleCount += 1;
-          menuEspecialFeedback = { code: 'init', step: Math.min(5, menuEspecialSimStep), cycle: menuEspecialCycleCount };
+          menuEspecialFeedback = { code: 'init', step: 1, cycle: menuEspecialCycleCount };
           renderHarness();
         });
       });
       container.querySelectorAll('[data-me-study]').forEach(btn => {
         btn.addEventListener('click', () => {
           menuEspecialStudy = btn.dataset.meStudy || 'study_a_pediatric_mh';
+          menuEspecialSimStep = 1;
           menuEspecialDecision = 'AWAITING_PROTOCOL_REVIEW';
           menuEspecialCycleCount += 1;
-          menuEspecialFeedback = { code: 'init', step: Math.min(5, menuEspecialSimStep), cycle: menuEspecialCycleCount };
+          menuEspecialFeedback = { code: 'init', step: 1, cycle: menuEspecialCycleCount };
           renderHarness();
         });
       });
@@ -17218,7 +17252,6 @@ python -m acquisition.cli sync-dashboard</pre>
               harnessImportError = '';
               const exec = check.exec;
               const recIn = check.audit || {};
-              const base = cloneDefaultHarnessSnapshot();
               const rawCount = Number(exec.records_read);
               const procCount = Number(exec.records_processed);
               const s1Rej = Number(recIn.rejected_stage_1_geography ?? 0);
@@ -17229,50 +17262,57 @@ python -m acquisition.cli sync-dashboard</pre>
               const afterD = Number(recIn.after_date_validation ?? Math.max(0, afterA - s3Rej));
               const s4Rej = Number(recIn.rejected_stage_4_quality ?? 0);
               const uniqRej = Number(recIn.rejected_rows ?? recIn.unique_rejected_records ?? Math.max(0, rawCount - procCount));
-              state.harnessImportedSnapshot = {
-                ...base,
-                execution_id: exec.execution_id,
-                pipeline_version: exec.pipeline_version || base.pipeline_version,
-                rules_version: exec.rules_version || base.rules_version,
-                uf: exec.uf || base.uf,
-                competency: exec.competency || 'unknown',
-                source_file: exec.source_file || base.source_file,
-                sha256: exec.source_sha256 || exec.sha256 || '',
-                size_bytes: Number(exec.size_bytes ?? base.size_bytes ?? 0),
+              const recCandidate = {
+                raw_rows: rawCount,
+                rejected_stage_1_geography: s1Rej,
+                after_munic_res: afterM,
+                rejected_stage_2_age: s2Rej,
+                after_age_0_17: afterA,
+                rejected_stage_3_dates: s3Rej,
+                after_date_validation: afterD,
+                rejected_stage_4_quality: s4Rej,
+                final_validated: procCount,
+                rejected_target_municipality: Number(recIn.rejected_target_municipality ?? (s2Rej + s3Rej + s4Rej)),
+                unique_rejected_records: uniqRej,
+                multiple_rejection_records_target: Number(recIn.multiple_rejection_records_target ?? 0),
+                reconciliation_balanced: recIn.reconciliation_balanced,
+                exclusion_categories: recIn.exclusion_categories || {
+                  A_geography: s1Rej,
+                  B_age: s2Rej,
+                  C_dates: s3Rej,
+                  D_data_integrity_quality: s4Rej,
+                  E_other_methodological: 0
+                }
+              };
+              const rawImported = {
+                execution_id: String(exec.execution_id),
+                pipeline_version: String(exec.pipeline_version || '1.0.0'),
+                rules_version: String(exec.rules_version || 'imported-local'),
+                uf: String(exec.uf || 'MG'),
+                competency: String(exec.competency || 'unknown'),
+                source_file: String(exec.source_file || ''),
+                sha256: String(exec.source_sha256 || exec.sha256 || ''),
+                size_bytes: Number(exec.size_bytes ?? 0),
                 decompression_ok: exec.decompression_ok !== undefined ? Boolean(exec.decompression_ok) : true,
                 epidemiological_analytics: exec.epidemiological_analytics || parsed.epidemiological_analytics || null,
-                validation_status: exec.validation_status,
+                annual_analytics: exec.annual_analytics || parsed.annual_analytics || null,
+                historical_analytics: exec.historical_analytics || parsed.historical_analytics || null,
+                coverage_summary: exec.coverage_summary || parsed.coverage_summary || null,
+                mode3_locked: parsed.mode3_locked !== undefined ? Boolean(parsed.mode3_locked) : true,
+                validation_status: String(exec.validation_status),
                 records_read: rawCount,
                 after_munic_res: afterM,
                 records_processed: procCount,
                 rejected_rows: uniqRej,
                 errors: Array.isArray(exec.errors) ? exec.errors : [],
                 warnings: Array.isArray(exec.warnings) ? exec.warnings : [],
-                reconciliation: {
-                  raw_rows: rawCount,
-                  rejected_stage_1_geography: s1Rej,
-                  after_munic_res: afterM,
-                  rejected_stage_2_age: s2Rej,
-                  after_age_0_17: afterA,
-                  rejected_stage_3_dates: s3Rej,
-                  after_date_validation: afterD,
-                  rejected_stage_4_quality: s4Rej,
-                  final_validated: procCount,
-                  rejected_target_municipality: Number(recIn.rejected_target_municipality ?? (s2Rej + s3Rej + s4Rej)),
-                  unique_rejected_records: uniqRej,
-                  multiple_rejection_records_target: Number(recIn.multiple_rejection_records_target ?? 0),
-                  reconciliation_balanced: recIn.reconciliation_balanced !== undefined ? Boolean(recIn.reconciliation_balanced) : (rawCount === procCount + uniqRej),
-                  exclusion_categories: recIn.exclusion_categories || {
-                    A_geography: s1Rej,
-                    B_age: s2Rej,
-                    C_dates: s3Rej,
-                    D_data_integrity_quality: s4Rej,
-                    E_other_methodological: 0
-                  }
-                },
-                noteEn: `Imported REAL local log (${exec.execution_id}). Audited DEMO snapshot remains preserved separately.`,
-                notePt: `Log REAL local importado (${exec.execution_id}). Snapshot DEMO auditado continua preservado separadamente.`
+                reconciliation: recCandidate,
+                noteEn: `Imported REAL local log (${String(exec.execution_id)}). Audited DEMO snapshot remains preserved separately (not mixed).`,
+                notePt: `Log REAL local importado (${String(exec.execution_id)}). Snapshot DEMO auditado preservado separadamente (sem mistura).`
               };
+              state.harnessImportedSnapshot = (window.WS_SECURITY && typeof window.WS_SECURITY.sanitizeImportedPublicSnapshot === 'function')
+                ? window.WS_SECURITY.sanitizeImportedPublicSnapshot(rawImported)
+                : rawImported;
               saveState();
               harnessDemoStep = steps.length;
               renderHarness();
@@ -18020,7 +18060,7 @@ python -m acquisition.cli sync-dashboard</pre>
           <div class="grid-3">
             ${['principal_chapter_v', 'any_chapter_v_unique', 'all_accepted_aihs'].map(k => {
               const c = (los.cohorts || {})[k] || {};
-              return `<div class="subcard"><p class="muted">${escapeHtml(isEn ? c.labelEn : c.labelPt)}</p><p class="kpi-value mono">${c.mean_days !== null && c.mean_days !== undefined ? `${c.mean_days}d` : 'N/A'} <span class="muted" style="font-size:12px;">(${isEn ? 'median' : 'mediana'} ${c.median_days !== null && c.median_days !== undefined ? `${c.median_days}d` : 'N/A'})</span></p><p class="muted mono">n=${c.valid_los_count || 0} valid · ${c.total_days || 0} days · min=${c.min_days ?? '—'} max=${c.max_days ?? '—'}</p></div>`;
+              return `<div class="subcard"><p class="muted">${escapeHtml(isEn ? c.labelEn : c.labelPt)}</p><p class="kpi-value mono">${c.mean_days !== null && c.mean_days !== undefined ? `${escapeHtml(String(c.mean_days))}d` : 'N/A'} <span class="muted" style="font-size:12px;">(${isEn ? 'median' : 'mediana'} ${c.median_days !== null && c.median_days !== undefined ? `${escapeHtml(String(c.median_days))}d` : 'N/A'})</span></p><p class="muted mono">n=${fmtPub(c.valid_los_count ?? 0)} valid · ${fmtPub(c.total_days ?? 0)} days · min=${escapeHtml(String(c.min_days ?? '—'))} max=${escapeHtml(String(c.max_days ?? '—'))}</p></div>`;
             }).join('')}
           </div>
           <div class="grid-2" style="margin-top:12px;">
@@ -18031,7 +18071,7 @@ python -m acquisition.cli sync-dashboard</pre>
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
                       <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)} (n=${fmtPub(r.valid_los_count)})</span>
-                      <span class="mono">${r.mean_days !== null ? `${r.mean_days} d` : (isSupVal(r.valid_los_count) ? `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>` : (Number(r.valid_los_count || 0) === 0 ? 'N/A (n=0)' : '—'))}</span>
+                      <span class="mono">${r.mean_days !== null ? `${escapeHtml(String(r.mean_days))} d` : (isSupVal(r.valid_los_count) ? `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>` : (Number(r.valid_los_count || 0) === 0 ? 'N/A (n=0)' : '—'))}</span>
                     </div>
                     <div class="bar-bg sm"><div class="hbar-fill" style="width:${r.mean_days !== null ? Math.round((r.mean_days / maxMeanLos) * 100) : 0}%; background:${colors[r.subgroupKey] || '#3b82f6'};"></div></div>
                   </div>
@@ -18045,7 +18085,7 @@ python -m acquisition.cli sync-dashboard</pre>
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
                       <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)}</span>
-                      <span class="mono">${r.median_days !== null ? `${r.median_days} d [${r.min_days}–${r.max_days}] sd=${r.std_days}` : 'N/A'}</span>
+                      <span class="mono">${r.median_days !== null ? `${escapeHtml(String(r.median_days))} d [${escapeHtml(String(r.min_days ?? '—'))}–${escapeHtml(String(r.max_days ?? '—'))}] sd=${escapeHtml(String(r.std_days ?? '—'))}` : 'N/A'}</span>
                     </div>
                     <div class="bar-bg sm"><div class="hbar-fill" style="width:${r.median_days !== null ? Math.round((r.median_days / maxMedianLos) * 100) : 0}%; background:var(--success);"></div></div>
                   </div>
@@ -18067,11 +18107,11 @@ python -m acquisition.cli sync-dashboard</pre>
             <table class="responsive-cards">
               <thead><tr><th>${isEn ? 'Reconciliation Indicator' : 'Indicador de Reconciliação'}</th><th>${isEn ? 'Count (AIHs)' : 'Contagem (AIHs)'}</th><th>${isEn ? 'Methodological Verification' : 'Verificação Metodológica'}</th></tr></thead>
               <tbody>
-                <tr><td data-label="${isEn ? 'Indicator' : 'Indicador'}">${isEn ? 'Total accepted inpatient AIHs' : 'Total de AIHs hospitalares aceitas'}</td><td data-label="AIHs" class="mono"><strong>${rec.total_accepted_aihs || 0}</strong></td><td data-label="${isEn ? 'Verification' : 'Verificação'}">Unique <code>N_AIH</code> (${ep.unique_n_aih_count || 0})</td></tr>
+                <tr><td data-label="${isEn ? 'Indicator' : 'Indicador'}">${isEn ? 'Total accepted inpatient AIHs' : 'Total de AIHs hospitalares aceitas'}</td><td data-label="AIHs" class="mono"><strong>${fmtPub(rec.total_accepted_aihs ?? 0)}</strong></td><td data-label="${isEn ? 'Verification' : 'Verificação'}">Unique <code>N_AIH</code> (${fmtPub(ep.unique_n_aih_count ?? 0)})</td></tr>
                 <tr><td data-label="${isEn ? 'Indicator' : 'Indicador'}">${isEn ? 'Principal Chapter V / Secondary Chapter V / Any Chapter V' : 'Cap. V Principal / Cap. V Secundário / Qualquer Cap. V'}</td><td data-label="AIHs" class="mono">${fmtPub(rec.principal_chapter_v_aihs ?? 0)} / ${fmtPub(rec.secondary_chapter_v_aihs ?? 0)} / <strong>${fmtPub(rec.any_chapter_v_unique_aihs ?? 0)}</strong></td><td data-label="${isEn ? 'Verification' : 'Verificação'}">${isEn ? 'Deduplicated union (zero double-counting)' : 'União deduplicada (zero dupla contagem)'}</td></tr>
                 <tr><td data-label="${isEn ? 'Indicator' : 'Indicador'}">${isEn ? 'Self-harm X60–X84 (overlap Cap. V primary / secondary)' : 'Lesões X60–X84 (sobreposição Cap. V princ. / sec.)'}</td><td data-label="AIHs" class="mono">${fmtPub(rec.self_harm_x60_x84_aihs ?? 0)} (${fmtPub(rec.overlap_x60_x84_and_principal_chapv ?? 0)} / ${fmtPub(rec.overlap_x60_x84_and_secondary_chapv ?? 0)})</td><td data-label="${isEn ? 'Verification' : 'Verificação'}">${isEn ? 'Bidirectional cross-check partition consistent' : 'Checagem bidirecional consistente'} (${rec.self_harm_recheck_consistent !== false ? 'OK' : 'CHECK'})</td></tr>
                 <tr><td data-label="${isEn ? 'Indicator' : 'Indicador'}">${isEn ? 'Surveillance Y10–Y34 / T36–T50 / Plausibility Flags' : 'Vigilância Y10–Y34 / T36–T50 / Alertas Etários'}</td><td data-label="AIHs" class="mono">${fmtPub(rec.undetermined_intent_y10_y34_aihs ?? 0)} / ${fmtPub(rec.drug_poisoning_t36_t50_aihs ?? 0)} / ${fmtPub(rec.clinical_plausibility_flagged_aihs ?? 0)}</td><td data-label="${isEn ? 'Verification' : 'Verificação'}">${isEn ? 'Audited separate layers without raw deletion' : 'Camadas separadas sem remoção silenciosa'}</td></tr>
-                <tr><td data-label="${isEn ? 'Indicator' : 'Indicador'}">${isEn ? 'Valid DIAS_PERM / Missing analytical age or diag' : 'DIAS_PERM válidos / Idade ou diag. ausentes'}</td><td data-label="AIHs" class="mono">${rec.valid_los_aihs || 0} / ${rec.missing_or_unclassifiable_age_aihs || 0} + ${rec.missing_principal_diag_aihs || 0}</td><td data-label="${isEn ? 'Verification' : 'Verificação'}">${isEn ? 'Reconciled with source Parquet' : 'Reconciliado com o Parquet validado'}</td></tr>
+                <tr><td data-label="${isEn ? 'Indicator' : 'Indicador'}">${isEn ? 'Valid DIAS_PERM / Missing analytical age or diag' : 'DIAS_PERM válidos / Idade ou diag. ausentes'}</td><td data-label="AIHs" class="mono">${fmtPub(rec.valid_los_aihs ?? 0)} / ${fmtPub(rec.missing_or_unclassifiable_age_aihs ?? 0)} + ${fmtPub(rec.missing_principal_diag_aihs ?? 0)}</td><td data-label="${isEn ? 'Verification' : 'Verificação'}">${isEn ? 'Reconciled with source Parquet' : 'Reconciliado com o Parquet validado'}</td></tr>
               </tbody>
             </table>
           </div>
@@ -18402,19 +18442,25 @@ python -m acquisition.cli sync-dashboard</pre>
     }
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const exportPayload = {
-        _authorship: {
-          project: 'SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)',
-          owner: 'Gabriel Gomes da Silva (GOMESAI)',
-          license: 'Apache-2.0 (public sanitized aggregates; <5 suppressed)',
-          exported_at: new Date().toISOString()
-        },
-        ...state
-      };
-      downloadFile('sih-sus-project-progress.json', JSON.stringify(exportPayload, null, 2), 'application/json');
+      const exportPayload = (window.WS_SECURITY && typeof window.WS_SECURITY.buildPublicSanitizedExport === 'function')
+        ? window.WS_SECURITY.buildPublicSanitizedExport(state, window.PROJECT_PROFILE || null)
+        : { _authorship: { project: 'SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)', license: 'Apache-2.0 (public sanitized aggregates; <5 suppressed)', export_kind: 'PUBLIC_SANITIZED_AGGREGATES', exported_at: new Date().toISOString() } };
+      downloadFile('sih-sus-public-sanitized-aggregates.json', JSON.stringify(exportPayload, null, 2), 'application/json');
       const badge = document.getElementById('saveStatusBadge');
       if (badge) badge.textContent = t().security.downloadToast;
     });
+
+    const exportBackupBtn = document.getElementById('exportBackupBtn');
+    if (exportBackupBtn) {
+      exportBackupBtn.addEventListener('click', () => {
+        const backupPayload = (window.WS_SECURITY && typeof window.WS_SECURITY.buildPrivateWorkbenchBackup === 'function')
+          ? window.WS_SECURITY.buildPrivateWorkbenchBackup(state)
+          : { _backup_notice: 'PRIVATE LOCAL WORKBENCH BACKUP', ...state };
+        downloadFile('sih-sus-private-workbench-backup.json', JSON.stringify(backupPayload, null, 2), 'application/json');
+        const badge = document.getElementById('saveStatusBadge');
+        if (badge) badge.textContent = t().security.downloadToast;
+      });
+    }
 
     document.getElementById('importJsonBtn').addEventListener('click', () => {
       document.getElementById('importJsonInput').click();
@@ -18452,6 +18498,7 @@ python -m acquisition.cli sync-dashboard</pre>
     });
 
     document.getElementById('clearRigorBtn').addEventListener('click', () => {
+      if (!localWorkbenchEdit) return;
       Object.keys(state.rigor).forEach(k => { state.rigor[k] = false; });
       saveState();
       renderMethod();

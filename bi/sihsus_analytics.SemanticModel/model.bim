@@ -554,7 +554,7 @@
           },
           {
             "name": "DIAGSEC1 Completeness %",
-            "expression": "VAR WithSec1 =\nCALCULATE(\nDISTINCTCOUNT(fact_secondary_diagnoses[record_pk]),\nfact_secondary_diagnoses[diag_position] = \"DIAGSEC1\"\n)\nRETURN DIVIDE(WithSec1, [Accepted AIH Records (Rows)], 0)",
+            "expression": "VAR WithSec1 =\nCALCULATE(\nDISTINCTCOUNT(fact_secondary_diagnoses[record_pk]),\nfact_secondary_diagnoses[diag_position] = \"DIAGSEC1\"\n)\nVAR Den = [Accepted AIH Records (Rows)]\nRETURN IF((WithSec1 > 0 && WithSec1 < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(WithSec1, Den, 0))",
             "formatString": "0.0%"
           },
           {

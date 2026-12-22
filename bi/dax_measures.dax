@@ -100,7 +100,8 @@ DIAGSEC1 Completeness % =
             DISTINCTCOUNT(fact_secondary_diagnoses[record_pk]),
             fact_secondary_diagnoses[diag_position] = "DIAGSEC1"
         )
-    RETURN DIVIDE(WithSec1, [Accepted AIH Records (Rows)], 0)
+    VAR Den = [Accepted AIH Records (Rows)]
+    RETURN IF((WithSec1 > 0 && WithSec1 < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(WithSec1, Den, 0))
 
 Series Coverage 2015-2025 % =
     DIVIDE(

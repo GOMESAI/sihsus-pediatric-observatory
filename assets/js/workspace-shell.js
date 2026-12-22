@@ -379,12 +379,12 @@
             })}
             <div style="display:flex; flex-direction:column; gap:8px;">
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Secondary Cap. V (F00–F99)' : 'Cap. V Secundário'}</span><strong class="mono">${Number(sec.secondary_chapter_v_aih_count || 0)}</strong></div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Secondary Cap. V (F00–F99)' : 'Cap. V Secundário'}</span>${(() => { const rawS = sec.secondary_chapter_v_aih_count; const nS = safeNum(rawS); const supS = rawS === '<5' || rawS === 'suppr.' || rawS === 'supr.' || (nS > 0 && nS < 5); return supS ? `<span class="privacy-cell-suppressed">${rawS === 'suppr.' || rawS === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono">${nS}</strong>`; })()}</div>
                 <div class="bar-bg sm"><div class="hbar-fill bar-violet" style="width:0%;"></div></div>
               </div>
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Other non-Cap. V secondary' : 'Outros diagn. secundários'}</span><strong class="mono">${Number(sec.secondary_non_chapter_v_count || 0)}</strong></div>
-                <div class="bar-bg sm"><div class="hbar-fill bar-teal" style="width:${Math.round((Number(sec.secondary_non_chapter_v_count || 0) / secNonPrin) * 100)}%;"></div></div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Other non-Cap. V secondary' : 'Outros diagn. secundários'}</span>${(() => { const rawO = sec.secondary_non_chapter_v_count; const nO = safeNum(rawO); const supO = rawO === '<5' || rawO === 'suppr.' || rawO === 'supr.' || (nO > 0 && nO < 5); return supO ? `<span class="privacy-cell-suppressed">${rawO === 'suppr.' || rawO === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono">${nO}</strong>`; })()}</div>
+                <div class="bar-bg sm"><div class="hbar-fill bar-teal" style="width:${Math.round((safeNum(sec.secondary_non_chapter_v_count) / secNonPrin) * 100)}%;"></div></div>
               </div>
               <div>
                 <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Independent X60–X84 (Group B)' : 'X60–X84 Separado (Grupo B)'}</span>${(() => { const rawX = xh.total_self_harm_aihs; const xN = safeNum(rawX); const xSup = rawX === '<5' || rawX === 'suppr.' || rawX === 'supr.' || (xN > 0 && xN < 5); return xSup ? `<span class="privacy-cell-suppressed">${rawX === 'suppr.' || rawX === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono" style="color:var(--viz-rose);">${xN}</strong>`; })()}</div>
@@ -406,8 +406,8 @@
               ${losRows.map(c => `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
-                    <span>${esc(isEn ? c.labelEn : c.labelPt)} (n=${c.valid_los_count})</span>
-                    <span class="mono"><strong>${c.mean_days}d</strong> (${isEn ? 'med' : 'med'} ${c.median_days}d)</span>
+                    <span>${esc(isEn ? c.labelEn : c.labelPt)} (n=${esc(String(c.valid_los_count ?? 0))})</span>
+                    <span class="mono"><strong>${esc(String(c.mean_days ?? 'N/A'))}d</strong> (${isEn ? 'med' : 'med'} ${esc(String(c.median_days ?? 'N/A'))}d)</span>
                   </div>
                   <div class="bar-bg sm"><div class="hbar-fill ${c.barCls}" style="width:${Math.round((Number(c.mean_days || 0) / maxLos) * 100)}%;"></div></div>
                 </div>
@@ -441,13 +441,13 @@
           const bars = [
             {
               lbl: isEn ? 'DIAGSEC1 Completeness (all 0–17)' : 'Completude DIAGSEC1 (geral 0–17)',
-              valTxt: `${dispMaskedCount(comp.diagsec1_filled)}/${comp.total_aihs ?? 5281} (${fmtCompPct(comp.diagsec1_pct)})`,
+              valTxt: `${dispMaskedCount(comp.diagsec1_filled)}/${dispMaskedCount(comp.total_aihs ?? 5281)} (${fmtCompPct(comp.diagsec1_pct)})`,
               pct: Math.min(100, Math.max(4, Number(comp.diagsec1_pct ?? 0))),
               cls: 'bar-cyan'
             },
             {
               lbl: isEn ? 'DIAGSEC1 in Trauma/Poisoning (S/T)' : 'DIAGSEC1 em Traumas/Intoxicações (S/T)',
-              valTxt: `${dispMaskedCount(comp.st_primary_with_diagsec1)}/${comp.st_primary_total ?? 420} (${fmtCompPct(comp.st_primary_pct)})`,
+              valTxt: `${dispMaskedCount(comp.st_primary_with_diagsec1)}/${dispMaskedCount(comp.st_primary_total ?? 420)} (${fmtCompPct(comp.st_primary_pct)})`,
               pct: Math.min(100, Math.max(4, Number(comp.st_primary_pct ?? 0))),
               cls: 'bar-teal'
             },
@@ -551,7 +551,7 @@
                     ${pandList.map(p => `
                       <div class="subcard" style="padding:8px 10px;">
                         <p class="kpi-lbl" style="font-size:10.5px;">${esc(isEn ? p.labelEn : p.labelPt)}</p>
-                        <p class="mono" style="margin:2px 0; font-weight:700; font-size:14px;">${(() => { const n = Number(p.chapter_v_aihs || 0); return (n > 0 && n < 5) ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `${n} AIHs`; })()}</p>
+                        <p class="mono" style="margin:2px 0; font-weight:700; font-size:14px;">${(() => { const rawP = p.chapter_v_aihs; if (rawP === 'suppr.' || rawP === 'supr.') return `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>`; if (rawP === '<5') return '<span class="privacy-cell-suppressed">&lt;5</span>'; const n = safeNum(rawP); return (n > 0 && n < 5) ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `${n} AIHs`; })()}</p>
                         <p class="muted mono" style="font-size:11px;">${isEn ? Number(p.mean_annual_cap_v || 0) : String(Number(p.mean_annual_cap_v || 0)).replace('.', ',')}/${isEn ? 'yr' : 'ano'} · ${p.chapter_v_share_pct == null ? (isEn ? 'suppr.' : 'supr.') : `${isEn ? Number(p.chapter_v_share_pct) : String(Number(p.chapter_v_share_pct)).replace('.', ',')}%`}</p>
                       </div>
                     `).join('')}
@@ -685,7 +685,7 @@
       ['ATIPICO', isEn ? 'Atypical (Clinical Review)' : 'Atípico (Revisão Clínica)', 'badge-warning'],
       ['INCONSISTENCIA_PROVAVEL', isEn ? 'Probable Inconsistency' : 'Inconsistência Provável', 'badge-warning']
     ];
-    const ageRange = Array.isArray(f01.f01_age_range_years) ? `${f01.f01_age_range_years[0]}–${f01.f01_age_range_years[1]}y` : '14–17y';
+    const ageRange = f01.f01_age_band_public || (Array.isArray(f01.f01_age_range_years) ? `${f01.f01_age_range_years[0]}–${f01.f01_age_range_years[1]}y` : '10–17y (aggregated)');
     const f00Display = f01.public_f00_f03_total || f01.f00_f03_total || 0;
     const capVSecCell = cooc.public_cap_v_with_any_secondary || cooc.cap_v_with_any_secondary || 0;
 
@@ -761,14 +761,15 @@
           <p class="muted">${isEn ? 'Non-destructive review flags preserved for clinical governance; zero AIHs excluded solely for diagnostic atypicality.' : 'Sinalizadores não destrutivos preservados para governança clínica; nenhuma AIH é excluída silenciosamente.'}</p>
           <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
             ${plausClassList.map(([ckey, clbl, badgeCls]) => {
-              const cnt = Number(plausMap[ckey] || 0);
-              const xCnt = Number(xPlaus[ckey] || 0);
+              const rawCnt = plausMap[ckey] ?? 0;
+              const rawXCnt = xPlaus[ckey] ?? 0;
+              const xShow = rawXCnt !== 0 && rawXCnt !== null && rawXCnt !== undefined;
               const rules = rulesCatalog.filter(r => r.level === ckey);
               return `
                 <div class="subcard" style="padding:10px 12px;">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                     <span class="badge ${badgeCls}">${esc(clbl)}</span>
-                    <strong class="mono">${cnt.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs Cap.V ${xCnt ? `· ${xCnt} X60–X84` : ''}</strong>
+                    <span class="mono">${fmtCell(rawCnt)} AIHs Cap.V ${xShow ? `· ${fmtCell(rawXCnt)} X60–X84` : ''}</span>
                   </div>
                   ${rules.length ? `<p class="muted" style="margin-top:6px; font-size:11.5px;">${rules.map(r => `${esc(r.rule_id)}: ${esc(isEn ? r.justification_en : r.justification_pt)}`).join(' · ')}</p>` : ''}
                 </div>
@@ -781,12 +782,12 @@
           <h3>${isEn ? 'Forensic F01 Investigation & Organic Anomalies' : 'Investigação Forense F01 & Anomalias Orgânicas'}</h3>
           <p class="muted">${isEn ? 'All F01 records are coded as F012 (vascular dementia) in ages 14–17 inside 1 anonymized establishment and billed with psychiatric suicide-risk / crisis procedures.' : 'Todos os registros F01 usam F012 (demência vascular) entre 14–17 anos em 1 único estabelecimento anonimizado e faturam procedimentos psiquiátricos de crise.'}</p>
           <div class="grid-2" style="margin:10px 0;">
-            <div class="kpi-tile accent-amber"><p class="kpi-lbl">F01 (2015–2025 · ${esc(ageRange)})</p><p class="kpi-num mono">${Number(f01.f01_total_series || 0)}</p><p class="muted">2024: ${Number(f01.f01_2024_count || 0)} · ${esc(f01.f01_classification || 'INCONSISTENCIA_PROVAVEL')}</p></div>
-            <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SIGTAP &amp; Establishment Audit</p><p class="kpi-num mono" style="font-size:16px;">${f01.f01_single_establishment_anonymized ? '100% · 1 Unit' : `${Number(f01.f01_distinct_cnes_count || 0)} Units`}</p><p class="muted">0303170131 / 0303170140 · VAL_TOT=0: ${Number(f01.f01_zero_val_tot_count || 0)}</p></div>
+            <div class="kpi-tile accent-amber"><p class="kpi-lbl">F01 (2015–2025 · ${esc(ageRange)})</p><p class="kpi-num mono">${fmtCell(f01.f01_total_series ?? 0)}</p><p class="muted">2024: ${fmtCell(f01.f01_2024_count ?? 0)} · ${esc(f01.f01_classification || 'INCONSISTENCIA_PROVAVEL')}</p></div>
+            <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SIGTAP &amp; Establishment Audit</p><p class="kpi-num mono" style="font-size:16px;">${f01.f01_single_establishment_anonymized ? '100% · 1 Unit' : `${fmtCell(f01.f01_distinct_cnes_count ?? 0)} Units`}</p><p class="muted">0303170131 / 0303170140 · VAL_TOT=0: ${fmtCell(f01.f01_zero_val_tot_count ?? 0)}</p></div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
             <span class="badge badge-muted">F00/F03 Dementia: ${fmtCell(f00Display)}</span>
-            <span class="badge badge-warning">F068 Special Dental (0414020413): ${Number(f01.f068_odonto_0414020413_count || 0)} / ${Number(f01.f068_total || 0)}</span>
+            <span class="badge badge-warning">F068 Special Dental (0414020413): ${fmtCell(f01.f068_odonto_0414020413_count ?? 0)} / ${fmtCell(f01.f068_total ?? 0)}</span>
             <span class="badge badge-success">IDENT=1: ${f01.f01_all_ident_1 !== false ? '100%' : 'Mixed'} · SEQ_AIH5=000: ${f01.f01_seq_aih5_all_zero !== false ? '100%' : 'Mixed'}</span>
           </div>
         </div>
@@ -798,7 +799,7 @@
           <p class="muted">${isEn ? 'Chapter XX intentional self-harm codes (X60–X84) are strictly tracked as a separate external-cause dimension, never merged into Chapter V prevalence.' : 'Códigos de causa externa X60–X84 (Capítulo XX) são rastreados em dimensão separada e jamais somados como prevalência do Cap. V.'}</p>
           <div class="grid-2" style="margin-top:10px;">
             <div class="subcard"><p class="kpi-lbl">${isEn ? 'Cap. V with Secondary Codes' : 'Cap. V com Secundário'}</p><p class="mono" style="font-weight:700; font-size:15px;">${fmtCell(capVSecCell)}</p></div>
-            <div class="subcard"><p class="kpi-lbl">Non-Cap.V with X60–X84</p><p class="mono" style="font-weight:700; font-size:15px;">${Number(cooc.non_cap_v_with_x60_x84 || 0)}</p></div>
+            <div class="subcard"><p class="kpi-lbl">Non-Cap.V with X60–X84</p><p class="mono" style="font-weight:700; font-size:15px;">${fmtCell(cooc.non_cap_v_with_x60_x84 ?? 0)}</p></div>
           </div>
         </div>
         <div class="q-card">
