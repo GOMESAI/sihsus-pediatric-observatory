@@ -4,12 +4,32 @@ import json
 import re
 from pathlib import Path
 
-META_SKIP = (
-    "threshold", "month", "version", "rank", "los", "day", "min", "max",
-    "expected", "code", "distinct_cnes", "quarter", "priority", "order",
-    "schema", "window", "stride", "pilot_year", "seq", "yearscount",
-    "dim_aih_type", "dim_clinical_plausibility",
-)
+# Exact-match non-AIH structural/schema keys (never substring matching, so 'order' never silences 'mood_disorders').
+EXACT_META_SKIP = frozenset({
+    "chapter_v_distinct_cnes",
+    "dim_aih_type",
+    "dim_clinical_plausibility",
+    "dim_age_stratum",
+    "dim_icd10_group",
+    "dim_calendar",
+    "min_days",
+    "max_days",
+    "median_days",
+    "mean_days",
+    "std_days",
+    "month",
+    "year",
+    "quarter",
+    "yearscount",
+    "small_cell_threshold",
+    "months_validated",
+    "months_expected",
+    "total_years",
+    "years_covered",
+    "validated_years",
+    "exported_file_count",
+    "queries_verified",
+})
 
 
 def _load_snapshot(html: str) -> dict:
@@ -36,7 +56,7 @@ def test_adversarial_zero_small_cells_and_complementary_suppression_in_public_sn
             for k, v in obj.items():
                 kl = k.lower()
                 if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 4:
-                    if not any(sk in kl for sk in META_SKIP):
+                    if kl not in EXACT_META_SKIP:
                         leaks.append((f"{path}.{k}", v))
                 else:
                     walk(v, f"{path}.{k}")
@@ -218,7 +238,6 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
     assert apply_public_privacy_filter(snap) == snap, "DEFAULT_HARNESS_SNAPSHOT must be a fixed point of v2.0.0 filter"
 
     # 2. Zero raw 1..4 integer count fields anywhere (including monthly_series, highlights, cid10 levels, reconciliation)
-    meta_skip = META_SKIP + ("months_validated", "months_expected", "years")
     raw_leaks = []
 
     def walk_raw(obj, path="$"):
@@ -228,7 +247,7 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
             for k, v in obj.items():
                 kl = k.lower()
                 if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 4:
-                    if not any(sk in kl for sk in meta_skip):
+                    if kl not in EXACT_META_SKIP:
                         raw_leaks.append((f"{path}.{k}", v))
                 else:
                     walk_raw(v, f"{path}.{k}")
@@ -361,7 +380,7 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
     src_rate_pat = re.compile(r"compute_poisson_rate_ci95\(\s*[1-4]\s*,")
     doc_violations = []
     for root, dirs, files in os.walk("."):
-        dirs[:] = [d for d in dirs if d not in (".git", "data", "logs", "__pycache__", ".pytest_cache")]
+        dirs[:] = [d for d in dirs if d not in (".git", "data", "logs", "__pycache__", ".pytest_cache", ".venv", "venv", "node_modules")]
         for fn in files:
             if not fn.endswith((".md", ".py", ".js", ".html", ".dax", ".bim", ".json", ".sql", ".yml", ".yaml")):
                 continue

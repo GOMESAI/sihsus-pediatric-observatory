@@ -69,6 +69,7 @@ def test_powerbi_pbip_project_structure_and_star_schema_model() -> None:
     ):
         assert pub_name in measure_names
     for raw_name in (
+        "Chapter V Primary AIHs",
         "Chapter V Plausible AIHs",
         "Depressive F32-F33 AIHs",
         "Secondary Cap V AIHs",

@@ -441,13 +441,13 @@
           const bars = [
             {
               lbl: isEn ? 'DIAGSEC1 Completeness (all 0–17)' : 'Completude DIAGSEC1 (geral 0–17)',
-              valTxt: `${comp.diagsec1_filled ?? 0}/${comp.total_aihs ?? 5281} (${fmtCompPct(comp.diagsec1_pct)})`,
+              valTxt: `${dispMaskedCount(comp.diagsec1_filled)}/${comp.total_aihs ?? 5281} (${fmtCompPct(comp.diagsec1_pct)})`,
               pct: Math.min(100, Math.max(4, Number(comp.diagsec1_pct ?? 0))),
               cls: 'bar-cyan'
             },
             {
               lbl: isEn ? 'DIAGSEC1 in Trauma/Poisoning (S/T)' : 'DIAGSEC1 em Traumas/Intoxicações (S/T)',
-              valTxt: `${comp.st_primary_with_diagsec1 ?? 0}/${comp.st_primary_total ?? 420} (${fmtCompPct(comp.st_primary_pct)})`,
+              valTxt: `${dispMaskedCount(comp.st_primary_with_diagsec1)}/${comp.st_primary_total ?? 420} (${fmtCompPct(comp.st_primary_pct)})`,
               pct: Math.min(100, Math.max(4, Number(comp.st_primary_pct ?? 0))),
               cls: 'bar-teal'
             },

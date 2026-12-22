@@ -144,20 +144,23 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
     )
     src_call_pat = re.compile(r"compute_poisson_rate_ci95\(\s*[1-4]\s*,")
 
+    banner_raw_re = re.compile(r'Cap\.\s*V\s*=\s*\\?"\s*&\s*RawCnt\b', re.I)
     for p in _iter_repo_files(root, (".md", ".html", ".js", ".py", ".json", ".dax", ".bim", ".sql", ".yml", ".yaml")):
         rel = p.relative_to(root).as_posix()
         if rel in manifest_only_skip:
             continue
-        txt = p.read_text(encoding="utf-8", errors="ignore")
+        try:
+            txt = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            errs.append(f"{rel}: invalid UTF-8 bytes detected (strict decode failed)")
+            continue
         for pat, desc in generic_patterns:
             if re.search(pat, txt, re.I):
                 errs.append(f"{rel}: matched forbidden small-cell pattern ({desc})")
         if rel.startswith("src/") and p.suffix.lower() == ".py" and src_call_pat.search(txt):
             errs.append(f"{rel}: raw <5 integer passed to compute_poisson_rate_ci95 in production src/")
-        if rel == "bi/dax_measures.dax" and 'Cap. V=" & RawCnt &' in txt:
+        if rel in ("bi/dax_measures.dax", "bi/sihsus_analytics.SemanticModel/model.bim") and banner_raw_re.search(txt):
             errs.append(f"{rel}: guardrail banner concatenates unprotected RawCnt directly")
-        if rel == "bi/sihsus_analytics.SemanticModel/model.bim" and 'Cap. V=\\" & RawCnt &' in txt:
-            errs.append(f"{rel}: model.bim guardrail banner concatenates unprotected RawCnt directly")
 
     # Validate DEFAULT_HARNESS_SNAPSHOT in index.html using the global checker + interval feasibility
     html_path = root / "index.html"
@@ -203,13 +206,18 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
 
 
 def check_privacy(root: Path) -> list[str]:
-    """LGPD Art. 14 / ECA Digital identifier scan across .md/.js/.css/.html/.dax/.sql/.py/.json/.bim repo files."""
+    """LGPD Art. 14 / ECA Digital identifier scan across .md/.js/.css/.html/.dax/.sql/.py/.json/.bim/.yml/.yaml files."""
     errs: list[str] = []
-    for p in _iter_repo_files(root, (".md", ".js", ".css", ".html", ".dax", ".sql", ".py", ".json", ".bim")):
+    for p in _iter_repo_files(root, (".md", ".js", ".css", ".html", ".dax", ".sql", ".py", ".json", ".bim", ".yml", ".yaml")):
         rel = p.relative_to(root).as_posix()
         if rel == "PROJECT_INTEGRITY_MANIFEST.json":
             continue
-        findings = audit_public_artifact_privacy(p.read_text(encoding="utf-8", errors="ignore"))
+        try:
+            txt = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            errs.append(f"{rel}: invalid UTF-8 bytes detected (strict decode failed)")
+            continue
+        findings = audit_public_artifact_privacy(txt)
         if findings:
             errs.append(f"Privacy violation(s) in {rel}: {len(findings)}")
     return errs
@@ -264,7 +272,7 @@ def main() -> int:
         ("1. SSOT version & lockfile parity", check_ssot_version_and_lock),
         ("2. Active UI hygiene", check_active_ui_hygiene),
         ("3. Small-cell (<5) & structural leak scan (md/html/js/py/json/dax/bim/sql/yml)", check_small_cell_and_derivation),
-        ("4. Child privacy IDs (LGPD/ECA: md/js/css/html/dax/sql/py/json/bim)", check_privacy),
+        ("4. Child privacy IDs (LGPD/ECA: md/js/css/html/dax/sql/py/json/bim/yml)", check_privacy),
         ("5. Security guard", check_security),
         ("6. Local Markdown links", check_markdown_links),
         ("7. SHA-256 manifest", check_manifest),

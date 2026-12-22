@@ -15,6 +15,88 @@ PRIVACY_FILTER_VERSION = "2.0.0"
 SMALL_CELL_THRESHOLD = 5
 SUPPR_LABEL = "suppr."
 
+# Explicit publication allowlists (P1-1): unknown/new keys are stripped before any public emission.
+PUBLIC_SNAPSHOT_ALLOWED_KEYS: Set[str] = {
+    "execution_id",
+    "timestamp",
+    "pipeline_version",
+    "rules_version",
+    "competency",
+    "uf",
+    "source_file",
+    "source_url",
+    "size_bytes",
+    "sha256",
+    "decompression_ok",
+    "validation_status",
+    "pilot_approved",
+    "mode3_locked",
+    "records_read",
+    "after_munic_res",
+    "records_processed",
+    "rejected_rows",
+    "reconciliation",
+    "coverage_summary",
+    "age_strata",
+    "icd10_groups",
+    "pilot_baseline_2024_01",
+    "epidemiological_analytics",
+    "annual_analytics",
+    "historical_analytics",
+    "warehouse_summary",
+    "noteEn",
+    "notePt",
+    "privacy_governance",
+}
+
+PUBLIC_EPIDEMIO_ALLOWED_KEYS: Set[str] = {
+    "analytics_version",
+    "total_accepted_aihs",
+    "unique_n_aih_count",
+    "chapter_v_by_age",
+    "clinical_plausibility",
+    "secondary_chapter_v",
+    "self_harm_x60_x84",
+    "secondary_surveillance",
+    "factorial_profile",
+    "cid10_semantic",
+    "research_explorer_records",
+    "research_explorer_total_available",
+    "research_explorer_redacted_for_privacy",
+    "length_of_stay",
+    "reconciliation",
+}
+
+PUBLIC_ANNUAL_ALLOWED_KEYS: Set[str] = {
+    "analytics_version",
+    "year",
+    "uf",
+    "months_expected",
+    "months_validated",
+    "coverage_complete_for_year",
+    "monthly_series",
+    "reconciliation_annual",
+    "epidemiological_annual",
+    "highlights",
+}
+
+PUBLIC_HISTORICAL_ALLOWED_KEYS: Set[str] = {
+    "historical_analytics_version",
+    "uf",
+    "start_year",
+    "end_year",
+    "period_label",
+    "months_expected",
+    "months_validated",
+    "full_series_complete",
+    "yearly_series",
+    "monthly_series",
+    "reconciliation_historical",
+    "highlights_historical",
+    "epidemiological_historical",
+    "all_pediatric_age_totals",
+}
+
 LEGAL_BASIS_REFERENCES: List[str] = [
     "LGPD (Lei 13.709/2018) — Arts. 7, 11, 12 e 14 (melhor interesse & proteção especial de dados de saúde infantojuvenis)",
     "ECA (Lei 8.069/1990) — Proteção integral à criança e ao adolescente",
@@ -402,7 +484,7 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
     """Strip row-level child/adolescent records & quasi-identifiers and enforce complementary '<5'/'suppr.' suppression."""
     if not isinstance(ep, dict):
         return None
-    out = deepcopy(ep)
+    out = {k: v for k, v in deepcopy(ep).items() if k in PUBLIC_EPIDEMIO_ALLOWED_KEYS}
     lt_lbl = f"<{threshold}"
 
     # 1. Strip ALL individual row-level arrays from public payload
@@ -1019,6 +1101,32 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
                 f01["f01_total_series"] = lt_lbl
             f01_tot_int = f01.get("f01_total_series") if _is_int(f01.get("f01_total_series")) else None
 
+            # P1-3: Mitigate F01 quasi-identifier triangulation (hospital + exact age + LOS extremes + codes)
+            dist_cnes = f01.get("f01_distinct_cnes_count")
+            if _is_int(dist_cnes) and 0 < dist_cnes < threshold:
+                f01["f01_distinct_cnes_count"] = None
+            zero_val_cnt = f01.get("f01_zero_val_tot_count")
+            if _is_int(zero_val_cnt) and 0 < zero_val_cnt < threshold:
+                f01["f01_zero_val_tot_count"] = lt_lbl
+            has_f01_cases = (f01_tot_int is not None and f01_tot_int > 0) or _is_suppressed_value(f01.get("f01_total_series"), threshold)
+            if has_f01_cases:
+                f01["f01_age_range_years"] = None
+                f01["f01_age_band_public"] = "10–17y (aggregated)"
+            if bool(f01.get("f01_single_cnes_concentration")) or (f01_tot_int is not None and f01_tot_int < 30) or _is_suppressed_value(f01.get("f01_total_series"), threshold):
+                f01["f01_los_min_max"] = None
+                f01["f01_los_mean"] = None
+            f01["f01_quasi_id_mitigated"] = True
+
+            if isinstance(f01.get("f01_codes"), dict):
+                prev_pub_c = f01.get("public_f01_codes") or {}
+                raw_c = {
+                    k: (prev_pub_c[k]["display"] if isinstance(prev_pub_c.get(k), dict) and prev_pub_c[k].get("suppressed") else v)
+                    for k, v in f01["f01_codes"].items()
+                }
+                md_c, pd_c, _ = _suppress_dict_counts(raw_c, f01_tot_int, threshold=threshold)
+                f01["f01_codes"] = md_c
+                f01["public_f01_codes"] = pd_c
+
             if isinstance(f01.get("f01_by_year"), dict):
                 prev_pub = f01.get("public_f01_by_year") or {}
                 raw_y = {
@@ -1228,12 +1336,12 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
                         if _is_suppressed_value(vp, threshold):
                             x["pct"] = None
 
-        # 4f. Mortality (with complementary check when all-pediatric minus Chapter V falls below threshold)
+        # 4f. Mortality (complementary check only when cv_d > 0 so true zeros are not masked as 'suppr.')
         mort = fp.get("mortality")
         if isinstance(mort, dict):
             all_d = mort.get("all_pediatric_deaths")
             cv_d = mort.get("chapter_v_deaths")
-            if _is_int(all_d) and _is_int(cv_d) and 0 < abs(all_d - cv_d) < threshold:
+            if _is_int(all_d) and _is_int(cv_d) and cv_d > 0 and 0 < abs(all_d - cv_d) < threshold:
                 mort["chapter_v_deaths"] = SUPPR_LABEL
                 mort["chapter_v_rate_pct"] = None
             for cnt_k, pct_k in (
@@ -1262,15 +1370,16 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
 
 
 def _sanitize_monthly_series(monthly_series: List[Dict[str, Any]], threshold: int = SMALL_CELL_THRESHOLD) -> Dict[str, Any]:
-    """Suppress monthly series in-place: replace raw 1..4 counts, apply 2D/1D complementary suppression & clear derivable means."""
+    """Suppress ALL monthly series rows (regardless of status) for raw 1..4 counts, complementary partitions & derivable stats."""
     lt_lbl = f"<{threshold}"
     if not monthly_series:
         return {}
 
-    validated_rows = [r for r in monthly_series if r.get("status") == "VALIDATED"]
-    # 1. Replace any raw 1..4 ints & clear *_display side-fields that contradicted raw ints (Fix A4)
+    all_rows = [r for r in monthly_series if isinstance(r, dict)]
+    validated_rows = [r for r in all_rows if r.get("status") == "VALIDATED"]
+    # 1. Replace any raw 1..4 ints & clear *_display side-fields across ALL rows (P1-1: not only VALIDATED!)
     all_fields = ("chapter_v_aihs", "depressive_episodes", "mood_disorders", "other_chapter_v", "secondary_chapter_v_aihs", "self_harm_x60_x84")
-    for r in validated_rows:
+    for r in all_rows:
         for fk in all_fields:
             v = r.get(fk)
             if _is_int(v) and 0 < v < threshold:
@@ -1280,10 +1389,8 @@ def _sanitize_monthly_series(monthly_series: List[Dict[str, Any]], threshold: in
         if "depressive_display" in r:
             del r["depressive_display"]
 
-    # 2. Across-month complementary suppression for each metric column against annual known sum (if all months were ints, unknown here -> skip unless already known)
-    # Build annual sum for chapter_v_aihs / depressive_episodes? Only apply across-month when we pass known annual totals from caller.
-    # For now, enforce within-month partition [depressive, mood, other] == chapter_v_aihs AND age_counts_chapter_v == chapter_v_aihs
-    for r in validated_rows:
+    # 2. Enforce within-month partition [depressive, mood, other] == chapter_v_aihs AND age_counts_* across ALL rows
+    for r in all_rows:
         cv_val = r.get("chapter_v_aihs")
         cv_int = cv_val if _is_int(cv_val) else None
         sub_keys = ["depressive_episodes", "mood_disorders", "other_chapter_v"]
@@ -1348,36 +1455,53 @@ def _apply_column_totals_to_series(
                     r["chapter_v_share_pct"] = None
 
 
-def _sanitize_highlights_block(hl: Optional[Dict[str, Any]], threshold: int = SMALL_CELL_THRESHOLD) -> Optional[Dict[str, Any]]:
+def _sanitize_highlights_block(
+    hl: Optional[Dict[str, Any]],
+    threshold: int = SMALL_CELL_THRESHOLD,
+    capv_total: Optional[int] = None,
+    dominant_age_total: Optional[int] = None,
+) -> Optional[Dict[str, Any]]:
     """Suppress <5 and complementary counts (plus derivable pcts) inside annual/historical highlights rankings."""
     if not isinstance(hl, dict):
         return hl
     lt_lbl = f"<{threshold}"
 
-    def _mask_ranking(rk: Any) -> None:
+    def _mask_ranking(rk: Any, known_total: Optional[int] = None) -> None:
         if not isinstance(rk, dict):
             return
         for list_k in ("specific_codes", "categories_3char"):
             arr = rk.get(list_k)
-            if isinstance(arr, list):
-                for item in arr:
-                    if not isinstance(item, dict):
-                        continue
-                    c = item.get("count")
-                    if _is_int(c) and 0 < c < threshold:
-                        item["count"] = lt_lbl
-                        if "pct" in item:
-                            item["pct"] = None
-                        if "pct_of_chapter_v" in item:
-                            item["pct_of_chapter_v"] = None
-                    elif _is_suppressed_value(c, threshold):
-                        if "pct" in item:
-                            item["pct"] = None
-                        if "pct_of_chapter_v" in item:
-                            item["pct_of_chapter_v"] = None
+            if isinstance(arr, list) and arr:
+                raw_vals = [item.get("count", 0) if isinstance(item, dict) else 0 for item in arr]
+                eff_tot = known_total if (_is_int(known_total) and all(_is_int(v) for v in raw_vals) and sum(raw_vals) == known_total) else None
+                if eff_tot is not None:
+                    masked_vals, _ = suppress_vector(raw_vals, known_total=eff_tot, threshold=threshold)
+                    for item, mv in zip(arr, masked_vals):
+                        if not isinstance(item, dict):
+                            continue
+                        vp = _val_to_public(mv, threshold)
+                        item["count"] = vp
+                        if _is_suppressed_value(vp, threshold):
+                            for pk in ("pct", "pct_of_chapter_v"):
+                                if pk in item:
+                                    item[pk] = None
+                else:
+                    for item in arr:
+                        if not isinstance(item, dict):
+                            continue
+                        c = item.get("count")
+                        if _is_int(c) and 0 < c < threshold:
+                            item["count"] = lt_lbl
+                            for pk in ("pct", "pct_of_chapter_v"):
+                                if pk in item:
+                                    item[pk] = None
+                        elif _is_suppressed_value(c, threshold):
+                            for pk in ("pct", "pct_of_chapter_v"):
+                                if pk in item:
+                                    item[pk] = None
 
-    _mask_ranking(hl.get("overall_chapter_v_ranking"))
-    _mask_ranking(hl.get("top_in_dominant_age_group_chapter_v"))
+    _mask_ranking(hl.get("overall_chapter_v_ranking"), known_total=capv_total)
+    _mask_ranking(hl.get("top_in_dominant_age_group_chapter_v"), known_total=dominant_age_total)
 
     tsg = hl.get("top_subgroup_chapter_v")
     if isinstance(tsg, dict):
@@ -1401,12 +1525,65 @@ def _sanitize_highlights_block(hl: Optional[Dict[str, Any]], threshold: int = SM
             v = pm.get(fk)
             if _is_int(v) and 0 < v < threshold:
                 pm[fk] = lt_lbl
+        sub_k = ["depressive_episodes", "mood_disorders", "other_chapter_v"]
+        if all(k in pm for k in sub_k):
+            cv_int = pm.get("chapter_v_aihs") if _is_int(pm.get("chapter_v_aihs")) else None
+            m_sub, tot_sup = suppress_vector([pm[k] for k in sub_k], known_total=cv_int, threshold=threshold)
+            for k, mv in zip(sub_k, m_sub):
+                pm[k] = _val_to_public(mv, threshold)
+            if tot_sup:
+                pm["chapter_v_aihs"] = SUPPR_LABEL
+        if _is_suppressed_value(pm.get("chapter_v_aihs"), threshold):
+            if "mean_los_cap_v" in pm:
+                pm["mean_los_cap_v"] = None
+            if "chapter_v_share_pct" in pm:
+                pm["chapter_v_share_pct"] = None
     return hl
 
 
 def apply_public_privacy_filter(snapshot: Dict[str, Any], threshold: int = SMALL_CELL_THRESHOLD) -> Dict[str, Any]:
-    """Apply centralized Privacy Filter v2.0.0 to an assembled dashboard snapshot before public HTML sync."""
-    pub = deepcopy(snapshot)
+    """Apply centralized Privacy Filter v2.0.0 with strict publication allowlists to a dashboard snapshot."""
+    raw_copy = deepcopy(snapshot)
+    stripped_unknown: List[str] = []
+    prev_pg = raw_copy.get("privacy_governance") if isinstance(raw_copy.get("privacy_governance"), dict) else {}
+    if isinstance(prev_pg.get("stripped_unknown_keys"), list):
+        stripped_unknown.extend(str(x) for x in prev_pg["stripped_unknown_keys"])
+
+    pub: Dict[str, Any] = {}
+    for k, v in raw_copy.items():
+        if k in PUBLIC_SNAPSHOT_ALLOWED_KEYS:
+            pub[k] = v
+        else:
+            stripped_unknown.append(str(k))
+
+    ep_raw = raw_copy.get("epidemiological_analytics")
+    if isinstance(ep_raw, dict):
+        for k in ep_raw:
+            if k not in PUBLIC_EPIDEMIO_ALLOWED_KEYS:
+                stripped_unknown.append(f"epidemiological_analytics.{k}")
+    if isinstance(pub.get("annual_analytics"), dict):
+        ann_raw = pub["annual_analytics"]
+        for k in list(ann_raw.keys()):
+            if k not in PUBLIC_ANNUAL_ALLOWED_KEYS:
+                stripped_unknown.append(f"annual_analytics.{k}")
+                del ann_raw[k]
+        ep_a_raw = ann_raw.get("epidemiological_annual")
+        if isinstance(ep_a_raw, dict):
+            for k in ep_a_raw:
+                if k not in PUBLIC_EPIDEMIO_ALLOWED_KEYS:
+                    stripped_unknown.append(f"annual_analytics.epidemiological_annual.{k}")
+    if isinstance(pub.get("historical_analytics"), dict):
+        hist_raw = pub["historical_analytics"]
+        for k in list(hist_raw.keys()):
+            if k not in PUBLIC_HISTORICAL_ALLOWED_KEYS:
+                stripped_unknown.append(f"historical_analytics.{k}")
+                del hist_raw[k]
+        ep_h_raw = hist_raw.get("epidemiological_historical")
+        if isinstance(ep_h_raw, dict):
+            for k in ep_h_raw:
+                if k not in PUBLIC_EPIDEMIO_ALLOWED_KEYS:
+                    stripped_unknown.append(f"historical_analytics.epidemiological_historical.{k}")
+
     lt_lbl = f"<{threshold}"
 
     # 1. Pilot / latest competency epidemiological block
@@ -1471,7 +1648,13 @@ def apply_public_privacy_filter(snapshot: Dict[str, Any], threshold: int = SMALL
                 if _is_suppressed_value(pb["chapter_v_aihs"], threshold):
                     pb["mean_los_cap_v"] = None
         if isinstance(ann.get("highlights"), dict):
-            ann["highlights"] = _sanitize_highlights_block(ann["highlights"], threshold=threshold)
+            dom_age_tot = (cv_ann.get("age_totals") or {}).get("15 to 17 years") if isinstance(cv_ann.get("age_totals"), dict) else None
+            ann["highlights"] = _sanitize_highlights_block(
+                ann["highlights"],
+                threshold=threshold,
+                capv_total=ann_capv_tot,
+                dominant_age_total=(dom_age_tot if _is_int(dom_age_tot) else None),
+            )
             # Mirror top_subgroup_chapter_v strictly from sanitized epidemiological_annual.chapter_v_by_age.subgroups
             tsg_a = ann["highlights"].get("top_subgroup_chapter_v")
             if isinstance(tsg_a, dict):
@@ -1575,35 +1758,36 @@ def apply_public_privacy_filter(snapshot: Dict[str, Any], threshold: int = SMALL
                 by_yr.setdefault(str(r.get("competency", ""))[:4], []).append(r)
             for yr_str, yr_rows in by_yr.items():
                 yr_tot_row = ys_by_year.get(yr_str) or {}
-                cv_yt = yr_tot_row.get("chapter_v_aihs") if _is_int(yr_tot_row.get("chapter_v_aihs")) else None
-                dep_yt = yr_tot_row.get("depressive_episodes") if _is_int(yr_tot_row.get("depressive_episodes")) else None
-                xh_yt = yr_tot_row.get("self_harm_x60_x84") if _is_int(yr_tot_row.get("self_harm_x60_x84")) else None
-                _apply_column_totals_to_series(
-                    yr_rows,
-                    {"chapter_v_aihs": cv_yt, "depressive_episodes": dep_yt, "self_harm_x60_x84": xh_yt},
-                    threshold=threshold,
-                )
+                col_tots = {
+                    fk: (yr_tot_row.get(fk) if _is_int(yr_tot_row.get(fk)) else None)
+                    for fk in ("chapter_v_aihs", "depressive_episodes", "mood_disorders", "other_chapter_v", "self_harm_x60_x84")
+                    if fk in yr_tot_row
+                }
+                _apply_column_totals_to_series(yr_rows, col_tots, threshold=threshold)
             _sanitize_monthly_series(ms132, threshold=threshold)
             for yr_str, yr_rows in by_yr.items():
                 yr_tot_row = ys_by_year.get(yr_str) or {}
-                cv_yt = yr_tot_row.get("chapter_v_aihs") if _is_int(yr_tot_row.get("chapter_v_aihs")) else None
-                dep_yt = yr_tot_row.get("depressive_episodes") if _is_int(yr_tot_row.get("depressive_episodes")) else None
-                xh_yt = yr_tot_row.get("self_harm_x60_x84") if _is_int(yr_tot_row.get("self_harm_x60_x84")) else None
-                _apply_column_totals_to_series(
-                    yr_rows,
-                    {"chapter_v_aihs": cv_yt, "depressive_episodes": dep_yt, "self_harm_x60_x84": xh_yt},
-                    threshold=threshold,
-                )
-            # Propagate any newly suppressed 2024 cell back onto annual_analytics.monthly_series for 100% parity
+                col_tots = {
+                    fk: (yr_tot_row.get(fk) if _is_int(yr_tot_row.get(fk)) else None)
+                    for fk in ("chapter_v_aihs", "depressive_episodes", "mood_disorders", "other_chapter_v", "self_harm_x60_x84")
+                    if fk in yr_tot_row
+                }
+                _apply_column_totals_to_series(yr_rows, col_tots, threshold=threshold)
             for r in ms132:
                 r24 = ms24_map.get(r.get("competency"))
                 if r24 is not None:
-                    for fk in ("chapter_v_aihs", "depressive_episodes", "self_harm_x60_x84"):
+                    for fk in ("chapter_v_aihs", "depressive_episodes", "mood_disorders", "other_chapter_v", "self_harm_x60_x84"):
                         if fk in r and _is_suppressed_value(r[fk], threshold):
                             r24[fk] = _val_to_public(r[fk], threshold)
 
         if isinstance(hist.get("highlights_historical"), dict):
-            hist["highlights_historical"] = _sanitize_highlights_block(hist["highlights_historical"], threshold=threshold)
+            dom_h_tot = (cv_h.get("age_totals") or {}).get("15 to 17 years") if isinstance(cv_h.get("age_totals"), dict) else None
+            hist["highlights_historical"] = _sanitize_highlights_block(
+                hist["highlights_historical"],
+                threshold=threshold,
+                capv_total=h_capv_tot,
+                dominant_age_total=(dom_h_tot if _is_int(dom_h_tot) else None),
+            )
             # Sync historical peak_month_chapter_v with sanitized ms132 row
             pm_h = hist["highlights_historical"].get("peak_month_chapter_v")
             if isinstance(pm_h, dict) and isinstance(ms132, list):
@@ -1660,6 +1844,8 @@ def apply_public_privacy_filter(snapshot: Dict[str, Any], threshold: int = SMALL
         "interval_feasibility_verified": True,
         "drilldown_rebuilt_from_masked": True,
         "row_level_stripped": True,
+        "allowlist_enforced": True,
+        "stripped_unknown_keys": sorted(set(stripped_unknown)),
         "quasi_identifiers_removed": ["N_AIH", "NASC", "nascYm", "CEP", "CPF_AUT", "CNES", "PROC_REA"],
         "legal_basis": LEGAL_BASIS_REFERENCES,
     }
@@ -1731,8 +1917,22 @@ def find_global_snapshot_leaks(
     def _add(code: str, path: str, reason: str) -> None:
         findings.append({"code": code, "path": path, "reason": reason})
 
+    # 0. Strict publication allowlist verification (blocks unknown/new unsanitized blocks)
+    for k in snapshot:
+        if k not in PUBLIC_SNAPSHOT_ALLOWED_KEYS:
+            _add("UNKNOWN_UNSANITIZED_BLOCK", f"$.{k}", "top-level key is outside PUBLIC_SNAPSHOT_ALLOWED_KEYS")
+    for sp, ep_obj in (
+        ("$.epidemiological_analytics", snapshot.get("epidemiological_analytics")),
+        ("$.annual_analytics.epidemiological_annual", (snapshot.get("annual_analytics") or {}).get("epidemiological_annual")),
+        ("$.historical_analytics.epidemiological_historical", (snapshot.get("historical_analytics") or {}).get("epidemiological_historical")),
+    ):
+        if isinstance(ep_obj, dict):
+            for k in ep_obj:
+                if k not in PUBLIC_EPIDEMIO_ALLOWED_KEYS:
+                    _add("UNKNOWN_UNSANITIZED_BLOCK", f"{sp}.{k}", "epidemiological key is outside PUBLIC_EPIDEMIO_ALLOWED_KEYS")
+
     # 1. Raw 1..threshold-1 integers across ALL dict keys (including dynamic year/age/code maps)
-    #    Only non-AIH structural/schema metadata keys are exempt (never warehouse_summary).
+    #    Only non-AIH structural/schema metadata keys are exempt (never warehouse_summary or f01_distinct_cnes_count).
     skip_subtrees = {"privacy_governance", "coverage_summary", "source_url"}
     allowed_structural_keys = {
         "small_cell_threshold",
@@ -1747,7 +1947,6 @@ def find_global_snapshot_leaks(
         "validated_years",
         "validated_months",
         "expected_months",
-        "f01_distinct_cnes_count",
         "chapter_v_distinct_cnes",
         "dim_aih_type",
         "dim_clinical_plausibility",
@@ -1776,9 +1975,6 @@ def find_global_snapshot_leaks(
         "expected_months_total",
         "bi_view_count",
         "sql_queries_verified",
-        "distinct_cnes",
-        "num_cnes",
-        "n_cnes",
     }
 
     def _walk_raw(obj: Any, path: str) -> None:
@@ -1803,17 +1999,26 @@ def find_global_snapshot_leaks(
         "pctWithinSubgroup",
         "pctWithinChapterV",
         "pctOfChapterV",
+        "pct_of_chapter_v",
         "chapter_v_pct",
         "chapter_v_share_pct",
+        "chapter_v_top2_cnes_share_pct",
         "total_days",
         "mean_days",
+        "median_days",
+        "min_days",
+        "max_days",
+        "std_days",
+        "zero_day_los_count",
+        "valid_los_count",
         "mean_los_cap_v",
     )
-    cnt_indicator_keys = ("count", "total", "aih_count", "chapter_v_aihs")
+    cnt_indicator_keys = ("count", "total", "aih_count", "uniqueAihCount", "chapter_v_aihs")
 
     def _walk_suppressed_stats(obj: Any, path: str) -> None:
         if isinstance(obj, dict):
-            if any(seg in path for seg in skip_subtrees):
+            path_segs = set(path.split("."))
+            if path_segs & skip_subtrees:
                 return
             is_obj_sup = obj.get("suppressed") is True or any(
                 _is_suppressed_value(obj.get(ck), threshold) for ck in cnt_indicator_keys if ck in obj
@@ -1885,6 +2090,9 @@ def find_global_snapshot_leaks(
                     [r.get("display") if r.get("suppressed") else r.get("count", 0) for r in rs_pub if isinstance(r, dict)],
                     cp.get("flagged_records_count_preserved"),
                 )
+            pl_pair = [cp[k] for k in ("anomaly_count", "review_required_count") if k in cp]
+            if pl_pair:
+                _check_vec(f"{sp}.clinical_plausibility.flag_pair", pl_pair, cp.get("total_flagged_count"))
 
         # 3b. DIAGSEC dual totals & paired pct checks
         dc = ((ep.get("secondary_surveillance") or {}).get("diagsec_completeness") or {})
@@ -1961,6 +2169,28 @@ def find_global_snapshot_leaks(
                 for b in bsum:
                     if isinstance(b, dict) and isinstance(b.get("levels"), dict):
                         _check_vec(f"{sp}.cid10_semantic.blocks[{b.get('block')}].levels", list(b["levels"].values()), b.get("total"))
+                    if isinstance(b, dict) and isinstance(b.get("public_age_cells"), dict):
+                        b_tot = b["public_total"]["display"] if isinstance(b.get("public_total"), dict) and b["public_total"].get("suppressed") else b.get("total")
+                        _check_vec(
+                            f"{sp}.cid10_semantic.blocks[{b.get('block')}].ages",
+                            [c["display"] if isinstance(c, dict) and c.get("suppressed") else (c.get("count", 0) if isinstance(c, dict) else c) for c in b["public_age_cells"].values()],
+                            b_tot,
+                        )
+            pblocks = sem.get("plausibility_by_block") or []
+            if isinstance(pblocks, list):
+                lvl_cols = ("COMPATIVEL", "ATIPICO", "INCONSISTENCIA_PROVAVEL")
+                for pb_r in pblocks:
+                    if isinstance(pb_r, dict):
+                        pcs = pb_r.get("public_cells") or {}
+                        r_tot = pb_r["public_total"]["display"] if isinstance(pb_r.get("public_total"), dict) and pb_r["public_total"].get("suppressed") else pb_r.get("total")
+                        _check_vec(
+                            f"{sp}.cid10_semantic.plausibility_by_block[{pb_r.get('block')}]",
+                            [pcs[l]["display"] if isinstance(pcs.get(l), dict) and pcs[l].get("suppressed") else pb_r.get(l, 0) for l in lvl_cols],
+                            r_tot,
+                        )
+            pl_sum = sem.get("plausibility_levels_summary")
+            if isinstance(pl_sum, dict) and pl_sum:
+                _check_vec(f"{sp}.cid10_semantic.plausibility_levels_summary", list(pl_sum.values()), capv_tot_int)
             f01 = sem.get("f01_audit") or {}
             if isinstance(f01, dict):
                 f01_tot = f01.get("f01_total_series")
@@ -2002,6 +2232,8 @@ def find_global_snapshot_leaks(
                     for bk, bv in sblk.items():
                         if isinstance(bv, list) and bv and isinstance(bv[0], dict) and "count" in bv[0]:
                             _check_vec(f"{sp}.secondary_surveillance.{sk}.{bk}", [x.get("count", 0) for x in bv], stot)
+                        elif isinstance(bv, dict) and bv and all(_is_int(v) or _is_suppressed_value(v, threshold) for v in bv.values()):
+                            _check_vec(f"{sp}.secondary_surveillance.{sk}.{bk}", list(bv.values()), stot)
 
         # 3f. length_of_stay cohorts & subgroup partition
         los = ep.get("length_of_stay") or {}
@@ -2029,6 +2261,12 @@ def find_global_snapshot_leaks(
             los_sg = los.get("by_chapter_v_subgroup") or []
             if isinstance(los_sg, list) and los_sg:
                 _check_vec(f"{sp}.length_of_stay.by_chapter_v_subgroup", [x.get("aih_count", 0) for x in los_sg if isinstance(x, dict)], capv_tot_int)
+                cv_zero_tot = ((co.get("principal_chapter_v") or {}).get("zero_day_los_count")) if isinstance(co, dict) else None
+                _check_vec(
+                    f"{sp}.length_of_stay.by_chapter_v_subgroup.zero_day",
+                    [x["zero_day_los_count"] if x.get("zero_day_los_count") is not None else SUPPR_LABEL for x in los_sg if isinstance(x, dict)],
+                    cv_zero_tot,
+                )
 
         # 3g. factorial_profile checks (sex, urgency, flow, CNES, specialties, LOS buckets, mortality, quarters)
         fp = ep.get("factorial_profile") or {}
@@ -2116,7 +2354,7 @@ def find_global_snapshot_leaks(
             mort = fp.get("mortality") or {}
             if isinstance(mort, dict):
                 all_d, cv_d = mort.get("all_pediatric_deaths"), mort.get("chapter_v_deaths")
-                if _is_int(all_d) and _is_int(cv_d) and 0 < abs(all_d - cv_d) < threshold:
+                if _is_int(all_d) and _is_int(cv_d) and cv_d > 0 and 0 < abs(all_d - cv_d) < threshold:
                     _add("MORTALITY_RESIDUAL_LEAK", f"{sp}.factorial_profile.mortality", "all-pediatric minus Chapter V deaths falls below threshold")
                 for cnt_k, pct_k in (("all_pediatric_deaths", "all_pediatric_rate_pct"), ("chapter_v_deaths", "chapter_v_rate_pct")):
                     if _is_suppressed_value(mort.get(cnt_k), threshold) and isinstance(mort.get(pct_k), (int, float)):
@@ -2150,6 +2388,16 @@ def find_global_snapshot_leaks(
     ys = (hist.get("yearly_series") or []) if isinstance(hist, dict) else []
     if isinstance(ys, list) and ys:
         _check_vec("$.historical_analytics.yearly_series.chapter_v_aihs", [r.get("chapter_v_aihs", 0) for r in ys], cv_h_tot)
+        cv_h_sgs = ((ep_h.get("chapter_v_by_age") or {}).get("subgroups") or [])
+        sg_h_map = {sg.get("subgroupKey"): sg.get("total") for sg in cv_h_sgs if isinstance(sg, dict)}
+        xh_h_tot = ((ep_h.get("self_harm_x60_x84") or {}).get("total_self_harm_aihs"))
+        for fk, col_tot in (
+            ("depressive_episodes", sg_h_map.get("depressive_episodes")),
+            ("mood_disorders", sg_h_map.get("mood_disorders")),
+            ("other_chapter_v", sg_h_map.get("mental_behavioral_disorders")),
+            ("self_harm_x60_x84", xh_h_tot),
+        ):
+            _check_vec(f"$.historical_analytics.yearly_series.{fk}", [r.get(fk, 0) for r in ys if isinstance(r, dict) and fk in r], col_tot)
         for r in ys:
             if all(k in r for k in ("depressive_episodes", "mood_disorders", "other_chapter_v")):
                 _check_vec(
@@ -2164,17 +2412,30 @@ def find_global_snapshot_leaks(
         ("$.annual_analytics.highlights", ((snapshot.get("annual_analytics") or {}).get("highlights"))),
         ("$.historical_analytics.highlights_historical", (hist.get("highlights_historical") if isinstance(hist, dict) else None)),
     ):
-        tsg = hl_blk.get("top_subgroup_chapter_v") if isinstance(hl_blk, dict) else None
+        if not isinstance(hl_blk, dict):
+            continue
+        tsg = hl_blk.get("top_subgroup_chapter_v")
         if isinstance(tsg, dict) and isinstance(tsg.get("ages"), list) and tsg["ages"]:
             _check_vec(f"{hl_path}.top_subgroup_chapter_v.ages", [a.get("count", 0) for a in tsg["ages"]], tsg.get("total"))
+        pm = hl_blk.get("peak_month_chapter_v")
+        if isinstance(pm, dict) and all(k in pm for k in ("depressive_episodes", "mood_disorders", "other_chapter_v")):
+            _check_vec(
+                f"{hl_path}.peak_month_chapter_v.subgroups",
+                [pm["depressive_episodes"], pm["mood_disorders"], pm["other_chapter_v"]],
+                pm.get("chapter_v_aihs"),
+            )
 
     ms132 = (hist.get("monthly_series") or []) if isinstance(hist, dict) else []
+    ms132_map = {r.get("competency"): r for r in ms132 if isinstance(r, dict) and r.get("competency")}
     if isinstance(ms132, list) and ms132:
         ys_map = {str(r.get("year")): r for r in ys if isinstance(r, dict)}
         by_yr: Dict[str, List[Dict[str, Any]]] = {}
         for r in ms132:
             if r.get("status") == "VALIDATED":
                 by_yr.setdefault(str(r.get("competency", ""))[:4], []).append(r)
+            cv_v, dep_v = r.get("chapter_v_aihs"), r.get("depressive_episodes")
+            if _is_int(cv_v) and _is_int(dep_v) and 0 < (cv_v - dep_v) < threshold:
+                _add("IMPLICIT_RESIDUAL_LEAK", f"$.historical_analytics.monthly_series[{r.get('competency')}]", "chapter_v minus depressive residual falls below threshold")
         for yr_s, rows in by_yr.items():
             yt = ys_map.get(yr_s) or {}
             for fk in ("chapter_v_aihs", "depressive_episodes", "mood_disorders", "other_chapter_v", "self_harm_x60_x84"):
@@ -2196,8 +2457,18 @@ def find_global_snapshot_leaks(
     ms24 = (ann.get("monthly_series") or []) if isinstance(ann, dict) else []
     if isinstance(ms24, list) and ms24:
         val24 = [r for r in ms24 if r.get("status") == "VALIDATED"]
-        ann_cv_tot = (((ann.get("epidemiological_annual") or {}).get("chapter_v_by_age") or {}).get("total_chapter_v_primary_aihs"))
-        _check_vec("$.annual_analytics.monthly_series.chapter_v_aihs", [r.get("chapter_v_aihs", 0) for r in val24], ann_cv_tot)
+        ep_a = (ann.get("epidemiological_annual") or {})
+        ann_cv_tot = ((ep_a.get("chapter_v_by_age") or {}).get("total_chapter_v_primary_aihs"))
+        sg_a_map = {sg.get("subgroupKey"): sg.get("total") for sg in ((ep_a.get("chapter_v_by_age") or {}).get("subgroups") or []) if isinstance(sg, dict)}
+        xh_a_tot = ((ep_a.get("self_harm_x60_x84") or {}).get("total_self_harm_aihs"))
+        for fk, col_tot in (
+            ("chapter_v_aihs", ann_cv_tot),
+            ("depressive_episodes", sg_a_map.get("depressive_episodes")),
+            ("mood_disorders", sg_a_map.get("mood_disorders")),
+            ("other_chapter_v", sg_a_map.get("mental_behavioral_disorders")),
+            ("self_harm_x60_x84", xh_a_tot),
+        ):
+            _check_vec(f"$.annual_analytics.monthly_series.{fk}", [r.get(fk, 0) for r in val24 if fk in r], col_tot)
         for r in val24:
             if all(k in r for k in ("depressive_episodes", "mood_disorders", "other_chapter_v")):
                 _check_vec(
@@ -2209,5 +2480,17 @@ def find_global_snapshot_leaks(
                 _check_vec(f"$.annual_analytics.monthly_series[{r.get('competency')}].age_counts_chapter_v", list(r["age_counts_chapter_v"].values()), r.get("chapter_v_aihs"))
             if isinstance(r.get("age_counts_all"), dict) and r["age_counts_all"]:
                 _check_vec(f"$.annual_analytics.monthly_series[{r.get('competency')}].age_counts_all", list(r["age_counts_all"].values()), r.get("accepted_aihs"))
+            r132 = ms132_map.get(r.get("competency"))
+            if r132 is not None:
+                for fk in ("chapter_v_aihs", "depressive_episodes", "self_harm_x60_x84"):
+                    if fk in r and fk in r132 and r[fk] != r132[fk]:
+                        _add("CROSS_SURFACE_PARITY_LEAK", f"$.annual_analytics.monthly_series[{r.get('competency')}].{fk}", "ms24 and ms132 values diverge")
+        pb = snapshot.get("pilot_baseline_2024_01")
+        if isinstance(pb, dict):
+            r_pb = next((r for r in val24 if r.get("competency") == pb.get("competency")), None)
+            if r_pb is not None:
+                for fk in ("chapter_v_aihs", "depressive_episodes"):
+                    if fk in pb and fk in r_pb and pb[fk] != r_pb[fk]:
+                        _add("CROSS_SURFACE_PARITY_LEAK", f"$.pilot_baseline_2024_01.{fk}", "pilot baseline diverges from sanitized monthly series")
 
     return findings
