@@ -2248,16 +2248,18 @@
     const { isEn, escapeHtml: esc } = ctx;
     const res = global.WS_SEARCH.searchProject(ctx, searchQuery);
     let flatIdx = -1;
+    const activeDescId = searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '';
 
     return `
       <div class="ws-search-backdrop" id="wsSearchBackdrop" role="dialog" aria-modal="true" aria-label="${isEn ? 'Global Project Search' : 'Busca Global do Projeto'}">
         <div class="ws-search-modal">
           <div class="ws-search-head">
             <span aria-hidden="true">🔍</span>
-            <input id="wsSearchInput" type="text" aria-label="${isEn ? 'Search query' : 'Termo de busca'}" value="${esc(searchQuery)}" placeholder="${isEn ? 'Search destinations, README, weeks, fields, CID-10, metrics...' : 'Buscar destinos, README, semanas, campos, CID-10, métricas...'}" autocomplete="off" />
+            <input id="wsSearchInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="wsSearchResultsList" aria-activedescendant="${esc(activeDescId)}" aria-label="${isEn ? 'Search query' : 'Termo de busca'}" value="${esc(searchQuery)}" placeholder="${isEn ? 'Search destinations, README, weeks, fields, CID-10, metrics...' : 'Buscar destinos, README, semanas, campos, CID-10, métricas...'}" autocomplete="off" />
             <button type="button" id="wsSearchCloseBtn" aria-label="${isEn ? 'Close search' : 'Fechar busca'}">Esc</button>
           </div>
-          <div class="ws-search-results">
+          <p id="wsSearchStatus" class="muted" role="status" aria-live="polite" style="margin:0; padding:6px 14px 0; font-size:11.5px;">${isEn ? `${res.total} result(s)` : `${res.total} resultado(s)`}</p>
+          <div class="ws-search-results" id="wsSearchResultsList" role="listbox" aria-label="${isEn ? 'Search results' : 'Resultados da busca'}">
             ${res.total === 0
               ? `<p class="muted" style="padding:18px; text-align:center;">${isEn ? `No matches found for "${esc(searchQuery)}". Try COD_IDADE, F329, Mode 3, Week 2, or SHA-256.` : `Nenhum resultado para "${esc(searchQuery)}". Tente COD_IDADE, F329, Modo 3, Semana 2 ou SHA-256.`}</p>`
               : res.groups.map(g => `
@@ -2268,7 +2270,7 @@
                       flatIdx += 1;
                       const isFocused = flatIdx === searchFocusIdx;
                       return `
-                        <button type="button" class="ws-search-hit ${isFocused ? 'focused' : ''}" data-search-route="${esc(hit.routeId)}" data-search-idx="${flatIdx}">
+                        <button type="button" id="wsSearchOpt-${flatIdx}" role="option" aria-selected="${isFocused ? 'true' : 'false'}" class="ws-search-hit ${isFocused ? 'focused' : ''}" data-search-route="${esc(hit.routeId)}" data-search-idx="${flatIdx}">
                           <strong>${global.WS_SEARCH.highlightEscaped(hit.title, res.query, esc)}</strong>
                           <span class="muted" style="font-size:12px;">${global.WS_SEARCH.highlightEscaped(hit.excerpt, res.query, esc)}</span>
                         </button>
@@ -2538,24 +2540,14 @@
     const lensExec = document.getElementById('wsLensExecBtn');
     const lensTech = document.getElementById('wsLensTechBtn');
     if (lensExec) lensExec.addEventListener('click', () => {
-      const curMeta = (global.WS_ROUTE_INDEX || {})[nav.activeRoute] || {};
       nav.lens = 'executive';
-      if (nav.activeRoute === 'cover' || curMeta.lens === 'technical') {
-        navigateTo(nav.lastExecRoute || 'overview/executive-summary');
-      } else {
-        ctx.saveState();
-        renderWorkspaceShell();
-      }
+      ctx.saveState();
+      renderWorkspaceShell();
     });
     if (lensTech) lensTech.addEventListener('click', () => {
-      const curMeta = (global.WS_ROUTE_INDEX || {})[nav.activeRoute] || {};
       nav.lens = 'technical';
-      if (nav.activeRoute === 'cover' || curMeta.lens === 'executive') {
-        navigateTo(nav.lastTechRoute || 'engineering/architecture');
-      } else {
-        ctx.saveState();
-        renderWorkspaceShell();
-      }
+      ctx.saveState();
+      renderWorkspaceShell();
     });
 
     const toolsBtn = document.getElementById('wsToolsBtn');
@@ -2599,25 +2591,39 @@
     const srInp = document.getElementById('wsSearchInput');
     if (srInp) {
       srInp.addEventListener('input', () => {
-        searchQuery = srInp.value;
-        searchFocusIdx = -1;
-        renderWorkspaceShell();
-        const fresh = document.getElementById('wsSearchInput');
-        if (fresh) {
-          fresh.focus();
-          fresh.setSelectionRange(fresh.value.length, fresh.value.length);
-        }
+        const nextVal = srInp.value;
+        if (global.__wsSearchDebounce) clearTimeout(global.__wsSearchDebounce);
+        global.__wsSearchDebounce = setTimeout(() => {
+          searchQuery = nextVal;
+          searchFocusIdx = -1;
+          renderWorkspaceShell();
+          const fresh = document.getElementById('wsSearchInput');
+          if (fresh) {
+            fresh.focus();
+            fresh.setSelectionRange(fresh.value.length, fresh.value.length);
+          }
+        }, 140);
       });
       srInp.addEventListener('keydown', e => {
         const hits = document.querySelectorAll('.ws-search-hit');
         if (e.key === 'ArrowDown') {
           e.preventDefault();
           searchFocusIdx = Math.min(hits.length - 1, searchFocusIdx + 1);
-          hits.forEach((h, i) => h.classList.toggle('focused', i === searchFocusIdx));
+          hits.forEach((h, i) => {
+            const sel = i === searchFocusIdx;
+            h.classList.toggle('focused', sel);
+            h.setAttribute('aria-selected', sel ? 'true' : 'false');
+          });
+          srInp.setAttribute('aria-activedescendant', searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '');
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
           searchFocusIdx = Math.max(0, searchFocusIdx - 1);
-          hits.forEach((h, i) => h.classList.toggle('focused', i === searchFocusIdx));
+          hits.forEach((h, i) => {
+            const sel = i === searchFocusIdx;
+            h.classList.toggle('focused', sel);
+            h.setAttribute('aria-selected', sel ? 'true' : 'false');
+          });
+          srInp.setAttribute('aria-activedescendant', searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '');
         } else if (e.key === 'Enter') {
           const picked = hits[Math.max(0, searchFocusIdx)];
           if (picked && picked.dataset.searchRoute) {

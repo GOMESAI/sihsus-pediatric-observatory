@@ -258,3 +258,14 @@
 * **Nova regra permanente derivada:**
   - **`R-SSOT-01` (Zero Fallback Numérico Obsoleto & Manifesto Completo):** componentes de UI nunca usam números históricos como fallback quando o SSOT falha (`'N/A'` explícito); o manifesto SHA-256 inclui obrigatoriamente o próprio gate de release, `requirements.lock`, `CITATION.cff`, `CHANGELOG.md` e `PROJECT_METADATA.json`.
 * **Passada cega de `Ma'at (Auditor)`:** Reauditoria cega concluída (`12f8e9bf-7e45-470b-935c-acd892a0996a`, somente leitura) após correção dos `4` desvios `P1-9` do VETO inicial (`8 Pilares`, `0/8`, `146` no `I18N.en` e `BUILD_JOURNAL.md`, `47 entradas`, `readmeHtml` Sec. 2.A `132/132` CLI-gated e Gate 4 `yml/yaml`). Notas: `D3=2/3`, `D1-código=2/3`, `D2=2/3`, `D5-código=2/3`, `D6=1/3` (Etapa 5), `D7=0/3` (Etapa 6). **VETO da Etapa 4 levantado** para avançar à Etapa 5; **VETO GERAL** mantido até Etapas 5–6.
+
+
+---
+
+## Entrada 16 — `2026-12-22` (`fix/etapa5-function-filters-search-content`) · Etapa 5: Reset Completo, Lentes sem Perda de Contexto & Busca Combobox (`P1-10`–`P1-12`)
+
+* **Escopo:** restauração completa de estado em `epiFilterResetBtn` (`epiFilter`, `analyticsMode`, `analyticsScope`, `annualChartMetric`, `epiModalAlertId`), debounce de `180ms` em `epiFilterQuery`, preservação de `nav.activeRoute` ao alternar entre **Executivo** e **Técnico**, busca global com `role="combobox"`/`listbox`/`option`/`aria-activedescendant`/`aria-live="polite"` + debounce `140ms` e deduplicação por `routeId` em `assets/js/search-index.js`.
+* **Alternativa rejeitada:** *Manter navegação automática para `overview/executive-summary` ou `engineering/architecture` ao trocar de lente* — rejeitada porque fazia o usuário perder a página que estava lendo (`P1-11`).
+* **Nova regra permanente derivada:**
+  - **`R-UX-01` (Preservação de Contexto na Troca de Lente, Reset Integral & Combobox ARIA):** trocar lente (`Executivo`/`Técnico`) ou idioma nunca descarta a rota ativa; botões de Reset restauram escopo, métrica, período e filtros; inputs de busca global seguem padrão `combobox`/`listbox`/`option` com `aria-live` e debounce.
+* **Passada cega de `Ma'at (Auditor)`:** Concluída (`0cdad970-8d08-4622-bf76-71b9f096826a`, somente leitura) sobre `fix/etapa5-function-filters-search-content`. Reset completo, preservação de rota nas lentes, busca `combobox`/`listbox`/`option`/`aria-live` com debounce e deduplicação por `routeId` confirmados em código (`D2=2/3`, `D6=2/3`, `D7=0/3` Etapa 6). Drift P2 em `docs/BUILD_JOURNAL.md:36` corrigido (`149`). **VETO da Etapa 5 levantado** para avançar à Etapa 6; **VETO GERAL** mantido até Etapa 6.

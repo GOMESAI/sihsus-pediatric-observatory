@@ -808,3 +808,24 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei (fora do escopo da Etapa 4):** Filtros/Reset/busca/conteúdo (**Etapa 5**), contraste WCAG AA/a11y/mobile/monólito/dependências (**Etapa 6**) e prova ao vivo em navegador dos cliques do shell.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 5** (*Função, Filtros, Lentes, Busca e Conteúdo*). `[Registro original do autor]`
+
+
+---
+
+### Entrada 48 — `2026-12-22` (`fix/etapa5-function-filters-search-content`) · Etapa 5: Função, Filtros, `Reset` Completo, Lentes sem Perda de Contexto & Busca Combobox (`P1-10`–`P1-12`)
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega de `Ma'at (Auditor)`).
+* **Contexto e releitura prévia:** Relidas a **Entrada `47`** deste diário e a **Entrada `15`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `5` autorizada por Gabriel (`pode continuar`).
+* **Eu tentei:** Fechar `P1-10`, `P1-11` e `P1-12` — garantindo `Reset` completo de filtros/escopo/métrica, debounce em busca e filtro, preservação de rota ao trocar entre **Executivo** e **Técnico**, e busca global única com padrão ARIA `combobox`/`listbox`/`option`.
+* **Eu observei (evidência — zero valor protegido):**
+  1. `index.html`: `epiFilterResetBtn` agora restaura também `analyticsScope = 'historical'`, `annualChartMetric = 'chapter_v_aihs'` e `epiModalAlertId = null` (além de `epiFilter` e `analyticsMode`); `epiFilterQuery` passou a usar debounce de `180ms` (`epiQueryTimer`).
+  2. `assets/js/workspace-shell.js`: removida a navegação forçada em `wsLensExecBtn`/`wsLensTechBtn` que fazia perder a página atual ao alternar entre **Executivo** e **Técnico** (`P1-11`); `#wsSearchInput` recebeu padrão completo `role="combobox"` (`aria-autocomplete="list"`, `aria-expanded`, `aria-controls="wsSearchResultsList"`, `aria-activedescendant`), `#wsSearchResultsList` recebeu `role="listbox"` + `role="option"` + `aria-selected`, adicionado `#wsSearchStatus` (`aria-live="polite"`) anunciando contagem de resultados e debounce de `140ms` (`__wsSearchDebounce`).
+  3. `assets/js/search-index.js`: adicionada deduplicação estrita por `routeId` (`seenRoutes`) para impedir resultados duplicados.
+  4. `tests/test_etapa5_function_filters_search.py`: `3` novos testes (`149` testes totais alinhados no SSOT). `[Registro técnico verificado]`
+* **Eu errei/acertei porque (causa raiz):** Alternar lente navegando para outra rota e re-renderizar o DOM inteiro a cada tecla em busca/filtro quebravam a continuidade de leitura (`P1-11`) e a performance de digitação (`P1-10`).
+* **O teste/cheque que teria capturado:** `tests/test_etapa5_function_filters_search.py`.
+* **Regra nova ou ajuste:** **`R-UX-01`** (*Preservação de Contexto na Troca de Lente, Reset Integral & Combobox ARIA*) em `docs/TWIN_JUDGES_LEARNING_LOG.md` (**Entrada `16`**).
+* **Passada cega de `Ma'at (Auditor)`:** Concluída de forma independente (`0cdad970-8d08-4622-bf76-71b9f096826a`, somente leitura, sem shell/browser) sobre `fix/etapa5-function-filters-search-content`. Refutações de Reset incompleto, perda de rota ao trocar de lente, ausência de combobox/listbox/option ARIA, debounce e duplicação de `routeId` na busca falharam. Notas: `D1=2/3`, `D2=2/3`, `D3=2/3`, `D4=2/3`, `D5=2/3`, `D6=2/3`, `D7=0/3` (Etapa 6), `D8=2/3`, `D9=2/3`, `D10=2/3`, `D11=2/3`, `D12=1/3` (execução ao vivo `não verificada` por Ma'at). Achado P2 menor (`docs/BUILD_JOURNAL.md:36` com `146` vs `149`) alinhado no ato. **VETO da Etapa 5 levantado** para avançar à Etapa 6; **VETO GERAL** mantido ativo até fechamento da Etapa 6.
+* **O que eu não verifiquei (fora do escopo da Etapa 5):** Contraste WCAG AA, leitor de tela NVDA/VoiceOver, zoom `200/400%`, mobile real, extração do monólito `index.html` e pin de hashes/actions no CI (**Etapa 6**), além de cliques ao vivo em navegador nesta rodada.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 6** (*Acessibilidade, Mobile, Performance, Monólito, Dependências & Fechamento*). `[Registro original do autor]`

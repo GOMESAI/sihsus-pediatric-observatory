@@ -380,6 +380,7 @@
     const qFold = foldText(q);
     const tokens = tokenizeQuery(qFold);
     const seenKeys = new Set();
+    const seenRoutes = new Set();
     const grouped = {};
 
     docs.forEach(doc => {
@@ -388,8 +389,9 @@
       const allMatch = tokens.every(tok => tokenMatches(hay, hayCompact, tok));
       if (!allMatch) return;
       const key = `${doc.routeId}::${doc.title}`;
-      if (seenKeys.has(key)) return;
+      if (seenKeys.has(key) || seenRoutes.has(doc.routeId)) return;
       seenKeys.add(key);
+      seenRoutes.add(doc.routeId);
 
       if (!grouped[doc.catId]) {
         grouped[doc.catId] = { catLabel: doc.catLabel, items: [] };
