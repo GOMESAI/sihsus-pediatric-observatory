@@ -34,5 +34,5 @@ jobs:
       - name: Run automated pytest suite
         run: pytest -q -p no:cacheprovider
 
-      - name: Run unified release gates (7/7 controls: SSOT+Lock, UI Hygiene, <5/Derivation, Privacy, Security, Links, SHA-256)
+      - name: "Run unified release gates (7/7 controls: SSOT+Lock, UI Hygiene, <5/Derivation, Privacy, Security, Links, SHA-256)"
         run: python scripts/verify_release_gates.py

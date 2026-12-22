@@ -134,3 +134,15 @@
   - `R-TXT-03`: Um residual **PARCIAL INTENCIONAL** transparente com roadmap documentado (`B9` `'unsafe-inline'`) é sempre preferível a declarar fechamento cosmético não comprovado.
   - `R-PERF-01`: Toda otimização mobile deve registrar `runs` brutos + mediana em cenários `BEFORE`/`AFTER` comparáveis, reportando ganhos estruturais determinísticos (elementos animados, overlays, overflow) sem exagerar ruído de latência.
 * **Aceite formal & autorização (`2026-12-21`):** Gabriel Gomes da Silva **aceitou formalmente o residual intencional `B9`** (`'unsafe-inline'` no `<script>` legado até refatoração modular futura) e autorizou a **Opção A** (`git push` da branch `fix/part5-text-science-final-audit` para o GitHub, sem merge, tag ou release).
+
+---
+
+## Entrada 07 — `2026-12-21` (`fix/part5-text-science-final-audit`) · Correção Pós-Push do YAML de CI (`.github/workflows/ci.yml:37`, Ref. Entrada `05` / `6a1b548`)
+
+* **Causa raiz detectada na verificação remota do GitHub Actions:** os runs `50951373920` (Parte 4, `6a1b548`) e `50955159600` (Parte 5, `c3b5326`) falharam imediatamente (`jobs: []`) com erro de parse YAML porque o valor de `name:` em `.github/workflows/ci.yml:37` continha `: ` sem aspas (`controls: SSOT+Lock`), disparando `yaml.scanner.ScannerError`. O teste `test_b8_ci_installs_from_requirements_lock_and_all_deps_pinned()` checava apenas substrings de texto e não parseava o YAML.
+* **Correção aplicada:**
+  1. Aspas duplas adicionadas ao `name:` da linha `37` em `.github/workflows/ci.yml`.
+  2. `test_b8_ci_installs_from_requirements_lock_and_all_deps_pinned()` (`tests/test_part4_engineering_gates_a11y.py`) reforçado com `yaml.safe_load()` sobre `ci.yml` (`isinstance(parsed_ci, dict) and "jobs" in parsed_ci`) e sobre todos os `*.yml`/`*.yaml` em `.github/`. Total de testes mantido em **`135`**.
+* **Alternativa rejeitada:** *Remover o texto descritivo dos 7 controles do nome do step* — rejeitada por perder rastreabilidade visual no log do GitHub Actions; citar o valor entre aspas preserva clareza e validade YAML.
+* **Nova regra permanente derivada:**
+  - `R-ENG-05`: Todo arquivo YAML de workflow/configuração em `.github/` editado deve ser validado via `yaml.safe_load()` em `pytest` antes de qualquer `push` — checagem por substring nunca substitui parse estrutural.

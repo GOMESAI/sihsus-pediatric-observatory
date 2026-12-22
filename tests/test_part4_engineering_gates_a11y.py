@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+import yaml
 
 
 def _read(rel: str) -> str:
@@ -42,6 +43,11 @@ def test_b7_verify_release_gates_executes_all_7_controls_dynamically() -> None:
 
 def test_b8_ci_installs_from_requirements_lock_and_all_deps_pinned() -> None:
     ci = _read(".github/workflows/ci.yml")
+    parsed_ci = yaml.safe_load(ci)
+    assert isinstance(parsed_ci, dict) and "jobs" in parsed_ci, "ci.yml must parse as a valid GitHub Actions workflow mapping"
+    for wf_path in sorted(list(Path(".github").rglob("*.yml")) + list(Path(".github").rglob("*.yaml"))):
+        parsed_wf = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
+        assert isinstance(parsed_wf, dict), f"Invalid YAML mapping in {wf_path}"
     assert "cache-dependency-path: requirements.lock" in ci
     assert "pip install --no-cache-dir -r requirements.lock" in ci
     assert "pip check" in ci
