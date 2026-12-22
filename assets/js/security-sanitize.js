@@ -44,15 +44,18 @@
   const PUBLIC_HISTORICAL_ALLOWED_KEYS = new Set([
     'period', 'uf', 'municipality_code', 'months_validated',
     'full_series_complete', 'reconciliation_historical',
-    'epidemiological_historical', 'yearly_series', 'monthly_series_132',
+    'epidemiological_historical', 'yearly_series',
     'pandemic_comparison', 'highlights', 'privacy_governance'
   ]);
   const NON_COUNT_NUMERIC_KEYS = new Set([
     'year', 'month', 'quarter', 'rank', 'order', 'small_cell_threshold',
     'total_years', 'months_validated', 'yearsCount', 'size_bytes',
     'mean_days', 'median_days', 'min_days', 'max_days', 'std_days',
-    'pct', 'pct_of_chapter_v', 'pct_of_annual_capv', 'diagsec1_pct',
-    'chapter_v_share_pct', 'mean_annual_cap_v', 'female_pct', 'male_pct',
+    'mean_los_cap_v', 'pct', 'pctOfChapterV', 'pct_of_chapter_v', 'pct_of_annual_capv',
+    'diagsec1_pct', 'st_primary_pct', 'capv_primary_pct', 'diagsec2_to_9_pct',
+    'chapter_v_share_pct', 'chapter_v_rate_pct', 'all_pediatric_rate_pct',
+    'in_munic_pct', 'chapter_v_top2_cnes_share_pct', 'chapter_v_h2_share_pct',
+    'mean_annual_cap_v', 'female_pct', 'male_pct',
     'urgency_pct', 'mortality_rate_pct'
   ]);
 
@@ -123,10 +126,11 @@
           }
           out[k] = mapOut;
         } else if (k === 'public_total' && v && typeof v === 'object') {
+          const maskedVal = v.suppressed ? null : maskSmallCellValue(v.value);
           out[k] = {
             ...v,
-            value: v.suppressed ? null : maskSmallCellValue(v.value),
-            display: v.suppressed ? (v.display || '<5') : String(maskSmallCellValue(v.value ?? v.display ?? 0))
+            value: maskedVal,
+            display: v.suppressed ? '<5' : String(maskedVal ?? 0)
           };
         } else {
           out[k] = maskCountsDeep(v, k);
@@ -198,9 +202,9 @@
 
   function sanitizeReconciliationBlock(recIn) {
     if (!recIn || typeof recIn !== 'object') return null;
-    const rec = { ...recIn };
-    const arithOk = verifyReconciliationArithmetic(rec);
-    rec.reconciliation_balanced = (rec.reconciliation_balanced === false) ? false : arithOk;
+    const rec = maskCountsDeep({ ...recIn }, '');
+    const arithOk = verifyReconciliationArithmetic(recIn);
+    rec.reconciliation_balanced = (recIn.reconciliation_balanced === false) ? false : arithOk;
     return rec;
   }
 
@@ -251,9 +255,6 @@
         if (hist.epidemiological_historical) hist.epidemiological_historical = sanitizeEpidemioBlock(hist.epidemiological_historical);
         if (Array.isArray(hist.yearly_series)) {
           hist.yearly_series = hist.yearly_series.map(row => maskCountsDeep(row, ''));
-        }
-        if (Array.isArray(hist.monthly_series_132)) {
-          hist.monthly_series_132 = hist.monthly_series_132.map(row => maskCountsDeep(row, ''));
         }
         if (hist.highlights) hist.highlights = maskCountsDeep(hist.highlights, '');
         snap.historical_analytics = hist;

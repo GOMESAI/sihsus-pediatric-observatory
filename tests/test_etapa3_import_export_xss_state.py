@@ -116,7 +116,7 @@ def test_etapa3_hostile_import_remasks_small_cells_and_rejects_fake_reconciliati
         assert "delete f01.f01_cnes_list;" in js
         assert "f01.f01_age_band_public = '10–17y (aggregated)';" in js
         assert "function sanitizeNonCountNumeric(" in js
-        assert "rec.reconciliation_balanced = (rec.reconciliation_balanced === false) ? false : arithOk;" in js
+        assert "rec.reconciliation_balanced = (recIn.reconciliation_balanced === false) ? false : arithOk;" in js
 
 
 def test_etapa3_public_export_excludes_private_notes_and_backup_is_labeled() -> None:

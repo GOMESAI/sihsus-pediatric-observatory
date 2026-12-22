@@ -826,8 +826,8 @@
     const originText = cfg.projectOriginConception
       ? esc(cfg.projectOriginConception)
       : (isEn ? `Pending confirmation · Earliest Git commit: ${cfg.firstGitCommitDate}` : `Concepção pendente · Primeiro commit Git: ${cfg.firstGitCommitDate}`);
-    const testTotal = Number(cfg.automatedTestCount || 118);
-    const shaTotal = Number(cfg.manifestArtifactCount || 162);
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 'N/A';
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 'N/A';
     const verLabel = esc(cfg.releaseVersion || 'v5.7.0');
     const titleHtml = isEn
       ? '<span class="ws-title-accent">SIH/SUS</span> Pediatric Hospitalization Observatory'
@@ -1320,8 +1320,8 @@
 
     if (key === 'government-brief') {
       const cfgGov = global.PROJECT_PROFILE_CONFIG || {};
-      const tCnt = Number(cfgGov.automatedTestCount || 118);
-      const dCnt = Number(cfgGov.diaryEntryCount || 38);
+      const tCnt = cfgGov.automatedTestCount != null ? Number(cfgGov.automatedTestCount) : 'N/A';
+      const dCnt = cfgGov.diaryEntryCount != null ? Number(cfgGov.diaryEntryCount) : 'N/A';
       const q8 = [
         [isEn ? 'What is the problem?' : 'Qual é o problema?', isEn ? 'Pediatric SUS hospitalization data are public yet hard to verify, reconcile, and translate safely into planning signals.' : 'Dados de internações pediátricas do SUS são públicos, mas difíceis de conferir, reconciliar e traduzir com segurança para gestão.'],
         [isEn ? 'Where and who?' : 'Onde e em quem?', isEn ? 'Residents aged 0–17 strictly: Montes Claros/MG (Niche A, mental health) and Minas Gerais statewide (Niches B & C, scorpionism & COVID-19).' : 'Exclusivamente 0–17 anos: Montes Claros/MG (Nicho A, saúde mental) e Minas Gerais estadual (Nichos B e C, escorpionismo e COVID-19).'],
@@ -1854,7 +1854,7 @@
     if (key === 'build-journal') {
       const repoBlob = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
       const cfg = global.PROJECT_PROFILE_CONFIG || {};
-      const testTotal = Number(cfg.automatedTestCount || 118);
+      const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 'N/A';
       const verTag = esc(cfg.releaseVersion || 'v5.7.0');
       const milestones = [
         ['1 · 2026-11-28 → 12-07', isEn ? 'Pre-Git Author Record · Retrospective' : 'Pré-Git (Autor) · Retrospectivo', 'badge-muted', isEn ? 'Smartphone Draft → Desktop & GitHub' : 'Rascunho no Celular → PC & GitHub', isEn ? 'Initial study spreadsheet started on smartphone (Nov 28), migrated to desktop (Dec 3), published to GitHub (Dec 7) alongside DIO/Itaú Java+IA (22%).' : 'Planilha inicial no smartphone (28/11), migração ao PC (03/12) e primeiros commits no GitHub (07/12), conectado ao bootcamp Itaú + DIO (22%).', 'overview/executive-summary'],
@@ -2022,8 +2022,8 @@
     // Dedicated evidence-rich pages (replacing old generic fallback card with stale 136/102 counts)
     const cfgP = global.PROJECT_PROFILE_CONFIG || {};
     const repoBase = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
-    const artCount = Number(cfgP.manifestArtifactCount || 161);
-    const qaCount = Number(cfgP.automatedTestCount || 118);
+    const artCount = cfgP.manifestArtifactCount != null ? Number(cfgP.manifestArtifactCount) : 'N/A';
+    const qaCount = cfgP.automatedTestCount != null ? Number(cfgP.automatedTestCount) : 'N/A';
     const whFb = m.warehouseSummary || {};
 
     if (key === 'data-validation') {
@@ -2126,7 +2126,7 @@
 
     if (key === 'technical-docs-map') {
       const docsList = [
-        ['docs/AUTHOR_DEVELOPMENT_DIARY.md', isEn ? `First-person chronological diary (${Number(cfgP.diaryEntryCount || 38)} entries)` : `Diário cronológico em 1ª pessoa (${Number(cfgP.diaryEntryCount || 38)} entradas)`],
+        ['docs/AUTHOR_DEVELOPMENT_DIARY.md', isEn ? `First-person chronological diary (${cfgP.diaryEntryCount != null ? Number(cfgP.diaryEntryCount) : 'N/A'} entries)` : `Diário cronológico em 1ª pessoa (${cfgP.diaryEntryCount != null ? Number(cfgP.diaryEntryCount) : 'N/A'} entradas)`],
         ['docs/SCIENTIFIC_REVALIDATION_P1.md', isEn ? 'IBGE 2022 rates, completeness & ethics' : 'Taxas IBGE 2022, completude e ética'],
         ['docs/CID10_SEMANTIC_AND_F01_REPORT.md', isEn ? '11-block ICD-10 semantics & F01 SIGTAP audit' : 'Matriz CID-10 em 11 blocos e auditoria F01'],
         ['docs/PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md', isEn ? 'LGPD Art. 14, ECA Digital & ANPD mapping' : 'Mapeamento LGPD Art. 14, ECA Digital e ANPD'],

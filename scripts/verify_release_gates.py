@@ -84,6 +84,9 @@ def check_ssot_version_and_lock(root: Path) -> list[str]:
         if not ref.endswith(f"?v={ver}"):
             errs.append(f"index.html asset missing ?v={ver}: {ref}")
 
+    manifest_meta = json.loads((root / "PROJECT_INTEGRITY_MANIFEST.json").read_text(encoding="utf-8"))
+    if manifest_meta.get("version") != ver:
+        errs.append(f"PROJECT_INTEGRITY_MANIFEST.json version {manifest_meta.get('version')} != {ver}")
     # Lockfile & CI parity check (B8)
     req_path = root / "requirements.txt"
     lock_path = root / "requirements.lock"
@@ -256,6 +259,17 @@ def check_manifest(root: Path) -> list[str]:
     arts = m.get("artifacts", [])
     if m.get("artifact_count") != len(arts):
         errs.append(f"Manifest artifact_count ({m.get('artifact_count')}) != len(artifacts) ({len(arts)})")
+    tracked_paths = {item.get("path") for item in arts}
+    required_core = (
+        "scripts/verify_release_gates.py",
+        "requirements.lock",
+        "CITATION.cff",
+        "CHANGELOG.md",
+        "PROJECT_METADATA.json",
+    )
+    for req_p in required_core:
+        if (root / req_p).exists() and req_p not in tracked_paths:
+            errs.append(f"Manifest missing core governance/gate/lock artifact: {req_p}")
     for item in arts:
         p = root / item["path"]
         if not p.exists():
@@ -271,8 +285,8 @@ def main() -> int:
     checks = [
         ("1. SSOT version & lockfile parity", check_ssot_version_and_lock),
         ("2. Active UI hygiene", check_active_ui_hygiene),
-        ("3. Small-cell (<5) & structural leak scan (md/html/js/py/json/dax/bim/sql/yml)", check_small_cell_and_derivation),
-        ("4. Child privacy IDs (LGPD/ECA: md/js/css/html/dax/sql/py/json/bim/yml)", check_privacy),
+        ("3. Small-cell (<5) & structural leak scan (md/html/js/py/json/dax/bim/sql/yml/yaml)", check_small_cell_and_derivation),
+        ("4. Child privacy IDs (LGPD/ECA: md/js/css/html/dax/sql/py/json/bim/yml/yaml)", check_privacy),
         ("5. Security guard", check_security),
         ("6. Local Markdown links", check_markdown_links),
         ("7. SHA-256 manifest", check_manifest),

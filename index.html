@@ -139,7 +139,7 @@
             <h2 id="reproTitle"></h2>
             <p class="muted" style="margin-top:2px;" id="reproHint"></p>
           </div>
-          <span id="reproBadge" class="badge badge-muted mono">0/7</span>
+          <span id="reproBadge" class="badge badge-muted mono">0/8</span>
         </div>
         <div id="reproList" class="grid-2" style="margin-top:10px;"></div>
       </div>
@@ -289,7 +289,7 @@
           lead: 'Before drawing any quantitative conclusion, every step must verify:',
           items: [
             '<strong>Clear delimitation:</strong> problem, population (0–17), territory (Montes Claros/MG), period (2015–2025), source (SIH/SUS), and hospital-only care scope.',
-            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (137 tests).',
+            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (146 tests).',
             '<strong>Epidemiological Rigor (Stage 2):</strong> Distinguish hospitalizations, AIHs (<code>IDENT</code>), and unique patients; compute month-by-month evolution, peak month, dominant age stratum, and leading Chapter V pathology accurately; never infer suicide attempts from <code>X60–X84</code>.',
             '<strong>BI, Security &amp; Integrity (Stages 3 &amp; 4):</strong> Interactive Power BI / Web charts, defensive static scanner (<code>security_guard.py</code>), SHA-256 artifact manifest (<code>PROJECT_INTEGRITY_MANIFEST.json</code>), and technical reports (<code>docs/annual_2024_report.md</code>) with explicit limitations.'
           ]
@@ -326,7 +326,7 @@
         scheduleHeaders: ['Week / Stage', 'Engineering Focus', 'Stack', 'Planned Deliverables & Milestones'],
         scheduleRows: [
           { id: 'w1', label: 'Week 1', focus: 'Delimitation, Pilot & 12-Month Reference Config', tool: 'DATASUS · Python', meta: 'Study SIH/SUS, validate 10+3 fields, configure 2024 annual cohort in config/project_config.yaml, audit 12/132 coverage keeping Mode 3 locked.' },
-          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 142 pytest tests.' },
+          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 146 pytest tests.' },
           { id: 'w3', label: 'Week 3 · Stage 2', focus: 'Month-by-Month Analytics & SQL Epidemiology', tool: 'SQL · Python', meta: 'Build sql/schema.sql, sql/epidemiological_queries.sql & src/annual_analytics.py: Jan–Dec peak, dominant age (15–17), F32/F329 ranking & IDENT audit.' },
           { id: 'w4', label: 'Week 4 · Stages 3 & 4', focus: 'BI Charts, Reproducibility, Security & Report', tool: 'Power BI · Streamlit · Report', meta: 'Integrate monthly chart & annual highlights in Panel/BI, publish docs/annual_2024_report.md, verify security-audit & SHA-256 manifest.' }
         ],
@@ -340,7 +340,7 @@
         routineBlocks: [
           { title: '1. Official Docs & Data Architecture', pct: '35%', desc: 'Review SIH/SUS dictionaries, ICD-10 tables, and Python/SQL/Power BI patterns while updating docs/.' },
           { title: '2. Hands-On Coding, SQL & BI Execution', pct: '55%', desc: 'Implement Python + Pandas ETL in src/, SQL models/queries in sql/, and Power BI visuals keeping raw files untouched.' },
-          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (137 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
+          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (146 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
         ],
         rigorTitle: '🛡️ Epidemiological Rigor Lens',
         clearRigorBtn: 'Clear checks',
@@ -400,12 +400,12 @@
         sourcesTitle: '📚 Official Sources & Technical Stack',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Official ICD-10 Tables', desc: 'Hospital Morbidity module (TabNet & File Transfer <span class="mono">RD</span> microdata) and WHO/DATASUS ICD-10 tables to validate the 10 fields and 2025 coverage.' },
-          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 135 automated <span class="mono">pytest</span> checks.' },
+          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 146 automated <span class="mono">pytest</span> checks.' },
           { title: 'SQLite Star Schema & Power BI (Stage 2 & Stage 3)', desc: 'Verified SQLite Star Schema (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) and Power BI semantic package (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Quick Reference · Python, SQL, Pytest & Integrity',
         cheatSub: 'Practical commands and guardrails across Stages 1 to 4:',
-        cheatBody: `# Setup, Security Audit & Reproducibility Tests (137 tests)
+        cheatBody: `# Setup, Security Audit & Reproducibility Tests (146 tests)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -476,7 +476,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
             <h2>2. Technological Differentiation &amp; Applied Innovation</h2>
             <p><strong>Core Concept:</strong> <em>Integrated application of Data Engineering, Data Science, and automation technologies to strengthen research workflows and the acquisition, processing, validation, and organization of public healthcare data.</em></p>
             <ul>
-              <li><strong>A. Automation of Healthcare Research &amp; Collection:</strong> Controlled single-competency &amp; 12-month reference-year cohort (<code>run-annual</code>) DATASUS acquisition, manual <code>.dbc</code> import, cryptographic SHA-256 duplicate prevention, crash-resilient execution manifests, automated validation reports, and dashboard snapshot sync (full 2015–2025 Mode 3 remains locked until authorization).</li>
+              <li><strong>A. Automation of Healthcare Research &amp; Collection:</strong> Controlled single-competency &amp; 12-month reference-year cohort (<code>run-annual</code>) DATASUS acquisition, manual <code>.dbc</code> import, cryptographic SHA-256 duplicate prevention, crash-resilient execution manifests, automated validation reports, and dashboard snapshot sync (full 2015–2025 Mode 3 validated across <code>132/132</code> months via explicit CLI confirmation gate).</li>
               <li><strong>B. Data Engineering Applied to Healthcare:</strong> <code>DATASUS (SIH/SUS)</code> → <strong><code>Extraction Harness (acquisition/)</code></strong> → <code>Python + Pandas (src/)</code> → <code>SQL (sql/)</code> → <code>Pytest (tests/)</code> → planned <code>Power BI (.pbix)</code>.</li>
               <li><strong>C. Reproducibility &amp; Reliability:</strong> Untouched raw files, versioned transformation rules (<code>COD_IDADE</code>, <code>MUNIC_RES=314330</code>), stage-by-stage reconciliation separating target exclusions from out-of-territory records, and automated tests.</li>
               <li><strong>D. Transformation of Data into Knowledge:</strong> <code>Acquisition → Automation → Processing → Validation → Structured Storage → Analysis → Bilingual Documentation</code>.</li>
@@ -630,7 +630,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
           lead: 'Antes de qualquer conclusão quantitativa, todas as etapas devem verificar:',
           items: [
             '<strong>Delimitação clara:</strong> problema, população (0–17), território (Montes Claros/MG), período (2015–2025), fonte (SIH/SUS) e escopo apenas hospitalar.',
-            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (142 testes).',
+            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (146 testes).',
             '<strong>Rigor epidemiológico (Etapa 2):</strong> distinguir internações, AIHs (<code>IDENT</code>) e pacientes únicos; apurar evolução mês a mês, mês de pico, faixa etária dominante e CID-10 líder na faixa e no fechamento anual; nunca inferir tentativa de suicídio de <code>X60–X84</code>.',
             '<strong>BI, Segurança &amp; Integridade (Etapas 3 e 4):</strong> gráficos no Power BI e Painel Web, scanner estático defensivo (<code>security_guard.py</code>), manifesto SHA-256 (<code>PROJECT_INTEGRITY_MANIFEST.json</code>) e relatórios (<code>docs/annual_2024_report.md</code>) com limitações explícitas.'
           ]
@@ -667,7 +667,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         scheduleHeaders: ['Semana / Etapa', 'Foco de Engenharia', 'Stack', 'Entregáveis e Marcos Planejados'],
         scheduleRows: [
           { id: 'w1', label: 'Semana 1', focus: 'Delimitação, Piloto & Config 12 Meses', tool: 'DATASUS · Python', meta: 'Estudar SIH/SUS, validar 10+3 campos, configurar coorte anual 2024 em config/project_config.yaml e auditar 12/132 na matriz mantendo Modo 3 bloqueado.' },
-          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 142 testes pytest.' },
+          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 146 testes pytest.' },
           { id: 'w3', label: 'Semana 3 · Etapa 2', focus: 'Série Mensal, SQL & Fechamento Anual (AIHs)', tool: 'SQL · Python', meta: 'Estruturar sql/schema.sql, sql/epidemiological_queries.sql e src/annual_analytics.py: pico mensal, faixa dominante (15–17), F32/F329 e auditoria IDENT.' },
           { id: 'w4', label: 'Semana 4 · Etapas 3 e 4', focus: 'BI Mensal, Reprodutibilidade, Segurança & Relatório', tool: 'Power BI · Streamlit · Texto', meta: 'Integrar gráfico mês a mês e 4 destaques no Painel/BI, publicar docs/annual_2024_report.md, validar security-audit e manifesto SHA-256.' }
         ],
@@ -681,7 +681,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         routineBlocks: [
           { title: '1. Documentação Oficial & Arquitetura', pct: '35%', desc: 'Consultar dicionário do SIH/SUS, tabela CID-10 oficial e padrões de Python/SQL/Power BI atualizando docs/.' },
           { title: '2. Código, Modelagem SQL & Power BI', pct: '55%', desc: 'Desenvolver ETL Python + Pandas em src/, modelagem e consultas em sql/ e visuais no Power BI preservando dados brutos.' },
-          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (142 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
+          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (146 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
         ],
         rigorTitle: '🛡️ Lente de Rigor Epidemiológico',
         clearRigorBtn: 'Limpar checks',
@@ -741,12 +741,12 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         sourcesTitle: '📚 Fontes Oficiais & Stack Técnica',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Tabela Oficial CID-10', desc: 'Módulo de Morbidade Hospitalar (TabNet & Transferência de Arquivos <span class="mono">RD</span>) e tabelas CID-10 (DATASUS/OMS) para validar os 10 campos e cobertura de 2025.' },
-          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 142 testes automatizados (<span class="mono">pytest</span>).' },
+          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 146 testes automatizados (<span class="mono">pytest</span>).' },
           { title: 'SQLite Star Schema & Power BI (Etapa 2 e Etapa 3)', desc: 'Star Schema SQLite verificado (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) e pacote semântico Power BI (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Cola Rápida · Python, SQL, Pytest & Integridade',
         cheatSub: 'Comandos práticos e regras de ouro das Etapas 1 a 4:',
-        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (142 testes)
+        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (146 testes)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -817,7 +817,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             <h2>2. Diferencial Tecnológico &amp; Inovação Aplicada</h2>
             <p><strong>Conceito Central:</strong> <em>Aplicação integrada de Engenharia de Dados, Ciência de Dados e tecnologias de automação para qualificar processos de pesquisa e a aquisição, coleta, tratamento, validação e organização de dados públicos em saúde.</em></p>
             <ul>
-              <li><strong>A. Automação da Pesquisa e Coleta em Saúde:</strong> Verificação e download controlado de competência única ou coorte anual controlada de 12 meses (<code>run-annual</code>) no DATASUS, importação manual de <code>.dbc</code>, prevenção de duplicidades via SHA-256, manifestos resilientes a falhas, relatórios automáticos e sincronização do painel (Modo 3 completo 2015–2025 permanece travado até autorização).</li>
+              <li><strong>A. Automação da Pesquisa e Coleta em Saúde:</strong> Verificação e download controlado de competência única ou coorte anual controlada de 12 meses (<code>run-annual</code>) no DATASUS, importação manual de <code>.dbc</code>, prevenção de duplicidades via SHA-256, manifestos resilientes a falhas, relatórios automáticos e sincronização do painel (Modo 3 completo 2015–2025 validado nos <code>132/132</code> meses mediante trava explícita de confirmação na CLI).</li>
               <li><strong>B. Engenharia de Dados Aplicada à Saúde:</strong> <code>DATASUS (SIH/SUS)</code> → <strong><code>Extraction Harness (acquisition/)</code></strong> → <code>Python + Pandas (src/)</code> → <code>SQL (sql/)</code> → <code>Pytest (tests/)</code> → <code>Power BI (.pbix planejado)</code>.</li>
               <li><strong>C. Reprodutibilidade e Confiabilidade:</strong> Originais intactos, regras versionadas (<code>COD_IDADE</code>, <code>MUNIC_RES=314330</code>), reconciliação por etapas separando exclusões geográficas de rejeições no município-alvo e suíte automatizada.</li>
               <li><strong>D. Transformação de Dados em Conhecimento:</strong> <code>Aquisição → Automação → Processamento → Validação → Organização → Análise → Documentação Bilíngue</code>.</li>
@@ -948,7 +948,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           { id: 'w2-4', en: 'Apply strict 0–17 filter, create the 5 age strata, and map the 4 ICD-10 groups', pt: 'Aplicar filtro estrito de 0–17 anos, criar as 5 faixas etárias e os 4 grupos CID-10' },
           { id: 'w2-5', en: 'Document all cleaning rules & exclusion counts in docs/transformation_rules.md', pt: 'Documentar todas as regras de limpeza e contagens de exclusão em docs/transformation_rules.md' },
           { id: 'w2-6', en: 'Write and pass automated quality tests in tests/test_data_quality.py (pytest -v)', pt: 'Atualizar e aprovar testes automatizados em tests/test_data_quality.py (pytest -v)' },
-          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 142 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 142 testes pytest' }
+          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 146 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 146 testes pytest' }
         ]
       },
       {
@@ -970,11 +970,11 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         id: 'w4', group: 'w4',
         stepTag: { en: 'Week 4 · Stages 3–4', pt: 'Semana 4 · Etapas 3–4' },
         title: { en: 'Week 4 · Stages 3 & 4: Business Intelligence, Reproducibility & Technical Report', pt: 'Semana 4 · Etapas 3 e 4: Business Intelligence, Reprodutibilidade & Relatório' },
-        subtitle: { en: 'Interactive Power BI dashboard, 7 reproducibility artifacts & rigorous report', pt: 'Dashboard real no Power BI, 7 artefatos de reprodutibilidade e relatório técnico' },
+        subtitle: { en: 'Interactive Power BI dashboard, 8 reproducibility pillars & rigorous report', pt: 'Dashboard real no Power BI, 8 pilares de reprodutibilidade e relatório técnico' },
         items: [
           { id: 'w4-1', en: 'Stage 3 (BI): Connect Power BI to cleaned/SQL layer with mandatory slicers (Year, Sex, Age, ICD-10, IDENT)', pt: 'Etapa 3 (BI): Conectar Power BI à camada tratada/SQL com filtros obrigatórios (Ano, Sexo, Faixa, CID-10, IDENT)' },
           { id: 'w4-2', en: 'Stage 3 (BI): Label metrics strictly as "Hospitalizations / AIHs" (never unique patients) and note 2025 status', pt: 'Etapa 3 (BI): Rotular métricas como "Internações / AIHs" (nunca pacientes únicos) e exibir nota de 2025' },
-          { id: 'w4-3', en: 'Stage 4 (Reproducibility): Verify all 7 reproducibility pillars and clean end-to-end execution from README.md', pt: 'Etapa 4 (Reprodutibilidade): Validar os 7 pilares e execução limpa de ponta a ponta pelo README.md' },
+          { id: 'w4-3', en: 'Stage 4 (Reproducibility): Verify all 8 reproducibility pillars and clean end-to-end execution from README.md', pt: 'Etapa 4 (Reprodutibilidade): Validar os 8 pilares e execução limpa de ponta a ponta pelo README.md' },
           { id: 'w4-4', en: 'Stage 4 (Report): Write Introduction, Objective, Methodology (Python + SQL + ICD-10), Results & Discussion', pt: 'Etapa 4 (Relatório): Redigir Introdução, Objetivo, Metodologia (Python + SQL + CID-10), Resultados e Discussão' },
           { id: 'w4-5', en: 'Stage 4 (Report): Explain self-harm vs. suicide attempts distinction and dedicated readmissions limitation section', pt: 'Etapa 4 (Relatório): Explicar distinção lesões autoprovocadas vs. suicídio e seção de limitação de reinternações' },
           { id: 'w4-6', en: 'Stage 4 (Final Check): Review conclusions for strict alignment with analyzed data and log in Week 4 notebook', pt: 'Etapa 4 (Revisão Final): Garantir conclusões fiéis aos dados analisados e registrar na Semana 4' },
@@ -1001,7 +1001,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       { id: 'rep-4', enTitle: '4. Organized Source & SQL Code', enDesc: 'Modular scripts in src/ and relational SQL in sql/', ptTitle: '4. Código Organizado (Python & SQL)', ptDesc: 'Scripts modulares em src/ e modelagem/queries em sql/' },
       { id: 'rep-5', enTitle: '5. Execution Instructions', enDesc: 'README.md step-by-step commands tested from a clean setup', ptTitle: '5. Instruções de Execução', ptDesc: 'Comandos passo a passo do README.md testados do zero' },
       { id: 'rep-6', enTitle: '6. Pinned Dependencies', enDesc: 'requirements.txt complete and verified in clean virtualenv', ptTitle: '6. Dependências Utilizadas', ptDesc: 'requirements.txt completo e verificado em ambiente virtual limpo' },
-      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 137 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 135 verificações Pytest passando com pytest -v' },
+      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 146 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 146 verificações Pytest passando com pytest -v' },
       { id: 'rep-8', enTitle: '8. Security Audit & SHA-256 Manifest', enDesc: 'security-audit clean & PROJECT_INTEGRITY_MANIFEST.json synced', ptTitle: '8. Auditoria de Segurança & Manifesto SHA-256', ptDesc: 'security-audit limpo e PROJECT_INTEGRITY_MANIFEST.json sincronizado' }
     ];
 
@@ -1036,8 +1036,8 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       { id: 'd-1', stepEn: 'Week 1', stepPt: 'Semana 1', titleEn: 'Pilot Extraction & Validated Data Dictionary', titlePt: 'Extração-Piloto & Dicionário Validado', hint: 'docs/data_dictionary.md + src/extract_pilot.py' },
       { id: 'd-2', stepEn: 'Week 2 · Stage 1', stepPt: 'Semana 2 · Etapa 1', titleEn: 'Python + Pandas ETL Pipeline & Transformation Rules', titlePt: 'Pipeline Python + Pandas & Regras Documentadas', hint: 'src/transform_clean.py + docs/transformation_rules.md' },
       { id: 'd-3', stepEn: 'Week 3 · Stage 2', stepPt: 'Semana 3 · Etapa 2', titleEn: 'SQL Schema & Epidemiological Analytical Queries', titlePt: 'Modelagem SQL & Consultas Epidemiológicas', hint: 'sql/schema.sql + sql/epidemiological_queries.sql' },
-      { id: 'd-4', stepEn: 'Week 4 · Stage 3', stepPt: 'Semana 4 · Etapa 3', titleEn: 'Interactive Power BI Dashboard', titlePt: 'Dashboard Interativo no Power BI', hint: 'bi/painel_sih_moc_0_17.pbix' },
-      { id: 'd-5', stepEn: 'Week 4 · Stage 4', stepPt: 'Semana 4 · Etapa 4', titleEn: 'Quality Test Suite (Pytest) & Technical Report', titlePt: 'Testes Pytest & Relatório Técnico + Reinternações', hint: 'tests/test_data_quality.py + relatorio_tecnico.pdf' },
+      { id: 'd-4', stepEn: 'Week 4 · Stage 3', stepPt: 'Semana 4 · Etapa 3', titleEn: 'Interactive Power BI Dashboard (.pbip)', titlePt: 'Dashboard Interativo no Power BI (.pbip)', hint: 'bi/sihsus_analytics.pbip + bi/dax_measures.dax' },
+      { id: 'd-5', stepEn: 'Week 4 · Stage 4', stepPt: 'Semana 4 · Etapa 4', titleEn: 'Quality Test Suite (Pytest) & Technical Report', titlePt: 'Testes Pytest & Relatório Técnico + Reinternações', hint: 'tests/ + docs/READMISSION_METHODOLOGICAL_BOUNDARY.md' },
       { id: 'd-6', stepEn: 'v2.3.0 · Expansion & Security', stepPt: 'v2.3.0 · Expansão & Segurança', titleEn: 'Epidemiological Expansion (Cap. V × Age, DIAS_PERM), Security Audit & SHA-256 Manifest', titlePt: 'Expansão Epidemiológica (Cap. V × Idade, DIAS_PERM), Auditoria de Segurança & Manifesto SHA-256', hint: 'src/epidemiological_analytics.py + docs/SECURITY_AUDIT.md + PROJECT_INTEGRITY_MANIFEST.json' },
       { id: 'd-7', stepEn: 'v2.4.0 · 12-Month Cohort', stepPt: 'v2.4.0 · Coorte 12 Meses', titleEn: '12-Month Cohort Engine, Monthly Chart, Annual Closure Highlights & Report (2024)', titlePt: 'Coorte Anual 12 Meses, Gráfico Mensal, Destaques de Pico & Relatório Anual (2024)', hint: 'src/annual_analytics.py + docs/annual_2024_report.md' }
     ];
@@ -1081,11 +1081,11 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       },
       w4: {
         title: { en: 'Week 4 · Stages 3 & 4: Power BI, Reproducibility & Report', pt: 'Semana 4 · Etapas 3 e 4: Power BI, Reprodutibilidade & Relatório' },
-        subtitle: { en: 'BI dashboard, 7 reproducibility checks, and technical report with readmissions section', pt: 'Dashboard BI, 7 pilares de reprodutibilidade e relatório técnico com seção de reinternações' },
+        subtitle: { en: 'BI dashboard, 8 reproducibility checks, and technical report with readmissions section', pt: 'Dashboard BI, 8 pilares de reprodutibilidade e relatório técnico com seção de reinternações' },
         techFields: [
           { key: 'periodo', en: 'Study period', pt: 'Período de estudo', phEn: 'e.g., 2026-12-29 to 2027-01-04', phPt: 'ex.: 29/12/2026 a 04/01/2027' },
-          { key: 'pbix', en: 'Stage 3: Power BI (.pbix), DAX measures & slicers', pt: 'Etapa 3: Power BI (.pbix), medidas DAX e filtros', phEn: 'KPIs, slicers (Year, Sex, Age, ICD-10, IDENT) & disclaimers', phPt: 'Indicadores, filtros (Ano, Sexo, Faixa, CID-10, IDENT) e notas' },
-          { key: 'relatorio', en: 'Stage 4: Reproducibility audit (7/7 artifacts)', pt: 'Etapa 4: Auditoria de reprodutibilidade (7/7 artefatos)', phEn: 'Verified clean clone/install/pytest/pipeline run', phPt: 'Execução limpa testada do zero (install, pytest, pipeline)' },
+          { key: 'pbix', en: 'Stage 3: Power BI (.pbip), DAX measures & slicers', pt: 'Etapa 3: Power BI (.pbip), medidas DAX e filtros', phEn: 'KPIs, slicers (Year, Sex, Age, ICD-10, IDENT) & disclaimers', phPt: 'Indicadores, filtros (Ano, Sexo, Faixa, CID-10, IDENT) e notas' },
+          { key: 'relatorio', en: 'Stage 4: Reproducibility audit (8/8 pillars)', pt: 'Etapa 4: Auditoria de reprodutibilidade (8/8 pilares)', phEn: 'Verified clean clone/install/pytest/pipeline run', phPt: 'Execução limpa testada do zero (install, pytest, pipeline)' },
           { key: 'discussao', en: 'Stage 4: Report chapters & self-harm distinction', pt: 'Etapa 4: Capítulos do relatório e distinção CID-10', phEn: 'Intro, Method, Results, Discussion & self-harm distinction', phPt: 'Intro, Método, Resultados, Discussão e distinção de lesões' },
           { key: 'reinternacoes', en: 'Stage 4: Limitations & Readmissions section', pt: 'Etapa 4: Seção de Limitações e Reinternações', phEn: 'No individual ID; admissions/AIHs/patients distinction', phPt: 'Sem ID individual; distinção internações/AIHs/pacientes' },
           { key: 'revisaoFinal', en: 'Final validation of all deliverables', pt: 'Validação final de todos os entregáveis', phEn: 'Python, SQL, Pytest, Power BI & Report signed off', phPt: 'Python, SQL, Pytest, Power BI e Relatório validados' }
@@ -1168,11 +1168,18 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           : { verified: false, note: '' };
       });
       const deliverables = {};
+      const COMPLETED_DELIVERABLE_PATHS = {
+        'd-1': 'docs/data_dictionary.md + src/extract_pilot.py',
+        'd-2': 'src/transform_clean.py + docs/transformation_rules.md',
+        'd-3': 'sql/schema.sql + sql/epidemiological_queries.sql',
+        'd-4': 'bi/sihsus_analytics.pbip + bi/dax_measures.dax',
+        'd-5': 'tests/ + docs/READMISSION_METHODOLOGICAL_BOUNDARY.md',
+        'd-6': 'src/epidemiological_analytics.py + acquisition/services/security_guard.py + PROJECT_INTEGRITY_MANIFEST.json',
+        'd-7': 'src/annual_analytics.py + docs/annual_2024_report.md'
+      };
       DELIVERABLES_META.forEach(d => {
-        if (d.id === 'd-6') {
-          deliverables[d.id] = { done: true, path: 'src/epidemiological_analytics.py + acquisition/services/security_guard.py + PROJECT_INTEGRITY_MANIFEST.json' };
-        } else if (d.id === 'd-7') {
-          deliverables[d.id] = { done: true, path: 'src/annual_analytics.py + docs/annual_2024_report.md' };
+        if (COMPLETED_DELIVERABLE_PATHS[d.id]) {
+          deliverables[d.id] = { done: true, path: COMPLETED_DELIVERABLE_PATHS[d.id] };
         } else {
           deliverables[d.id] = { done: false, path: '' };
         }
@@ -16340,8 +16347,8 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           ? `[5/6] Stage 3–4 Dates, CID-10 & Annual Peak: ${rec.final_validated.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs (unique N_AIH=${rec.unique_n_aih_across_months ? rec.unique_n_aih_across_months.toLocaleString(isEn ? 'en-US' : 'pt-BR') : rec.final_validated.toLocaleString(isEn ? 'en-US' : 'pt-BR')}, Cap. V=${(annual.epidemiological_annual && annual.epidemiological_annual.chapter_v_by_age ? annual.epidemiological_annual.chapter_v_by_age.total_chapter_v_primary_aihs : 0)})`
           : `[5/6] Etapas 3–4 Datas, CID-10 & Fechamento Anual: ${rec.final_validated.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs (N_AIH únicos=${rec.unique_n_aih_across_months ? rec.unique_n_aih_across_months.toLocaleString(isEn ? 'en-US' : 'pt-BR') : rec.final_validated.toLocaleString(isEn ? 'en-US' : 'pt-BR')}, Cap. V=${(annual.epidemiological_annual && annual.epidemiological_annual.chapter_v_by_age ? annual.epidemiological_annual.chapter_v_by_age.total_chapter_v_primary_aihs : 0)})`,
         isEn
-          ? `[6/6] Annual 12-Month Cohort Consolidated · Year Complete=${annual.coverage_complete_for_year} · Mode 3 (2015–2025)=LOCKED`
-          : `[6/6] Coorte Anual 12 Meses Consolidada · Ano Completo=${annual.coverage_complete_for_year} · Modo 3 (2015–2025)=BLOQUEADO`
+          ? `[6/6] Annual 12-Month Cohort Consolidated · Year Complete=${annual.coverage_complete_for_year} · Mode 3 (2015–2025)=${snap.mode3_locked ? 'LOCKED' : 'VALIDATED (132/132)'}`
+          : `[6/6] Coorte Anual 12 Meses Consolidada · Ano Completo=${annual.coverage_complete_for_year} · Modo 3 (2015–2025)=${snap.mode3_locked ? 'BLOQUEADO' : 'VALIDADO (132/132)'}`
       ] : [
         isEn
           ? `[1/6] Checking official DATASUS FTP (${snap.uf} · ${snap.competency} -> ${snap.source_file.split('/').pop()})`
