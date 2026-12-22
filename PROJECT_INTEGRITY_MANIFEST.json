@@ -210,8 +210,8 @@
     },
     {
       "path": "assets/js/security-sanitize.js",
-      "size_bytes": 16616,
-      "sha256": "9a97a6260e9e154e74bf3344755985e42867f713e0985f83b39e7da72616bb5d"
+      "size_bytes": 16702,
+      "sha256": "61702cf1eef9a8fd3f3ceb1fa8d57852278ab28d7f3d5d8228f19ea0305859eb"
     },
     {
       "path": "assets/js/workspace-shell.js",
