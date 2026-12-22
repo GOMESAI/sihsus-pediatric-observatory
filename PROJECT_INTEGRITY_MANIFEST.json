@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-22T13:13:17+00:00",
+  "release_date": "2026-12-22T13:26:29+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "6327d75113a10a577460543cbcb875dab928ceac",
+  "git_commit": "287a399e5afee9aba03463a30b65ab4fa6d1a1c3",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 170,
   "artifacts": [
@@ -155,8 +155,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 230763,
-      "sha256": "4976da0afacb19fb42ff3fc248bf1898ce2bc011ce9cc3504b8c1e45355b1250"
+      "size_bytes": 230818,
+      "sha256": "7dc920c976671e1c5a96598fd71948b2f4d4ad03967d6402d7520bebadb32f89"
     },
     {
       "path": "AUTHORS.md",
@@ -165,8 +165,8 @@
     },
     {
       "path": "bi/dax_measures.dax",
-      "size_bytes": 5155,
-      "sha256": "34691a230b535cdb0cfc6a7ecb505191c88381d6c387b4cd87a517af7199177e"
+      "size_bytes": 5909,
+      "sha256": "446d4f9dbbb17d4ee4e616fa5c520856ca5840f3e7ed52d149c5f11fd0202fcd"
     },
     {
       "path": "bi/power_query_m/load_star_schema.pq",
@@ -200,8 +200,8 @@
     },
     {
       "path": "bi/sihsus_analytics.SemanticModel/model.bim",
-      "size_bytes": 23163,
-      "sha256": "da1301f70bffa4b378e0bf918bda5e5bd59379ae06a54f3b727cf5ad53cca9a3"
+      "size_bytes": 24401,
+      "sha256": "41ba088824e66da98fdb32a27c93c199788abae8a696cfedf75b8981890bcd10"
     },
     {
       "path": "bi/theme_quantum_sihsus.json",
@@ -270,8 +270,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 186967,
-      "sha256": "f711c11eb73e2f916f3ce248cd1e1582458a00d3b0cf85c096c5233eeb5f5198"
+      "size_bytes": 189789,
+      "sha256": "ec04f0e99f88fb00dbafc9ad5c5e7d4da7a66ce2189a5f8cae9773c215ead9e3"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -305,8 +305,8 @@
     },
     {
       "path": "docs/EPIDEMIOLOGICAL_EXPANSION.md",
-      "size_bytes": 4344,
-      "sha256": "4000d6567e220260af0bbe08077401e011f088b5111c5b18375b6513aa328b63"
+      "size_bytes": 4534,
+      "sha256": "17413bb28b4fcadb551bc7c5a696c3a219bc725e2b0587bd28ca5774238a8566"
     },
     {
       "path": "docs/EXECUTIVE_REDUNDANCY_AND_UX_AUDIT.md",
@@ -490,8 +490,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 45779,
-      "sha256": "bbef38ed1d3329c6079d56a3f3a5fcac5057d1bc21c3891db9d5d9e43ca1071d"
+      "size_bytes": 46901,
+      "sha256": "7db2ac24423023dc5a458dc474c9079985b265a272eba238e6ea7436555e809c"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -501,7 +501,7 @@
     {
       "path": "index.html",
       "size_bytes": 877411,
-      "sha256": "a7cb3a7e5521f33c80e645088a02823a5bf9109c2d3f96ffe10f3fcb3dd7f632"
+      "sha256": "26da60c4e85b92adcef065f49036e54ee15efeb6787316fe2482aa4e2c01e8a8"
     },
     {
       "path": "INTELLECTUAL_PROPERTY.md",
@@ -536,7 +536,7 @@
     {
       "path": "README.md",
       "size_bytes": 45619,
-      "sha256": "e6832c01fe1e18378e9ff1c5cc6873fe5b4fff48f70415485c6b46fb01c9cb05"
+      "sha256": "066ebf1d172951cdfc13d460dd205d85284b5d5ce92cd9c178199a23cccb36e2"
     },
     {
       "path": "requirements.txt",
@@ -615,8 +615,8 @@
     },
     {
       "path": "src/privacy_filter.py",
-      "size_bytes": 101679,
-      "sha256": "4348ffc45fe58dd52364dc35ba7c28f6c8549528c695af91b811f2b86500a42f"
+      "size_bytes": 116597,
+      "sha256": "68f95429de42b202bef57a7652e23cffcaff81b430d9644dbb5183b7d08da5e7"
     },
     {
       "path": "src/quality_checks.py",
@@ -690,8 +690,8 @@
     },
     {
       "path": "tests/test_adversarial_privacy_audit.py",
-      "size_bytes": 26279,
-      "sha256": "bf5ee760268869577cdc02d322e603f13095188adfea827bb5f900ef94a42b30"
+      "size_bytes": 28071,
+      "sha256": "dcf13082ea520f057eb35db0b745bc1d8ef0f5d50c94ecf93d9ec3bade96332b"
     },
     {
       "path": "tests/test_annual_analytics.py",
@@ -705,8 +705,8 @@
     },
     {
       "path": "tests/test_bi_pbip_and_readmission_boundary.py",
-      "size_bytes": 4058,
-      "sha256": "ee9d748f39d5f5fc544c143e9b6a669942805bebd1b01a7f4cc66ff29d2e32e4"
+      "size_bytes": 5018,
+      "sha256": "b24b848bf900dfa6185ac3a0e8cfa6e080bee783cbdcb7490f34adda13818867"
     },
     {
       "path": "tests/test_cid10_semantic_and_plausibility.py",
@@ -820,13 +820,13 @@
     },
     {
       "path": "tests/test_plausibility_and_surveillance.py",
-      "size_bytes": 15216,
-      "sha256": "d5bdb50fa9bde9b1d5ac8803116b5769ceb7e08a048d6faae50a28dd211ff04a"
+      "size_bytes": 15230,
+      "sha256": "bfa2a7bf52650d92e618550d6110cf07fcff6b9ea8d98715c8c30a65038630e7"
     },
     {
       "path": "tests/test_privacy_filter.py",
-      "size_bytes": 15414,
-      "sha256": "895dc98b7f934f0f29a8f45949d81ac8cbeb0c8863a5ab92e1ac845c4ce4cb22"
+      "size_bytes": 15500,
+      "sha256": "8401ed0993c73d83297598e418c3c65598dd73ef667654dda68982e37d55e3f9"
     },
     {
       "path": "tests/test_security.py",

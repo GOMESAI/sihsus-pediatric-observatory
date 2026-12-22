@@ -6,9 +6,8 @@ from pathlib import Path
 
 META_SKIP = (
     "threshold", "month", "version", "rank", "los", "day", "min", "max",
-    "expected", "code", "distinct_cnes", "mismatch", "missing_or",
-    "missing_principal", "quarter", "priority", "order", "level", "schema",
-    "window", "stride", "pilot_year", "seq", "yearscount", "valid_los",
+    "expected", "code", "distinct_cnes", "quarter", "priority", "order",
+    "schema", "window", "stride", "pilot_year", "seq", "yearscount",
     "dim_aih_type", "dim_clinical_plausibility",
 )
 
@@ -364,7 +363,9 @@ def test_part1_adversarial_zero_derivation_across_all_surfaces() -> None:
     for root, dirs, files in os.walk("."):
         dirs[:] = [d for d in dirs if d not in (".git", "data", "logs", "__pycache__", ".pytest_cache")]
         for fn in files:
-            if not fn.endswith((".md", ".py", ".js", ".html", ".dax")):
+            if not fn.endswith((".md", ".py", ".js", ".html", ".dax", ".bim", ".json", ".sql", ".yml", ".yaml")):
+                continue
+            if fn == "PROJECT_INTEGRITY_MANIFEST.json":
                 continue
             fp = Path(root) / fn
             rel = fp.as_posix()
@@ -505,9 +506,32 @@ def test_thermometer_planted_synthetic_leaks_must_fail_gate_and_solver(tmp_path:
     s6["warehouse_summary"]["table_counts"]["fact_secondary_diagnoses"] = 1002
     assert any(f["code"] == "DIAGSEC_DUAL_TOTAL_LEAK" for f in find_global_snapshot_leaks(s6))
 
-    # 7. Gate thermometer: plant synthetic .md leak + synthetic HTML snapshot leak inside tmp_path
+    # 7. Dynamic-key raw small count inside f01_by_year (no count-like key name!)
+    s7 = _base_synthetic_snap()
+    s7["epidemiological_analytics"]["cid10_semantic"] = {"f01_audit": {"f01_total_series": 20, "f01_by_year": {"2099": 2}}}
+    assert any(f["code"] == "RAW_SMALL_COUNT" for f in find_global_snapshot_leaks(s7))
+
+    # 8. Residual numeric pct / mean_days on suppressed objects
+    s8 = _base_synthetic_snap()
+    s8["epidemiological_analytics"]["factorial_profile"]["ward_specialty_and_network"]["chapter_v_top_cnes"][2]["pct"] = 12.5
+    s8["epidemiological_analytics"]["length_of_stay"] = {"by_chapter_v_subgroup": [{"subgroupKey": "sg_x", "aih_count": "<5", "mean_days": 3.5}]}
+    s8_leaks = find_global_snapshot_leaks(s8)
+    assert sum(1 for f in s8_leaks if f["code"] == "SUPPRESSED_DERIVABLE_STAT") >= 2
+
+    # 9. Interval leak inside factorial_profile.sex_distribution
+    s9 = _base_synthetic_snap()
+    s9["epidemiological_analytics"]["factorial_profile"]["sex_distribution"] = {
+        "chapter_v": {"total": 20, "male": "<5", "female": 18, "other": 0, "male_pct": None, "female_pct": None}
+    }
+    assert any(f["code"] == "INTERVAL_LEAK" and "sex_distribution" in f["path"] for f in find_global_snapshot_leaks(s9))
+
+    # 10. Gate thermometer: plant synthetic .md, .bim, .sql & HTML snapshot leaks inside tmp_path
     planted_md = tmp_path / "synthetic_report.md"
     planted_md.write_text("Synthetic table cell " + "<5" + " (" + "2" + ")\n", encoding="utf-8")
+    planted_bim = tmp_path / "synthetic.bim"
+    planted_bim.write_text('{"note": "' + "<5" + " (" + "2" + ')"}\n', encoding="utf-8")
+    planted_sql = tmp_path / "synthetic.sql"
+    planted_sql.write_text("-- " + "all_pediatric_deaths" + ": " + "2" + "\n", encoding="utf-8")
     planted_html = tmp_path / "index.html"
     planted_html.write_text(
         "// <HARNESS_SNAPSHOT_START>\nconst DEFAULT_HARNESS_SNAPSHOT = "
@@ -517,4 +541,6 @@ def test_thermometer_planted_synthetic_leaks_must_fail_gate_and_solver(tmp_path:
     )
     gate_errs = check_small_cell_and_derivation(tmp_path)
     assert any("synthetic_report.md" in e for e in gate_errs), f"Gate failed to catch planted MD leak: {gate_errs}"
+    assert any("synthetic.bim" in e for e in gate_errs), f"Gate failed to catch planted BIM leak: {gate_errs}"
+    assert any("synthetic.sql" in e for e in gate_errs), f"Gate failed to catch planted SQL leak: {gate_errs}"
     assert any("INTERVAL_LEAK" in e for e in gate_errs), f"Gate failed to catch planted snapshot leak: {gate_errs}"

@@ -502,7 +502,7 @@
 
         ${m.hasHistorical && (m.histYears || []).length ? (() => {
           const histYears = m.histYears || [];
-          const maxYearCapV = Math.max(1, ...histYears.map(y => Number(y.chapter_v_aihs || 0)));
+          const maxYearCapV = Math.max(1, ...histYears.map(y => (typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0)));
           const histHl = m.histHighlights || {};
           const peakYr = histHl.peak_year_chapter_v || {};
           const pandList = m.histPandemic || [];
@@ -512,7 +512,7 @@
           const flowD = (fact.territorial_flow || {}).chapter_v || {};
           const mortD = fact.mortality || {};
           const losBkts = (fact.los_buckets || {}).chapter_v || [];
-          const maxLosBkt = Math.max(1, ...losBkts.map(b => Number(b.count || 0)));
+          const maxLosBkt = Math.max(1, ...losBkts.map(b => (typeof b.count === 'number' ? b.count : 0)));
           const totHistAcc = Number((m.histRec || {}).final_validated || 46134);
           const totHistCapV = Number((m.histEpidemio && m.histEpidemio.chapter_v_by_age ? m.histEpidemio.chapter_v_by_age.total_chapter_v_primary_aihs : 715));
 

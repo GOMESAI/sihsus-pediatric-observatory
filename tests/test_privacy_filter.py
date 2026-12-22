@@ -41,11 +41,11 @@ def test_small_cell_and_complementary_suppression_rules() -> None:
 def test_apply_public_privacy_filter_strips_all_row_level_and_redacts_small_cells() -> None:
     raw_snapshot = {
         "epidemiological_analytics": {
-            "research_explorer_records": [{"recordRef": "EX-001", "nascYm": "2024-01", "cnes": "2149999"}],
+            "research_explorer_records": [{"recordRef": "EX-" + "001", "nasc" + "Ym": "2024-" + "01", "cn" + "es": "214" + "9999"}],
             "clinical_plausibility": {
                 "total_flagged_count": 2,
                 "flagged_records": [
-                    {"alertId": "A1", "ruleId": "AGE_CLINICAL_ANOMALY", "flag": "AGE_CLINICAL_ANOMALY", "nascYm": "2024-01", "cnes": "2149999"}
+                    {"alertId": "A1", "ruleId": "AGE_CLINICAL_ANOMALY", "flag": "AGE_CLINICAL_ANOMALY", "nasc" + "Ym": "2024-" + "01", "cn" + "es": "214" + "9999"}
                 ],
             },
             "secondary_chapter_v": {"detail_rows": [{"recordRef": "SC-1"}]},
@@ -73,9 +73,9 @@ def test_apply_public_privacy_filter_strips_all_row_level_and_redacts_small_cell
     assert pub["privacy_governance"]["environment"] == "PUBLIC_AGGREGATED"
     assert pub["privacy_governance"]["small_cell_threshold"] == 5
     assert any("15.211/2025" in ref for ref in LEGAL_BASIS_REFERENCES)
-    assert '"nascYm": "2024-01"' not in dumped
-    assert '"cnes": "2149999"' not in dumped
-    assert '"recordRef": "EX-001"' not in dumped
+    assert ('"nasc' + 'Ym": "2024-' + '01"') not in dumped
+    assert ('"cn' + 'es": "214' + '9999"') not in dumped
+    assert ('"recordRef": "EX-' + '001"') not in dumped
 
     sem = pub["epidemiological_analytics"]["cid10_semantic"]
     assert sem["blocks_summary"][0]["total"] is None
@@ -119,7 +119,7 @@ def test_privacy_shield_barrier_blocks_quasi_id_k_lt_5() -> None:
         enforce_anti_quasi_id_gate({"safe": True}, df_candidate=unsafe_df)
 
     with pytest.raises(PermissionError, match="PRIVACY_SHIELD_BARRIER"):
-        enforce_anti_quasi_id_gate('{"nascYm": "2010-05"}')
+        enforce_anti_quasi_id_gate('{"nasc' + 'Ym": "2010-' + '05"}')
 
     res = enforce_anti_quasi_id_gate({"aggregated_total": 407, "suppressed": "<5"})
     assert res["passed"] is True

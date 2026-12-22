@@ -147,6 +147,24 @@ Drug Poisoning T36-T50 (Public <5 Safe) =
     VAR Cnt = [Drug Poisoning T36-T50 AIHs]
     RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
+Chapter V Plausible (Public <5 Safe) =
+    VAR RawCnt = [Chapter V Primary AIHs]
+    VAR PlausCnt = [Chapter V Plausible AIHs]
+    VAR DiffCnt = RawCnt - PlausCnt
+    RETURN IF((PlausCnt > 0 && PlausCnt < 5) || (DiffCnt > 0 && DiffCnt < 5), "suppr.", FORMAT(COALESCE(PlausCnt, 0), "#,0"))
+
+Depressive F32-F33 (Public <5 Safe) =
+    VAR Cnt = [Depressive F32-F33 AIHs]
+    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+
+Secondary Cap V (Public <5 Safe) =
+    VAR Cnt = [Secondary Cap V AIHs]
+    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+
+F01 Vascular Dementia (Public <5 Safe) =
+    VAR Cnt = [F01 Vascular Dementia Flagged AIHs]
+    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+
 F01 Vascular Dementia Flagged AIHs =
     CALCULATE(
         [Accepted AIHs],

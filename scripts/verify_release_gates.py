@@ -144,7 +144,7 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
     )
     src_call_pat = re.compile(r"compute_poisson_rate_ci95\(\s*[1-4]\s*,")
 
-    for p in _iter_repo_files(root, (".md", ".html", ".js", ".py", ".json", ".dax")):
+    for p in _iter_repo_files(root, (".md", ".html", ".js", ".py", ".json", ".dax", ".bim", ".sql", ".yml", ".yaml")):
         rel = p.relative_to(root).as_posix()
         if rel in manifest_only_skip:
             continue
@@ -156,6 +156,8 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
             errs.append(f"{rel}: raw <5 integer passed to compute_poisson_rate_ci95 in production src/")
         if rel == "bi/dax_measures.dax" and 'Cap. V=" & RawCnt &' in txt:
             errs.append(f"{rel}: guardrail banner concatenates unprotected RawCnt directly")
+        if rel == "bi/sihsus_analytics.SemanticModel/model.bim" and 'Cap. V=\\" & RawCnt &' in txt:
+            errs.append(f"{rel}: model.bim guardrail banner concatenates unprotected RawCnt directly")
 
     # Validate DEFAULT_HARNESS_SNAPSHOT in index.html using the global checker + interval feasibility
     html_path = root / "index.html"
@@ -201,10 +203,12 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
 
 
 def check_privacy(root: Path) -> list[str]:
-    """LGPD Art. 14 / ECA Digital identifier scan across .md/.js/.css/.html/.dax/.sql repo files."""
+    """LGPD Art. 14 / ECA Digital identifier scan across .md/.js/.css/.html/.dax/.sql/.py/.json/.bim repo files."""
     errs: list[str] = []
-    for p in _iter_repo_files(root, (".md", ".js", ".css", ".html", ".dax", ".sql")):
+    for p in _iter_repo_files(root, (".md", ".js", ".css", ".html", ".dax", ".sql", ".py", ".json", ".bim")):
         rel = p.relative_to(root).as_posix()
+        if rel == "PROJECT_INTEGRITY_MANIFEST.json":
+            continue
         findings = audit_public_artifact_privacy(p.read_text(encoding="utf-8", errors="ignore"))
         if findings:
             errs.append(f"Privacy violation(s) in {rel}: {len(findings)}")
@@ -259,8 +263,8 @@ def main() -> int:
     checks = [
         ("1. SSOT version & lockfile parity", check_ssot_version_and_lock),
         ("2. Active UI hygiene", check_active_ui_hygiene),
-        ("3. Small-cell (<5) & structural leak scan (docs/UI/code/BI)", check_small_cell_and_derivation),
-        ("4. Child privacy IDs (LGPD/ECA: md/js/css/html/dax/sql)", check_privacy),
+        ("3. Small-cell (<5) & structural leak scan (md/html/js/py/json/dax/bim/sql/yml)", check_small_cell_and_derivation),
+        ("4. Child privacy IDs (LGPD/ECA: md/js/css/html/dax/sql/py/json/bim)", check_privacy),
         ("5. Security guard", check_security),
         ("6. Local Markdown links", check_markdown_links),
         ("7. SHA-256 manifest", check_manifest),
