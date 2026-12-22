@@ -33,4 +33,16 @@ def test_part4_provenance_matrix_governance_and_profile_draft() -> None:
     cl = Path("CHANGELOG.md").read_text(encoding="utf-8")
     assert "Unreleased — Merged on `main` `3e37025`" in cl
     assert "Pending Tag/Release" in cl
+
+    for rel_rule in (
+        ".agent/rules/diary-sync-protocol.md",
+        ".agent/rules/twin-judges-protocol.md",
+        "docs/DIARY_SYNC_PROTOCOL.md",
+        "docs/TWIN_JUDGES_LEARNING_LOG.md",
+    ):
+        assert "R-DIARY-01" in Path(rel_rule).read_text(encoding="utf-8"), f"Missing R-DIARY-01 in {rel_rule}"
+
+    diary = Path("docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
+    assert "MARCO HISTÓRICO DO OBSERVATÓRIO" in diary
+    assert "### Entrada 42" in diary
     assert "merged PR #25" in cl

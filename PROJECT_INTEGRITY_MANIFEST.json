@@ -2,21 +2,21 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-22T03:29:42+00:00",
+  "release_date": "2026-12-22T03:45:55+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "3e37025952eecfde4426f3aa2d5298c3cb3f23a0",
+  "git_commit": "0bc703e8bde3a8040b55d81bc34ad0f233dcac1a",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 168,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
-      "size_bytes": 3205,
-      "sha256": "1ae7f1fde98b86fd0f8d5e08c410fec2dbe4bfc2269becc2d61beacc1bb01939"
+      "size_bytes": 4551,
+      "sha256": "7ec4353b1653381936a73acf170f1b3d057a37feef3449068ced43f312fd23c7"
     },
     {
       "path": ".agent/rules/twin-judges-protocol.md",
-      "size_bytes": 4245,
-      "sha256": "c540e290da48fe2b16d3b8ddd717440b17a00dc59d4c14233d492249b02c358e"
+      "size_bytes": 4761,
+      "sha256": "9c42458fba3349bd3185bc92a34a0a7b5fbe2cee78583eb32fff2d599c932dc8"
     },
     {
       "path": ".gitattributes",
@@ -131,7 +131,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7476,
-      "sha256": "1b0870894dd409724d25de23ab7291f509307d8c19609fe2b37a8a6a48171ba0"
+      "sha256": "a74ce99fba4538e01fa2c5fad628e4d42d13fbb3f945cc895c49abaa02f5624d"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -265,13 +265,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 142157,
-      "sha256": "e0409e58f6a8eedfecc375d71d817f4d93f3b45bd635781b42c5f8f6a3295091"
+      "size_bytes": 155171,
+      "sha256": "78712e68b8d6b8c74600613a6421b52ad559f83a5f0aa9f5eb2c1eb33e2197d6"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 15777,
-      "sha256": "c7090847c6bdc043a9b8680cdab330177fc19a163b2972420f8c159b1cc64cf1"
+      "sha256": "5c8aa886e74cf6dc57889eec2a6d60f108fa4f0660841a73917c538ea64742c1"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -295,8 +295,8 @@
     },
     {
       "path": "docs/DIARY_SYNC_PROTOCOL.md",
-      "size_bytes": 2963,
-      "sha256": "593bb87f20ecc9935831b29ac0b590374c72d3fa7fd8809884c372fe4cf033f5"
+      "size_bytes": 3812,
+      "sha256": "c989af8c9645ad6100369ae7d9f4577b360a60109229a375bed7ebe4dc7d9e66"
     },
     {
       "path": "docs/EPIDEMIOLOGICAL_EXPANSION.md",
@@ -405,8 +405,8 @@
     },
     {
       "path": "docs/RELEASE_NOTES_v5.7.0.md",
-      "size_bytes": 5547,
-      "sha256": "3644c8dbeaf7d6bfaaa323437750f990238e1baee7646628307f904f2476335f"
+      "size_bytes": 5999,
+      "sha256": "18c77a3df335ca3aff6d94daf00dc0881308cbc974db68eba4b16df4c08fc7a5"
     },
     {
       "path": "docs/reports/latest_extraction_report.md",
@@ -480,8 +480,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 31863,
-      "sha256": "a6e2e560db5cb4ecc8df636c9e771717a1190ccaeeecaaa9bbdaddf56b3fbde1"
+      "size_bytes": 32508,
+      "sha256": "8de2e43db9c464f465343008d1d9027696d04e13e1e9f431d9d9573d9f300062"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -771,7 +771,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "3840fe9278e88dd7e729afb31f984ebc80541be236d440cec1f8fcd8319fa6b2"
+      "sha256": "580f0769b9480c3892eabd3879da17ff225c79a287404e4f244eddaab17ce0fe"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -790,8 +790,8 @@
     },
     {
       "path": "tests/test_part4_governance_and_provenance.py",
-      "size_bytes": 1649,
-      "sha256": "4b55819a6d5b1b44bfa4bb55a6d6ccc7c15fbdbbf5bd73b62c334d73ee181a4d"
+      "size_bytes": 2143,
+      "sha256": "d3a1b2c117c0f57c689b6a463432540558f4ba2403e37f22fffccdf3efe6426c"
     },
     {
       "path": "tests/test_part5_scientific_increments.py",
