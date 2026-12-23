@@ -256,12 +256,16 @@ def generate_project_integrity_manifest(
         "tests/",
         "docs/",
         "manifests/",
+        "scripts/",
     )
     include_root_files = {
         "LICENSE",
         "README.md",
+        "CHANGELOG.md",
+        "CITATION.cff",
         "index.html",
         "requirements.txt",
+        "requirements.lock",
         "pyproject.toml",
         ".gitignore",
         ".gitattributes",

@@ -1759,6 +1759,38 @@ details.readme-section-details:not([open]) > summary::after {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+.ws-small-multiples {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 960px) {
+  .ws-small-multiples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .ws-small-multiples {
+    grid-template-columns: 1fr;
+  }
+}
+.ws-sm-card {
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ws-sm-card.active {
+  border-color: var(--thoth-yellow, #facc15);
+  box-shadow: 0 0 0 1px var(--thoth-yellow, #facc15);
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

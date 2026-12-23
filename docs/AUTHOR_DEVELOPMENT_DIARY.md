@@ -1007,3 +1007,20 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei ainda:** passada cega final de `Ma'at` e prova ao vivo do novo tema verde-e-amarelo + onda interativa em navegador (executados antes do merge local).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Submeter a `Ma'at` + prova ao vivo em navegador e realizar merge local para `main` (sem `push` remoto).
+
+---
+
+### Entrada 59 — 2026-12-23 (`main`, pós-`13cc6cc`) · Fechamento das Lacunas G1–G3 da Reanálise Thoth (Seletor de Intervalo Mensal, Indicador + IC 95%, *Small Multiples* Etários e Rastreabilidade)
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Design Científico & Evidência)` + `Ma'at (Auditora — em reauditoria cega)`.
+* **Eu tentei:**
+  1. **Reanálise Gate 0 (somente leitura):** confrontar `main` local (`13cc6cc`) e o painel ao vivo (`https://gomesai.github.io/sihsus-pediatric-observatory/`, ainda em `origin/main` `d910628` com tema ciano antigo e `ReferenceError: isStudyB is not defined`), identificando 3 lacunas no local `13cc6cc` frente ao prompt atualizado: falta de seletor de mês/intervalo mensal na escala `Mês` (**G1a**), falta de seletor de indicador com banda de IC 95% (**G1b**), falta de *small multiples* por faixa etária canônica `<1, 1–4, 5–9, 10–14, 15–17` (**G1c**), link no `README.md` (**G2**) e verificação mobile `375×812` ao vivo (**G3**).
+  2. **Implementação em `assets/js/thoth-wave-ui.js` e `assets/css/workspace.css`:**
+     - Adicionados seletores `thothWaveMonthFromSel` / `thothWaveMonthToSel` (`mfrom` / `mto` na URL) para recorte de meses na escala mensal (e sobreposição trimestral quando a escada de privacidade agrega para trimestre).
+     - Adicionado seletor de indicador `thothWaveIndSel` (`ind`: AIHs, Taxa/100 mil com banda visual de IC 95% Garwood, Participação %, Permanência mediana e Custo SUS `VAL_TOT`), com troca honesta para escala anual quando indicador ≠ AIHs.
+     - Adicionados *small multiples* interativos (`.ws-small-multiples` / `.ws-sm-card`) para as 5 faixas etárias canônicas a partir da matriz 2D `year_x_age` já protegida por supressão complementar, além de marcadores neutros de contexto (`2020`, `2022`).
+     - Adicionado link explícito no `README.md` para `thoth_wave_engine.py`, `thoth-wave-data.js`, `thoth-wave-ui.js` e Entradas 58–59 deste diário.
+* **Eu observei (evidência reproduzível):**
+  * Pendente execução de `verify_release_gates.py`, `pytest`, prova ao vivo desktop + mobile `375×812` e passada cega final de `Ma'at` antes de qualquer autorização de `git push`.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Rodar gates, `pytest`, verificação ao vivo (`375×812` + desktop) e submeter à auditoria cega de `Ma'at`.

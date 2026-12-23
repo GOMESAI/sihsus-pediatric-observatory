@@ -1,9 +1,10 @@
 /* ==========================================================================
    Thoth Temporal Wave System & Complete Epidemiological Filter Explorer
-   - Supports Month (132 competencies) | Year (2015-2025) | Full Period (2015-2025)
+   - Supports Month (132 competencies + month range) | Year (2015-2025) | Full Period (2015-2025)
+   - Indicator selector: AIH volume, Rate/100k + 95% CI, Share %, Median LOS, SUS Cost (VAL_TOT)
+   - Small multiples by canonical age band (<1, 1-4, 5-9, 10-14, 15-17)
    - Pre-declared privacy aggregation (month -> quarter -> semester -> year -> full)
    - Play/Pause wave with prefers-reduced-motion respect + 2-period comparison
-   - Complete filter cuts: age, sex, RACA_COR, VAL_TOT (SUS cost), flow, ICU, death, LOS
    - Green (#22c55e) & Yellow (#facc15) dark theme + neutral white (#f8fafc)
    ========================================================================== */
 (function (global) {
@@ -25,6 +26,8 @@
     Indigenous: 'Indígena',
     'Missing/Unknown': 'Ignorada/Sem registro',
   };
+  const MONTHS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
+  const INDICATORS = ['aih', 'rate', 'prop', 'los', 'val_tot'];
 
   let playTimer = null;
 
@@ -34,13 +37,22 @@
       const sc = sp.get('scale');
       const yr = sp.get('year');
       const ag = sp.get('age');
+      const mf = sp.get('mfrom');
+      const mt = sp.get('mto');
+      const ind = sp.get('ind');
       const normAge = ag && (STRATA.includes(ag) || ag === 'ALL') ? ag : 'ALL';
+      const normInd = ind && INDICATORS.includes(ind) ? ind : 'aih';
       let normScale = (sc === 'month' || sc === 'year' || sc === 'full') ? sc : 'year';
-      if (normAge !== 'ALL' && normScale === 'month') normScale = 'year';
+      if ((normAge !== 'ALL' || normInd !== 'aih') && normScale === 'month') normScale = 'year';
+      const normMf = mf && MONTHS.includes(mf) ? mf : '01';
+      const normMt = mt && MONTHS.includes(mt) ? mt : '12';
       global.__thothWaveState = {
         scale: normScale,
         year: yr && (/^(201[5-9]|202[0-5])$/.test(yr) || yr === 'ALL') ? yr : 'ALL',
         age: normAge,
+        monthFrom: normMf <= normMt ? normMf : normMt,
+        monthTo: normMt >= normMf ? normMt : normMf,
+        indicator: normInd,
         cmpA: sp.get('cmpA') || '2020',
         cmpB: sp.get('cmpB') || '2025',
         playing: false,
@@ -60,6 +72,12 @@
       else u.searchParams.delete('year');
       if (st.age !== 'ALL') u.searchParams.set('age', st.age);
       else u.searchParams.delete('age');
+      if (st.monthFrom !== '01') u.searchParams.set('mfrom', st.monthFrom);
+      else u.searchParams.delete('mfrom');
+      if (st.monthTo !== '12') u.searchParams.set('mto', st.monthTo);
+      else u.searchParams.delete('mto');
+      if (st.indicator !== 'aih') u.searchParams.set('ind', st.indicator);
+      else u.searchParams.delete('ind');
       global.history.replaceState(null, '', u.toString());
     } catch (_) {}
   }
@@ -79,85 +97,139 @@
     return 'R$ ' + Number(v).toLocaleString(isEn ? 'en-US' : 'pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  function quarterOverlaps(qStr, mFrom, mTo) {
+    const q = Number((qStr || '').split('-Q')[1] || 0);
+    if (!q) return true;
+    const qStart = (q - 1) * 3 + 1;
+    const qEnd = q * 3;
+    return qEnd >= Number(mFrom) && qStart <= Number(mTo);
+  }
+
+  function numOrNull(v) {
+    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+  }
+
+  function pointFromSlice(label, ys, st, isEn) {
+    if (st.indicator === 'rate') {
+      const r = numOrNull(ys.rate_100k);
+      return {
+        label,
+        count: r,
+        display: r !== null ? `${fmtD(r, isEn)}${isEn ? '/100k' : '/100 mil'}` : fmtS(ys.total.display, isEn),
+        ciLow: numOrNull(ys.ci95_low),
+        ciHigh: numOrNull(ys.ci95_high),
+        suppressed: Boolean(ys.total.suppressed),
+        prePandemic: Boolean(ys.structural_zero_pre_pandemic),
+      };
+    }
+    if (st.indicator === 'prop') {
+      const p = numOrNull(ys.proportion_pct);
+      return {
+        label,
+        count: p,
+        display: p !== null ? `${fmtD(p, isEn)}%` : fmtS(ys.total.display, isEn),
+        suppressed: Boolean(ys.total.suppressed),
+        prePandemic: Boolean(ys.structural_zero_pre_pandemic),
+      };
+    }
+    if (st.indicator === 'los') {
+      const med = ys.los ? numOrNull(ys.los.median) : null;
+      return {
+        label,
+        count: med,
+        display: med !== null ? `${fmtD(med, isEn)}d` : '—',
+        suppressed: Boolean(ys.total.suppressed),
+        prePandemic: Boolean(ys.structural_zero_pre_pandemic),
+      };
+    }
+    if (st.indicator === 'val_tot') {
+      const brl = ys.val_tot ? numOrNull(ys.val_tot.total_brl) : null;
+      return {
+        label,
+        count: brl,
+        display: fmtBrl(brl, isEn),
+        suppressed: Boolean(ys.total.suppressed),
+        prePandemic: Boolean(ys.structural_zero_pre_pandemic),
+      };
+    }
+    return {
+      label,
+      count: ys.total.count,
+      display: `${fmtS(ys.total.display, isEn)} AIHs`,
+      suppressed: Boolean(ys.total.suppressed),
+      prePandemic: Boolean(ys.structural_zero_pre_pandemic),
+    };
+  }
+
   function buildPoints(niche, st, isEn) {
     const years = Object.keys(niche.by_year).sort();
     if (st.scale === 'month') {
       if (niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'year') {
         return years
           .filter(y => st.year === 'ALL' || y === st.year)
-          .map(y => {
-            const ys = niche.by_year[y];
-            return {
-              label: y,
-              count: ys.total.count,
-              display: fmtS(ys.total.display, isEn),
-              suppressed: Boolean(ys.total.suppressed),
-              prePandemic: Boolean(ys.structural_zero_pre_pandemic),
-            };
-          });
+          .map(y => pointFromSlice(y, niche.by_year[y], st, isEn));
       }
       const useQuarter = niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'quarter';
       const src = useQuarter ? niche.quarterly : niche.monthly;
       return src
-        .filter(item => st.year === 'ALL' || (item.competency || item.quarter || '').startsWith(st.year))
+        .filter(item => {
+          const code = item.competency || item.quarter || '';
+          if (st.year !== 'ALL' && !code.startsWith(st.year)) return false;
+          if (item.competency) {
+            const mm = item.competency.slice(5, 7);
+            return mm >= st.monthFrom && mm <= st.monthTo;
+          }
+          if (item.quarter) return quarterOverlaps(item.quarter, st.monthFrom, st.monthTo);
+          return true;
+        })
         .map(item => ({
           label: item.competency || item.quarter,
           count: item.count,
-          display: fmtS(item.display, isEn),
+          display: `${fmtS(item.display, isEn)} AIHs`,
           suppressed: Boolean(item.suppressed),
           prePandemic: Boolean(item.pre_pandemic),
         }));
     }
     if (st.scale === 'full') {
-      const fp = niche.full_period;
-      return [{
-        label: '2015–2025',
-        count: fp.total.count,
-        display: fmtS(fp.total.display, isEn),
-        suppressed: Boolean(fp.total.suppressed),
-        prePandemic: false,
-      }];
+      return [pointFromSlice('2015–2025', niche.full_period, st, isEn)];
     }
-    // Year scale (if age !== 'ALL', pull from year_x_age 2D matrix!)
     return years.map(y => {
-      if (st.age !== 'ALL') {
+      if (st.age !== 'ALL' && st.indicator === 'aih') {
         const cell = (niche.year_x_age.cells[y] || {})[st.age] || { count: 0, display: '0', suppressed: false };
         return {
           label: y,
           count: cell.count,
-          display: fmtS(cell.display, isEn),
+          display: `${fmtS(cell.display, isEn)} AIHs`,
           suppressed: Boolean(cell.suppressed),
           prePandemic: cell.status === 'structural_zero_pre_pandemic',
         };
       }
-      const ys = niche.by_year[y];
-      return {
-        label: y,
-        count: ys.total.count,
-        display: fmtS(ys.total.display, isEn),
-        suppressed: Boolean(ys.total.suppressed),
-        prePandemic: Boolean(ys.structural_zero_pre_pandemic),
-      };
+      return pointFromSlice(y, niche.by_year[y], st, isEn);
     });
   }
 
-  function renderWaveSvg(points, activeIdx, isEn, esc) {
+  function renderWaveSvg(points, activeIdx, st, isEn, esc) {
     const W = 720;
-    const H = 170;
-    const padL = 36;
+    const H = 180;
+    const padL = 38;
     const padR = 16;
-    const padT = 18;
+    const padT = 22;
     const padB = 28;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
-    const maxV = Math.max(1, ...points.map(p => (p.count !== null ? Number(p.count) : 0)));
+    const maxV = Math.max(
+      1,
+      ...points.map(p => (p.ciHigh !== null && p.ciHigh !== undefined ? Number(p.ciHigh) : (p.count !== null ? Number(p.count) : 0)))
+    );
     const stepX = points.length > 1 ? plotW / (points.length - 1) : 0;
 
     const coords = points.map((p, i) => {
       const x = points.length > 1 ? padL + i * stepX : padL + plotW / 2;
       const val = p.count !== null ? Number(p.count) : 0;
       const y = padT + plotH - (val / maxV) * plotH;
-      return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, p, i };
+      const yLow = p.ciLow !== null && p.ciLow !== undefined ? padT + plotH - (Number(p.ciLow) / maxV) * plotH : null;
+      const yHigh = p.ciHigh !== null && p.ciHigh !== undefined ? padT + plotH - (Number(p.ciHigh) / maxV) * plotH : null;
+      return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, yLow, yHigh, p, i };
     });
 
     const linePath = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'}${c.x},${c.y}`).join(' ');
@@ -165,12 +237,30 @@
       ? `${linePath} L${coords[coords.length - 1].x},${padT + plotH} L${coords[0].x},${padT + plotH} Z`
       : '';
 
+    const ciCoords = coords.filter(c => c.yLow !== null && c.yHigh !== null);
+    let ciBandPath = '';
+    if (st.indicator === 'rate' && ciCoords.length > 1) {
+      const upper = ciCoords.map((c, idx) => `${idx === 0 ? 'M' : 'L'}${c.x},${Math.round(c.yHigh * 10) / 10}`).join(' ');
+      const lower = [...ciCoords].reverse().map(c => `L${c.x},${Math.round(c.yLow * 10) / 10}`).join(' ');
+      ciBandPath = `${upper} ${lower} Z`;
+    }
+
     const labelStep = points.length > 24 ? Math.ceil(points.length / 11) : 1;
+    const markers = st.scale !== 'full'
+      ? coords.filter(c => c.p.label === '2020' || c.p.label === '2020-03' || c.p.label === '2022' || c.p.label === '2022-01')
+      : [];
 
     return `
       <svg class="ws-wave-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isEn ? 'Temporal hospitalization wave chart' : 'Gráfico de onda temporal de internações'}">
         <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border-strong, #3b5384)" stroke-width="1" />
         <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--border-strong, #3b5384)" stroke-width="1" />
+        ${markers.map(m => `
+          <g aria-hidden="true">
+            <line x1="${m.x}" y1="${padT}" x2="${m.x}" y2="${padT + plotH}" stroke="var(--thoth-yellow, #facc15)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+            <text x="${m.x}" y="12" text-anchor="middle" font-size="8.5" fill="var(--thoth-yellow, #facc15)">${m.p.label.startsWith('2020') ? (isEn ? '2020 onset' : '2020 início') : (isEn ? '2022 phase' : '2022 fase')}</text>
+          </g>
+        `).join('')}
+        ${ciBandPath ? `<path d="${ciBandPath}" fill="var(--thoth-yellow-soft, rgba(250,204,21,0.16))" />` : ''}
         ${areaPath ? `<path d="${areaPath}" fill="var(--thoth-green-soft, rgba(34,197,94,0.16))" />` : ''}
         ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="var(--thoth-green, #22c55e)" stroke-width="2.4" stroke-linejoin="round" />` : ''}
         ${coords.map(c => {
@@ -178,13 +268,57 @@
           const fill = c.p.suppressed ? 'var(--thoth-yellow, #facc15)' : (isSel ? 'var(--thoth-yellow, #facc15)' : 'var(--thoth-green, #22c55e)');
           const r = isSel ? 5.5 : (points.length > 30 ? 2.6 : 4);
           return `
-            <g class="ws-wave-point" tabindex="0" role="button" data-wave-point="${c.i}" aria-label="${esc(c.p.label)}: ${esc(c.p.display)} AIHs">
+            <g class="ws-wave-point" tabindex="0" role="button" data-wave-point="${c.i}" aria-label="${esc(c.p.label)}: ${esc(c.p.display)}">
               <circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${fill}" stroke="#060b17" stroke-width="1.2" />
               ${(c.i % labelStep === 0 || isSel) ? `<text x="${c.x}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="var(--text, #f8fafc)">${esc(c.p.label)}</text>` : ''}
             </g>
           `;
         }).join('')}
       </svg>
+    `;
+  }
+
+  function renderSmallMultiples(niche, st, isEn, esc) {
+    const years = Object.keys(niche.by_year).sort();
+    const W = 130;
+    const H = 44;
+    const padX = 6;
+    const padY = 6;
+    return `
+      <div style="margin-bottom:12px;">
+        <p class="muted" style="margin:0 0 6px; font-size:12px;">
+          ${isEn ? 'Canonical Age Bands (Small Multiples · 2015–2025 · click to filter):' : 'Faixas Etárias Canônicas (Small Multiples · 2015–2025 · clique para filtrar):'}
+        </p>
+        <div class="ws-small-multiples">
+          ${STRATA.map(stratum => {
+            const vals = years.map(y => {
+              const cell = (niche.year_x_age.cells[y] || {})[stratum] || { count: 0, display: '0', suppressed: false };
+              return { y, count: cell.count, suppressed: Boolean(cell.suppressed) };
+            });
+            const maxV = Math.max(1, ...vals.map(v => (v.count !== null ? Number(v.count) : 0)));
+            const stepX = vals.length > 1 ? (W - 2 * padX) / (vals.length - 1) : 0;
+            const pts = vals.map((v, i) => {
+              const x = Math.round((padX + i * stepX) * 10) / 10;
+              const y = Math.round((padY + (H - 2 * padY) - ((v.count !== null ? Number(v.count) : 0) / maxV) * (H - 2 * padY)) * 10) / 10;
+              return { x, y, suppressed: v.suppressed };
+            });
+            const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+            const fpStratum = (niche.full_period.age_strata || {})[stratum] || { display: '—' };
+            const isActive = st.age === stratum;
+            const label = isEn ? stratum : (STRATA_PT[stratum] || stratum);
+            return `
+              <button type="button" class="ws-sm-card ${isActive ? 'active' : ''}" data-sm-age="${esc(stratum)}" aria-pressed="${isActive ? 'true' : 'false'}">
+                <span style="font-size:11px; font-weight:700;">${esc(label)}</span>
+                <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:44px; display:block;" aria-hidden="true">
+                  <path d="${path}" fill="none" stroke="var(--thoth-green, #22c55e)" stroke-width="1.8" />
+                  ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="2" fill="${p.suppressed ? 'var(--thoth-yellow, #facc15)' : 'var(--thoth-green, #22c55e)'}" />`).join('')}
+                </svg>
+                <span class="mono" style="font-size:11.5px; color:var(--thoth-yellow, #facc15);">${esc(fmtS(fpStratum.display, isEn))} AIHs</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
     `;
   }
 
@@ -200,7 +334,7 @@
 
     const points = buildPoints(niche, st, isEn);
     const activeIdx = Math.min(Math.max(0, st.playIdx), Math.max(0, points.length - 1));
-    const activePt = points[activeIdx] || { label: '—', display: '0', suppressed: false };
+    const activePt = points[activeIdx] || { label: '—', display: '0 AIHs', suppressed: false };
 
     const slice = st.year === 'ALL' ? niche.full_period : (niche.by_year[st.year] || niche.full_period);
     const cmpA = niche.by_year[st.cmpA];
@@ -220,6 +354,9 @@
 
     const qList = (waves.questions || {})[studyId] || [];
     const yearsList = Object.keys(niche.by_year).sort();
+    const indLabels = isEn
+      ? { aih: 'AIHs (volume)', rate: 'Rate / 100k + 95% CI', prop: 'Share % of 0–17y', los: 'Median LOS (days)', val_tot: 'SUS Cost (VAL_TOT R$)' }
+      : { aih: 'AIHs (volume)', rate: 'Taxa / 100 mil + IC 95%', prop: 'Participação % (0–17a)', los: 'Permanência mediana (dias)', val_tot: 'Custo SUS (VAL_TOT R$)' };
 
     return `
       <section class="q-card" id="thothWaveExplorer" data-study-id="${esc(studyId)}">
@@ -248,11 +385,31 @@
             </select>
           </label>
 
+          ${st.scale === 'month' ? `
+            <label style="font-size:12px; display:inline-flex; align-items:center; gap:4px;">
+              <span class="muted">${isEn ? 'Months:' : 'Meses:'}</span>
+              <select id="thothWaveMonthFromSel" aria-label="${isEn ? 'Start month' : 'Mês inicial'}" style="padding:4px 6px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);">
+                ${MONTHS.map(m => `<option value="${m}" ${st.monthFrom === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+              <span>–</span>
+              <select id="thothWaveMonthToSel" aria-label="${isEn ? 'End month' : 'Mês final'}" style="padding:4px 6px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);">
+                ${MONTHS.map(m => `<option value="${m}" ${st.monthTo === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </label>
+          ` : ''}
+
           <label style="font-size:12px; display:inline-flex; align-items:center; gap:4px;">
             <span class="muted">${isEn ? 'Age:' : 'Faixa:'}</span>
             <select id="thothWaveAgeSel" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);">
               <option value="ALL" ${st.age === 'ALL' ? 'selected' : ''}>${isEn ? 'All 0–17y' : 'Todas 0–17a'}</option>
               ${STRATA.map(s => `<option value="${esc(s)}" ${st.age === s ? 'selected' : ''}>${esc(isEn ? s : STRATA_PT[s])}</option>`).join('')}
+            </select>
+          </label>
+
+          <label style="font-size:12px; display:inline-flex; align-items:center; gap:4px;">
+            <span class="muted">${isEn ? 'Indicator:' : 'Indicador:'}</span>
+            <select id="thothWaveIndSel" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);">
+              ${INDICATORS.map(ind => `<option value="${ind}" ${st.indicator === ind ? 'selected' : ''}>${esc(indLabels[ind])}</option>`).join('')}
             </select>
           </label>
 
@@ -270,12 +427,14 @@
         ` : ''}
 
         <div style="padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-alt); margin-bottom:12px;">
-          ${renderWaveSvg(points, activeIdx, isEn, esc)}
+          ${renderWaveSvg(points, activeIdx, st, isEn, esc)}
           <div id="thothWaveReadout" aria-live="polite" style="margin-top:8px; font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
-            <span><strong style="color:var(--thoth-yellow, #facc15);">${esc(activePt.label)}</strong>: <strong class="mono">${esc(activePt.display)}</strong> AIHs ${activePt.prePandemic ? (isEn ? '(Pre-pandemic structural zero)' : '(Zero estrutural pré-pandemia)') : ''}</span>
+            <span><strong style="color:var(--thoth-yellow, #facc15);">${esc(activePt.label)}</strong>: <strong class="mono">${esc(activePt.display)}</strong> ${activePt.ciLow !== null && activePt.ciLow !== undefined ? `(${ciLbl} ${fmtD(activePt.ciLow, isEn)}–${fmtD(activePt.ciHigh, isEn)})` : ''} ${activePt.prePandemic ? (isEn ? '(Pre-pandemic structural zero)' : '(Zero estrutural pré-pandemia)') : ''}</span>
             <span class="muted">${isEn ? 'Unit: AIH (not patient)' : 'Unidade: AIH (não paciente)'}</span>
           </div>
         </div>
+
+        ${renderSmallMultiples(niche, st, isEn, esc)}
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; font-size:12px;">
           <span class="muted">${isEn ? 'Compare 2 years (same denominator):' : 'Comparar 2 anos (mesmo denominador):'}</span>
@@ -323,7 +482,7 @@
           <summary style="cursor:pointer; font-weight:700; font-size:12.5px;">${isEn ? `Equivalent Accessible Wave Table (${points.length} periods)` : `Tabela Acessível Equivalente da Onda (${points.length} períodos)`}</summary>
           <div style="overflow-x:auto; margin-top:8px;">
             <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
-              <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Period' : 'Período'}</th><th style="text-align:right; padding:4px 6px;">AIHs</th><th style="text-align:left; padding:4px 6px;">${isEn ? 'Status' : 'Estado'}</th></tr></thead>
+              <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Period' : 'Período'}</th><th style="text-align:right; padding:4px 6px;">${esc(indLabels[st.indicator])}</th><th style="text-align:left; padding:4px 6px;">${isEn ? 'Status' : 'Estado'}</th></tr></thead>
               <tbody>
                 ${points.map(p => `<tr><td class="mono" style="padding:4px 6px;">${esc(p.label)}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(p.display)}</td><td style="padding:4px 6px;">${p.suppressed ? (isEn ? 'Suppressed (<5/comp.)' : 'Suprimido (<5/comp.)') : (p.prePandemic ? (isEn ? 'Pre-pandemic (0)' : 'Pré-pandemia (0)') : (isEn ? 'Available' : 'Disponível'))}</td></tr>`).join('')}
               </tbody>
@@ -373,6 +532,7 @@
     root.querySelectorAll('[data-wave-scale]').forEach(btn => {
       btn.addEventListener('click', () => {
         st.scale = btn.dataset.waveScale;
+        if (st.scale === 'month' && st.indicator !== 'aih') st.indicator = 'aih';
         st.playing = false;
         st.playIdx = 0;
         if (playTimer) { clearInterval(playTimer); playTimer = null; }
@@ -391,15 +551,66 @@
       });
     }
 
-    const ageSel = document.getElementById('thothWaveAgeSel');
-    if (ageSel) {
-      ageSel.addEventListener('change', () => {
-        st.age = ageSel.value;
-        if (st.age !== 'ALL' && st.scale === 'month') st.scale = 'year';
+    const mfSel = document.getElementById('thothWaveMonthFromSel');
+    const mtSel = document.getElementById('thothWaveMonthToSel');
+    if (mfSel) {
+      mfSel.addEventListener('change', () => {
+        st.monthFrom = mfSel.value;
+        if (st.monthFrom > st.monthTo) st.monthTo = st.monthFrom;
+        st.playIdx = 0;
         syncUrl(st);
         rerenderFn();
       });
     }
+    if (mtSel) {
+      mtSel.addEventListener('change', () => {
+        st.monthTo = mtSel.value;
+        if (st.monthTo < st.monthFrom) st.monthFrom = st.monthTo;
+        st.playIdx = 0;
+        syncUrl(st);
+        rerenderFn();
+      });
+    }
+
+    const ageSel = document.getElementById('thothWaveAgeSel');
+    if (ageSel) {
+      ageSel.addEventListener('change', () => {
+        st.age = ageSel.value;
+        if (st.age !== 'ALL') {
+          if (st.scale === 'month') st.scale = 'year';
+          st.indicator = 'aih';
+        }
+        syncUrl(st);
+        rerenderFn();
+      });
+    }
+
+    const indSel = document.getElementById('thothWaveIndSel');
+    if (indSel) {
+      indSel.addEventListener('change', () => {
+        st.indicator = indSel.value;
+        if (st.indicator !== 'aih') {
+          if (st.scale === 'month') st.scale = 'year';
+          st.age = 'ALL';
+        }
+        st.playIdx = 0;
+        syncUrl(st);
+        rerenderFn();
+      });
+    }
+
+    root.querySelectorAll('[data-sm-age]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.smAge;
+        st.age = st.age === chosen ? 'ALL' : chosen;
+        if (st.age !== 'ALL') {
+          if (st.scale === 'month') st.scale = 'year';
+          st.indicator = 'aih';
+        }
+        syncUrl(st);
+        rerenderFn();
+      });
+    });
 
     const cmpA = document.getElementById('thothCmpA');
     const cmpB = document.getElementById('thothCmpB');
@@ -412,6 +623,9 @@
         st.scale = 'year';
         st.year = 'ALL';
         st.age = 'ALL';
+        st.monthFrom = '01';
+        st.monthTo = '12';
+        st.indicator = 'aih';
         st.cmpA = '2020';
         st.cmpB = '2025';
         st.playing = false;
@@ -461,16 +675,16 @@
         const niche = global.THOTH_WAVES_2015_2025.niches[studyId];
         const pts = buildPoints(niche, st, true);
         const meta = [
-          `# source=DATASUS/SIH-SUS; niche=${studyId}; scale=${st.scale}; year=${st.year}; age=${st.age}`,
+          `# source=DATASUS/SIH-SUS; niche=${studyId}; scale=${st.scale}; year=${st.year}; months=${st.monthFrom}-${st.monthTo}; age=${st.age}; indicator=${st.indicator}`,
           `# unit=AIH_not_patient; privacy=<5_and_2D_complementary_suppression; version=v5.7.0`,
-          'period,aih_display,suppressed',
+          'period,value_display,suppressed',
         ];
         pts.forEach(p => meta.push(`"${p.label}","${p.display}",${p.suppressed}`));
         const blob = new Blob([meta.join('\n') + '\n'], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${studyId}_${st.scale}_${st.year}_safe.csv`;
+        a.download = `${studyId}_${st.scale}_${st.year}_${st.indicator}_safe.csv`;
         document.body.appendChild(a);
         a.click();
         a.remove();
