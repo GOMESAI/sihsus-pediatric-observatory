@@ -16,26 +16,42 @@
   const NICHE_ICONS = {
     mentalHealth(size, cls) {
       return svgWrap(
-        `<circle cx="24" cy="24" r="20" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5"/>` +
-        `<path d="M23 13c-4.5 0-8 3-8 7.2 0 1.4.4 2.7 1.1 3.8-1.4 1.3-2.1 3.1-1.8 5 .5 3 3.1 5.2 6.2 5.2H23V13z" stroke="currentColor" stroke-width="2"/>` +
-        `<path d="M25 13c4.5 0 8 3 8 7.2 0 1.4-.4 2.7-1.1 3.8 1.4 1.3 2.1 3.1 1.8 5-.5 3-3.1 5.2-6.2 5.2H25V13z" stroke="currentColor" stroke-width="2"/>` +
-        `<path d="M18.5 22c2 0 2.5-2.5 4-2.5s2 5 3.5 5 2-2.5 3.5-2.5" stroke="currentColor" stroke-width="1.8" class="ico-pulse-stroke"/>` +
-        `<circle cx="19" cy="18.5" r="1.8" fill="currentColor" class="ico-pulse-node"/>` +
-        `<circle cx="29" cy="28.5" r="1.8" fill="currentColor" class="ico-pulse-node delay-1"/>` +
-        `<circle cx="29" cy="18" r="1.4" fill="currentColor" class="ico-pulse-node delay-2"/>`,
+        `<circle cx="24" cy="24" r="21" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>` +
+        /* Anatomical left & right cerebral hemispheres with gyri/sulci folds */
+        `<path d="M23.2 10.5c-4.2 0-7.5 2.2-8.4 5.2-1.8.8-2.8 2.6-2.4 4.7-.9 1.3-.8 3.2.3 4.4.4 2.8 2.7 4.9 5.6 5.1 1.1 1.1 2.9 1.4 4.9 1.1V10.5z" stroke="currentColor" stroke-width="1.7"/>` +
+        `<path d="M24.8 10.5c4.2 0 7.5 2.2 8.4 5.2 1.8.8 2.8 2.6 2.4 4.7.9 1.3.8 3.2-.3 4.4-.4 2.8-2.7 4.9-5.6 5.1-1.1 1.1-2.9 1.4-4.9 1.1V10.5z" stroke="currentColor" stroke-width="1.7"/>` +
+        /* Cortical sulci & cerebellum/brainstem */
+        `<path d="M16.5 16.5c1.8.4 2.8 1.6 2.5 3.1M15 22.5c2-.5 3.5.4 4 2M31.5 16.5c-1.8.4-2.8 1.6-2.5 3.1M33 22.5c-2-.5-3.5.4-4 2" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>` +
+        `<path d="M20.5 31.2c1 2.4 2 4.3 3.5 4.3s2.5-1.9 3.5-4.3" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>` +
+        /* Traveling synaptic electrical impulses across hemispheres */
+        `<path d="M15.5 19.5c3.5-2.5 6.5 1.5 8.5 1.5s5-4 8.5-1.5" stroke="currentColor" stroke-width="1.8" class="ico-synapse-flow"/>` +
+        `<path d="M16.5 26.5c3 1.8 5.5-2 7.5-2s4.5 3.8 7.5 2" stroke="currentColor" stroke-width="1.6" class="ico-synapse-flow delay-1"/>` +
+        `<circle cx="17" cy="18.5" r="1.6" fill="currentColor" class="ico-pulse-node"/>` +
+        `<circle cx="24" cy="21" r="1.8" fill="currentColor" class="ico-pulse-node delay-1"/>` +
+        `<circle cx="31" cy="18.5" r="1.6" fill="currentColor" class="ico-pulse-node delay-2"/>` +
+        `<circle cx="29.5" cy="26.5" r="1.5" fill="currentColor" class="ico-pulse-node delay-1"/>`,
         size, cls, 'Mental Health ICD-10 Chapter V'
       );
     },
 
     scorpionism(size, cls) {
       return svgWrap(
-        `<path d="M24 5L42 37H6L24 5z" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5" class="ico-amber-sweep"/>` +
-        `<path d="M24 33c0-4 2-7 4-9 2.5-2.5 4.5-6 3.5-9.5-.8-2.6-3-3.8-5.2-2.5" stroke="currentColor" stroke-width="2.1"/>` +
-        `<circle cx="25.8" cy="12" r="1.5" fill="currentColor" class="ico-pulse-node"/>` +
-        `<ellipse cx="23.5" cy="29.5" rx="4.2" ry="6.2" stroke="currentColor" stroke-width="2"/>` +
-        `<path d="M19.5 27.5l-4.5-2-2.5-3.2M27.5 27.5l4.5-2 2.2-2.8" stroke="currentColor" stroke-width="1.8"/>` +
-        `<path d="M19.3 31l-4.8 1.5M19.7 33.8l-3.8 3M27.7 31l4.8 1.5M27.3 33.8l3.8 3" stroke="currentColor" stroke-width="1.6"/>` +
-        `<path d="M13 21.5c-.6-1.5.4-2.8 1.7-2.2M34 21.8c.7-1.4-.2-2.8-1.6-2.2" stroke="currentColor" stroke-width="1.7"/>`,
+        `<path d="M24 5L42 38H6L24 5z" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.3" class="ico-amber-sweep"/>` +
+        /* Articulated curved metasoma tail + telson/stinger animated as one unit */
+        `<g class="ico-scorpion-tail">` +
+          `<path d="M24 31c1.2-3.5 4.8-5.5 7.4-8.2 2.4-2.5 3.5-5.8 2.4-9-1-2.5-3.6-3.6-5.8-2.4-1.3.7-1.8 2.1-1.1 3.4" stroke="currentColor" stroke-width="2.2"/>` +
+          `<path d="M26.9 14.8l-1.9 2.1" stroke="currentColor" stroke-width="1.9"/>` +
+          `<circle cx="25" cy="16.9" r="1.4" fill="currentColor" class="ico-pulse-node"/>` +
+        `</g>` +
+        /* Cephalothorax & segmented mesosoma body */
+        `<ellipse cx="23.5" cy="30.5" rx="3.8" ry="6.2" stroke="currentColor" stroke-width="1.9"/>` +
+        `<path d="M20.4 27.5h6.2M20.1 30.5h6.8M20.6 33.5h5.8" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.2"/>` +
+        /* Pedipalps (pincers) */
+        `<path d="M20.2 26.2l-4.6-2.4-2.4-3.6M26.8 26.2l4.6-2.4 2.4-3.6" stroke="currentColor" stroke-width="1.8"/>` +
+        `<path d="M11.6 18.8c-.4-1.7.9-2.8 2.2-1.8M14.2 19.6c.8-1.4-.2-2.6-1.5-2M36.4 18.8c.4-1.7-.9-2.8-2.2-1.8M33.8 19.6c-.8-1.4.2-2.6 1.5-2" stroke="currentColor" stroke-width="1.5"/>` +
+        /* Four pairs of walking legs */
+        `<path d="M19.8 28.5l-4.5.6-2.1 1.6M19.8 31l-4.8 1.5-1.8 1.8M20.2 33.4l-4.2 2.4-1.4 2" stroke="currentColor" stroke-width="1.4"/>` +
+        `<path d="M27.2 28.5l4.5.6 2.1 1.6M27.2 31l4.8 1.5 1.8 1.8M26.8 33.4l4.2 2.4 1.4 2" stroke="currentColor" stroke-width="1.4"/>`,
         size, cls, 'Scorpionism ICD-10 T63.2 and X22'
       );
     },

@@ -1038,3 +1038,17 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * Aguardando reexecução de `build-manifest`, `verify_release_gates.py`, `pytest -q` e inspeção ao vivo em navegador (temas escuro e claro + abertura do modal `#wsTriadSealModal`).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Validar em navegador local e aguardar autorização de Gabriel para `git push`.
+
+---
+
+### Entrada 61 — 2026-12-23 (`main`, pós-`3f91ee1`) · Refino Semântico/Visual da Visão Geral A/B/C, Sinapse Neural no Ícone A, Cauda Articulada no Ícone B & Fluxo Sináptico no Selo da Tríade
+
+* **Papel:** `Thoth (Design Científico & Comunicação)` + `Ptah (Executor)` + `Ma'at (Auditora)`.
+* **Eu tentei:**
+  1. **Responder à dúvida de escopo (`11 anos` vs `10 anos`):** manter a verdade matemática de que `2015–2025` inclusive soma **11 anos-calendário** (`132` competências mensais) — sem substituir por `10 anos` — e corrigir a repetição redacional do Nicho C (`"na série histórica de 2015–2025 (com registros ativos a partir de 2020)"`) e toda a concordância formal PT/EN dos 6 cartões de Visão Geral em A, B e C em [assets/js/workspace-shell.js](../assets/js/workspace-shell.js).
+  2. **Contraste e legibilidade dos cartões de pergunta (`.exec-sixq-card`):** elevar `.exec-sixq-body` de `var(--muted)` para `var(--text)` (`opacity: 0.92`, `13px`), `border-top: 3px solid var(--card-accent)` e fundo com gradiente sutil em [assets/css/workspace.css](../assets/css/workspace.css).
+  3. **Animações anatômicas GPU nos ícones A/B e no Selo da Tríade:** em [assets/js/niche-icons.js](../assets/js/niche-icons.js), cérebro anatômico com impulsos sinápticos viajantes (`.ico-synapse-flow`) para o Nicho A e escorpião anatômico com cauda/télson articulados em movimento contínuo (`.ico-scorpion-tail`) para o Nicho B; em [assets/js/triad-seal.js](../assets/js/triad-seal.js), fluxo sináptico azul-neo (`.ws-triad-synapse`) percorrendo os três nós da Tríade.
+* **Eu observei (evidência reproduzível):**
+  * Aguardando `build-manifest`, `verify_release_gates.py`, `pytest -q` e verificação ao vivo em navegador.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Concluir verificação ao vivo e aguardar autorização de Gabriel para `git push`.

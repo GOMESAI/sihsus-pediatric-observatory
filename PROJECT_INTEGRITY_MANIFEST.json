@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-23T10:29:04+00:00",
+  "release_date": "2026-12-23T12:17:05+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "f57fc926f24694cfc138d88e965f9ad91b9f136c",
+  "git_commit": "3f91ee163f3ca5ee6d437123968909fc0deabfab",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 195,
   "artifacts": [
@@ -120,8 +120,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 42037,
-      "sha256": "eef9bb90998f206d8303c458b1dafadc008741ab5bd1d30e14f6a536560cfb4e"
+      "size_bytes": 43162,
+      "sha256": "6050e5f570ea59a603f1e9e63212e23b3d4e32abe4896aeee5450f7627127967"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -135,13 +135,13 @@
     },
     {
       "path": "assets/js/niche-icons.js",
-      "size_bytes": 9497,
-      "sha256": "ed3c59df33506e9be76b80dd111541267cc854ec094e451ee5cf139f294b1256"
+      "size_bytes": 11089,
+      "sha256": "ae41e1e0b6114eb93b3bcabeb9acd76f937a8a186568e3c26ccf143753bebb74"
     },
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "d619f636e5c940eea9b3ca762e06b085f189a36c9460687635244a536c146a9b"
+      "sha256": "57a4b960a7cceadca908b792d00f22aff08397987b118c77283ad9730673327f"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -170,13 +170,13 @@
     },
     {
       "path": "assets/js/triad-seal.js",
-      "size_bytes": 10973,
-      "sha256": "9681421ad8eef019171a03e085f8e55966ebf5e4a350de78395e414156beb471"
+      "size_bytes": 11148,
+      "sha256": "d04a08905af155ee442f373b44abe9d39ed8305f765a2f3085ac4c4dd789f941"
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 250743,
-      "sha256": "5d019a0f844cbe1b2ec92a4d990abc4973fa7ca4646d9961d2fde3736f664948"
+      "size_bytes": 251249,
+      "sha256": "12a5749c0d4c1b419154e2f9b8f83beb1c5e8aa480925397f4acb2e269ba33e4"
     },
     {
       "path": "AUTHORS.md",
@@ -300,8 +300,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 244650,
-      "sha256": "9b59b477e925dbfcfe078eacff7cd0febcf5c0349e0a007d27b2051086acc7ae"
+      "size_bytes": 246568,
+      "sha256": "43cacefe43a5dc1639debd384b8add0e006f150ade8f7e09c6fe3417ccf18ca2"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -891,7 +891,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "922ec3f4b6a6820889a70a1cc1b96599b93080b350fe6fc2a996ee9a5812f818"
+      "sha256": "d376cfc6599e742ec200948ee7171ab4f198d290bd7969f0e0112bff287f359f"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",

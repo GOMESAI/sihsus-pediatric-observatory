@@ -61,6 +61,9 @@
           <ellipse cx="66" cy="89" rx="34" ry="20" transform="rotate(60 66 89)" />
           <ellipse cx="94" cy="89" rx="34" ry="20" transform="rotate(-60 94 89)" />
         </g>
+        <g class="ws-triad-synapse" stroke="#67e8f9" fill="none" stroke-width="1.5">
+          <path d="M43 102 Q 62 66 80 36 Q 98 66 117 102 Q 80 112 43 102" />
+        </g>
 
         <g transform="translate(80,36)">
           <circle r="11.5" fill="#071830" fill-opacity="0.72" stroke="url(#${uid}neo)" stroke-width="1.4" />
