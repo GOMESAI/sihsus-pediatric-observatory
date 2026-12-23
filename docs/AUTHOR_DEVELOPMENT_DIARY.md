@@ -1090,3 +1090,14 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   2. Adicionei matriz de testes em [tests/test_p0_2_filter_contract.py](../tests/test_p0_2_filter_contract.py) cobrindo `3 nichos × 11 anos × 5 faixas etárias`.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest`, prova ao vivo em navegador (`127.0.0.1:8771`) e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-3**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+
+---
+
+### Entrada 65 — 2026-12-23 (`main`, pós-`5336d31`) · Etapa P0-3 (Auditoria Externa de Gestor): Taxa Média Anual como Manchete & Rótulo Explícito de Taxa Acumulada no Período
+
+* **Papel:** `Ptah (Executor)` + `Ma'at (Auditora — em passada separada)` + `Thoth (Comunicação)`.
+* **Eu tentei & observei:**
+  1. Em [assets/js/thoth-wave-ui.js](../assets/js/thoth-wave-ui.js) e [assets/js/workspace-shell.js](../assets/js/workspace-shell.js), alterei a manchete da visão de período completo para **`annual_mean_rate_100k`** (`66,39/100 mil/ano` em A; `11,10/100 mil/ano` em B; `14,73/100 mil/ano` em C), rebaixei as taxas acumuladas (`730,3`, `122,08`, `88,37`) para texto secundário com aviso explícito **`ACUMULADA NO PERÍODO — NÃO É TAXA ANUAL`** / **`CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE`**, declarei na própria superfície fonte/ano/geografia (`IBGE Censo 2022 fixo · exploratório`) e adicionei alerta de instabilidade para numeradores `5–19`.
+  2. Adicionei [tests/test_p0_3_rates_and_denominators.py](../tests/test_p0_3_rates_and_denominators.py) recalculando as taxas anuais médias e acumuladas a partir dos numeradores e denominadores.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-4**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*

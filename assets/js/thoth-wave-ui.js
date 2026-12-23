@@ -386,6 +386,30 @@
       : (isEn ? 'Not available for this filter combination (month-range slice)' : 'Indisponível para esta combinação de filtros (recorte de intervalo mensal)');
 
     const slice = (st.scale === 'full' || st.year === 'ALL') ? niche.full_period : (niche.by_year[st.year] || niche.full_period);
+    const isFullPeriodView = st.scale === 'full' || st.year === 'ALL';
+    const isStudyC = studyId === 'study_c_covid19';
+    const spanYears = isFullPeriodView ? (isStudyC ? 6 : 11) : 1;
+    const popDenom = studyId === 'study_a_pediatric_mh' ? 97905 : 4517400;
+    const geoLabel = studyId === 'study_a_pediatric_mh' ? 'Montes Claros/MG (314330)' : 'Minas Gerais (MG)';
+    const popStr = popDenom.toLocaleString(isEn ? 'en-US' : 'pt-BR');
+    const rateSubDenominator = isEn
+      ? `Denom: IBGE Censo 2022 fixed (${popStr} · ${geoLabel} · 0–17y · exploratory)`
+      : `Denom.: IBGE Censo 2022 fixo (${popStr} · ${geoLabel} · 0–17a · exploratório)`;
+    const smallNumFlag = (slice.total.count !== null && slice.total.count >= 5 && slice.total.count < 20)
+      ? (isEn ? ' · Small numerator (5–19): interpret CI with caution' : ' · Numerador pequeno (5–19): interpretar IC com cautela')
+      : '';
+    const headlineRateVal = isFullPeriodView ? slice.annual_mean_rate_100k : slice.rate_100k;
+    const rateTitleLbl = isFullPeriodView
+      ? (isEn ? 'Proportion · Mean Annual Rate' : 'Proporção · Taxa Média Anual')
+      : (isEn ? `Proportion · Annual Rate (${st.year})` : `Proporção · Taxa Anual (${st.year})`);
+    const cumWarning = (isFullPeriodView && slice.rate_100k !== null && slice.rate_100k !== '<5')
+      ? (isEn
+        ? `CUMULATIVE IN PERIOD (${spanYears}y): ${fmtD(slice.rate_100k, isEn)}/100k — NOT AN ANNUAL RATE · `
+        : `ACUMULADA NO PERÍODO (${spanYears}a): ${fmtD(slice.rate_100k, isEn)}/100 mil — NÃO É TAXA ANUAL · `)
+      : '';
+    const ciLine = (!isFullPeriodView && slice.ci95_low !== null)
+      ? `${ciLbl} ${fmtD(slice.ci95_low, isEn)}–${fmtD(slice.ci95_high, isEn)}${smallNumFlag} · `
+      : (slice.total.suppressed ? (isEn ? 'Suppressed (<5) · ' : 'Suprimido (<5) · ') : '');
     let filteredNumeratorDisplay = fmtS(slice.total.display, isEn);
     let filteredUniverseText = isEn
       ? `Universe: ${slice.universe_0_17.toLocaleString('en-US')} AIHs`
@@ -533,7 +557,7 @@
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT)' : 'Custo SUS (VAL_TOT)'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
           ` : `
-            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'Proportion · Rate' : 'Proporção · Taxa'}</p><p class="kpi-num mono">${slice.proportion_pct !== null ? fmtD(slice.proportion_pct, isEn) + '%' : '<5'} · ${fmtD(slice.rate_100k, isEn)}${rateUnit}</p><p class="muted">${slice.ci95_low !== null ? `${ciLbl} ${fmtD(slice.ci95_low, isEn)}–${fmtD(slice.ci95_high, isEn)}` : (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)')}</p></div>
+            <div class="kpi-tile"><p class="kpi-lbl">${esc(rateTitleLbl)}</p><p class="kpi-num mono" id="thothKpiRate">${slice.proportion_pct !== null ? fmtD(slice.proportion_pct, isEn) + '%' : '<5'} · ${fmtD(headlineRateVal, isEn)}${rateUnit}${isFullPeriodView ? (isEn ? '/yr' : '/ano') : ''}</p><p class="muted">${esc(cumWarning + ciLine + rateSubDenominator)}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="kpi-num mono">${esc(fmtS(slice.icu.yes.display, isEn))} · ${esc(fmtS(slice.death.yes.display, isEn))} · ${fmtD(slice.los.median, isEn)}d</p><p class="muted">${isEn ? 'In-hospital AIH events' : 'Eventos intra-hospitalares AIH'}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT)' : 'Custo SUS (VAL_TOT)'}</p><p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Median ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% filled)` : `Mediana ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% preench.)`}</p></div>
           `}

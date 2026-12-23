@@ -1143,7 +1143,7 @@
           [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'MG statewide pediatric population aged 0–17y (IBGE Censo 2022 fixed denominator: 4,517,400; 12,447,580 adults/invalid excluded).' : 'População infantojuvenil de Minas Gerais, de 0 a 17 anos (denominador fixo IBGE Censo 2022: 4.517.400; 12.447.580 adultos/inválidos excluídos).'],
           [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'data/raw/sihsus/ · 132 MG DBCs (2015–2025) reconciled with zero extra downloads.' : 'data/raw/sihsus/ · 132 DBCs mensais de MG (2015–2025) reconciliados sem downloads extras.'],
           [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Neutral Bronze -> Barrier 1 (0–17) -> N_AIH deduplication -> 2D complementary suppression (<5) -> Garwood 95% CI.' : 'Bronze Neutro -> Barreira 1 (0–17) -> deduplicação por N_AIH -> supressão complementar 2D (<5) -> IC 95% de Garwood.'],
-          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? '132/132 months (2015–2025) reconciled: 5,515 T63.2 AIHs (122.08/100k; 95% CI 118.88–125.35).' : '132 de 132 meses (2015–2025) reconciliados: 5.515 AIHs T63.2 (122,08/100 mil; IC 95% 118,88–125,35).']
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? '132/132 months (2015–2025) reconciled: 5,515 T63.2 AIHs (mean 11.10/100k/yr; cumulative in period 122.08/100k, 95% CI 118.88–125.35).' : '132 de 132 meses (2015–2025) reconciliados: 5.515 AIHs T63.2 (média anual 11,10/100 mil/ano; acumulada no período 122,08/100 mil, IC 95% 118,88–125,35).']
         ] : [
           [isEn ? 'What is it?' : 'O que é?', isEn ? 'Hospital admissions of children and adolescents caused by scorpion stings across 11 calendar years (2015–2025).' : 'Internações hospitalares de crianças e adolescentes por picadas de escorpião na série histórica de 11 anos-calendário (2015–2025).'],
           [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Highlights the vulnerability of young children (73.87% aged 7 or younger) and summer seasonality (Dec–Mar) for hospital bed and antivenom planning.' : 'Evidencia a maior vulnerabilidade de crianças menores (73,87% até 7 anos) e a sazonalidade de verão (dez–mar) para o planejamento de leitos e soro antiveneno.'],
@@ -1160,7 +1160,7 @@
         ] : [
           { lbl: isEn ? 'Pediatric Universe (2015–2025)' : 'Base Pediátrica 0–17 (2015–2025)', val: (bFull ? bFull.bronzePediatricUniverse : b.denominatorAihs).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '132 DBCs · Zero adults 18+' : '132 DBCs · Zero adultos 18+', cls: 'accent-cyan' },
           { lbl: isEn ? 'Scorpionism AIHs (T63.2)' : 'Internações T63.2 (11 anos)', val: activeTotal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '416 in 2024 · Peak 2020 (647)' : '416 em 2024 · Pico 2020 (647)', cls: 'accent-amber' },
-          { lbl: isEn ? 'Rate / 100k (IBGE 2022)' : 'Taxa / 100 mil (IBGE 2022)', val: bFull ? `${fmtDec(bFull.rate100k.cumulative_rate_per_100k)}` : (isEn ? '122.08' : '122,08'), sub: bFull ? `${isEn ? '95% CI' : 'IC 95%'} ${fmtDec(bFull.rate100k.cumulative_ci95_low)}–${fmtDec(bFull.rate100k.cumulative_ci95_high)}` : 'MG 0–17', cls: 'accent-rose' },
+          { lbl: isEn ? 'Mean Annual Hosp. Rate / 100k' : 'Taxa Média Anual / 100 mil', val: isEn ? '11.10/yr' : '11,10/ano', sub: bFull ? `${isEn ? 'CUMULATIVE IN PERIOD (11y):' : 'ACUMULADA NO PERÍODO (11a):'} ${fmtDec(bFull.rate100k.cumulative_rate_per_100k)}/100k (${isEn ? 'NOT an annual rate' : 'NÃO é taxa anual'}) · IBGE 2022 MG 0–17y (4,517,400)` : 'IBGE 2022 MG 0–17 (4.517.400)', cls: 'accent-rose' },
           { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: bFull ? `${bFull.icuYesDisplay} · ${bFull.deathYesDisplay} · ${fmtDec(bFull.los.median)}d` : (isEn ? '405 · 70 · 2.0d' : '405 · 70 · 2,0d'), sub: isEn ? 'Median LOS 2.0d (IQR 1–2)' : 'Mediana 2,0d (IIQ 1–2)', cls: 'accent-emerald' }
         ],
         ageTitle: use2024
@@ -1209,7 +1209,7 @@
           [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'MG statewide pediatric population aged 0–17y (IBGE Censo 2022 = 4,517,400; 12,447,580 adults/invalid excluded).' : 'População infantojuvenil de Minas Gerais, de 0 a 17 anos (IBGE Censo 2022 = 4.517.400; 12.447.580 adultos/inválidos excluídos).'],
           [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'data/raw/sihsus/ · 72 active MG DBCs (2020–2025, from first recorded cases) over the shared 132-DBC Neutral Bronze.' : 'data/raw/sihsus/ · 72 DBCs mensais ativos de MG (2020–2025, a partir dos primeiros casos) sobre a camada Bronze Neutra de 132 DBCs.'],
           [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Neutral Bronze -> Barrier 1 (0–17) -> N_AIH deduplication -> 2D suppression (<5) -> Garwood 95% CI.' : 'Bronze Neutro -> Barreira 1 (0–17) -> deduplicação por N_AIH -> supressão 2D (<5) -> IC 95% de Garwood.'],
-          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? 'Active 2020–2025 window reconciled (72/72m: 3,992 AIHs, 88.37/100k, 95% CI 85.65–91.15); 2015–2019 confirmed 0.' : 'Janela ativa 2020–2025 reconciliada (72/72m: 3.992 AIHs, 88,37/100 mil, IC 95% 85,65–91,15); 2015–2019 confirmado em 0.']
+          [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? 'Active 2020–2025 window reconciled (72/72m: 3,992 AIHs, mean 14.73/100k/yr; cumulative in period 88.37/100k, 95% CI 85.65–91.15); 2015–2019 confirmed 0.' : 'Janela ativa 2020–2025 reconciliada (72/72m: 3.992 AIHs, média anual 14,73/100 mil/ano; acumulada no período 88,37/100 mil, IC 95% 85,65–91,15); 2015–2019 confirmado em 0.']
         ] : [
           [isEn ? 'What is it?' : 'O que é?', isEn ? 'Hospital admissions of children and adolescents with COVID-19 coding in the active 2020–2025 window (from the first recorded cases in 2020; 2015–2019 checked as 0 baseline).' : 'Internações hospitalares de crianças e adolescentes por COVID-19 na janela ativa de 2020–2025 (a partir dos primeiros registros em 2020; 2015–2019 verificado como base zero).'],
           [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Shows how hospital volume peaked in 2021 (1,738 AIHs) and concentrated heavily in infants (<1y) while avoiding U07.1 coding traps.' : 'Evidencia o pico de internações em 2021 (1.738 AIHs) e a concentração em lactentes (<1 ano), evitando erros de leitura pelo código U07.1.'],
@@ -1226,7 +1226,7 @@
         ] : [
           { lbl: isEn ? 'Pediatric Universe (2015–2025)' : 'Base Pediátrica 0–17 (2015–2025)', val: (cFull ? cFull.bronzePediatricUniverse : c.denominatorAihs).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '2015–2019 = 0 pre-pandemic' : '2015–2019 = 0 pré-pandemia', cls: 'accent-cyan' },
           { lbl: isEn ? 'COVID-19 AIHs (2020–2025)' : 'Internações B34.2 (2020–2025)', val: activeTotal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '150 in 2024 · Peak 2021 (1,738)' : '150 em 2024 · Pico 2021 (1.738)', cls: 'accent-emerald' },
-          { lbl: isEn ? 'Rate / 100k (IBGE 2022)' : 'Taxa / 100 mil (IBGE 2022)', val: cFull ? `${fmtDec(cFull.rate100k.cumulative_rate_per_100k)}` : (isEn ? '88.37' : '88,37'), sub: cFull ? `${isEn ? '95% CI' : 'IC 95%'} ${fmtDec(cFull.rate100k.cumulative_ci95_low)}–${fmtDec(cFull.rate100k.cumulative_ci95_high)}` : 'MG 0–17', cls: 'accent-teal' },
+          { lbl: isEn ? 'Mean Annual Hosp. Rate / 100k' : 'Taxa Média Anual / 100 mil', val: isEn ? '14.73/yr' : '14,73/ano', sub: cFull ? `${isEn ? 'CUMULATIVE IN PERIOD (6y):' : 'ACUMULADA NO PERÍODO (6a):'} ${fmtDec(cFull.rate100k.cumulative_rate_per_100k)}/100k (${isEn ? 'NOT an annual rate' : 'NÃO é taxa anual'}) · IBGE 2022 MG 0–17y (4,517,400)` : 'IBGE 2022 MG 0–17 (4.517.400)', cls: 'accent-teal' },
           { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: cFull ? `${cFull.icuYesDisplay} · ${cFull.deathYesDisplay} · ${fmtDec(cFull.los.median)}d` : (isEn ? '527 · 97 · 4.0d' : '527 · 97 · 4,0d'), sub: isEn ? 'Median LOS 4.0d (IQR 2–6)' : 'Mediana 4,0d (IIQ 2–6)', cls: 'accent-amber' }
         ],
         ageTitle: use2024
@@ -1320,7 +1320,7 @@
               const pct = r.suppressed ? 14 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
               const supStyle = r.suppressed ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
               const extraMeta = (!r.suppressed && r.pct !== undefined && r.rate100k !== undefined)
-                ? ` · ${fmtDec(r.pct)}% · ${fmtDec(r.rate100k)}${fmtRateUnit}`
+                ? ` · ${fmtDec(r.pct)}% · ${fmtDec(r.rate100k)}${fmtRateUnit} ${isEn ? '(cum. period)' : '(acum. período)'}`
                 : '';
               return `
                 <div>

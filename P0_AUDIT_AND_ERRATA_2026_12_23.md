@@ -39,3 +39,15 @@
    - When `age !== 'ALL'` (e.g., `Year = 2025` + `Age = < 1 year`), `#thothKpiNumerator` reads directly from `year_x_age.cells[year][age]` (or `full_period.age_strata[age]` when `year === 'ALL'`) — displaying `<5` or the exact age-band count instead of whole-year `125`/`581`.
    - When `age !== 'ALL'` or `scale === 'month'` with a partial `monthFrom..monthTo` range (`!= 01..12`), sub-surfaces without that breakdown (`Proporção · Taxa`, `UTI · Óbito · Perm.`, `VAL_TOT`, `Sexo & Fluxo`, `Raça/Cor`) are blocked with `"Indisponível para esta combinação de filtros"` / `"Not available for this filter combination"`.
 3. **Chart = Table = Download Parity:** `buildPoints()` filters `targetYears` by `st.year` and `year_x_age` when `st.age !== 'ALL'`, guaranteeing KPI = Wave SVG = Accessible Table = CSV Export.
+
+---
+
+## Stage P0-3 — Annual vs. Cumulative Rates & Denominator Labels: **IMPLEMENTED (Pending Ma'at Audit)**
+
+| Study / Niche | Period & Span | Numerator (AIHs) | Denominator (IBGE Censo 2022 Fixed Exploratory) | Mean Annual Rate (Headline) | Cumulative Rate in Period (Secondary Warning) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **A · Mental Health (MOC)** | `2015–2025` (`11y`) | `715` | `97,905` (`MUNIC_RES 314330`, `0–17y`) | **`66.39 / 100k / yr`** | `730.30 / 100k` *(CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE)* |
+| **B · Scorpionism (MG)** | `2015–2025` (`11y`) | `5,515` | `4,517,400` (`MG`, `0–17y`) | **`11.10 / 100k / yr`** | `122.08 / 100k` *(CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE)* |
+| **C · COVID-19 (MG)** | `2020–2025` (`6y` active) | `3,992` | `4,517,400` (`MG`, `0–17y`) | **`14.73 / 100k / yr`** | `88.37 / 100k` *(CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE)* |
+
+- **UI Surface Declarations:** Both `assets/js/thoth-wave-ui.js` and `assets/js/workspace-shell.js` now display the **mean annual hospitalization rate** as the default full-period headline, explicitly label any cumulative rate as `CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE`, declare `IBGE Censo 2022 fixed` + population + geography + `0–17y` + `exploratory` on the same card, and flag small-numerator (`5–19`) annual rates for CI caution.

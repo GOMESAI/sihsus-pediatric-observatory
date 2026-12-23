@@ -12,7 +12,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert ver == "5.7.0"
     assert official_en == "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)"
 
-    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (170), diary count (64)
+    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (170), diary count (65)
     cff = Path("CITATION.cff").read_text(encoding="utf-8")
     assert f'title: "{official_en}"' in cff
     assert f"version: {ver}" in cff
@@ -24,7 +24,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert f"releaseVersion: 'v{ver}'" in profile
     assert "automatedTestCount: 170" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 64" in profile
+    assert "diaryEntryCount: 65" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme
