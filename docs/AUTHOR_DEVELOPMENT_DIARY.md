@@ -1052,3 +1052,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * Aguardando `build-manifest`, `verify_release_gates.py`, `pytest -q` e verificação ao vivo em navegador.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Concluir verificação ao vivo e aguardar autorização de Gabriel para `git push`.
+
+---
+
+### Entrada 62 — 2026-12-23 (`main`, pós-`c889899`) · Janela Ativa de COVID-19 (`2020–2025`, 72 Meses a Partir dos Primeiros Casos) & Auditoria de Escopo Completo do `README.md`
+
+* **Papel:** `Ma'at (Auditora — rigor epidemiológico)` + `Thoth (Documentação & Evidência)` + `Ptah (Executor)`.
+* **Eu tentei:**
+  1. Corrigir a apresentação temporal do **Estudo C (COVID-19)** em [assets/js/workspace-shell.js](../assets/js/workspace-shell.js), [assets/js/navigation-schema.js](../assets/js/navigation-schema.js) e [README.md](../README.md): separar explicitamente a **janela ativa de coleta/análise de COVID-19 (`2020–2025`, `72/72` meses a partir dos primeiros registros em 2020)** da verificação de `2015–2019` (`0` casos) sobre a camada Bronze compartilhada de `132` DBCs, declarando `2015–2019` estritamente como **controle negativo pré-pandêmico** (evitando parecer tentativa de coleta de COVID-19 antes do primeiro caso).
+  2. Auditar o escopo completo do [README.md](../README.md) e adicionar a subseção **15.4** com os resultados consolidados dos Estudos B (`5.515` AIHs T63.2, `2015–2025`) e C (`3.992` AIHs B34.2, janela ativa `2020–2025`), além da referência atualizada aos ícones anatômicos (`niche-icons.js`), Selo da Tríade azul-neo (`triad-seal.js`) e Entradas `58–62` deste diário.
+* **Eu observei (evidência reproduzível):**
+  * Aguardando `build-manifest`, `verify_release_gates.py`, `pytest -q` e verificação ao vivo em navegador.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Aguardar autorização de Gabriel para `git push`.

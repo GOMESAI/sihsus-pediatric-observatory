@@ -114,8 +114,8 @@
           id: 'research/niche-covid19',
           en: 'C · COVID-19 (B34.2 / U07.1)',
           pt: 'C · COVID-19 (B34.2 / U07.1)',
-          descEn: 'Isolated Study C (0–17y, MG statewide): B34.2 COVID-19 & WHO U07.1/U07.2 audit (2015–2025 verified · 132 DBCs).',
-          descPt: 'Estudo C isolado (0–17a, MG estadual): B34.2 COVID-19 & auditoria U07.1/U07.2 (2015–2025 verificado · 132 DBCs).',
+          descEn: 'Isolated Study C (0–17y, MG statewide): B34.2 COVID-19 & WHO U07.1/U07.2 audit (2020–2025 active · 72/72m · 2015–2019=0 control).',
+          descPt: 'Estudo C isolado (0–17a, MG estadual): B34.2 COVID-19 & auditoria U07.1/U07.2 (janela ativa 2020–2025 · 72/72m · 2015–2019=0 controle).',
           lens: 'both',
           renderer: { type: 'custom', key: 'niche-covid19' },
           keywords: 'study c covid covid-19 b34.2 b342 u07.1 u07.2 coronavirus nicho niche'
