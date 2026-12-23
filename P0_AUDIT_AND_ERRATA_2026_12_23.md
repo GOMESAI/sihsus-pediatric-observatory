@@ -76,3 +76,17 @@
 
 - **2025 Consolidation Lag:** `132/132` monthly DBCs collected (`2026-12-21/22`); `2025-10..2025-12` remain provisional pending final DATASUS annual closure.
 - **UI Placement:** Published in `#research/limitations` (`#p05UniverseBridgeTable` in `assets/js/workspace-shell.js`) for 60-second manager reading.
+
+---
+
+## Stage P0-6 — Reproducible Methodology & 10-Minute TabNet Reconciliation: **IMPLEMENTED (Pending Ma'at Audit)**
+
+1. **Methodology Checklist & Canonical Test Count (`index.html`, `README.md`, `project-profile.js`, `AI_DISCLOSURE_AND_PROVENANCE.md`):**
+   - Replaced stale `155` / `170` test-count divergences with one canonical count (**`177` automated `pytest` checks**) matching `pytest` execution.
+   - Updated `REPRO_META` default state in `index.html` to `true` (`8/8` verified pillars backed by `PROJECT_INTEGRITY_MANIFEST.json`, eliminating the stale `0/8` disabled state).
+2. **"Reproduce & Check in 10 Minutes" Card (`#tabNetReproCard` / `#p06TabNetReconcileTable` in `#research/methodology` & `#engineering/reproducibility`):**
+   - Declares source pattern (`RDMG1501..2512.dbc`, extracted `2026-12-21/22`), pre-declared tolerance (`0` AIHs for exact RD/Bronze `DIAG_PRINC` match), and reconciliation table:
+     - **A · Mental Health:** `715` vs `715` (`diff = 0`, restricting TabNet `0–19` to `0–17`).
+     - **B · Scorpionism:** `5,515` vs `5,515` (`diff = 0` on primary `T63.2`; `X22` pairing requires RD `DIAGSEC1..9`).
+     - **C · COVID-19 (`2020–2025` active):** `3,992` vs `3,823` TabNet/RD primary (`diff = +169` secondary-only `DIAGSEC1..9` `B34.2` AIHs; `2015–2019 = 0`).
+   - Discloses SIH billing nature, underreporting, race/color & cost completeness, coding shifts, IBGE 2022 denominator choice, late-2025 consolidation lag, and `<5` + 2D suppression.

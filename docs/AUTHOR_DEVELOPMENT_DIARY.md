@@ -1125,3 +1125,15 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   2. Publiquei a tabela-ponte `#p05UniverseBridgeTable` em `#research/limitations` ([assets/js/workspace-shell.js](../assets/js/workspace-shell.js)) e em [P0_AUDIT_AND_ERRATA_2026_12_23.md](../P0_AUDIT_AND_ERRATA_2026_12_23.md), declarando a defasagem provisória de `2025-10..2025-12` e adicionando [tests/test_p0_5_universe_bridge.py](../tests/test_p0_5_universe_bridge.py).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-6**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+
+---
+
+### Entrada 68 — 2026-12-23 (`main`, pós-`ce3973e`) · Etapa P0-6 (Auditoria Externa de Gestor): Metodologia Reprodutível, Reconciliação TabNet em 10 Minutos & Contagem Canônica (`177`)
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Comunicação)` + `Ma'at (Auditora — em passada separada)`.
+* **Eu tentei & observei:**
+  1. Corrigi as divergências de contagem (`155` / `170` → **`177`** testes `pytest` canônicos em `index.html`, `README.md`, `project-profile.js` e `AI_DISCLOSURE_AND_PROVENANCE.md`) e atualizei `REPRO_META` em `index.html` para `8/8` pilares verificados.
+  2. Publiquei `#tabNetReproCard` / `#p06TabNetReconcileTable` em `#research/methodology` e `#engineering/reproducibility` com tolerância pré-declarada (`0` para `DIAG_PRINC` RD exato), reconciliação A (`715` vs `715`), B (`5.515` vs `5.515`) e C (`3.992` vs `3.823` primário = `+169` secundários `DIAGSEC1..9`) e declarações metodológicas completas.
+  3. Adicionei [tests/test_p0_6_reproducibility_tabnet.py](../tests/test_p0_6_reproducibility_tabnet.py).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P1 (P1-1..P1-10)**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
