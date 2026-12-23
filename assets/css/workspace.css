@@ -1706,6 +1706,17 @@ details.readme-section-details:not([open]) > summary::after {
 .data-table td {
   border-bottom: 1px solid var(--border);
 }
+.subcard {
+  overflow-x: auto;
+}
+.subcard .data-table {
+  min-width: 0;
+  width: 100%;
+}
+.badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .data-table thead th {
   font-weight: 700;
   color: var(--text);
@@ -1716,12 +1727,33 @@ details.readme-section-details:not([open]) > summary::after {
 }
 .ws-thoth-guardrail {
   padding: 8px 12px;
-  border-left: 3px solid var(--primary);
-  background: rgba(59, 130, 246, 0.06);
+  border-left: 3px solid var(--thoth-yellow, #facc15);
+  background: var(--thoth-yellow-soft, rgba(250, 204, 21, 0.12));
   border-radius: 6px;
   font-size: 12px;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--text);
+}
+.ws-wave-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 10px;
+  background: var(--surface-alt);
+  margin-bottom: 12px;
+}
+.ws-wave-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.ws-wave-point:focus-visible {
+  outline: 2px solid var(--thoth-yellow, #facc15);
+  outline-offset: 2px;
 }
 :is(button, a, input, select, [tabindex]):focus-visible {
   outline: 2px solid var(--primary);
