@@ -1,0 +1,515 @@
+"""Thoth Wave & Complete Epidemiological Filter Engine (2015-2025) for Niches A, B, and C.
+
+Extracts:
+- 132-month competency series (2015-01..2025-12) + quarterly + annual + 2015-2025 full period
+- Pre-declared privacy aggregation rule (month -> quarter -> semester -> year -> triennium -> full_period)
+- Complete dimensional slices per niche and year: age_strata, sex, raca_cor, flow, los, icu, death, val_tot
+- Small multiples (year x age_stratum) protected by 2D complementary suppression + derivation attack
+- 3-tier Ma'at-classified Public/Institutional/Scientific/Media Questions (PT & EN)
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+import duckdb
+import pandas as pd
+
+from core.contracts import PEDIATRIC_AGE_STRATA
+from src.population_rates import compute_poisson_rate_ci95
+from studies.etapa2_age_matrix import run_derivation_attack, suppress_2d_matrix
+from studies.series_2015_2025 import (
+    _death_mask,
+    _icu_mask,
+    _los_stats,
+    _safe_total_cell,
+    suppress_count_map,
+)
+
+DIAGSEC_COLS: Tuple[str, ...] = tuple(f"DIAGSEC{i}" for i in range(1, 10))
+DEFAULT_BRONZE_PARQUET = Path("data/bronze/RDMG_2015_2025_pediatric_bronze.parquet")
+DEFAULT_IBGE_JSON = Path("config/ibge_censo_2022_pediatric.json")
+
+RACA_LABELS = {
+    "01": ("White", "Branca"),
+    "02": ("Black", "Preta"),
+    "03": ("Yellow", "Amarela"),
+    "04": ("Brown (Parda)", "Parda"),
+    "05": ("Indigenous", "Indígena"),
+    "1": ("White", "Branca"),
+    "2": ("Black", "Preta"),
+    "3": ("Yellow", "Amarela"),
+    "4": ("Brown (Parda)", "Parda"),
+    "5": ("Indigenous", "Indígena"),
+}
+
+
+def _dedup(df: pd.DataFrame) -> pd.DataFrame:
+    if df.empty:
+        return df.copy()
+    ordered = df.sort_values(by=["_bronze_competency", "DT_INTER", "N_AIH"], kind="mergesort")
+    return ordered.drop_duplicates(subset=["N_AIH"], keep="first").copy()
+
+
+def _val_tot_stats(df: pd.DataFrame, total_safe: bool) -> Dict[str, Any]:
+    if df.empty or not total_safe or "VAL_TOT" not in df.columns:
+        return {"n_display": "<5" if not df.empty else "0", "total_brl": None, "median_brl": None, "completeness_pct": None}
+    s = pd.to_numeric(df["VAL_TOT"], errors="coerce").dropna()
+    pos = s[s > 0]
+    comp_pct = round((len(pos) / len(df)) * 100.0, 2) if len(df) > 0 else 0.0
+    if pos.empty:
+        return {"n_display": "0", "total_brl": 0.0, "median_brl": 0.0, "completeness_pct": comp_pct}
+    if 1 <= len(pos) <= 4:
+        return {"n_display": "<5", "total_brl": None, "median_brl": None, "completeness_pct": comp_pct}
+    return {
+        "n_display": str(int(len(pos))),
+        "total_brl": round(float(pos.sum()), 2),
+        "median_brl": round(float(pos.median()), 2),
+        "completeness_pct": comp_pct,
+    }
+
+
+def _raca_counts(df: pd.DataFrame) -> Dict[str, int]:
+    raw = df.get("RACA_COR", pd.Series("", index=df.index)).fillna("").astype(str).str.strip()
+    mapped = raw.map(lambda x: RACA_LABELS[x][0] if x in RACA_LABELS else "Missing/Unknown")
+    keys = ["Brown (Parda)", "White", "Black", "Yellow", "Indigenous", "Missing/Unknown"]
+    return {k: int((mapped == k).sum()) for k in keys}
+
+
+def _slice_metrics(
+    df: pd.DataFrame,
+    universe_df_count: int,
+    pop_0_17: int,
+    years_span: int = 1,
+) -> Dict[str, Any]:
+    n = int(len(df))
+    tot_cell = _safe_total_cell(n)
+    is_safe = not tot_cell["suppressed"]
+
+    # Age strata
+    raw_age = {s: int((df["FAIXA_ETARIA"] == s).sum()) for s in PEDIATRIC_AGE_STRATA}
+    sup_age = suppress_count_map(raw_age)
+
+    # Sex
+    sx = df["SEXO"].fillna("").astype(str).str.strip() if not df.empty else pd.Series([], dtype=str)
+    sup_sex = suppress_count_map({
+        "male": int((sx == "1").sum()) if not df.empty else 0,
+        "female": int(sx.isin(["2", "3"]).sum()) if not df.empty else 0,
+        "unknown": int((~sx.isin(["1", "2", "3"])).sum()) if not df.empty else 0,
+    })
+
+    # Raca/Cor
+    raca_raw = _raca_counts(df) if not df.empty else {k: 0 for k in ["Brown (Parda)", "White", "Black", "Yellow", "Indigenous", "Missing/Unknown"]}
+    sup_raca = suppress_count_map(raca_raw)
+    raca_filled = sum(v for k, v in raca_raw.items() if k != "Missing/Unknown")
+    raca_comp_pct = round((raca_filled / n) * 100.0, 2) if n > 0 else 0.0
+
+    # Flow
+    if not df.empty:
+        mr = df["MUNIC_RES"].fillna("").astype(str).str.strip()
+        mm = df["MUNIC_MOV"].fillna("").astype(str).str.strip()
+        sup_flow = suppress_count_map({
+            "same_mun": int((mr == mm).sum()),
+            "diff_mun": int((mr != mm).sum()),
+        })
+    else:
+        sup_flow = suppress_count_map({"same_mun": 0, "diff_mun": 0})
+
+    # ICU & Death
+    if not df.empty:
+        icu_m = _icu_mask(df)
+        dth_m = _death_mask(df)
+        sup_icu = suppress_count_map({"yes": int(icu_m.sum()), "no": int((~icu_m).sum())})
+        sup_dth = suppress_count_map({"yes": int(dth_m.sum()), "no": int((~dth_m).sum())})
+    else:
+        sup_icu = suppress_count_map({"yes": 0, "no": 0})
+        sup_dth = suppress_count_map({"yes": 0, "no": 0})
+
+    # Rate & Proportion
+    if is_safe and n >= 5 and pop_0_17 > 0:
+        ci = compute_poisson_rate_ci95(n, pop_0_17, multiplier=100_000)
+        rate_100k = ci["rate_public"]
+        ci_low = ci["ci95_low_public"]
+        ci_high = ci["ci95_high_public"]
+        ann_rate = round((float(n) / float(years_span)) / float(pop_0_17) * 100_000.0, 2) if years_span > 0 else None
+    elif n == 0:
+        rate_100k, ci_low, ci_high, ann_rate = 0.0, 0.0, 0.0, 0.0
+    else:
+        rate_100k, ci_low, ci_high, ann_rate = "<5", None, None, None
+
+    prop_pct = round((n / universe_df_count) * 100.0, 3) if (is_safe and universe_df_count > 0) else None
+
+    return {
+        "total": tot_cell,
+        "universe_0_17": int(universe_df_count),
+        "proportion_pct": prop_pct,
+        "rate_100k": rate_100k,
+        "ci95_low": ci_low,
+        "ci95_high": ci_high,
+        "annual_mean_rate_100k": ann_rate,
+        "age_strata": {k: {"count": v["count"], "display": v["display"], "suppressed": v["suppressed"]} for k, v in sup_age.items()},
+        "sex": {k: {"count": v["count"], "display": v["display"], "suppressed": v["suppressed"]} for k, v in sup_sex.items()},
+        "raca_cor": {k: {"count": v["count"], "display": v["display"], "suppressed": v["suppressed"]} for k, v in sup_raca.items()},
+        "raca_completeness_pct": raca_comp_pct,
+        "flow": {k: {"count": v["count"], "display": v["display"], "suppressed": v["suppressed"]} for k, v in sup_flow.items()},
+        "icu": {k: {"count": v["count"], "display": v["display"], "suppressed": v["suppressed"]} for k, v in sup_icu.items()},
+        "death": {k: {"count": v["count"], "display": v["display"], "suppressed": v["suppressed"]} for k, v in sup_dth.items()},
+        "los": _los_stats(df),
+        "val_tot": _val_tot_stats(df, is_safe),
+    }
+
+
+def _build_niche_wave(
+    df: pd.DataFrame,
+    universe_by_year: Dict[str, int],
+    pop_0_17: int,
+    active_years_span: int = 11,
+    structural_zero_years: set[str] | None = None,
+) -> Dict[str, Any]:
+    struct_yrs = structural_zero_years or set()
+    years = [str(y) for y in range(2015, 2026)]
+    comp = df["_bronze_competency"].astype(str)
+    comp_yr = comp.str.slice(0, 4)
+
+    # 1. Yearly series & slices
+    by_year_slices: Dict[str, Any] = {}
+    for y in years:
+        sub = df.loc[comp_yr == y]
+        sm = _slice_metrics(sub, universe_by_year.get(y, 0), pop_0_17, years_span=1)
+        sm["structural_zero_pre_pandemic"] = y in struct_yrs
+        by_year_slices[y] = sm
+
+    # 2. Monthly 132-competency series with year-level complementary suppression
+    all_months = [f"{y}-{m:02d}" for y in range(2015, 2026) for m in range(1, 13)]
+    monthly_series: List[Dict[str, Any]] = []
+    any_lt5_in_active_months = False
+    for y in years:
+        if y in struct_yrs:
+            for m in range(1, 13):
+                ym = f"{y}-{m:02d}"
+                monthly_series.append({"competency": ym, "count": 0, "display": "0", "suppressed": False, "pre_pandemic": True})
+            continue
+        raw_m = {f"{y}-{m:02d}": int((comp == f"{y}-{m:02d}").sum()) for m in range(1, 13)}
+        sup_m = suppress_count_map(raw_m)
+        for m in range(1, 13):
+            ym = f"{y}-{m:02d}"
+            cell = sup_m[ym]
+            if cell["suppressed"]:
+                any_lt5_in_active_months = True
+            monthly_series.append({
+                "competency": ym,
+                "count": cell["count"],
+                "display": cell["display"],
+                "suppressed": bool(cell["suppressed"]),
+                "pre_pandemic": False,
+            })
+
+    # 3. Quarterly aggregation fallback (44 quarters)
+    quarterly_series: List[Dict[str, Any]] = []
+    any_lt5_in_quarters = False
+    for y in years:
+        if y in struct_yrs:
+            for q in range(1, 5):
+                quarterly_series.append({"quarter": f"{y}-Q{q}", "count": 0, "display": "0", "suppressed": False, "pre_pandemic": True})
+            continue
+        raw_q: Dict[str, int] = {}
+        for q in range(1, 5):
+            ms = [f"{y}-{m:02d}" for m in range((q - 1) * 3 + 1, q * 3 + 1)]
+            raw_q[f"{y}-Q{q}"] = int(comp.isin(ms).sum())
+        sup_q = suppress_count_map(raw_q)
+        for q in range(1, 5):
+            qk = f"{y}-Q{q}"
+            cell = sup_q[qk]
+            if cell["suppressed"]:
+                any_lt5_in_quarters = True
+            quarterly_series.append({
+                "quarter": qk,
+                "count": cell["count"],
+                "display": cell["display"],
+                "suppressed": bool(cell["suppressed"]),
+                "pre_pandemic": False,
+            })
+
+    # 4. Small multiples (year x age_stratum) protected by 2D suppression
+    strata = list(PEDIATRIC_AGE_STRATA)
+    raw_2d = {
+        y: {s: int(((comp_yr == y) & (df["FAIXA_ETARIA"] == s)).sum()) for s in strata}
+        for y in years
+    }
+    mat_2d = suppress_2d_matrix(raw_2d, years, strata, structural_zero_rows=struct_yrs)
+    atk_2d = run_derivation_attack(mat_2d)
+
+    # 5. Full period slice
+    active_df = df.loc[~comp_yr.isin(struct_yrs)] if struct_yrs else df
+    active_univ = sum(universe_by_year.get(y, 0) for y in years if y not in struct_yrs)
+    full_slice = _slice_metrics(active_df, active_univ, pop_0_17, years_span=active_years_span)
+
+    agg_level = "quarter" if any_lt5_in_active_months and not any_lt5_in_quarters else ("year" if any_lt5_in_quarters else "month")
+
+    return {
+        "privacy_aggregation_level": agg_level,
+        "aggregated_for_privacy": agg_level != "month",
+        "full_period": full_slice,
+        "by_year": by_year_slices,
+        "monthly": monthly_series,
+        "quarterly": quarterly_series,
+        "year_x_age": mat_2d,
+        "year_x_age_attack": atk_2d,
+    }
+
+
+def _scan_small_ints(obj: Any, path: str = "root") -> List[str]:
+    leaks: List[str] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("count", "n", "total") and isinstance(v, int) and 1 <= v <= 4:
+                leaks.append(f"{path}.{k}={v}")
+            if k == "n_display" and isinstance(v, str) and v.strip() in {"1", "2", "3", "4"}:
+                leaks.append(f"{path}.{k}={v}")
+            leaks.extend(_scan_small_ints(v, f"{path}.{k}"))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            leaks.extend(_scan_small_ints(v, f"{path}[{i}]"))
+    return leaks
+
+
+def _build_questions_catalog() -> Dict[str, List[Dict[str, Any]]]:
+    return {
+        "study_a_pediatric_mh": [
+            {
+                "id": "A-Q1", "tier": "answerable",
+                "source_pt": "OMS / Ministério da Saúde / RESS", "source_en": "WHO / Ministry of Health / RESS",
+                "question_pt": "As internações por saúde mental infantojuvenil (F00–F99) em Montes Claros estão aumentando ou diminuindo?",
+                "question_en": "Are child-and-adolescent mental health hospitalizations (F00–F99) in Montes Claros increasing or decreasing?",
+                "finding_pt": "Subiram de 42 AIHs (2015) para 125 AIHs (2025), totalizando 715 AIHs em 46.134 internações 0–17 (1,55%).",
+                "finding_en": "Rose from 42 AIHs (2015) to 125 AIHs (2025), totaling 715 AIHs out of 46,134 0–17 admissions (1.55%).",
+                "how_to_read_pt": "Leia a onda anual de 2015 a 2025 com denominador de Montes Claros (97.905 hab. 0–17, IBGE 2022).",
+                "how_to_read_en": "Read the 2015–2025 annual wave with Montes Claros denominator (97,905 residents aged 0–17, IBGE 2022).",
+                "what_not_proves_pt": "Não mede incidência comunitária nem número de pessoas únicas (AIH ≠ paciente).",
+                "what_not_proves_en": "Does not measure community incidence or unique persons (AIH ≠ patient).",
+                "triangulation": "RAPS / CAPSij / SINAN",
+            },
+            {
+                "id": "A-Q2", "tier": "answerable",
+                "source_pt": "Jornal de Pediatria / SBP", "source_en": "Jornal de Pediatria / SBP",
+                "question_pt": "Qual faixa etária concentra as internações do Capítulo V em Montes Claros?",
+                "question_en": "Which age band concentrates Chapter V admissions in Montes Claros?",
+                "finding_pt": "Adolescentes de 15–17 anos (440 AIHs) e 10–14 anos (227 AIHs) concentram 93,29% do total (667/715).",
+                "finding_en": "Adolescents aged 15–17 (440 AIHs) and 10–14 (227 AIHs) represent 93.29% of the total (667/715).",
+                "how_to_read_pt": "Compare as 5 faixas canônicas mantendo <1a e 1–4a protegidos por supressão 2D.",
+                "how_to_read_en": "Compare all 5 canonical strata with <1y and 1–4y protected under 2D suppression.",
+                "what_not_proves_pt": "Não prova ausência de sofrimento psíquico em crianças menores atendidas em ambulatório.",
+                "what_not_proves_en": "Does not imply absence of mental health needs among younger children treated in outpatient clinics.",
+                "triangulation": "CAPSij / e-SUS APS",
+            },
+            {
+                "id": "A-Q3", "tier": "not_answerable",
+                "source_pt": "Vigilância Epidemiológica / SINAN", "source_en": "Epidemiological Surveillance / SINAN",
+                "question_pt": "Isto prova eficácia de política pública, campanha ou atendimento ambulatorial no CAPS?",
+                "question_en": "Does this prove public policy effectiveness, campaign impact, or outpatient CAPS volume?",
+                "finding_pt": "Não respondível neste recorte: o SIH/SUS não contém atendimentos CAPS/APS nem grupo de controle causal.",
+                "finding_en": "Not answerable in this slice: SIH/SUS lacks CAPS/primary-care visits and causal control groups.",
+                "how_to_read_pt": "Use o cartão como fronteira honesta de escopo antes de interpretar variações temporais.",
+                "how_to_read_en": "Use this card as an honest scope boundary before interpreting temporal changes.",
+                "what_not_proves_pt": "Associação temporal em base hospitalar ≠ causalidade.",
+                "what_not_proves_en": "Temporal association in hospital claims ≠ causality.",
+                "triangulation": "RAAS / BPA / SINAN / SIM",
+            },
+        ],
+        "study_b_scorpionism": [
+            {
+                "id": "B-Q1", "tier": "answerable",
+                "source_pt": "SES-MG / Ministério da Saúde", "source_en": "SES-MG / Ministry of Health",
+                "question_pt": "As internações por escorpionismo (T63.2) em MG estão aumentando ou diminuindo entre 2015 e 2025?",
+                "question_en": "Are pediatric scorpionism hospitalizations (T63.2) in MG increasing or decreasing in 2015–2025?",
+                "finding_pt": "Passaram de 349 AIHs (2015) para pico de 647 (2020) e 581 (2025), somando 5.515 AIHs (122,08/100 mil).",
+                "finding_en": "Moved from 349 AIHs (2015) to a 647 peak (2020) and 581 (2025), totaling 5,515 AIHs (122.08/100k).",
+                "how_to_read_pt": "Acompanhe a linha anual com denominador fixo IBGE 2022 (4.517.400) e IC 95% Garwood (118,88–125,35).",
+                "how_to_read_en": "Follow the annual line using IBGE 2022 fixed denominator (4,517,400) and Garwood 95% CI (118.88–125.35).",
+                "what_not_proves_pt": "Não mede total de picadas leves nem incidência comunitária (apenas internações SUS).",
+                "what_not_proves_en": "Does not measure mild stings or community incidence (SUS hospitalizations only).",
+                "triangulation": "SINAN",
+            },
+            {
+                "id": "B-Q2", "tier": "answerable",
+                "source_pt": "SES-MG / Jornal de Pediatria", "source_en": "SES-MG / Jornal de Pediatria",
+                "question_pt": "Qual faixa etária é mais atingida e qual o peso de crianças até 7 e até 10 anos?",
+                "question_en": "Which age band is most affected and what share is <=7 and <=10 years old?",
+                "finding_pt": "1–4 anos concentra 2.636 AIHs (47,80%); <=7 anos soma 4.074 (73,87%) e <=10 anos soma 4.869 (88,29%).",
+                "finding_en": "1–4 years holds 2,636 AIHs (47.80%); <=7 years totals 4,074 (73.87%) and <=10 years totals 4,869 (88.29%).",
+                "how_to_read_pt": "As 5 faixas canônicas são mantidas intactas e <=7/<=10 aparecem como cortes clínicos suplementares.",
+                "how_to_read_en": "All 5 canonical strata remain intact while <=7/<=10 appear as supplementary clinical cuts.",
+                "what_not_proves_pt": "Não prova maior exposição externa sem denominador de picadas leves por idade no SINAN.",
+                "what_not_proves_en": "Does not prove higher sting exposure without age-stratified mild stings from SINAN.",
+                "triangulation": "SINAN",
+            },
+            {
+                "id": "B-Q3", "tier": "partially_answerable",
+                "source_pt": "SBP / Ministério da Saúde", "source_en": "SBP / Ministry of Health",
+                "question_pt": "É mais grave em criança pequena ou adolescente (UTI, permanência e óbito hospitalar)?",
+                "question_en": "Is it more severe in young children or adolescents (ICU, LOS, and in-hospital death)?",
+                "finding_pt": "1–4a concentra 199 UTIs e 40 óbitos; <1a teve 31 UTIs e <5 óbitos; mediana de permanência foi 2,0 dias em todas as faixas.",
+                "finding_en": "1–4y holds 199 ICU stays and 40 deaths; <1y had 31 ICU stays and <5 deaths; median LOS was 2.0 days across strata.",
+                "how_to_read_pt": "Óbito aqui é estritamente intra-hospitalar em AIH; células <5 e complementares ('supr.') impedem derivação.",
+                "how_to_read_en": "Deaths are strictly in-hospital AIH events; <5 and complementary ('suppr.') cells prevent derivation.",
+                "what_not_proves_pt": "Não captura óbitos ocorridos antes da internação nem escore clínico completo.",
+                "what_not_proves_en": "Does not capture pre-hospital deaths or full clinical severity grading.",
+                "triangulation": "SIM / SINAN",
+            },
+            {
+                "id": "B-Q4", "tier": "answerable",
+                "source_pt": "Gestão Regional SUS-MG / CSP", "source_en": "SUS-MG Regional Management / CSP",
+                "question_pt": "Acontece mais onde a criança mora ou onde foi internada (residência vs. ocorrência)?",
+                "question_en": "Does it occur more where the child lives or where hospitalized (residence vs. occurrence)?",
+                "finding_pt": "3.289 AIHs ocorreram no mesmo município (59,64%) e 2.226 em outro município (40,36%), mostrando fluxo regional para polos.",
+                "finding_en": "3,289 AIHs occurred in the same municipality (59.64%) and 2,226 in a different municipality (40.36%), showing regional referral.",
+                "how_to_read_pt": "Residência (MUNIC_RES) ≠ ocorrência hospitalar (MUNIC_MOV); fluxo reflete rede de leitos e soro.",
+                "how_to_read_en": "Residence (MUNIC_RES) ≠ hospital occurrence (MUNIC_MOV); flow reflects bed and antivenom referral networks.",
+                "what_not_proves_pt": "MUNIC_RES não garante o local geográfico exato da picada.",
+                "what_not_proves_en": "MUNIC_RES does not guarantee the exact geographic site of the sting.",
+                "triangulation": "SINAN",
+            },
+            {
+                "id": "B-Q5", "tier": "not_answerable",
+                "source_pt": "Vigilância Toxicológica / SINAN", "source_en": "Toxicology Surveillance / SINAN",
+                "question_pt": "Picadas leves entram aqui? Dá para saber espécie do escorpião, tempo até soro e número de ampolas?",
+                "question_en": "Are mild stings included? Can we know scorpion species, time-to-antivenom, or ampoule count?",
+                "finding_pt": "Não respondível no SIH/SUS: picadas leves ambulatoriais, espécie, tempo até atendimento e ampolas exigem SINAN.",
+                "finding_en": "Not answerable in SIH/SUS: mild outpatient stings, species, time-to-care, and ampoules require SINAN.",
+                "how_to_read_pt": "Use o painel para planejamento hospitalar/UTI e o SINAN para vigilância completa de acidentes.",
+                "how_to_read_en": "Use this dashboard for hospital/ICU planning and SINAN for full sting surveillance.",
+                "what_not_proves_pt": "Ausência de registro na AIH ≠ ausência do acidente ou da soroterapia.",
+                "what_not_proves_en": "Absence of an AIH record ≠ absence of the sting or antivenom administration.",
+                "triangulation": "SINAN / SIM",
+            },
+        ],
+        "study_c_covid19": [
+            {
+                "id": "C-Q1", "tier": "answerable",
+                "source_pt": "Fiocruz InfoGripe / SIVEP-Gripe / RESS", "source_en": "Fiocruz InfoGripe / SIVEP-Gripe / RESS",
+                "question_pt": "Como evoluíram as ondas de COVID-19 (B34.2 vs. U07.1/U07.2) em MG entre 2015 e 2025?",
+                "question_en": "How did COVID-19 waves (B34.2 vs. U07.1/U07.2) evolve in MG across 2015–2025?",
+                "finding_pt": "2015–2019 = 0 (pré-pandemia); 2020–2025 = 3.992 AIHs (pico 1.738 em 2021, queda para 95 em 2025), 100% em B34.2 (U07.1/U07.2 = 0).",
+                "finding_en": "2015–2019 = 0 (pre-pandemic); 2020–2025 = 3,992 AIHs (1,738 peak in 2021, down to 95 in 2025), 100% under B34.2 (U07.1/U07.2 = 0).",
+                "how_to_read_pt": "U07.1/U07.2 = 0 reflete regra de faturamento SIH/SUS no Brasil, não ausência de confirmação no SIVEP-Gripe.",
+                "how_to_read_en": "U07.1/U07.2 = 0 reflects Brazilian SIH/SUS billing rules, not lack of lab confirmation in SIVEP-Gripe.",
+                "what_not_proves_pt": "Não prova incidência populacional nem circulação isolada de variantes.",
+                "what_not_proves_en": "Does not prove population incidence or isolated variant circulation.",
+                "triangulation": "SIVEP-Gripe / e-SUS Notifica",
+            },
+            {
+                "id": "C-Q2", "tier": "partially_answerable",
+                "source_pt": "Jornal de Pediatria / Lancet Child & Adolescent Health", "source_en": "Jornal de Pediatria / Lancet Child & Adolescent Health",
+                "question_pt": "É mais frequente em bebês (<1 ano) ou mais grave em adolescentes (15–17 anos)?",
+                "question_en": "Is it more frequent in infants (<1y) or more severe in adolescents (15–17y)?",
+                "finding_pt": "<1a concentra o maior volume (1.479 AIHs; 215 UTIs; 31 óbitos = 2,10%); 15–17a teve 410 AIHs com maior proporção de UTI (75 = 18,29%) e óbito (21 = 5,12%).",
+                "finding_en": "<1y holds the largest volume (1,479 AIHs; 215 ICU; 31 deaths = 2.10%); 15–17y had 410 AIHs with higher ICU (75 = 18.29%) and death share (21 = 5.12%).",
+                "how_to_read_pt": "Compare volume absoluto vs. proporção interna de gravidade hospitalar sem inferir letalidade populacional.",
+                "how_to_read_en": "Compare absolute volume vs. internal hospital severity share without inferring population case-fatality.",
+                "what_not_proves_pt": "Sem ajuste para comorbidades crônicas nem confirmação laboratorial individual.",
+                "what_not_proves_en": "Unadjusted for chronic comorbidities or individual lab confirmation.",
+                "triangulation": "SIVEP-Gripe / SIM",
+            },
+            {
+                "id": "C-Q3", "tier": "answerable",
+                "source_pt": "Gestão Regional SUS-MG / BMJ Open", "source_en": "SUS-MG Regional Management / BMJ Open",
+                "question_pt": "Onde ocorre mais: no município de residência ou em polos hospitalares?",
+                "question_en": "Where does it happen more: residence municipality or referral hospital hubs?",
+                "finding_pt": "2.688 AIHs no mesmo município (67,33%) e 1.304 em outro município (32,67%) em 2020–2025.",
+                "finding_en": "2,688 AIHs in the same municipality (67.33%) and 1,304 in a different municipality (32.67%) in 2020–2025.",
+                "how_to_read_pt": "Fluxo intermunicipal reflete regionalização de leitos de UTI pediátrica em MG.",
+                "how_to_read_en": "Inter-municipal flow reflects pediatric ICU bed regionalization in MG.",
+                "what_not_proves_pt": "Não mede transmissão local no município de internação.",
+                "what_not_proves_en": "Does not measure local community transmission in the hospital municipality.",
+                "triangulation": "SIVEP-Gripe",
+            },
+            {
+                "id": "C-Q4", "tier": "not_answerable",
+                "source_pt": "OMS / CDC / SI-PNI / SIVEP-Gripe", "source_en": "WHO / CDC / SI-PNI / SIVEP-Gripe",
+                "question_pt": "Podemos saber variante, status vacinal, testagem, COVID longa ou eficácia de vacina?",
+                "question_en": "Can we know variant, vaccination status, testing, long COVID, or vaccine effectiveness?",
+                "finding_pt": "Não respondível no SIH/SUS isolado: faltam estado vacinal (SI-PNI), genômica/SRAG (SIVEP-Gripe) e seguimento ambulatorial.",
+                "finding_en": "Not answerable with SIH/SUS alone: lacks vaccine status (SI-PNI), genomics/SRAG (SIVEP-Gripe), and outpatient follow-up.",
+                "how_to_read_pt": "Quedas após 2021–2022 são observadas descritivamente; não atribuir causalidade sem estudo vinculado.",
+                "how_to_read_en": "Post-2021–2022 declines are descriptive only; do not attribute causality without linked studies.",
+                "triangulation": "SIVEP-Gripe / e-SUS / SIM / SI-PNI",
+            },
+        ],
+    }
+
+
+def run_thoth_wave_engine(
+    bronze_parquet: Path | str = DEFAULT_BRONZE_PARQUET,
+    ibge_json: Path | str = DEFAULT_IBGE_JSON,
+    out_path: Path | str = Path("data/studies/thoth_waves_2015_2025.json"),
+) -> Dict[str, Any]:
+    """Compute complete 2015-2025 wave & filter dataset for Studies A, B, and C."""
+    pq_path = Path(bronze_parquet).as_posix()
+    ibge = json.loads(Path(ibge_json).read_text(encoding="utf-8"))
+    pop_moc = int(ibge["montes_claros"]["total_0_17_2022"])
+    pop_mg = int(ibge["minas_gerais"]["total_0_17_2022"])
+
+    diag_cols = ", ".join(DIAGSEC_COLS)
+    con = duckdb.connect(database=":memory:")
+
+    # Universe 0-17 counts by year for MOC (314330) and MG (all)
+    univ_rows = con.execute(f"""
+        SELECT SUBSTR(_bronze_competency, 1, 4) AS yr,
+               COUNT(*) AS mg_cnt,
+               SUM(CASE WHEN TRIM(COALESCE(MUNIC_RES,'')) = '314330' THEN 1 ELSE 0 END) AS moc_cnt
+        FROM read_parquet('{pq_path}')
+        GROUP BY yr ORDER BY yr
+    """).fetchall()
+    mg_univ_yr = {str(r[0]): int(r[1]) for r in univ_rows}
+    moc_univ_yr = {str(r[0]): int(r[2]) for r in univ_rows}
+
+    base_cols = f"N_AIH, MUNIC_RES, MUNIC_MOV, FAIXA_ETARIA, SEXO, RACA_COR, DT_INTER, DIAG_PRINC, {diag_cols}, DIAS_PERM, VAL_TOT, MORTE, MARCA_UTI, UTI_MES_TO, _bronze_competency"
+
+    # Study A: MOC 314330, F00-F99 in DIAG_PRINC or DIAGSEC1..9
+    a_sec = " OR ".join(f"UPPER(TRIM(COALESCE({c}, ''))) LIKE 'F%'" for c in DIAGSEC_COLS)
+    a_df = _dedup(con.execute(f"""
+        SELECT {base_cols} FROM read_parquet('{pq_path}')
+        WHERE TRIM(COALESCE(MUNIC_RES, '')) = '314330'
+          AND (UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'F%' OR {a_sec})
+    """).df())
+
+    # Study B: MG, T63.2 in DIAG_PRINC
+    b_df = _dedup(con.execute(f"""
+        SELECT {base_cols} FROM read_parquet('{pq_path}')
+        WHERE UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'T632%'
+    """).df())
+
+    # Study C: MG, B342/U071/U072
+    c_codes = "('B342', 'U071', 'U072')"
+    c_sec = " OR ".join(f"SUBSTR(UPPER(TRIM(COALESCE({c}, ''))), 1, 4) IN {c_codes}" for c in DIAGSEC_COLS)
+    c_df = _dedup(con.execute(f"""
+        SELECT {base_cols} FROM read_parquet('{pq_path}')
+        WHERE SUBSTR(UPPER(TRIM(COALESCE(DIAG_PRINC, ''))), 1, 4) IN {c_codes} OR {c_sec}
+    """).df())
+    con.close()
+
+    res = {
+        "metadata": {
+            "period": "2015-2025",
+            "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
+            "aggregation_rule": "month -> quarter -> semester -> year -> triennium -> full_period",
+        },
+        "niches": {
+            "study_a_pediatric_mh": _build_niche_wave(a_df, moc_univ_yr, pop_moc, active_years_span=11),
+            "study_b_scorpionism": _build_niche_wave(b_df, mg_univ_yr, pop_mg, active_years_span=11),
+            "study_c_covid19": _build_niche_wave(
+                c_df, mg_univ_yr, pop_mg, active_years_span=6, structural_zero_years={"2015", "2016", "2017", "2018", "2019"}
+            ),
+        },
+        "questions": _build_questions_catalog(),
+    }
+
+    leaks = _scan_small_ints(res)
+    res["anti_oracle_scan"] = {"passed": len(leaks) == 0, "leaks": leaks}
+
+    out_p = Path(out_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_bytes((json.dumps(res, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    return res

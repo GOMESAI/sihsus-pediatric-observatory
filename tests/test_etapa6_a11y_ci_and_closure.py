@@ -9,11 +9,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_etapa6_css_contrast_tokens_border_strong_and_focus_visible() -> None:
-    """P1-14/P2: --border-strong defined, --primary #1d4ed8 (>=4.5:1 vs #fff), :focus-visible present."""
+    """P1-14/P2: --border-strong defined, --primary #166534 (7.09:1 vs #fff), :focus-visible present."""
     for css_name in ("index-core.css", "design-system.css"):
         css = (ROOT / "assets" / "css" / css_name).read_text(encoding="utf-8")
         assert "--border-strong:" in css
-        assert "--primary: #1d4ed8;" in css
+        assert "--primary: #166534;" in css
         assert ":focus-visible" in css
 
 

@@ -341,3 +341,11 @@
 * **Escopo:** Reconciliação DuckDB SQL vs Python/JSON, prova ao vivo em navegador (Capa, Nichos B/C, filtros, PT/EN, busca `Ctrl+K`, Selo `IN DEVELOPMENT`, temas Claro/Escuro, mobile `375×812`), `scripts/verify_release_gates.py`, `pytest`.
 * **Nova regra permanente derivada:**
   - **`R-LIVE-01` (Servidor Local em Memória para Prova Estática em Windows/OneDrive):** Em auditorias ao vivo locais sob diretórios sincronizados pelo OneDrive, servir assets estáticos via `ThreadingHTTPServer` pré-carregado em RAM elimina `ERR_CONNECTION_RESET` em arquivos JS maiores (`workspace-shell.js`) e permite verificação determinística sem alterar o repositório.
+
+---
+
+## Entrada 25 — `2026-12-23` (`feat/thoth-wave-green-yellow-expansion`) · Sistema de Ondas `Thoth`, Tema Verde-e-Amarelo & Agregação Pré-Declarada
+
+* **Escopo:** `studies/thoth_wave_engine.py`, `scripts/sync_thoth_wave_payload.py`, `assets/js/thoth-wave-data.js`, `assets/js/thoth-wave-ui.js`, `assets/css/design-system.css`, `assets/css/index-core.css`, `assets/css/workspace.css`, `assets/js/navigation-schema.js`, `assets/js/workspace-shell.js`, `index.html`, `tests/test_thoth_wave_engine.py`.
+* **Nova regra permanente derivada:**
+  - **`R-WAVE-01` (Agregação Temporal Pré-Declarada & Tema Verde-e-Amarelo Acessível):** Quando a escala mensal gera células `<5`, o sistema declara na tela a agregação `mês → trimestre → ano` sem mudar escala silenciosamente; verde (`#166534`/`#22c55e`) marca estrutura/série principal e amarelo (`#facc15`) marca destaque/ressalva sem texto amarelo sobre fundo claro.

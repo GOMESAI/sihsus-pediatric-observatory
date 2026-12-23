@@ -1335,6 +1335,8 @@
           </div>
         </section>
 
+        ${global.THOTH_WAVE_UI ? global.THOTH_WAVE_UI.renderPanel(ctx, studyId) : ''}
+
         ${spec.bcFull ? `
           <section class="q-card">
             <p class="q-eyebrow">${isEn ? 'Annual Time Series & Coding · 2015–2025 (Accessible Table)' : 'Série Temporal Anual & Codificação · 2015–2025 (Tabela Acessível)'}</p>
@@ -2644,6 +2646,10 @@
         }
       });
     });
+
+    if (global.THOTH_WAVE_UI && typeof global.THOTH_WAVE_UI.bindEvents === 'function') {
+      global.THOTH_WAVE_UI.bindEvents(renderWorkspaceShell);
+    }
 
     document.querySelectorAll('[data-bc-period]').forEach(btn => {
       btn.addEventListener('click', () => {

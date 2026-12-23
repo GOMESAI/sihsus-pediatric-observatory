@@ -992,3 +992,18 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * Auditoria completa com leitor de tela nativo (NVDA/VoiceOver) e cálculo automatizado de contraste composto pixel-a-pixel permanecem fora do escopo desta rodada; o selo permanece honestamente em **`IN DEVELOPMENT`** até revisão externa / decisão de Gabriel.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** Revisar o relatório final da Etapa 6 para autorizar (ou não) `merge`, `push`, `PR` ou `release`.
+
+---
+
+### Entrada 58 — 2026-12-23 (`feat/thoth-wave-green-yellow-expansion`) · Expansão `Thoth`: Ondas Temporais (Mês/Ano/2015–2025), Tema Escuro Verde-e-Amarelo, `RACA_COR`/`VAL_TOT` & Correção Ao Vivo do Harness
+
+* **Papel:** `Thoth (Assinatura, Expansão, Evidência Pública & Design Científico)` + `Ptah (Executor)` (aguardando passada cega final de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. **Reanálise obrigatória (Gate 0):** inspecionar ao vivo `https://gomesai.github.io/sihsus-pediatric-observatory/` (`d910628`), capturando `Uncaught ReferenceError: isStudyB is not defined` em `index.html:16610`, subtítulos legados `(2024 validado)` em `assets/js/navigation-schema.js` e quebra de palavra em badges.
+  2. **Motor `studies/thoth_wave_engine.py` + `scripts/sync_thoth_wave_payload.py` (`assets/js/thoth-wave-data.js`):** extrair série `132` competências (`2015-01..2025-12`), trimestral (`44` trimestres) e anual (`2015–2025`) com regra pré-declarada (`mês → trimestre → ano`), `RACA_COR` (com completude `%`), `VAL_TOT` (custo SUS R$ + completude `%`), `SEXO`, `UTI`, `MORTE`, `DIAS_PERM`, fluxo residência→ocorrência, matriz `year × age` com supressão 2D e catálogo de perguntas em 3 níveis (`Respondível`, `Parcial`, `Não respondível`) para **A, B e C** em PT e EN.
+  3. **Identidade Visual Verde-e-Amarelo no Tema Escuro + Sistema Interativo de Ondas (`assets/css/design-system.css`, `assets/css/index-core.css`, `assets/css/workspace.css`, `assets/js/thoth-wave-ui.js`, `assets/js/workspace-shell.js`):** definir `--primary: #166534` (`7,09:1` sobre `#ffffff`), `--thoth-green: #22c55e`, `--thoth-yellow: #facc15`, `--thoth-white: #f8fafc`, seletor `Mês | Ano | 2015–2025`, `Play/Pause` (desabilitado em `prefers-reduced-motion`), comparação entre 2 anos, gráfico SVG acessível por teclado, tabela equivalente, download CSV seguro com metadados e filtros na URL.
+* **Eu observei (evidência reproduzível):**
+  * `studies/thoth_wave_engine.py`: `anti_oracle_scan = {'passed': True, 'leaks': []}`; Estudo A (`715`, `agg=year`, `raca_comp=89,51%`, `val_tot=R$ 95.694,37` com `33,71%` preenchido), Estudo B (`5.515`, `agg=month`, `raca_comp=81,58%`, `val_tot=R$ 2.171.497,18` com `100%`), Estudo C (`3.992`, `agg=year`, `raca_comp=81,94%`, `val_tot=R$ 9.903.941,97` com `100%`).
+* **O que eu não verifiquei ainda:** passada cega final de `Ma'at` e prova ao vivo do novo tema verde-e-amarelo + onda interativa em navegador (executados antes do merge local).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Submeter a `Ma'at` + prova ao vivo em navegador e realizar merge local para `main` (sem `push` remoto).

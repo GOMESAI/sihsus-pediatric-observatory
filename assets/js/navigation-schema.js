@@ -104,8 +104,8 @@
           id: 'research/niche-scorpionism',
           en: 'B · Scorpionism (T63.2)',
           pt: 'B · Escorpionismo (T63.2)',
-          descEn: 'Isolated Study B (0–17y, MG statewide): T63.2 scorpion envenoming & X22 external cause (2024 validated).',
-          descPt: 'Estudo B isolado (0–17a, MG estadual): T63.2 escorpionismo & causa externa X22 (2024 validado).',
+          descEn: 'Isolated Study B (0–17y, MG statewide): T63.2 scorpion envenoming & X22 external cause (2015–2025 verified · 132 DBCs).',
+          descPt: 'Estudo B isolado (0–17a, MG estadual): T63.2 escorpionismo & causa externa X22 (2015–2025 verificado · 132 DBCs).',
           lens: 'both',
           renderer: { type: 'custom', key: 'niche-scorpionism' },
           keywords: 'study b scorpionism escorpionismo t63.2 t632 x22 venom nicho niche'
@@ -114,8 +114,8 @@
           id: 'research/niche-covid19',
           en: 'C · COVID-19 (B34.2 / U07.1)',
           pt: 'C · COVID-19 (B34.2 / U07.1)',
-          descEn: 'Isolated Study C (0–17y, MG statewide): B34.2 COVID-19 & WHO U07.1/U07.2 audit (2024 validated).',
-          descPt: 'Estudo C isolado (0–17a, MG estadual): B34.2 COVID-19 & auditoria U07.1/U07.2 (2024 validado).',
+          descEn: 'Isolated Study C (0–17y, MG statewide): B34.2 COVID-19 & WHO U07.1/U07.2 audit (2015–2025 verified · 132 DBCs).',
+          descPt: 'Estudo C isolado (0–17a, MG estadual): B34.2 COVID-19 & auditoria U07.1/U07.2 (2015–2025 verificado · 132 DBCs).',
           lens: 'both',
           renderer: { type: 'custom', key: 'niche-covid19' },
           keywords: 'study c covid covid-19 b34.2 b342 u07.1 u07.2 coronavirus nicho niche'
