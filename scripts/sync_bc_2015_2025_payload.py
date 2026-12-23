@@ -39,6 +39,10 @@ MG_MUN_NAMES = {
     "other_municipalities": "Demais municípios (≥5 e cauda agrupada)",
 }
 
+MG_MUN_NAMES_EN = {
+    "other_municipalities": "Other municipalities (>=5 & grouped tail)",
+}
+
 
 def _build_b_payload(b_json: Dict[str, Any], q_json: Dict[str, Any]) -> Dict[str, Any]:
     p = b_json["primary_t632_summary"]
@@ -88,6 +92,8 @@ def _build_b_payload(b_json: Dict[str, Any], q_json: Dict[str, Any]) -> Dict[str
         {
             "code": code,
             "name": MG_MUN_NAMES.get(code, code),
+            "nameEn": MG_MUN_NAMES_EN.get(code, MG_MUN_NAMES.get(code, code)),
+            "namePt": MG_MUN_NAMES.get(code, code),
             "display": cell["display"],
             "count": cell["count"],
             "suppressed": bool(cell["suppressed"]),
@@ -174,6 +180,8 @@ def _build_c_payload(c_json: Dict[str, Any], q_json: Dict[str, Any]) -> Dict[str
         {
             "code": code,
             "name": MG_MUN_NAMES.get(code, code),
+            "nameEn": MG_MUN_NAMES_EN.get(code, MG_MUN_NAMES.get(code, code)),
+            "namePt": MG_MUN_NAMES.get(code, code),
             "display": cell["display"],
             "count": cell["count"],
             "suppressed": bool(cell["suppressed"]),

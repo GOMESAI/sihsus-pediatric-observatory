@@ -325,3 +325,11 @@
 * **Escopo:** `scripts/sync_bc_2015_2025_payload.py`, `assets/js/bc-series-data.js`, `assets/js/workspace-shell.js`, `index.html`, `tests/test_etapa4_bc_panels.py`.
 * **Nova regra permanente derivada:**
   - **`R-UI-02` (Payload Estático Derivado & Exportação Agregada):** Todo payload JS de painel nasce exclusivamente de gerador determinístico sobre JSONs já auditados (`scripts/sync_bc_2015_2025_payload.py`), e botões de exportação pública emitem somente as linhas agregadas já suprimidas exibidas na tela.
+
+---
+
+## Entrada 23 — `2026-12-22` (`feat/grande-atualizacao-etapa5-design-thoth`) · Etapa 5: Design `Thoth`, Paridade de Locale PT↔EN & Movimento Reduzido
+
+* **Escopo:** `assets/css/workspace.css`, `assets/js/workspace-shell.js`, `assets/js/triad-seal.js`, `scripts/sync_bc_2015_2025_payload.py`, `assets/js/bc-series-data.js`, `tests/test_etapa4_bc_panels.py`.
+* **Nova regra permanente derivada:**
+  - **`R-THOTH-01` (Paridade de Locale & Salvaguarda Científica Transversal):** Todo indicador numérico e célula suprimida respeita o locale ativo (`95% CI` / ponto / `suppr.` em EN; `IC 95%` / vírgula / `supr.` / `/100 mil` em PT), acompanhado da salvaguarda `AIH ≠ paciente` e suporte CSS a `:focus-visible` e `prefers-reduced-motion`.

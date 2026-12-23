@@ -49,3 +49,15 @@ def test_workspace_shell_renders_etapa4_bc_panels_controls_and_tables() -> None:
         "Zero estrutural pré-pandemia (0)",
     ):
         assert token in ws, f"Missing Etapa 4 token in workspace-shell.js: {token}"
+
+
+def test_etapa5_thoth_polish_and_locale_parity() -> None:
+    ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
+    wcss = Path("assets/css/workspace.css").read_text(encoding="utf-8")
+    assert "Studies A/B/C 2015–2025 Verified" in ws
+    assert "132-DBC CLI batch Pending" not in ws
+    assert "95% CI" in ws and "/100 mil" in ws
+    assert "suppr." in ws and "ws-thoth-guardrail" in ws
+    assert "prefers-reduced-motion" in wcss
+    bc_js = Path("assets/js/bc-series-data.js").read_text(encoding="utf-8")
+    assert "Other municipalities (>=5 & grouped tail)" in bc_js

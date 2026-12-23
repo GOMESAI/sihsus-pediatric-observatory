@@ -1700,3 +1700,38 @@ details.readme-section-details:not([open]) > summary::after {
     contain-intrinsic-size: auto 280px;
   }
 }
+
+/* Etapa 5 (Thoth) — Accessible Tables, Focus Ring, Reduced Motion & Guardrail */
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid var(--border);
+}
+.data-table thead th {
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 2px solid var(--border-strong, var(--border));
+}
+.data-table tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.05);
+}
+.ws-thoth-guardrail {
+  padding: 8px 12px;
+  border-left: 3px solid var(--primary);
+  background: rgba(59, 130, 246, 0.06);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+:is(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

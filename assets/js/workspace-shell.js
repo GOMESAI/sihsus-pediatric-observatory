@@ -821,6 +821,9 @@
     const nav = getNavState(state);
     const isTech = nav.lens === 'technical';
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
+    const fmtDec = (v) => (v === null || v === undefined ? '' : (isEn ? String(v) : String(v).replace('.', ',')));
+    const fmtRateUnit = isEn ? '/100k' : '/100 mil';
+    const fmtSup = (d) => (isEn && d === 'supr.' ? 'suppr.' : d);
     const icons = global.NICHE_ICONS || {};
     const pg = m.privacyGov || {};
     const originText = cfg.projectOriginConception
@@ -1029,8 +1032,8 @@
         </div>
         <p class="muted" style="margin:6px 0 0; font-size:11.5px;">
           ${isEn
-            ? 'Status: Study A 132/132 Validated · Studies B/C 2024 Validated (132-DBC CLI batch Pending) · Power BI .pbix GUI refresh In Development.'
-            : 'Status: Estudo A 132/132 validado · Estudos B/C 2024 validados (lote CLI de 132 DBCs pendente) · Atualização visual do .pbix em desenvolvimento.'}
+            ? 'Status: Studies A/B/C 2015–2025 Verified (132/132 MG DBCs) · Power BI .pbix GUI refresh In Development.'
+            : 'Status: Estudos A/B/C 2015–2025 Verificados (132/132 DBCs MG) · Atualização visual do .pbix em desenvolvimento.'}
         </p>
       </footer>
     `;
@@ -1040,6 +1043,9 @@
     const { isEn, escapeHtml: esc, state } = ctx;
     const nav = getNavState(state);
     const isTech = nav.lens === 'technical';
+    const fmtDec = (v) => (v === null || v === undefined ? '' : (isEn ? String(v) : String(v).replace('.', ',')));
+    const fmtRateUnit = isEn ? '/100k' : '/100 mil';
+    const fmtSup = (d) => (isEn && d === 'supr.' ? 'suppr.' : d);
     const icons = global.NICHE_ICONS || {};
     const nd = global.PEDIATRIC_NICHES_DATA || {};
     const isA = nicheKey === 'niche-mental-health';
@@ -1152,8 +1158,8 @@
         ] : [
           { lbl: isEn ? 'Pediatric Universe (2015–2025)' : 'Base Pediátrica 0–17 (2015–2025)', val: (bFull ? bFull.bronzePediatricUniverse : b.denominatorAihs).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '132 DBCs · Zero adults 18+' : '132 DBCs · Zero adultos 18+', cls: 'accent-cyan' },
           { lbl: isEn ? 'Scorpionism AIHs (T63.2)' : 'Internações T63.2 (11 anos)', val: activeTotal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '416 in 2024 · Peak 2020 (647)' : '416 em 2024 · Pico 2020 (647)', cls: 'accent-amber' },
-          { lbl: isEn ? 'Rate / 100k (IBGE 2022)' : 'Taxa / 100 mil (IBGE 2022)', val: bFull ? `${bFull.rate100k.cumulative_rate_per_100k}` : '122.08', sub: bFull ? `IC95% ${bFull.rate100k.cumulative_ci95_low}–${bFull.rate100k.cumulative_ci95_high}` : 'MG 0–17', cls: 'accent-rose' },
-          { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: bFull ? `${bFull.icuYesDisplay} · ${bFull.deathYesDisplay} · ${bFull.los.median}d` : '405 · 70 · 2.0d', sub: isEn ? 'Median LOS 2.0d (IQR 1–2)' : 'Mediana 2,0d (IIQ 1–2)', cls: 'accent-emerald' }
+          { lbl: isEn ? 'Rate / 100k (IBGE 2022)' : 'Taxa / 100 mil (IBGE 2022)', val: bFull ? `${fmtDec(bFull.rate100k.cumulative_rate_per_100k)}` : (isEn ? '122.08' : '122,08'), sub: bFull ? `${isEn ? '95% CI' : 'IC 95%'} ${fmtDec(bFull.rate100k.cumulative_ci95_low)}–${fmtDec(bFull.rate100k.cumulative_ci95_high)}` : 'MG 0–17', cls: 'accent-rose' },
+          { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: bFull ? `${bFull.icuYesDisplay} · ${bFull.deathYesDisplay} · ${fmtDec(bFull.los.median)}d` : (isEn ? '405 · 70 · 2.0d' : '405 · 70 · 2,0d'), sub: isEn ? 'Median LOS 2.0d (IQR 1–2)' : 'Mediana 2,0d (IIQ 1–2)', cls: 'accent-emerald' }
         ],
         ageTitle: use2024
           ? (isEn ? 'Scorpionism Pediatric Admissions by Age Group (MG, 2024)' : 'Internações Pediátricas por Escorpionismo por Faixa Etária (MG, 2024)')
@@ -1216,8 +1222,8 @@
         ] : [
           { lbl: isEn ? 'Pediatric Universe (2015–2025)' : 'Base Pediátrica 0–17 (2015–2025)', val: (cFull ? cFull.bronzePediatricUniverse : c.denominatorAihs).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '2015–2019 = 0 pre-pandemic' : '2015–2019 = 0 pré-pandemia', cls: 'accent-cyan' },
           { lbl: isEn ? 'COVID-19 AIHs (2020–2025)' : 'Internações B34.2 (2020–2025)', val: activeTotal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '150 in 2024 · Peak 2021 (1,738)' : '150 em 2024 · Pico 2021 (1.738)', cls: 'accent-emerald' },
-          { lbl: isEn ? 'Rate / 100k (IBGE 2022)' : 'Taxa / 100 mil (IBGE 2022)', val: cFull ? `${cFull.rate100k.cumulative_rate_per_100k}` : '88.37', sub: cFull ? `IC95% ${cFull.rate100k.cumulative_ci95_low}–${cFull.rate100k.cumulative_ci95_high}` : 'MG 0–17', cls: 'accent-teal' },
-          { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: cFull ? `${cFull.icuYesDisplay} · ${cFull.deathYesDisplay} · ${cFull.los.median}d` : '527 · 97 · 4.0d', sub: isEn ? 'Median LOS 4.0d (IQR 2–6)' : 'Mediana 4,0d (IIQ 2–6)', cls: 'accent-amber' }
+          { lbl: isEn ? 'Rate / 100k (IBGE 2022)' : 'Taxa / 100 mil (IBGE 2022)', val: cFull ? `${fmtDec(cFull.rate100k.cumulative_rate_per_100k)}` : (isEn ? '88.37' : '88,37'), sub: cFull ? `${isEn ? '95% CI' : 'IC 95%'} ${fmtDec(cFull.rate100k.cumulative_ci95_low)}–${fmtDec(cFull.rate100k.cumulative_ci95_high)}` : 'MG 0–17', cls: 'accent-teal' },
+          { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: cFull ? `${cFull.icuYesDisplay} · ${cFull.deathYesDisplay} · ${fmtDec(cFull.los.median)}d` : (isEn ? '527 · 97 · 4.0d' : '527 · 97 · 4,0d'), sub: isEn ? 'Median LOS 4.0d (IQR 2–6)' : 'Mediana 4,0d (IIQ 2–6)', cls: 'accent-amber' }
         ],
         ageTitle: use2024
           ? (isEn ? 'Pediatric COVID-19 Admissions (B34.2) by Age Group (MG, 2024)' : 'Internações Pediátricas por COVID-19 (B34.2) por Faixa Etária (MG, 2024)')
@@ -1310,13 +1316,13 @@
               const pct = r.suppressed ? 14 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
               const supStyle = r.suppressed ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
               const extraMeta = (!r.suppressed && r.pct !== undefined && r.rate100k !== undefined)
-                ? ` · ${r.pct}% · ${r.rate100k}/100k`
+                ? ` · ${fmtDec(r.pct)}% · ${fmtDec(r.rate100k)}${fmtRateUnit}`
                 : '';
               return `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px;">
                     <span>${esc(r.lbl)}</span>
-                    <span class="mono">${r.suppressed ? `<span class="privacy-cell-suppressed">${esc(r.display)}</span>` : `<strong>${esc(r.display)}</strong> AIHs${esc(extraMeta)}`}</span>
+                    <span class="mono">${r.suppressed ? `<span class="privacy-cell-suppressed">${esc(fmtSup(r.display))}</span>` : `<strong>${esc(r.display)}</strong> AIHs${esc(extraMeta)}`}</span>
                   </div>
                   <div class="bar-bg"><div class="hbar-fill ${r.suppressed ? '' : spec.barCls}" style="width:${pct}%; ${supStyle}"></div></div>
                 </div>
@@ -1378,9 +1384,9 @@
                   ${spec.bcFull.outcomesByAge.map(o => `
                     <tr>
                       <td style="padding:5px 8px;">${esc(isEn ? o.stratumEn : o.stratumPt)}</td>
-                      <td style="padding:5px 8px; text-align:right;" class="mono">${esc(o.icuDisplay)}</td>
-                      <td style="padding:5px 8px; text-align:right;" class="mono">${o.deathSuppressed ? `<span class="privacy-cell-suppressed">${esc(o.deathDisplay)}</span>` : esc(o.deathDisplay)}</td>
-                      <td style="padding:5px 8px; text-align:right;" class="mono">${esc(String(o.losMedian))}</td>
+                      <td style="padding:5px 8px; text-align:right;" class="mono">${esc(fmtSup(o.icuDisplay))}</td>
+                      <td style="padding:5px 8px; text-align:right;" class="mono">${o.deathSuppressed ? `<span class="privacy-cell-suppressed">${esc(fmtSup(o.deathDisplay))}</span>` : esc(fmtSup(o.deathDisplay))}</td>
+                      <td style="padding:5px 8px; text-align:right;" class="mono">${esc(fmtDec(o.losMedian))}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -1393,7 +1399,7 @@
             </p>
             <p class="muted" style="margin:0; font-size:12px;">
               ${isEn ? 'Top residence municipalities (>=5 AIHs, tail grouped): ' : 'Principais municípios de residência (>=5 AIHs, cauda agrupada): '}
-              <span class="mono">${spec.bcFull.topMunicipalitiesRes.slice(0, 6).map(t => `${esc(t.name)} (${esc(t.display)})`).join(' · ')}</span>
+              <span class="mono">${spec.bcFull.topMunicipalitiesRes.slice(0, 6).map(t => `${esc(isEn ? (t.nameEn || t.name) : (t.namePt || t.name))} (${esc(fmtSup(t.display))})`).join(' · ')}</span>
             </p>
           </section>
 
@@ -1429,16 +1435,23 @@
 
         <section class="q-card">
           <p class="q-eyebrow">${isEn ? 'Limits & Child Privacy' : 'Limites & Privacidade Infantil'}</p>
-          <ul style="margin:0; padding-left:18px; line-height:1.65; font-size:13px;">
+          <ul style="margin:0 0 10px; padding-left:18px; line-height:1.65; font-size:13px;">
             ${spec.limits.map(l => `<li>${esc(l)}</li>`).join('')}
           </ul>
+          <div class="ws-thoth-guardrail">
+            ${isEn
+              ? '<strong>Methodological Guardrail:</strong> AIH ≠ patient · SUS admission ≠ population incidence · Association ≠ causality · Residence ≠ occurrence · Missing record ≠ absence of event.'
+              : '<strong>Salvaguarda Metodológica:</strong> AIH ≠ paciente · Internação SUS ≠ incidência populacional · Associação ≠ causalidade · Residência ≠ ocorrência · Ausência de registro ≠ ausência do evento.'}
+          </div>
         </section>
 
         <section class="q-card">
-          <p class="q-eyebrow">${isEn ? 'Explore & Verify' : 'Explorar & Auditar'}</p>
+          <p class="q-eyebrow">${isEn ? 'Explore & Audit This Number' : 'Explorar & Auditar Este Número'}</p>
           <div class="btn-row">
             <button type="button" class="btn-primary" data-open-niche-sandbox="${esc(studyId)}">${isEn ? `Simulate ${isA ? 'Mental Health' : (isB ? 'Scorpionism' : 'COVID-19')} Harness →` : `Simular Harness de ${isA ? 'Saúde Mental' : (isB ? 'Escorpionismo' : 'COVID-19')} →`}</button>
             ${spec.extraLinks}
+            <button type="button" data-ws-route="docs/methodology">${isEn ? 'Methodology' : 'Metodologia'}</button>
+            <button type="button" data-ws-route="audit/validation">${isEn ? 'Validation & Integrity' : 'Validação & Integridade'}</button>
             <button type="button" data-ws-route="docs/readme">${isEn ? 'Complete README' : 'README Completo'}</button>
             <button type="button" data-ws-route="cover">${isEn ? 'Back to Cover & Niches' : 'Voltar à Capa & Nichos'}</button>
           </div>

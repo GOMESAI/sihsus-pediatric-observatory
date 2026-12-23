@@ -96,7 +96,7 @@
     {
       "path": "README.md",
       "size_bytes": 46702,
-      "sha256": "bd1e0e061b16c076f62f6648595721399860593657d66be16df5a6b843c5d6f1"
+      "sha256": "f6c3d8c147c8a33ca741ceed806465b2c832826449a24dd574f1ec057a42d8ee"
     },
     {
       "path": "SECURITY.md",
@@ -180,13 +180,13 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 38138,
-      "sha256": "6ad1226eb184ff99687a0f332dc4b68de564ff53a6dc943980520704f8e5101d"
+      "size_bytes": 39090,
+      "sha256": "e0a191728bbf4032ed13840a537d0ca40311cff59f3f5c83f1d7faada9a9cc8d"
     },
     {
       "path": "assets/js/bc-series-data.js",
-      "size_bytes": 25355,
-      "sha256": "f9e7d7dd925298b16f22681dcd95c730b31d6bc3bb5c9cf3d430ad9b771bc658"
+      "size_bytes": 26921,
+      "sha256": "c569b006998938dd8fc092110e550bd8b666c426cafd774848f91b888c95b8dc"
     },
     {
       "path": "assets/js/navigation-schema.js",
@@ -201,7 +201,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "ceffb49d08d8bca9f95b4f30cb5929f278251fd78f8279714eea2f3da109d28e"
+      "sha256": "8200b307808427fe6515f02beaadcc632e065844e095ee886571484f388ba690"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -220,13 +220,13 @@
     },
     {
       "path": "assets/js/triad-seal.js",
-      "sha256": "4eb0dd38dba7329b854cfb31284417acbc03f0ca6893016a6bcab16a77091f7e",
-      "size_bytes": 7620
+      "sha256": "3c4da205d49cf8e1647548a1c653e8cca0e9386f6fa49ce25a12f0c2f4d9148e",
+      "size_bytes": 7698
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 248085,
-      "sha256": "6b695b252bbba1a37851823aefa7727bd2cfba2a00a8dca3d61aa05bf38b36aa"
+      "size_bytes": 249637,
+      "sha256": "d0dda2c8cfab7065f1c5d1bed5b51766a2711f479d626543f58654335d442992"
     },
     {
       "path": "bi/POWERBI_INTEGRATION_GUIDE.md",
@@ -320,8 +320,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 233013,
-      "sha256": "e6843ae9def5f13978882ac80b2257636e3d4f2bbc1120b583a60a14dbb85bb2"
+      "size_bytes": 235418,
+      "sha256": "4bd5235968d2ef4529d81f4644870acfa7da8c3cffb610ed40964ac611f4340c"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -455,8 +455,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 62110,
-      "sha256": "a0ad3f3cbe93f4498cafc4a36dcec4f9aaf25ed702821a01bc30718c4b807221"
+      "size_bytes": 62860,
+      "sha256": "68820cfc35011c7a0ab8a8e59260f56de579877c8d3fb463af15359527a2dff8"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -585,8 +585,8 @@
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
-      "size_bytes": 8987,
-      "sha256": "dfa50216de66c4f7c840207fdeb51f40223c2fbd6b54da3833695cb8cc934471"
+      "size_bytes": 9345,
+      "sha256": "6347220dd4c1f9a9359de68c102d957a4e8bf01b501da48f50eac0f0ef4d4ce1"
     },
     {
       "path": "scripts/verify_release_gates.py",
@@ -810,8 +810,8 @@
     },
     {
       "path": "tests/test_etapa4_bc_panels.py",
-      "size_bytes": 1786,
-      "sha256": "5092f2d635534b15d5dd56cdd69babe65868a2cc453f87d6f6da6878dddc72ee"
+      "size_bytes": 2383,
+      "sha256": "0edae719a12a0f5bf213a8d0207599705e23ec776a6c9eb40cb14d86b44b8d0b"
     },
     {
       "path": "tests/test_etapa4_ssot_gate_manifest_truth.py",
@@ -866,12 +866,12 @@
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
       "size_bytes": 9142,
-      "sha256": "b09b796deb83f5bf846b9e176a9c2692a679b2841c11755db4f52cc30af936ea"
+      "sha256": "914a0da71b7f2488accee179fc2401a3cd185ecf0ca67ccc6924c314951fbf55"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "96df313aadf806ed2f7eedc5c2acb54859d0e1eb75a2891cfb4d4b2c8eea2a45"
+      "sha256": "fb88205d819eee3cb51027fb874b3223889fc99d49bc88911ea674d7244763f9"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",

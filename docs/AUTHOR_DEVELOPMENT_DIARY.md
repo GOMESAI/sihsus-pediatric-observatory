@@ -959,3 +959,18 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei nesta etapa:** refino visual avançado de `Thoth` (contraste WCAG AA, daltonismo, brilho baixo, zoom 200%, leitura de tela ao vivo) e clique em 100% das rotas em navegador real (Etapas 5 e 6).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 4 para liberar a **Etapa 5 — Design Thoth & Selo da Tríade** e **Etapa 6 — Testes & Auditoria Final em Navegador**.
+
+---
+
+### Entrada 56 — 2026-12-22 (`feat/grande-atualizacao-etapa5-design-thoth`) · Etapa 5: Refino Científico `Thoth`, Fechamento dos 3 Achados P2 de Locale/Capa & Selo Honesto `IN DEVELOPMENT`
+
+* **Papel:** `Thoth (Assinatura, Expansão, Evidência Pública & Design Científico)` + `Ptah (Executor)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Fechar os `3` achados **P2** da auditoria da Etapa 4: atualizar o rodapé da Capa em `assets/js/workspace-shell.js` (`Studies A/B/C 2015–2025 Verified · 132/132 MG DBCs`), aplicar formatação por locale (`fmtDec` com vírgula em PT e ponto em EN, `IC 95%` vs `95% CI`, `/100 mil` vs `/100k`, `supr.` vs `suppr.`) e separar `nameEn`/`namePt` para `other_municipalities` em `scripts/sync_bc_2015_2025_payload.py` e `assets/js/bc-series-data.js`.
+  2. Aplicar o refino transversal de **`Thoth`** em todo o painel (`assets/css/workspace.css`, `assets/js/workspace-shell.js`, `assets/js/triad-seal.js`): estilização acessível de `.data-table`, anel `:focus-visible`, suporte a `@media (prefers-reduced-motion: reduce)`, barra discreta `.ws-thoth-guardrail` (*AIH ≠ paciente · Internação SUS ≠ incidência · Associação ≠ causalidade · Residência ≠ ocorrência · Ausência de registro ≠ ausência do evento*), bloco de navegação **"Explorar & Auditar Este Número"** (`Metodologia`, `Validação & Integridade`, `README`, `Capa`) e atualização do modal do selo `IN DEVELOPMENT` (`132/132 DBCs MG`, aviso *não substitui revisão por pares*).
+* **Eu observei (evidência reproduzível):**
+  * `scripts/sync_bc_2015_2025_payload.py` regenerou `assets/js/bc-series-data.js` em LF; `tests/test_etapa4_bc_panels.py::test_etapa5_thoth_polish_and_locale_parity` validou todos os tokens de locale, capa e acessibilidade CSS.
+  * `assets/js/triad-seal.js` permanece travado em `IN DEVELOPMENT` até conclusão da **Etapa 6** (prova ao vivo em navegador, teclado, leitor de tela e mobile).
+* **O que eu não verifiquei nesta etapa:** inspeção ao vivo em navegador desktop/mobile, leitura de tela (NVDA/VoiceOver), zoom 200% e cliques de 100% das rotas (escopo exclusivo da **Etapa 6**).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 5 para liberar a **Etapa 6 — Testes, Auditoria ao Vivo em Navegador & Passada Cega Final de `Ma'at`**.

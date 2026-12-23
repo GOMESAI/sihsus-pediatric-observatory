@@ -12,7 +12,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert ver == "5.7.0"
     assert official_en == "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)"
 
-    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (167), diary count (55)
+    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (168), diary count (56)
     cff = Path("CITATION.cff").read_text(encoding="utf-8")
     assert f'title: "{official_en}"' in cff
     assert f"version: {ver}" in cff
@@ -22,16 +22,16 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     manifest = json.loads(Path("PROJECT_INTEGRITY_MANIFEST.json").read_text(encoding="utf-8"))
     assert f"officialTitle: '{official_en}'" in profile
     assert f"releaseVersion: 'v{ver}'" in profile
-    assert "automatedTestCount: 167" in profile
+    assert "automatedTestCount: 168" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 55" in profile
+    assert "diaryEntryCount: 56" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme
     assert f"**Current Real State (`v{ver}`):**" in readme
     assert "?v=5.4.0" not in readme
     assert "102` automated `pytest`" not in readme
-    assert "`167` automated `pytest`" in readme
+    assert "`168` automated `pytest`" in readme
     assert "Peak Prevalence Months" not in readme
     assert "Quantum Research Workspace" not in readme
     assert "Quantum Workspace" not in readme

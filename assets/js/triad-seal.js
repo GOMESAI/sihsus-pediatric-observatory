@@ -61,7 +61,7 @@
           <ul class="pub-list" style="font-size:12.5px; margin:8px 0 12px;">
             <li><strong>Ptah (Executor):</strong> ${isEn ? `Deterministic pipeline, ${testTotal} pytest checks, 7/7 release gates, ${shaTotal} SHA-256 artifacts (${ver}).` : `Pipeline determinístico, ${testTotal} testes pytest, 7/7 release gates e ${shaTotal} artefatos SHA-256 (${ver}).`}</li>
             <li><strong>Ma'at (Auditor):</strong> ${isEn ? 'Active veto on VERIFIED EVIDENCE while live browser/screen-reader/mobile checks (D7/D12 = 1/3) remain open.' : 'Veto ativo sobre VERIFIED EVIDENCE enquanto checagens ao vivo em navegador/leitor de tela/mobile (D7/D12 = 1/3) estiverem em aberto.'}</li>
-            <li><strong>Thoth (Signature &amp; Evidence):</strong> ${isEn ? `Route "${esc(routeId || 'cover')}" · 10 target-journal rigor benchmark · Reference seal SHA-256 ${REFERENCE_IMAGE_SHA256.slice(0, 16)}…` : `Rota "${esc(routeId || 'cover')}" · Régua de 10 revistas-alvo · Hash do selo de referência ${REFERENCE_IMAGE_SHA256.slice(0, 16)}…`}</li>
+            <li><strong>Thoth (Signature &amp; Evidence):</strong> ${isEn ? `Route "${esc(routeId || 'cover')}" · 132/132 MG DBCs (A/B/C 2015–2025) · 10 target-journal rigor benchmark · Reference seal SHA-256 ${REFERENCE_IMAGE_SHA256.slice(0, 16)}…` : `Rota "${esc(routeId || 'cover')}" · 132/132 DBCs MG (A/B/C 2015–2025) · Régua de 10 revistas-alvo · Hash do selo de referência ${REFERENCE_IMAGE_SHA256.slice(0, 16)}…`}</li>
           </ul>
           <div class="btn-row" style="justify-content:flex-end;">
             <button type="button" id="wsTriadSealDoneBtn" class="btn-primary">${isEn ? 'Close' : 'Fechar'}</button>

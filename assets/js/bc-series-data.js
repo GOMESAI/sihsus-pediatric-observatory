@@ -298,6 +298,8 @@
       {
         "code": "314330",
         "name": "Montes Claros",
+        "nameEn": "Montes Claros",
+        "namePt": "Montes Claros",
         "display": "717",
         "count": 717,
         "suppressed": false
@@ -305,6 +307,8 @@
       {
         "code": "317010",
         "name": "Uberaba",
+        "nameEn": "Uberaba",
+        "namePt": "Uberaba",
         "display": "165",
         "count": 165,
         "suppressed": false
@@ -312,6 +316,8 @@
       {
         "code": "310170",
         "name": "Almenara",
+        "nameEn": "Almenara",
+        "namePt": "Almenara",
         "display": "145",
         "count": 145,
         "suppressed": false
@@ -319,6 +325,8 @@
       {
         "code": "310620",
         "name": "Belo Horizonte",
+        "nameEn": "Belo Horizonte",
+        "namePt": "Belo Horizonte",
         "display": "126",
         "count": 126,
         "suppressed": false
@@ -326,6 +334,8 @@
       {
         "code": "310730",
         "name": "Bocaiúva",
+        "nameEn": "Bocaiúva",
+        "namePt": "Bocaiúva",
         "display": "122",
         "count": 122,
         "suppressed": false
@@ -333,6 +343,8 @@
       {
         "code": "315700",
         "name": "Salinas",
+        "nameEn": "Salinas",
+        "namePt": "Salinas",
         "display": "95",
         "count": 95,
         "suppressed": false
@@ -340,6 +352,8 @@
       {
         "code": "314180",
         "name": "Minas Novas",
+        "nameEn": "Minas Novas",
+        "namePt": "Minas Novas",
         "display": "95",
         "count": 95,
         "suppressed": false
@@ -347,6 +361,8 @@
       {
         "code": "310030",
         "name": "Abre Campo",
+        "nameEn": "Abre Campo",
+        "namePt": "Abre Campo",
         "display": "93",
         "count": 93,
         "suppressed": false
@@ -354,6 +370,8 @@
       {
         "code": "310930",
         "name": "Buritis",
+        "nameEn": "Buritis",
+        "namePt": "Buritis",
         "display": "91",
         "count": 91,
         "suppressed": false
@@ -361,6 +379,8 @@
       {
         "code": "310860",
         "name": "Brasília de Minas",
+        "nameEn": "Brasília de Minas",
+        "namePt": "Brasília de Minas",
         "display": "80",
         "count": 80,
         "suppressed": false
@@ -368,6 +388,8 @@
       {
         "code": "other_municipalities",
         "name": "Demais municípios (≥5 e cauda agrupada)",
+        "nameEn": "Other municipalities (>=5 & grouped tail)",
+        "namePt": "Demais municípios (≥5 e cauda agrupada)",
         "display": "3786",
         "count": 3786,
         "suppressed": false
@@ -692,6 +714,8 @@
       {
         "code": "310620",
         "name": "Belo Horizonte",
+        "nameEn": "Belo Horizonte",
+        "namePt": "Belo Horizonte",
         "display": "388",
         "count": 388,
         "suppressed": false
@@ -699,6 +723,8 @@
       {
         "code": "313670",
         "name": "Juiz de Fora",
+        "nameEn": "Juiz de Fora",
+        "namePt": "Juiz de Fora",
         "display": "259",
         "count": 259,
         "suppressed": false
@@ -706,6 +732,8 @@
       {
         "code": "317020",
         "name": "Uberlândia",
+        "nameEn": "Uberlândia",
+        "namePt": "Uberlândia",
         "display": "162",
         "count": 162,
         "suppressed": false
@@ -713,6 +741,8 @@
       {
         "code": "311860",
         "name": "Contagem",
+        "nameEn": "Contagem",
+        "namePt": "Contagem",
         "display": "135",
         "count": 135,
         "suppressed": false
@@ -720,6 +750,8 @@
       {
         "code": "317010",
         "name": "Uberaba",
+        "nameEn": "Uberaba",
+        "namePt": "Uberaba",
         "display": "119",
         "count": 119,
         "suppressed": false
@@ -727,6 +759,8 @@
       {
         "code": "312230",
         "name": "Divinópolis",
+        "nameEn": "Divinópolis",
+        "namePt": "Divinópolis",
         "display": "113",
         "count": 113,
         "suppressed": false
@@ -734,6 +768,8 @@
       {
         "code": "314330",
         "name": "Montes Claros",
+        "nameEn": "Montes Claros",
+        "namePt": "Montes Claros",
         "display": "87",
         "count": 87,
         "suppressed": false
@@ -741,6 +777,8 @@
       {
         "code": "310670",
         "name": "Betim",
+        "nameEn": "Betim",
+        "namePt": "Betim",
         "display": "85",
         "count": 85,
         "suppressed": false
@@ -748,6 +786,8 @@
       {
         "code": "315780",
         "name": "Santa Luzia",
+        "nameEn": "Santa Luzia",
+        "namePt": "Santa Luzia",
         "display": "77",
         "count": 77,
         "suppressed": false
@@ -755,6 +795,8 @@
       {
         "code": "315460",
         "name": "Ribeirão das Neves",
+        "nameEn": "Ribeirão das Neves",
+        "namePt": "Ribeirão das Neves",
         "display": "67",
         "count": 67,
         "suppressed": false
@@ -762,6 +804,8 @@
       {
         "code": "other_municipalities",
         "name": "Demais municípios (≥5 e cauda agrupada)",
+        "nameEn": "Other municipalities (>=5 & grouped tail)",
+        "namePt": "Demais municípios (≥5 e cauda agrupada)",
         "display": "2500",
         "count": 2500,
         "suppressed": false
