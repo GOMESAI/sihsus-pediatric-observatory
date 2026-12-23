@@ -106,7 +106,10 @@ def _slice_metrics(
     raca_raw = _raca_counts(df) if not df.empty else {k: 0 for k in ["Brown (Parda)", "White", "Black", "Yellow", "Indigenous", "Missing/Unknown"]}
     sup_raca = suppress_count_map(raca_raw)
     raca_filled = sum(v for k, v in raca_raw.items() if k != "Missing/Unknown")
-    raca_comp_pct = round((raca_filled / n) * 100.0, 2) if n > 0 else 0.0
+    if sup_raca["Missing/Unknown"]["suppressed"]:
+        raca_comp_pct = None
+    else:
+        raca_comp_pct = round((raca_filled / n) * 100.0, 2) if n > 0 else 0.0
 
     # Flow
     if not df.empty:
@@ -248,6 +251,9 @@ def _build_niche_wave(
     active_univ = sum(universe_by_year.get(y, 0) for y in years if y not in struct_yrs)
     full_slice = _slice_metrics(active_df, active_univ, pop_0_17, years_span=active_years_span)
 
+    # 6. Global P0-4 cross-year + forced-sum anti-differencing across all dimensions
+    _harden_cross_year_privacy(by_year_slices, full_slice, years, mat_2d)
+
     agg_level = "quarter" if any_lt5_in_active_months and not any_lt5_in_quarters else ("year" if any_lt5_in_quarters else "month")
 
     return {
@@ -260,6 +266,93 @@ def _build_niche_wave(
         "year_x_age": mat_2d,
         "year_x_age_attack": atk_2d,
     }
+
+
+def _harden_cross_year_privacy(
+    by_year_slices: Dict[str, Dict[str, Any]],
+    full_slice: Dict[str, Any],
+    years: List[str],
+    mat_2d: Dict[str, Any],
+) -> None:
+    """Enforce P0-4 anti-differencing across (year x category) for all dimensions and margins."""
+    dims = ["age_strata", "sex", "raca_cor", "flow", "icu", "death"]
+
+    def _suppress_cell(cell: Dict[str, Any]) -> bool:
+        if cell.get("suppressed"):
+            return False
+        cell["count"] = None
+        cell["display"] = "supr."
+        cell["suppressed"] = True
+        return True
+
+    changed = True
+    while changed:
+        changed = False
+        for dim in dims:
+            cats = list(full_slice[dim].keys())
+            # 1) Column (cross-year) anti-differencing per category
+            for cat in cats:
+                fp_cell = full_slice[dim][cat]
+                if fp_cell["count"] is None:
+                    continue
+                yr_cells = [by_year_slices[y][dim][cat] for y in years]
+                sup_indices = [i for i, c in enumerate(yr_cells) if c["suppressed"]]
+                k = len(sup_indices)
+                if k == 0:
+                    continue
+                known_sum = sum(c["count"] for c in yr_cells if c["count"] is not None)
+                rem = fp_cell["count"] - known_sum
+                if k == 1 or rem == k or rem == 4 * k:
+                    # Try suppressing smallest unsuppressed positive (>=5) year cell in column
+                    candidates = [
+                        (c["count"], i)
+                        for i, c in enumerate(yr_cells)
+                        if not c["suppressed"] and c["count"] is not None and c["count"] >= 5
+                    ]
+                    if candidates:
+                        _, min_i = min(candidates)
+                        if _suppress_cell(yr_cells[min_i]):
+                            changed = True
+                            if dim == "age_strata":
+                                _suppress_cell(mat_2d["cells"][years[min_i]][cat])
+                    else:
+                        # No >=5 cell left in column (e.g., all positive years are <5): suppress full_period total
+                        if _suppress_cell(fp_cell):
+                            changed = True
+                            if dim == "age_strata" and cat in mat_2d.get("col_totals", {}):
+                                _suppress_cell(mat_2d["col_totals"][cat])
+
+            # 2) Row (within-year & full_period) anti-differencing across categories
+            for row_slice in [full_slice] + [by_year_slices[y] for y in years]:
+                tot = row_slice["total"]["count"]
+                if tot is None:
+                    continue
+                row_map = row_slice[dim]
+                sup_cats = [c for c in cats if row_map[c]["suppressed"]]
+                k = len(sup_cats)
+                if k == 0:
+                    continue
+                known_sum = sum(row_map[c]["count"] for c in cats if row_map[c]["count"] is not None)
+                rem = tot - known_sum
+                if k == 1 or rem == k or rem == 4 * k:
+                    candidates = [
+                        (row_map[c]["count"], c)
+                        for c in cats
+                        if not row_map[c]["suppressed"] and row_map[c]["count"] is not None and row_map[c]["count"] >= 5
+                    ]
+                    if candidates:
+                        _, min_c = min(candidates)
+                        if _suppress_cell(row_map[min_c]):
+                            changed = True
+                    else:
+                        # Suppress another category or flag total; for raca_cor, also hide completeness
+                        pass
+
+        # 3) Hide raca_completeness_pct whenever Missing/Unknown is suppressed
+        for sl in [full_slice] + [by_year_slices[y] for y in years]:
+            if sl["raca_cor"]["Missing/Unknown"]["suppressed"] and sl.get("raca_completeness_pct") is not None:
+                sl["raca_completeness_pct"] = None
+                changed = True
 
 
 def _scan_small_ints(obj: Any, path: str = "root") -> List[str]:

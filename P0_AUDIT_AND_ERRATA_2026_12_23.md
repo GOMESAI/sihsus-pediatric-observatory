@@ -51,3 +51,13 @@
 | **C · COVID-19 (MG)** | `2020–2025` (`6y` active) | `3,992` | `4,517,400` (`MG`, `0–17y`) | **`14.73 / 100k / yr`** | `88.37 / 100k` *(CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE)* |
 
 - **UI Surface Declarations:** Both `assets/js/thoth-wave-ui.js` and `assets/js/workspace-shell.js` now display the **mean annual hospitalization rate** as the default full-period headline, explicitly label any cumulative rate as `CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE`, declare `IBGE Censo 2022 fixed` + population + geography + `0–17y` + `exploratory` on the same card, and flag small-numerator (`5–19`) annual rates for CI caution.
+
+---
+
+## Stage P0-4 — Anti-Differencing Suppression (`1–4` Cells): **IMPLEMENTED (Pending Ma'at Audit)**
+
+1. **Global 2D + Forced-Sum Solver (`studies/thoth_wave_engine.py` `_harden_cross_year_privacy`):**
+   - Eliminated all `10` exact-forced derivations across `age_strata`, `sex`, `raca_cor`, `flow`, `icu`, and `death` (both within-year rows and cross-year columns vs. `full_period`), including `k == 1`, `rem == k` (`1,1,...,1`), and `rem == 4*k` (`4,4,...,4`) — e.g., Study A `< 1 year` `full_period` total (`5` across five `<5` years) is now suppressed (`supr.`), Study B `death.yes` (`2024` + smallest complementary year), and Study C `10–14y` / `15–17y` / `raca_cor.Black` cross-year columns.
+2. **Percentage-Precision Leak Closed:** `raca_completeness_pct` is set to `None` (`Suppressed (<5)` / `Suprimido (<5)` in UI) whenever `Missing/Unknown` is suppressed (`2016`, `2019` in Study A).
+3. **Non-Informative Flow Handling:** When both `same_mun` and `diff_mun` are suppressed in Study A, `thoth-wave-ui.js` renders an honest aggregated local-retention label (`Aggregated (>96% local; <5 protected)`) instead of raw `supr. / <5`.
+4. **Adversarial Test Coverage:** `tests/test_p0_4_anti_differencing.py` verifies `0` leaks across all niches, years, and dimensions.

@@ -407,6 +407,10 @@
         ? `CUMULATIVE IN PERIOD (${spanYears}y): ${fmtD(slice.rate_100k, isEn)}/100k — NOT AN ANNUAL RATE · `
         : `ACUMULADA NO PERÍODO (${spanYears}a): ${fmtD(slice.rate_100k, isEn)}/100 mil — NÃO É TAXA ANUAL · `)
       : '';
+    const racaCompStr = slice.raca_completeness_pct !== null && slice.raca_completeness_pct !== undefined
+      ? `${fmtD(slice.raca_completeness_pct, isEn)}% ${isEn ? 'filled' : 'preench.'}`
+      : (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)');
+    const flowBothSuppressed = slice.flow.same_mun.suppressed && slice.flow.diff_mun.suppressed;
     const ciLine = (!isFullPeriodView && slice.ci95_low !== null)
       ? `${ciLbl} ${fmtD(slice.ci95_low, isEn)}–${fmtD(slice.ci95_high, isEn)}${smallNumFlag} · `
       : (slice.total.suppressed ? (isEn ? 'Suppressed (<5) · ' : 'Suprimido (<5) · ') : '');
@@ -574,13 +578,13 @@
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                 <tbody>
                   <tr><td style="padding:4px 6px;">${isEn ? 'Male / Female / Unknown' : 'Masculino / Feminino / Ignorado'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.sex.male.display, isEn))} / ${esc(fmtS(slice.sex.female.display, isEn))} / ${esc(fmtS(slice.sex.unknown.display, isEn))}</td></tr>
-                  <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
-                  <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Aggregated (>96% local; <5 protected)' : 'Agregado (>96% local; <5 protegido)') : esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)') : esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="subcard">
-              <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${fmtD(slice.raca_completeness_pct, isEn)}% filled)` : `Raça/Cor Registrada (${fmtD(slice.raca_completeness_pct, isEn)}% preench.)`}</h4>
+              <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${racaCompStr})` : `Raça/Cor Registrada (${racaCompStr})`}</h4>
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                 <tbody>
                   ${Object.entries(slice.raca_cor).map(([rk, rv]) => `

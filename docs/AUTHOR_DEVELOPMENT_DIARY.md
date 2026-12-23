@@ -1101,3 +1101,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   2. Adicionei [tests/test_p0_3_rates_and_denominators.py](../tests/test_p0_3_rates_and_denominators.py) recalculando as taxas anuais médias e acumuladas a partir dos numeradores e denominadores.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-4**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+
+---
+
+### Entrada 66 — 2026-12-23 (`main`, pós-`e2aa2ee`) · Etapa P0-4 (Auditoria Externa de Gestor): Solver Global Anti-Diferenciação (Linhas, Colunas, Somas Forçadas e Precisão Percentual)
+
+* **Papel:** `Ptah (Executor)` + `Ma'at (Auditora — em passada separada)` + `Thoth (Comunicação)`.
+* **Eu tentei & observei:**
+  1. Varredura adversarial no JSON de ondas identificou **10 derivações exatas** (Estudo A `<1 ano` total `5` com 5 anos `<5`; `raca_completeness_pct` em `2016`/`2019`; Estudo B `death.yes` `2024`; Estudo C `10–14a`, `15–17a` e `raca_cor.Black` entre anos e total).
+  2. Implementei `_harden_cross_year_privacy` em [studies/thoth_wave_engine.py](../studies/thoth_wave_engine.py) com supressão complementar 2D iterativa (`k == 1`, `rem == k`, `rem == 4*k`) sobre todas as 6 dimensões (`age_strata`, `sex`, `raca_cor`, `flow`, `icu`, `death`) e supressão de `raca_completeness_pct` quando `Missing/Unknown` está suprimido.
+  3. Em [assets/js/thoth-wave-ui.js](../assets/js/thoth-wave-ui.js), exibi `"Suprimido (<5)"` quando `raca_completeness_pct` é nulo e agregação honesta para o fluxo de Montes Claros quando ambos os lados estão suprimidos.
+  4. Adicionei [tests/test_p0_4_anti_differencing.py](../tests/test_p0_4_anti_differencing.py) (`findings == []`).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-5**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
