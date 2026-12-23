@@ -13,7 +13,7 @@ def test_p1_1_seasonality_single_window_aug_dec() -> None:
 
 def test_p1_2_cost_omitted_from_executive_and_flagged_exploratory() -> None:
     ui = Path("assets/js/thoth-wave-ui.js").read_text(encoding="utf-8")
-    assert "ctx.lens === 'technical'" in ui
+    assert "ctx.isTech" in ui
     assert "not budget evidence" in ui
     assert "não é prova orçamentária" in ui
 

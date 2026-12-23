@@ -1335,7 +1335,7 @@
           </div>
         </section>
 
-        ${global.THOTH_WAVE_UI ? global.THOTH_WAVE_UI.renderPanel(ctx, studyId) : ''}
+        ${global.THOTH_WAVE_UI ? global.THOTH_WAVE_UI.renderPanel({ ...ctx, isTech }, studyId) : ''}
 
         ${spec.bcFull ? `
           <section class="q-card">
@@ -1879,7 +1879,7 @@
 
     if (key === 'data-limitations') {
       const items = [
-        [isEn ? 'AIH ≠ Unique Patient' : 'AIH ≠ Paciente Único', isEn ? `${m.annualAccepted.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs in 2024 Montes Claros (${Number(histRec.final_validated || 46134).toLocaleString(isEn ? 'en-US' : 'pt-BR')} in 2015–2025) are hospital billing authorizations; a single prolonged stay may produce continuation AIHs.` : `${m.annualAccepted.toLocaleString(isEn ? 'pt-BR' : 'pt-BR')} AIHs em Montes Claros em 2024 (${Number(histRec.final_validated || 46134).toLocaleString('pt-BR')} em 2015–2025) são autorizações de faturamento hospitalar; internações longas podem gerar AIHs de continuação.`],
+        [isEn ? 'AIH ≠ Unique Patient' : 'AIH ≠ Paciente Único', isEn ? `${m.annualAccepted.toLocaleString('en-US')} AIHs in 2024 Montes Claros (${Number(m.histAccepted || 46134).toLocaleString('en-US')} in 2015–2025) are hospital billing authorizations; a single prolonged stay may produce continuation AIHs.` : `${m.annualAccepted.toLocaleString('pt-BR')} AIHs em Montes Claros em 2024 (${Number(m.histAccepted || 46134).toLocaleString('pt-BR')} em 2015–2025) são autorizações de faturamento hospitalar; internações longas podem gerar AIHs de continuação.`],
         [isEn ? 'Readmission Constraints' : 'Limites para Reinternação', isEn ? 'Public RD microdata lack a persistent patient key across visits, so individual readmission rates are not calculated.' : 'Microdados públicos (RD) não possuem chave longitudinal de paciente; portanto taxas de reinternação não são calculadas.'],
         [isEn ? 'Inpatient Setting Only' : 'Apenas Rede Hospitalar SUS', isEn ? 'Outpatient clinics, CAPS, ER visits without admission, and private care are outside SIH/SUS.' : 'CAPS, ambulatórios, pronto-socorro sem internação e saúde suplementar não integram o SIH/SUS.'],
         [isEn ? '2025 Consolidation Lag' : 'Defasagem de Consolidação 2025', isEn ? 'All 132/132 monthly DBCs (2015-01..2025-12) are collected, but late-2025 competencies (2025-10..2025-12) remain provisional until final DATASUS annual closure.' : 'Todos os 132/132 DBCs mensais (2015-01..2025-12) foram coletados, mas competências finais de 2025 (2025-10..2025-12) são provisórias até o fechamento anual definitivo do DATASUS.']

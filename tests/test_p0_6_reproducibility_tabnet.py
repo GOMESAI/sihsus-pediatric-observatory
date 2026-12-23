@@ -1,4 +1,4 @@
-"""P0-6 tests: Reproducibility 8/8 pillars, canonical test count (177), and TabNet 10-min reconciliation."""
+"""P0-6 tests: Reproducibility 8/8 pillars, canonical test count (182), and TabNet 10-min reconciliation."""
 
 from pathlib import Path
 import re

@@ -82,7 +82,7 @@
 ## Stage P0-6 — Reproducible Methodology & 10-Minute TabNet Reconciliation: **IMPLEMENTED (Pending Ma'at Audit)**
 
 1. **Methodology Checklist & Canonical Test Count (`index.html`, `README.md`, `project-profile.js`, `AI_DISCLOSURE_AND_PROVENANCE.md`):**
-   - Replaced stale `155` / `170` test-count divergences with one canonical count (**`177` automated `pytest` checks**) matching `pytest` execution.
+   - Replaced stale `155` / `170` test-count divergences with one canonical count (**`182` automated `pytest` checks**) matching `pytest` execution.
    - Updated `REPRO_META` default state in `index.html` to `true` (`8/8` verified pillars backed by `PROJECT_INTEGRITY_MANIFEST.json`, eliminating the stale `0/8` disabled state).
 2. **"Reproduce & Check in 10 Minutes" Card (`#tabNetReproCard` / `#p06TabNetReconcileTable` in `#research/methodology` & `#engineering/reproducibility`):**
    - Declares source pattern (`RDMG1501..2512.dbc`, extracted `2026-12-21/22`), pre-declared tolerance (`0` AIHs for exact RD/Bronze `DIAG_PRINC` match), and reconciliation table:

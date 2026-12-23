@@ -55,4 +55,13 @@ def test_p0_4_zero_forced_derivations_and_zero_raca_pct_leaks() -> None:
                 if k > 0 and (rem == k or rem == 4 * k or k == 1):
                     findings.append(f"{sid} row {row_lbl} {dim}")
 
+        # 4. Cross-table parity: by_year[y].age_strata == year_x_age.cells[y] and full_period.age_strata == col_totals
+        for r in rows:
+            for c in cols:
+                assert n["by_year"][r]["age_strata"][c]["count"] == yx["cells"][r][c]["count"], f"{sid} {r} {c} count mismatch"
+                assert n["by_year"][r]["age_strata"][c]["suppressed"] == yx["cells"][r][c]["suppressed"], f"{sid} {r} {c} suppr mismatch"
+        for c in cols:
+            assert n["full_period"]["age_strata"][c]["count"] == yx["col_totals"][c]["count"], f"{sid} full {c} count mismatch"
+            assert n["full_period"]["age_strata"][c]["suppressed"] == yx["col_totals"][c]["suppressed"], f"{sid} full {c} suppr mismatch"
+
     assert findings == [], f"Anti-differencing leaks found: {findings}"

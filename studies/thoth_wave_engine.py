@@ -246,10 +246,27 @@ def _build_niche_wave(
     mat_2d = suppress_2d_matrix(raw_2d, years, strata, structural_zero_rows=struct_yrs)
     atk_2d = run_derivation_attack(mat_2d)
 
-    # 5. Full period slice
+    # 5. Full period slice & single-source-of-truth age_strata sync from mat_2d
     active_df = df.loc[~comp_yr.isin(struct_yrs)] if struct_yrs else df
     active_univ = sum(universe_by_year.get(y, 0) for y in years if y not in struct_yrs)
     full_slice = _slice_metrics(active_df, active_univ, pop_0_17, years_span=active_years_span)
+    for y in years:
+        by_year_slices[y]["age_strata"] = {
+            s: {
+                "count": mat_2d["cells"][y][s]["count"],
+                "display": mat_2d["cells"][y][s]["display"],
+                "suppressed": bool(mat_2d["cells"][y][s]["suppressed"]),
+            }
+            for s in strata
+        }
+    full_slice["age_strata"] = {
+        s: {
+            "count": mat_2d["col_totals"][s]["count"],
+            "display": mat_2d["col_totals"][s]["display"],
+            "suppressed": bool(mat_2d["col_totals"][s]["suppressed"]),
+        }
+        for s in strata
+    }
 
     # 6. Global P0-4 cross-year + forced-sum anti-differencing across all dimensions
     _harden_cross_year_privacy(by_year_slices, full_slice, years, mat_2d)
@@ -419,8 +436,8 @@ def _build_questions_catalog() -> Dict[str, List[Dict[str, Any]]]:
                 "source_pt": "SES-MG / Ministério da Saúde", "source_en": "SES-MG / Ministry of Health",
                 "question_pt": "As internações por escorpionismo (T63.2) em MG estão aumentando ou diminuindo entre 2015 e 2025?",
                 "question_en": "Are pediatric scorpionism hospitalizations (T63.2) in MG increasing or decreasing in 2015–2025?",
-                "finding_pt": "Passaram de 349 AIHs (2015) para pico de 647 (2020) e 581 (2025), somando 5.515 AIHs (122,08/100 mil).",
-                "finding_en": "Moved from 349 AIHs (2015) to a 647 peak (2020) and 581 (2025), totaling 5,515 AIHs (122.08/100k).",
+                "finding_pt": "Passaram de 349 AIHs (2015) para pico de 647 (2020) e 581 (2025), somando 5.515 AIHs (média anual 11,10/100 mil/ano; acumulada em 11a: 122,08/100 mil — não é taxa anual).",
+                "finding_en": "Moved from 349 AIHs (2015) to a 647 peak (2020) and 581 (2025), totaling 5,515 AIHs (mean 11.10/100k/yr; cumulative in 11y: 122.08/100k — not an annual rate).",
                 "how_to_read_pt": "Acompanhe a linha anual com denominador fixo IBGE 2022 (4.517.400) e IC 95% Garwood (118,88–125,35).",
                 "how_to_read_en": "Follow the annual line using IBGE 2022 fixed denominator (4,517,400) and Garwood 95% CI (118.88–125.35).",
                 "what_not_proves_pt": "Não mede total de picadas leves nem incidência comunitária (apenas internações SUS).",
@@ -562,12 +579,11 @@ def run_thoth_wave_engine(
 
     base_cols = f"N_AIH, MUNIC_RES, MUNIC_MOV, FAIXA_ETARIA, SEXO, RACA_COR, DT_INTER, DIAG_PRINC, {diag_cols}, DIAS_PERM, VAL_TOT, MORTE, MARCA_UTI, UTI_MES_TO, _bronze_competency"
 
-    # Study A: MOC 314330, F00-F99 in DIAG_PRINC or DIAGSEC1..9
-    a_sec = " OR ".join(f"UPPER(TRIM(COALESCE({c}, ''))) LIKE 'F%'" for c in DIAGSEC_COLS)
+    # Study A: MOC 314330, F00-F99 in DIAG_PRINC (canonical 715 Cap. V principal AIHs)
     a_df = _dedup(con.execute(f"""
         SELECT {base_cols} FROM read_parquet('{pq_path}')
         WHERE TRIM(COALESCE(MUNIC_RES, '')) = '314330'
-          AND (UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'F%' OR {a_sec})
+          AND UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'F%'
     """).df())
 
     # Study B: MG, T63.2 in DIAG_PRINC
