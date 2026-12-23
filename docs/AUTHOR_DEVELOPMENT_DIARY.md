@@ -1114,3 +1114,14 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   4. Adicionei [tests/test_p0_4_anti_differencing.py](../tests/test_p0_4_anti_differencing.py) (`findings == []`).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-5**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+
+---
+
+### Entrada 67 — 2026-12-23 (`main`, pós-`6456578`) · Etapa P0-5 (Auditoria Externa de Gestor): Ponte Única de Universos (`46.134` MOC vs. `1.982.744` MG vs. `5.281`), `IDENT`, `COD_IDADE` & Defasagem 2025
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Comunicação em 60s)` + `Ma'at (Auditora — em passada separada)`.
+* **Eu tentei & observei:**
+  1. Consultei diretamente `data/bronze/RDMG_2015_2025_pediatric_bronze.parquet` via DuckDB para fechar os números de ponte: `IDENT='1'` (`1.982.348`) + `IDENT='5'` (`396`); `COD_IDADE` `2` dias (`413.882`), `3` meses (`245.853`), `4` anos (`1.323.009`); Estudo C `B34.2` principal (`3.823`) + apenas secundário (`169`) = `3.992` em `1.062.126` AIHs MG `2020–2025`.
+  2. Publiquei a tabela-ponte `#p05UniverseBridgeTable` em `#research/limitations` ([assets/js/workspace-shell.js](../assets/js/workspace-shell.js)) e em [P0_AUDIT_AND_ERRATA_2026_12_23.md](../P0_AUDIT_AND_ERRATA_2026_12_23.md), declarando a defasagem provisória de `2025-10..2025-12` e adicionando [tests/test_p0_5_universe_bridge.py](../tests/test_p0_5_universe_bridge.py).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-6**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*

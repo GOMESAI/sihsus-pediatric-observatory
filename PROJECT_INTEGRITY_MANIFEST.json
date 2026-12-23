@@ -2,11 +2,11 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-23T14:06:47+00:00",
+  "release_date": "2026-12-23T14:15:38+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "e2aa2eeefec4f123dd0a671558c13d28b09bef85",
+  "git_commit": "64565780e78bc44d4ca7e5d89b7c0ca16b897fb6",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 200,
+  "artifact_count": 201,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -141,7 +141,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "e32c60526185a57bfafc5a668ba710cf6421accc7f3ff9fafd21618aa163d5eb"
+      "sha256": "cac753996115ae1cdbf419cb3d39c34a35fb9acdf90bc217b1eea33d6c68811f"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 252251,
-      "sha256": "90c7d781a3de88d32151b4d8ea50da8a2b02da76c1526ada6f75fad81b325d4e"
+      "size_bytes": 255884,
+      "sha256": "200262976ee65b0e76d69fbbf89e05749bd4b20beab847b727603cca18550f88"
     },
     {
       "path": "AUTHORS.md",
@@ -300,8 +300,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 254726,
-      "sha256": "73231f3f787054fcc213012f6cf9de4dd6a5af672fa43c21c9b627e5419d87be"
+      "size_bytes": 256083,
+      "sha256": "9642406f61a74ea1793022de069ab398e7845fa6f63fc05f1186dffbfd898940"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -899,6 +899,11 @@
       "sha256": "451e837e129599902eebaf22026926d5e6e42927fb16e636303d7697e4198d46"
     },
     {
+      "path": "tests/test_p0_5_universe_bridge.py",
+      "size_bytes": 767,
+      "sha256": "d7e29e32c3e3a7d06ba005337e1def75226306ad1164ddd929918ee4afce8320"
+    },
+    {
       "path": "tests/test_p0_ssot_and_privacy.py",
       "size_bytes": 3873,
       "sha256": "58ed23a1aab7fc8057ff05d06809dd29c2a20b9c35b2fc31b7ad5d2ec5588256"
@@ -916,7 +921,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "b77c5bed025038309482c1151150201e86114dc9110b428b04499f82cc69306d"
+      "sha256": "a46380e309827c146d7e6a034209a42a0f763ff0f5498461ba44ecc25c767677"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",

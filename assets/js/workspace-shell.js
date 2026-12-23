@@ -1879,15 +1879,38 @@
 
     if (key === 'data-limitations') {
       const items = [
-        [isEn ? 'AIH ≠ Unique Patient' : 'AIH ≠ Paciente Único', isEn ? `${m.annualAccepted.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs are hospital billing authorizations; a single prolonged stay may produce continuation AIHs.` : `${m.annualAccepted.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs são autorizações de faturamento hospitalar; internações longas podem gerar AIHs de continuação.`],
+        [isEn ? 'AIH ≠ Unique Patient' : 'AIH ≠ Paciente Único', isEn ? `${m.annualAccepted.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs in 2024 Montes Claros (${Number(histRec.final_validated || 46134).toLocaleString(isEn ? 'en-US' : 'pt-BR')} in 2015–2025) are hospital billing authorizations; a single prolonged stay may produce continuation AIHs.` : `${m.annualAccepted.toLocaleString(isEn ? 'pt-BR' : 'pt-BR')} AIHs em Montes Claros em 2024 (${Number(histRec.final_validated || 46134).toLocaleString('pt-BR')} em 2015–2025) são autorizações de faturamento hospitalar; internações longas podem gerar AIHs de continuação.`],
         [isEn ? 'Readmission Constraints' : 'Limites para Reinternação', isEn ? 'Public RD microdata lack a persistent patient key across visits, so individual readmission rates are not calculated.' : 'Microdados públicos (RD) não possuem chave longitudinal de paciente; portanto taxas de reinternação não são calculadas.'],
         [isEn ? 'Inpatient Setting Only' : 'Apenas Rede Hospitalar SUS', isEn ? 'Outpatient clinics, CAPS, ER visits without admission, and private care are outside SIH/SUS.' : 'CAPS, ambulatórios, pronto-socorro sem internação e saúde suplementar não integram o SIH/SUS.'],
-        [isEn ? 'X60–X84 ≠ Suicide Attempts' : 'X60–X84 ≠ Tentativa de Suicídio', isEn ? 'External-cause codes are kept separate and never inferred as confirmed suicide attempts.' : 'Códigos de causa externa ficam separados e jamais são inferidos como tentativa de suicídio.']
+        [isEn ? '2025 Consolidation Lag' : 'Defasagem de Consolidação 2025', isEn ? 'All 132/132 monthly DBCs (2015-01..2025-12) are collected, but late-2025 competencies (2025-10..2025-12) remain provisional until final DATASUS annual closure.' : 'Todos os 132/132 DBCs mensais (2015-01..2025-12) foram coletados, mas competências finais de 2025 (2025-10..2025-12) são provisórias até o fechamento anual definitivo do DATASUS.']
+      ];
+      const bridgeRows = [
+        [isEn ? 'Neutral Bronze (MG Base)' : 'Bronze Neutro (Base MG)', isEn ? 'MG statewide (MUNIC_RES / MUNIC_MOV)' : 'MG estadual (MUNIC_RES / MUNIC_MOV)', '2015–2025 (132m)', '14,430,324 → 1,982,744', isEn ? 'COD_IDADE 2(d)/3(m)/4(y) 0–17; IDENT 1 (1,982,348) + 5 (396); 12,447,580 adults/invalid excluded' : 'COD_IDADE 2(d)/3(m)/4(a) 0–17; IDENT 1 (1.982.348) + 5 (396); 12.447.580 adultos/inválidos excluídos'],
+        [isEn ? '2024 MOC Annual Slice' : 'Coorte Anual MOC 2024', 'Montes Claros (MUNIC_RES=314330)', '2024 (12m)', '5,281', isEn ? 'Subset of Neutral Bronze for 2024 MOC residents aged 0–17 (explains 5,281)' : 'Subconjunto do Bronze Neutro para residentes 0–17 de MOC em 2024 (explica 5.281)'],
+        [isEn ? 'Study A · Mental Health' : 'Estudo A · Saúde Mental', 'Montes Claros (MUNIC_RES=314330)', '2015–2025 (132m)', '46,134 → 715 (Cap. V)', isEn ? 'DIAG_PRINC F00–F99 (715); X60–X84 (28) in separate non-additive layer' : 'DIAG_PRINC F00–F99 (715); X60–X84 (28) em camada separada não aditiva'],
+        [isEn ? 'Study B · Scorpionism' : 'Estudo B · Escorpionismo', isEn ? 'Minas Gerais statewide' : 'Minas Gerais estadual', '2015–2025 (132m)', '1,982,744 → 5,515', isEn ? 'DIAG_PRINC T63.2 (5,515); 3,209 paired with DIAGSEC1..9=X22; 256 X22 without T63.2' : 'DIAG_PRINC T63.2 (5.515); 3.209 pareadas com DIAGSEC1..9=X22; 256 X22 sem T63.2'],
+        [isEn ? 'Study C · COVID-19' : 'Estudo C · COVID-19', isEn ? 'Minas Gerais statewide' : 'Minas Gerais estadual', isEn ? '2020–2025 active (72m)' : '2020–2025 ativo (72m)', '1,062,126 → 3,992', isEn ? 'Union B34.2 (3,823 primary + 169 secondary-only = 3,992; U07.1/U07.2=0; 2015–2019=0 control; no MIS-C)' : 'União B34.2 (3.823 principal + 169 só secundário = 3.992; U07.1/U07.2=0; 2015–2019=0 controle; sem SIM-P)']
       ];
       mountEl.innerHTML = `
         <div class="q-card glow">
-          <p class="q-eyebrow">${isEn ? 'Methodological Safeguards' : 'Salvaguardas Metodológicas'}</p>
-          <h2 style="margin-bottom:12px;">${isEn ? 'Data Limitations & Scientific Responsibility' : 'Limitações dos Dados & Responsabilidade Científica'}</h2>
+          <p class="q-eyebrow">${isEn ? 'Methodological Safeguards · 60-Second Manager Bridge' : 'Salvaguardas Metodológicas · Ponte de Universos (60s)'}</p>
+          <h2 style="margin-bottom:12px;">${isEn ? 'Universes, Case Definitions & Data Limitations' : 'Universos, Definições de Caso & Limitações dos Dados'}</h2>
+          <div style="overflow-x:auto; margin-bottom:14px;">
+            <table class="data-table" id="p05UniverseBridgeTable" style="width:100%; border-collapse:collapse; font-size:12px;">
+              <thead>
+                <tr>
+                  <th style="text-align:left; padding:6px;">${isEn ? 'Layer / Study' : 'Camada / Estudo'}</th>
+                  <th style="text-align:left; padding:6px;">${isEn ? 'Geography' : 'Geografia'}</th>
+                  <th style="text-align:left; padding:6px;">${isEn ? 'Competence Window' : 'Janela de Competência'}</th>
+                  <th style="text-align:right; padding:6px;">${isEn ? 'AIHs (0–17y)' : 'AIHs (0–17a)'}</th>
+                  <th style="text-align:left; padding:6px;">${isEn ? 'Case Definition & Technical Rule' : 'Definição de Caso & Regra Técnica'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${bridgeRows.map(r => `<tr><td style="padding:5px 6px;"><strong>${esc(r[0])}</strong></td><td style="padding:5px 6px;">${esc(r[1])}</td><td class="mono" style="padding:5px 6px;">${esc(r[2])}</td><td class="mono" style="text-align:right; padding:5px 6px;">${esc(r[3])}</td><td style="padding:5px 6px;">${esc(r[4])}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
           <div class="grid-2">
             ${items.map(([t, b]) => `<div class="kpi-tile accent-amber"><h3 style="margin-bottom:4px; color:var(--viz-amber);">${esc(t)}</h3><p class="muted" style="color:var(--text);">${esc(b)}</p></div>`).join('')}
           </div>

@@ -61,3 +61,18 @@
 2. **Percentage-Precision Leak Closed:** `raca_completeness_pct` is set to `None` (`Suppressed (<5)` / `Suprimido (<5)` in UI) whenever `Missing/Unknown` is suppressed (`2016`, `2019` in Study A).
 3. **Non-Informative Flow Handling:** When both `same_mun` and `diff_mun` are suppressed in Study A, `thoth-wave-ui.js` renders an honest aggregated local-retention label (`Aggregated (>96% local; <5 protected)`) instead of raw `supr. / <5`.
 4. **Adversarial Test Coverage:** `tests/test_p0_4_anti_differencing.py` verifies `0` leaks across all niches, years, and dimensions.
+
+---
+
+## Stage P0-5 — Scope Universes Bridge & Case Definitions: **IMPLEMENTED (Pending Ma'at Audit)**
+
+| Layer / Study | Geography (`MUNIC_RES` / `MUNIC_MOV`) | Period & Date Field | AIH Count (`0–17y`) | Age (`COD_IDADE`), `IDENT` & Case Definition |
+| :--- | :--- | :--- | :---: | :--- |
+| **Neutral Bronze (MG Base)** | MG statewide | `2015–2025` (`132m` competence `ANO_CMPT`/`MES_CMPT`) | `14,430,324` → `1,982,744` | `COD_IDADE` `2`=days (`413,882`), `3`=months (`245,853`), `4`=years (`1,323,009`) strictly `0–17`; `IDENT` `1` (`1,982,348`) + `5` (`396`); `12,447,580` adults/invalid excluded; deduplicated by `N_AIH`. |
+| **2024 MOC Annual Slice** | Montes Claros (`MUNIC_RES = 314330`) | `2024` (`12m`) | `5,281` | Subset of Neutral Bronze for `2024` MOC `0–17` residents (reconciles `5,281` in Limitations/Annual reports). |
+| **Study A · Mental Health** | Montes Claros (`MUNIC_RES = 314330`) | `2015–2025` (`132m`) | `46,134` → `715` (`Cap. V`) | `DIAG_PRINC` `F00–F99` (`715`); `X60–X84` (`28`) in separate non-additive layer. |
+| **Study B · Scorpionism** | MG statewide | `2015–2025` (`132m`) | `1,982,744` → `5,515` | `DIAG_PRINC = T63.2` (`5,515`); `3,209` paired with `DIAGSEC1..9 = X22`; `256` `X22` without `T63.2`. |
+| **Study C · COVID-19** | MG statewide | `2020–2025` active (`72m`) | `1,062,126` → `3,992` | Union `B34.2` (`3,823` primary + `169` secondary-only = `3,992`); `U07.1`/`U07.2` = `0`; `2015–2019 = 0` pre-pandemic control; no MIS-C/SIM-P definition. |
+
+- **2025 Consolidation Lag:** `132/132` monthly DBCs collected (`2026-12-21/22`); `2025-10..2025-12` remain provisional pending final DATASUS annual closure.
+- **UI Placement:** Published in `#research/limitations` (`#p05UniverseBridgeTable` in `assets/js/workspace-shell.js`) for 60-second manager reading.
