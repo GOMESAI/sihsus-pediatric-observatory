@@ -115,7 +115,7 @@
           <div class="callout" style="margin:12px 0; padding:10px 12px;">
             <p style="margin:0; font-size:12.5px;">
               <strong>${isEn ? 'Current State:' : 'Estado Atual:'}</strong> <span class="badge badge-warning mono">${CURRENT_SEAL_STATE}</span> ·
-              ${isEn ? 'Translucent neo-blue mode active while external validation is in progress. Internal deterministic audit only — never replaces external peer review.' : 'Modo azul-neo translúcido ativo enquanto a validação externa está em curso. Auditoria interna determinística — nunca substitui revisão por pares (peer review).'}
+              ${isEn ? 'Ptah executes. Ma\'at audits with veto. Thoth communicates verified evidence. Translucent neo-blue mode active while external validation is in progress (never replaces peer review).' : 'Ptah executa. Ma\'at audita com veto. Thoth comunica evidência verificada. Modo azul-neo translúcido ativo enquanto a validação externa está em curso (nunca substitui revisão por pares).'}
             </p>
           </div>
           <ul class="pub-list" style="font-size:12.5px; margin:8px 0 12px;">

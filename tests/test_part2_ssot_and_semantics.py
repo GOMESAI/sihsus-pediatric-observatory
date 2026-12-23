@@ -12,7 +12,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert ver == "5.7.0"
     assert official_en == "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)"
 
-    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (177), diary count (68)
+    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (182), diary count (69)
     cff = Path("CITATION.cff").read_text(encoding="utf-8")
     assert f'title: "{official_en}"' in cff
     assert f"version: {ver}" in cff
@@ -22,16 +22,16 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     manifest = json.loads(Path("PROJECT_INTEGRITY_MANIFEST.json").read_text(encoding="utf-8"))
     assert f"officialTitle: '{official_en}'" in profile
     assert f"releaseVersion: 'v{ver}'" in profile
-    assert "automatedTestCount: 177" in profile
+    assert "automatedTestCount: 182" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 68" in profile
+    assert "diaryEntryCount: 69" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme
     assert f"**Current Real State (`v{ver}`):**" in readme
     assert "?v=5.4.0" not in readme
     assert "102` automated `pytest`" not in readme
-    assert "`177` automated `pytest`" in readme
+    assert "`182` automated `pytest`" in readme
     assert "Peak Prevalence Months" not in readme
     assert "Quantum Research Workspace" not in readme
     assert "Quantum Workspace" not in readme
@@ -49,8 +49,8 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert "104 pytest" not in html
     assert "104 testes" not in html
     assert "104 Pytest" not in html
-    assert "177 pytest" in html
-    assert "177 testes" in html
+    assert "182 pytest" in html
+    assert "182 testes" in html
 
     # 3. Scientific semantics fixed in annual 2024 report
     ann = Path("docs/annual_2024_report.md").read_text(encoding="utf-8")
@@ -68,7 +68,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
 
     aid = Path("docs/AI_DISCLOSURE_AND_PROVENANCE.md").read_text(encoding="utf-8")
     assert "`63` automated `pytest`" not in aid
-    assert "`177` automated `pytest`" in aid
+    assert "`182` automated `pytest`" in aid
 
     # 5. Zero live broken old Pages URL in tracked public docs/UI
     for rel in ("README.md", "PROJECT_METADATA.json", "CITATION.cff", "index.html", "assets/js/project-profile.js", "assets/js/workspace-shell.js"):

@@ -1146,7 +1146,7 @@
           [isEn ? 'What is the current status?' : 'Qual é a situação atual?', isEn ? '132/132 months (2015–2025) reconciled: 5,515 T63.2 AIHs (mean 11.10/100k/yr; cumulative in period 122.08/100k, 95% CI 118.88–125.35).' : '132 de 132 meses (2015–2025) reconciliados: 5.515 AIHs T63.2 (média anual 11,10/100 mil/ano; acumulada no período 122,08/100 mil, IC 95% 118,88–125,35).']
         ] : [
           [isEn ? 'What is it?' : 'O que é?', isEn ? 'Hospital admissions of children and adolescents caused by scorpion stings across 11 calendar years (2015–2025).' : 'Internações hospitalares de crianças e adolescentes por picadas de escorpião na série histórica de 11 anos-calendário (2015–2025).'],
-          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Highlights the vulnerability of young children (73.87% aged 7 or younger) and summer seasonality (Dec–Mar) for hospital bed and antivenom planning.' : 'Evidencia a maior vulnerabilidade de crianças menores (73,87% até 7 anos) e a sazonalidade de verão (dez–mar) para o planejamento de leitos e soro antiveneno.'],
+          [isEn ? 'Why does it matter?' : 'Por que importa?', isEn ? 'Highlights the vulnerability of young children (73.87% aged 7 or younger) and the Aug–Dec peak window (2,680 AIHs; 48.59%) for hospital planning.' : 'Evidencia a maior vulnerabilidade de crianças menores (73,87% até 7 anos) e a janela de pico ago–dez (2.680 AIHs; 48,59%) para planejamento hospitalar.'],
           [isEn ? 'Who is the target population?' : 'Qual é a população-alvo?', isEn ? 'Children and adolescents (0 to 17 years) in Minas Gerais — adults are excluded.' : 'Crianças e adolescentes (0 a 17 anos) residentes em Minas Gerais — registros de adultos ficam fora da análise.'],
           [isEn ? 'What is the data source?' : 'Qual é a fonte dos dados?', isEn ? 'Official DATASUS / SIH/SUS hospital records covering all 132 months from 2015 to 2025.' : 'Registros hospitalares oficiais do DATASUS / SIH/SUS, cobrindo integralmente as 132 competências mensais de 2015 a 2025.'],
           [isEn ? 'Which method is used?' : 'Qual é o método utilizado?', isEn ? 'Strict 0–17 selection, N_AIH deduplication, privacy protection (<5), and IBGE Censo 2022 rates.' : 'Recorte estrito de 0–17 anos, deduplicação por AIH, proteção de privacidade (<5) e taxas calculadas sobre o Censo IBGE 2022.'],
@@ -1367,8 +1367,8 @@
             ${isB && spec.bcFull.byMonth ? `
               <p class="muted" style="margin:10px 0 0; font-size:12px;">
                 ${isEn
-                  ? `Monthly seasonality (Dec–Mar = ${esc(spec.bcFull.decMarDisplay)} AIHs; peak months Aug–Dec): `
-                  : `Sazonalidade mensal (Dez–Mar = ${esc(spec.bcFull.decMarDisplay)} AIHs; pico Ago–Dez): `}
+                  ? `Peak operational window (Aug–Dec = 2,680 AIHs, 48.59%; months >=500 AIHs; AIH timing does not measure time-to-care or antivenom stock): `
+                  : `Janela operacional de pico (Ago–Dez = 2.680 AIHs, 48,59%; meses >=500 AIHs; AIH não mede tempo até soro nem estoque): `}
                 <span class="mono">${spec.bcFull.byMonth.map(m => `${esc(m.month)}:${esc(m.display)}`).join(' · ')}</span>
               </p>
             ` : ''}

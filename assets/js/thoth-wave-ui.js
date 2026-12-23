@@ -563,7 +563,7 @@
           ` : `
             <div class="kpi-tile"><p class="kpi-lbl">${esc(rateTitleLbl)}</p><p class="kpi-num mono" id="thothKpiRate">${slice.proportion_pct !== null ? fmtD(slice.proportion_pct, isEn) + '%' : '<5'} · ${fmtD(headlineRateVal, isEn)}${rateUnit}${isFullPeriodView ? (isEn ? '/yr' : '/ano') : ''}</p><p class="muted">${esc(cumWarning + ciLine + rateSubDenominator)}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="kpi-num mono">${esc(fmtS(slice.icu.yes.display, isEn))} · ${esc(fmtS(slice.death.yes.display, isEn))} · ${fmtD(slice.los.median, isEn)}d</p><p class="muted">${isEn ? 'In-hospital AIH events' : 'Eventos intra-hospitalares AIH'}</p></div>
-            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT)' : 'Custo SUS (VAL_TOT)'}</p><p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Median ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% filled)` : `Mediana ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% preench.)`}</p></div>
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT · Exploratory)' : 'Custo SUS (VAL_TOT · Exploratório)'}</p>${ctx.lens === 'technical' ? `<p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Nominal BRL (no IPCA deflation; SH/SP combined; ${fmtD(slice.val_tot.completeness_pct, isEn)}% filled — not budget evidence)` : `BRL nominal (sem deflação IPCA; SH/SP juntos; ${fmtD(slice.val_tot.completeness_pct, isEn)}% preench. — não é prova orçamentária)`}</p>` : `<p class="muted" style="margin-top:6px; font-size:12px;">${isEn ? 'Exploratory technical only (nominal billing, incomplete fields — omitted from executive budget view).' : 'Apenas técnico exploratório (faturamento nominal, campos incompletos — omitido da visão executiva).'}</p>`}</div>
           `}
         </div>
 
@@ -801,8 +801,9 @@
         const niche = global.THOTH_WAVES_2015_2025.niches[studyId];
         const pts = buildPoints(niche, st, true);
         const meta = [
-          `# source=DATASUS/SIH-SUS; niche=${studyId}; scale=${st.scale}; year=${st.year}; months=${st.monthFrom}-${st.monthTo}; age=${st.age}; indicator=${st.indicator}`,
-          `# unit=AIH_not_patient; privacy=<5_and_2D_complementary_suppression; version=v5.7.0`,
+          `# source=DATASUS/SIH-SUS; extraction_date=2026-12-21/22; niche=${studyId}; scale=${st.scale}; year=${st.year}; months=${st.monthFrom}-${st.monthTo}; age=${st.age}; indicator=${st.indicator}`,
+          `# unit=AIH_not_patient; denominator=IBGE_Censo_2022_fixed_exploratory; suppression_rule=<5_and_2D_anti_differencing; version=v5.7.0`,
+          `# encoding=UTF-8; delimiter=comma; decimal=dot; codes: 0=true_zero, <5_or_supr.=privacy_suppressed(never_0), N/A=missing`,
           'period,value_display,suppressed',
         ];
         pts.forEach(p => meta.push(`"${p.label}","${p.display}",${p.suppressed}`));

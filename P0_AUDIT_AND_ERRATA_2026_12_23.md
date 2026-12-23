@@ -90,3 +90,20 @@
      - **B · Scorpionism:** `5,515` vs `5,515` (`diff = 0` on primary `T63.2`; `X22` pairing requires RD `DIAGSEC1..9`).
      - **C · COVID-19 (`2020–2025` active):** `3,992` vs `3,823` TabNet/RD primary (`diff = +169` secondary-only `DIAGSEC1..9` `B34.2` AIHs; `2015–2019 = 0`).
    - Discloses SIH billing nature, underreporting, race/color & cost completeness, coding shifts, IBGE 2022 denominator choice, late-2025 consolidation lag, and `<5` + 2D suppression.
+
+---
+
+## Stage P1 (`P1-1` to `P1-10`) — Management & Governance Fixes: **IMPLEMENTED (Pending Final Ma'at Audit)**
+
+| Item | Status | Evidence & Resolution |
+| :--- | :--- | :--- |
+| **P1-1 Seasonality B** | **INCLUDED** | Single pre-declared window (`months >= 500 AIHs in 2015–2025`): **`Aug–Dec` (`2,680` AIHs, `48.59%`)**; conflicting `Dec–Mar` text removed from `workspace-shell.js`; AIH timing explicitly does not measure time-to-care or antivenom stock. |
+| **P1-2 Cost `VAL_TOT`** | **INCLUDED** | `thoth-wave-ui.js` omits `VAL_TOT` from Executive mode and labels Technical mode strictly as `nominal BRL (no IPCA deflation; SH/SP combined; 33.71% filled in A — not budget evidence)`. |
+| **P1-3 Actionable Layer & Roadmap** | **INCLUDED** | Roadmap boundaries classified: *Aggregate comparison* (CNES, macroregion, municipality flow, `UTI_MES_TO`); *Record linkage (requires lawful key + governance)* (transfers, readmissions, SINAN/SIM/SIVEP/SI-PNI); *Not feasible in RD* (time-to-care, vials, mild cases). |
+| **P1-4 Terminology Residual** | **INCLUDED** | Regex scan across `workspace-shell.js`, `thoth-wave-ui.js`, `navigation-schema.js`, `index.html`, `README.md` returned `0` hits for `pediatric patients` / `pacientes pediátricos` (`tests/test_p1_closure.py`). |
+| **P1-5 Seal & Triad** | **INCLUDED** | `CURRENT_SEAL_STATE = IN DEVELOPMENT`; `triad-seal.js` modal adds plain line: *"Ptah executes. Ma'at audits with veto. Thoth communicates verified evidence."* |
+| **P1-6 Downloads / Export** | **INCLUDED** | `thoth-wave-ui.js` CSV header includes `extraction_date`, `denominator`, `suppression_rule`, `encoding=UTF-8`, `delimiter=comma`, `decimal=dot`, and `0=true_zero, <5_or_supr.=privacy_suppressed(never_0), N/A=missing`. |
+| **P1-7 Governance** | **INCLUDED** | Technical responsible: **Gabriel Gomes da Silva (`@GOMESAI`)**; update cadence: upon DATASUS monthly/annual closure; errata channel: GitHub Issues + `P0_AUDIT_AND_ERRATA_2026_12_23.md`; license: `Apache-2.0`; `VERIFIED EVIDENCE` requires all P0 + blocking P1 closed and Ma'at final rubric clearance. |
+| **P1-8 `410/410` Recount** | **INCLUDED** | Independent DuckDB SQL recount on `RDMG_2015_2025_pediatric_bronze.parquet` confirmed `10 to 14 years` (`410` raw = `410` unique `N_AIH`, `14y=74`) and `15 to 17 years` (`410` raw = `410` unique `N_AIH`, `15y=114`, `17y=155`, `18y=0`) — true coincidence, zero double-counting. |
+| **P1-9 Motion / SVGs** | **INCLUDED** | Zero external `.gif` files (`0` bytes); all inline SVGs (`niche-icons.js`, `triad-seal.js`) encode zero numbers and pause under `@media (prefers-reduced-motion: reduce)`. |
+| **P1-10 Presentation Freeze** | **INCLUDED** | Freeze active on `v5.7.0` (`262bb14` superseded; P0/P1 fixes staged locally pending Ma'at final verdict + explicit developer authorization before any presentation/validation use). |

@@ -1137,3 +1137,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   3. Adicionei [tests/test_p0_6_reproducibility_tabnet.py](../tests/test_p0_6_reproducibility_tabnet.py).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P1 (P1-1..P1-10)**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+
+---
+
+### Entrada 69 — 2026-12-23 (`main`, pós-`5ee00f6`) · Etapa P1 (`P1-1` a `P1-10`): Sazonalidade Única, Custo Exploratório, Governança, Recontagem `410/410` & Congelamento
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Comunicação)` + `Ma'at (Auditora — aguardando auditoria final)`.
+* **Eu tentei & observei:**
+  1. **P1-1:** Unifiquei a sazonalidade do Escorpionismo na janela única **`Ago–Dez` (`2.680` AIHs, `48,59%`, meses `>=500` AIHs)** em `workspace-shell.js`.
+  2. **P1-2:** Omiti `VAL_TOT` do modo Executivo em `thoth-wave-ui.js` e rotulei o modo Técnico como BRL nominal sem deflação IPCA (`SH/SP` juntos; não é prova orçamentária).
+  3. **P1-4 & P1-8:** Varredura residual retornou `0` ocorrências de `pediatric patients`/`pacientes pediátricos`; recontagem independente em DuckDB SQL confirmou `10–14a = 410` (`410` N_AIH únicos, `14a=74`) e `15–17a = 410` (`410` N_AIH únicos, `15a=114`, `17a=155`, `18a=0`).
+  4. **P1-5, P1-6, P1-7, P1-9, P1-10:** Metadados completos no CSV exportado, frase direta da Tríade no modal, governança e congelamento registrados em `P0_AUDIT_AND_ERRATA_2026_12_23.md`, e testes adicionados em `tests/test_p1_closure.py`.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Parar após a Etapa P1 e aguardar autorização de Gabriel para a **Auditoria Final de Ma'at**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
