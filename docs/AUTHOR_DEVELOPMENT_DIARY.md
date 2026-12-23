@@ -1024,3 +1024,17 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * Pendente execução de `verify_release_gates.py`, `pytest`, prova ao vivo desktop + mobile `375×812` e passada cega final de `Ma'at` antes de qualquer autorização de `git push`.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest`, verificação ao vivo (`375×812` + desktop) e submeter à auditoria cega de `Ma'at`.
+
+---
+
+### Entrada 60 — 2026-12-23 (`main`, pós-`f57fc92`) · Otimização do Selo da Tríade em Azul-Neo Translúcido com Efeito Contínuo GPU (`Thoth` + `Ptah` + `Ma'at`)
+
+* **Papel:** `Thoth (Assinatura & Design Científico)` + `Ptah (Executor)` + `Ma'at (Auditora)`.
+* **Eu tentei:**
+  1. Reproduzir em vetor SVG limpo em [assets/js/triad-seal.js](../assets/js/triad-seal.js) os elementos da imagem de referência enviada por Gabriel (`media_1798021699655_7dc5e973.jpg`): anel duplo externo com tipografia circular (`TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` / `PTAH • MA'AT • THOTH`), três anéis orbitais entrelaçados, medalhões `MA'AT` (balança), `PTAH` (cruz) e `THOTH` (documento/gráfico) e escudo central com traçado ECG, silhueta infantojuvenil e barras ascendentes.
+  2. Aplicar em [assets/css/workspace.css](../assets/css/workspace.css) o estado translúcido azul-neo (`is-in-dev`, `backdrop-filter: blur(8px)`) enquanto em validação, mantendo o estado `is-verified` em azul-neo intenso reservado para quando `Ma'at` suspender o veto, com animação contínua leve composta por GPU (`wsTriadGlow`, `wsTriadSpin`, `wsTriadEcg` usando apenas `transform`/`opacity`) e desligamento automático em `@media (prefers-reduced-motion: reduce)`.
+  3. Preservar a **Opção 1** (selo global discreto no rodapé `#wsTriadSealHost` de todas as rotas, sem poluir os gráficos individuais).
+* **Eu observei (evidência reproduzível):**
+  * Aguardando reexecução de `build-manifest`, `verify_release_gates.py`, `pytest -q` e inspeção ao vivo em navegador (temas escuro e claro + abertura do modal `#wsTriadSealModal`).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Validar em navegador local e aguardar autorização de Gabriel para `git push`.

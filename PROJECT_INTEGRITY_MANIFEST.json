@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-23T10:17:00+00:00",
+  "release_date": "2026-12-23T10:29:04+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "13cc6cca47527f253c1dbdebb801150bd3443537",
+  "git_commit": "f57fc926f24694cfc138d88e965f9ad91b9f136c",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 195,
   "artifacts": [
@@ -120,8 +120,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 40412,
-      "sha256": "7125ae796325f3d66744fc51217cbdce191b50c11d7b5b328c88af9bc28803fe"
+      "size_bytes": 42037,
+      "sha256": "eef9bb90998f206d8303c458b1dafadc008741ab5bd1d30e14f6a536560cfb4e"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -141,7 +141,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "ddc1ebd88b628407348f006ad10ef3550130fa9d4470206c867a9fa786d95bb3"
+      "sha256": "d619f636e5c940eea9b3ca762e06b085f189a36c9460687635244a536c146a9b"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -170,8 +170,8 @@
     },
     {
       "path": "assets/js/triad-seal.js",
-      "size_bytes": 7698,
-      "sha256": "3c4da205d49cf8e1647548a1c653e8cca0e9386f6fa49ce25a12f0c2f4d9148e"
+      "size_bytes": 10973,
+      "sha256": "9681421ad8eef019171a03e085f8e55966ebf5e4a350de78395e414156beb471"
     },
     {
       "path": "assets/js/workspace-shell.js",
@@ -300,8 +300,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 242860,
-      "sha256": "e7fb71fa390dee8f9b8d815f9842dbd97b53a2199ae5a24dc8b48764009c721b"
+      "size_bytes": 244650,
+      "sha256": "9b59b477e925dbfcfe078eacff7cd0febcf5c0349e0a007d27b2051086acc7ae"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -891,7 +891,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "758bfefb94dff8d98f4b62c22d8b51d03dcbcb178db22facccc84da8fd6e02e8"
+      "sha256": "922ec3f4b6a6820889a70a1cc1b96599b93080b350fe6fc2a996ee9a5812f818"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
