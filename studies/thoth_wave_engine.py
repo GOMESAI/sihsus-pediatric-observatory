@@ -32,16 +32,18 @@ DIAGSEC_COLS: Tuple[str, ...] = tuple(f"DIAGSEC{i}" for i in range(1, 10))
 DEFAULT_BRONZE_PARQUET = Path("data/bronze/RDMG_2015_2025_pediatric_bronze.parquet")
 DEFAULT_IBGE_JSON = Path("config/ibge_censo_2022_pediatric.json")
 
+# Official DATASUS SIH/SUS TAB_SIH CNV/RACACOR.CNV mapping (verified across 2015-2025):
+# 01=Branca, 02=Preta, 03=Parda, 04=Amarela, 05=Indigena, 00/99=Sem informacao
 RACA_LABELS = {
     "01": ("White", "Branca"),
     "02": ("Black", "Preta"),
-    "03": ("Yellow", "Amarela"),
-    "04": ("Brown (Parda)", "Parda"),
+    "03": ("Brown (Parda)", "Parda"),
+    "04": ("Yellow", "Amarela"),
     "05": ("Indigenous", "Indígena"),
     "1": ("White", "Branca"),
     "2": ("Black", "Preta"),
-    "3": ("Yellow", "Amarela"),
-    "4": ("Brown (Parda)", "Parda"),
+    "3": ("Brown (Parda)", "Parda"),
+    "4": ("Yellow", "Amarela"),
     "5": ("Indigenous", "Indígena"),
 }
 

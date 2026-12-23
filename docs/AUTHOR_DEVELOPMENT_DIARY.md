@@ -1065,3 +1065,17 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * Aguardando `build-manifest`, `verify_release_gates.py`, `pytest -q` e verificação ao vivo em navegador.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Aguardar autorização de Gabriel para `git push`.
+
+---
+
+### Entrada 63 — 2026-12-23 (`main`, pós-`262bb14`) · Etapa P0-1 (Auditoria Externa de Gestor): Prova de Dicionário `RACACOR.CNV` & Correção da Troca `03`/`04` (`Parda` ↔ `Amarela`)
+
+* **Papel:** `Ptah (Executor)` + `Ma'at (Auditora — em passada separada)` + `Thoth (Errata)`.
+* **Contexto:** Auditoria externa de gestor (`2026-12-23`, guiada e revisada por Gabriel) congelou `v5.7.0` (`262bb14`) para uso gerencial/validação externa e exigiu prova documental de `RACA_COR` ou remoção total (**P0-1**).
+* **Eu tentei & observei:**
+  1. Arquivei os dicionários oficiais do DATASUS/SIH em `docs/dictionaries/RACACOR.CNV` (`SHA-256: 9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a559a01e7f`, extraído de `TAB_SIH.zip` `SHA-256: 8a58bc287031f1f29261f79d0d0309974e4fdd497e530353f03849a559a01e7f`) e `docs/dictionaries/IT_SIHSUS_1603.pdf` (`SHA-256: 1e89d5f2cc41420385d7e30ba5541a387912ab3a0efb167d39def74502076220`).
+  2. Comprovei que no SIH/SUS `01=Branca`, `02=Preta`, **`03=Parda`**, **`04=Amarela`**, `05=Indígena` e `00-99=Sem informação`, e que `studies/thoth_wave_engine.py` (`RACA_LABELS`) havia trocado `03` e `04`.
+  3. Corrigi `RACA_LABELS`, regenerei `data/studies/thoth_waves_2015_2025.json` e `assets/js/thoth-wave-data.js`, atualizei `assets/js/thoth-wave-ui.js`, adicionei testes de regressão em `tests/test_thoth_wave_engine.py` e documentei a errata em `P0_AUDIT_AND_ERRATA_2026_12_23.md`.
+  4. **Auditoria Ma'at em contexto separado (`93117041`):** vetou a primeira passada por artefatos `thoth_waves_2015_2025.json` / `thoth-wave-data.js` não regenerados (pois `python -m studies.thoth_wave_engine` não invocava `run_thoth_wave_engine()`) e registrou para a **Etapa P0-4** o vazamento de precisão em `raca_completeness_pct` quando `Missing/Unknown` é `<5` (`2016`, `2019`). Regeneração explícita executada em seguida e revalidada com `pytest` (`170 passed`) e `7/7` gates.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Submeter **P0-1** à auditoria em contexto separado de **Ma'at** e aguardar autorização de Gabriel para a Etapa **P0-2**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED` até aprovação na parada P0-1).*

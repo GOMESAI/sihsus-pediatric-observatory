@@ -63,3 +63,10 @@ def test_thoth_wave_js_bundle_has_zero_small_ints() -> None:
     assert _scan_small_ints(payload) == []
     assert payload["niches"]["study_b_scorpionism"]["full_period"]["total"]["count"] == 5515
     assert payload["niches"]["study_c_covid19"]["full_period"]["total"]["count"] == 3992
+    # P0-1 regression: official DATASUS RACACOR.CNV (03=Parda, 04=Amarela)
+    assert payload["niches"]["study_a_pediatric_mh"]["full_period"]["raca_cor"]["Brown (Parda)"]["count"] == 563
+    assert payload["niches"]["study_a_pediatric_mh"]["full_period"]["raca_cor"]["Yellow"]["display"] == "<5"
+    assert payload["niches"]["study_b_scorpionism"]["full_period"]["raca_cor"]["Brown (Parda)"]["count"] == 3470
+    assert payload["niches"]["study_b_scorpionism"]["full_period"]["raca_cor"]["Yellow"]["count"] == 73
+    assert payload["niches"]["study_c_covid19"]["full_period"]["raca_cor"]["Brown (Parda)"]["count"] == 1949
+    assert payload["niches"]["study_c_covid19"]["full_period"]["raca_cor"]["Yellow"]["count"] == 41

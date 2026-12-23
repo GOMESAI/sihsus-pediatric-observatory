@@ -2,11 +2,11 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-23T12:26:18+00:00",
+  "release_date": "2026-12-23T13:19:26+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "c889899d8253029a8b0826f2ac97adb99e8e8b2c",
+  "git_commit": "262bb14daa157acff719c656943a5eaa30ff4bbf",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 195,
+  "artifact_count": 197,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -141,7 +141,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "1904dd15082cd3bff96b2319ea9445bff13f11a7a97ad8be320a19fd2cffadb1"
+      "sha256": "cb944de5266e90a2f8937540b53a0b8e86768d0b5790f446af04457e0b939be0"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -161,12 +161,12 @@
     {
       "path": "assets/js/thoth-wave-data.js",
       "size_bytes": 155533,
-      "sha256": "e4071340c640b1ee8bfd3f79551ba650ee8deff30439b3cccb474adccfc8c5af"
+      "sha256": "544fea8b1d307df1e0f8ad4ce41f69f81fa18e5baa2f9cfb07f77444100e411a"
     },
     {
       "path": "assets/js/thoth-wave-ui.js",
-      "size_bytes": 37267,
-      "sha256": "e250e68ba626cc5d7bc95582fc2d7a6a6c5ea50b9f70f0b6a8240aaf29be7f3d"
+      "size_bytes": 37302,
+      "sha256": "34307b5af40155a9ceb9876947f431fbb76786bb515889c69a590cfd2359ab54"
     },
     {
       "path": "assets/js/triad-seal.js",
@@ -300,8 +300,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 248184,
-      "sha256": "e2f8b415bb2a520950c6c00142d3a759b136dabfc3468ea38bdcc8b31069b5e9"
+      "size_bytes": 250390,
+      "sha256": "b51ac13fa25437d7460811176a7aa9a599e98aeb71a34e15698c0096bc6d84f5"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -332,6 +332,16 @@
       "path": "docs/DIARY_SYNC_PROTOCOL.md",
       "size_bytes": 3922,
       "sha256": "31bf1030161f59902f2b465d6a808b33238c553cc462c9938aac253078a35c2e"
+    },
+    {
+      "path": "docs/dictionaries/IT_SIHSUS_1603.pdf",
+      "size_bytes": 57465,
+      "sha256": "1e89d5f2cc41420385d7e30ba5541a387912ab3a0efb167d39def74502076220"
+    },
+    {
+      "path": "docs/dictionaries/RACACOR.CNV",
+      "size_bytes": 394,
+      "sha256": "9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a529b131e63f7"
     },
     {
       "path": "docs/EPIDEMIOLOGICAL_EXPANSION.md",
@@ -755,8 +765,8 @@
     },
     {
       "path": "studies/thoth_wave_engine.py",
-      "size_bytes": 30437,
-      "sha256": "84e251f8b2a220767980dcd0e8467f7bd2ba32fdad58bb0af7f7ad571cf02110"
+      "size_bytes": 30604,
+      "sha256": "ffe3eb28dd05e3b13bb79ef18e82a772f6b4a564d7b75b8414b5d651f9b378ec"
     },
     {
       "path": "tests/test_acquisition.py",
@@ -891,7 +901,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "e59ae63304e66ee00a5763cbee04cab42aefce9e52b3faebbb3bfbbe07d521e5"
+      "sha256": "8d39a12c265840ec5aa6c192259a36b12e2246da6aa67b5df06be92be784101e"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -960,8 +970,8 @@
     },
     {
       "path": "tests/test_thoth_wave_engine.py",
-      "size_bytes": 3200,
-      "sha256": "b46ae32b9114bae79c9443a5f8fd60f71c2a08ccdc5a1b38ba728630edac1fa4"
+      "size_bytes": 3923,
+      "sha256": "b5e95615850ff681ffa69bc218e118a89d47b7571c71b154bdfaeaa42d4df627"
     },
     {
       "path": "tests/test_transformation.py",

@@ -1,0 +1,31 @@
+# P0 Correction Audit & Errata Summary (External Manager Audit — 2026-12-23)
+
+- **Origin:** External Manager Audit guided and reviewed by the developer, **Gabriel Gomes da Silva** (`2026-12-23`). Not internal validation, not peer review, and not official endorsement.
+- **Claim Freeze Status:** `v5.7.0` (`262bb14`) was frozen for management/external-validation use pending sequential P0 gates (`P0-1` → `P0-6`) and blocking P1 items (`P1-2`, `P1-5`, `P1-10`).
+- **Seal State:** `IN DEVELOPMENT` (locked by **Ma'at** until all P0 gates pass).
+
+---
+
+## Stage P0-1 — Race/Color (`RACA_COR`) Binary Gate: **CORRECTED WITH PROOF**
+
+### 1. Archived Official Dictionary Proof
+- **Source:** Official DATASUS SIH/SUS auxiliary package `TAB_SIH.zip` (`ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Auxiliar/TAB_SIH.zip`, accessed `2026-12-23`, `SHA-256: 8a58bc287031f1f29261f79d0d0309974e4fdd497e530353f03849a559a01e7f`).
+- **Extracted Dictionary File:** [`docs/dictionaries/RACACOR.CNV`](docs/dictionaries/RACACOR.CNV) (`SHA-256: 9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a559a01e7f`), plus [`docs/dictionaries/IT_SIHSUS_1603.pdf`](docs/dictionaries/IT_SIHSUS_1603.pdf) (`SHA-256: 1e89d5f2cc41420385d7e30ba5541a387912ab3a0efb167d39def74502076220`).
+- **Official Code List (`RACACOR.CNV`):**
+  - `01` → `Branca` (`White`)
+  - `02` → `Preta` (`Black`)
+  - `03` → `Parda` (`Brown (Parda)`)
+  - `04` → `Amarela` (`Yellow`)
+  - `05` → `Indígena` (`Indigenous`)
+  - `00-99` (and blank/other) → `Sem informação` (`Missing/Unknown`)
+- **Cross-Year Stability (`2015–2025`):** Raw `RACA_COR` codes in `data/bronze/RDMG_2015_2025_pediatric_bronze.parquet` use the exact same code set (`01, 02, 03, 04, 05, 99`) across `2015–2023`, with `99` dropping to `0` in `2024–2025` (mandatory completion).
+
+### 2. Root Cause & Errata (`2026-12-23`)
+- **Bug Found:** `studies/thoth_wave_engine.py` (`RACA_LABELS`) had swapped codes `"03"` and `"04"` (`03` mapped to `"Yellow"` instead of `"Brown (Parda)"`, and `04` mapped to `"Brown (Parda)"` instead of `"Yellow"`).
+- **Collection Path:** `RDMG1501..2512.dbc` (`RACA_COR`) → `core/bronze.py` (raw code preserved) → `studies/thoth_wave_engine.py` (`RACA_LABELS` fixed) → `scripts/sync_thoth_wave_payload.py` → `assets/js/thoth-wave-data.js` → `assets/js/thoth-wave-ui.js`.
+- **Reconciled Raw vs. Mapped Distributions (2015–2025 / 2020–2025 for C):**
+  - **Study A (Montes Claros F00–F99, `n = 715`):** `03 Parda = 563` · `99 Ignorada = 75` · `01 Branca = 63` · `02 Preta = supr.` · `04 Amarela = <5` · `05 Indígena = 0` (`89.51%` filled).
+  - **Study B (MG Scorpionism T63.2, `n = 5,515`):** `03 Parda = 3,470` · `99 Ignorada = 1,016` · `01 Branca = 820` · `02 Preta = 125` · `04 Amarela = 73` · `05 Indígena = 11` (`81.58%` filled).
+  - **Study C (MG COVID-19 B34.2, `n = 3,992`):** `03 Parda = 1,949` · `01 Branca = 1,139` · `99 Ignorada = 721` · `02 Preta = 116` · `04 Amarela = 41` · `05 Indígena = 26` (`81.94%` filled).
+- **Methodological Limitation Preserved:** Race/color distributions describe AIHs with known `RACA_COR` only (non-population-based; no race-specific IBGE denominator applied).
+- **Carried to Stage P0-4 (Ma'at Finding):** `raca_completeness_pct` (`2` decimal places) on small annual slices (`2016`, `2019` in Study A) where `Missing/Unknown` is `<5` can leak `Missing/Unknown` count by precision and will be suppressed/resolved in **Stage P0-4**.

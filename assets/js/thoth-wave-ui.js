@@ -22,6 +22,7 @@
     'Brown (Parda)': 'Parda',
     White: 'Branca',
     Black: 'Preta',
+    'Yellow (Amarela)': 'Amarela',
     Yellow: 'Amarela',
     Indigenous: 'Indígena',
     'Missing/Unknown': 'Ignorada/Sem registro',
