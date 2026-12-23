@@ -104,5 +104,6 @@ def test_all_three_niches_authoritative_numbers_and_scope_honesty() -> None:
     assert "[isEn ? '5 to 9 years' : '5 a 9 anos', null, '<5']" in html
     assert "[isEn ? '10 to 14 years' : '10 a 14 anos', null, '<5']" in html
 
-    # Study B and C never masquerade 2024 preview counts as full 2015-2025 results
-    assert html.count("PENDING_LOCAL_BATCH_132_DBCS") >= 2
+    # Study B and C now report the reconciled 132/132 DBC 2015-2025 results (never stale PENDING_LOCAL_BATCH_132_DBCS)
+    assert "PENDING_LOCAL_BATCH_132_DBCS" not in html
+    assert html.count("VALIDATED (132/132)") >= 2

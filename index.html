@@ -16431,51 +16431,65 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 : (menuEspecialRepoScope === 'series2015_2025'
                   ? { accepted_pediatric_aihs: 46134, principal_chapter_v_aihs: 715, self_harm_x60_x84_aihs: 28, status: 'VALIDATED (132/132)', adults_included: 0 }
                   : { accepted_pediatric_aihs: 5281, principal_chapter_v_aihs: 115, self_harm_x60_x84_public: '<5', privacy_note: 'Suppressed per LGPD Art. 14 / ECA Digital', adults_included: 0 })
-            } : (isStudyB ? {
+            } : (isStudyB ? (() => {
+              const bFull = (window.BC_SERIES_2015_2025 || {}).study_b_scorpionism;
+              const isS132 = menuEspecialRepoScope === 'series2015_2025' && bFull;
+              return {
               id: 'study_b_scorpionism', accent: 'niche-amber', barCls: 'bar-amber', badgeCls: 'badge-warning',
               lblEn: 'B · Scorpionism (0–17y)', lblPt: 'B · Escorpionismo (0–17a)',
               iconHtml: meIcons.scorpionism ? meIcons.scorpionism(30) : 'B',
-              territory: isEn ? 'Minas Gerais (statewide)' : 'Minas Gerais (estadual)',
+              territory: isEn ? 'Minas Gerais (statewide · IBGE 2022: 4,517,400)' : 'Minas Gerais (estadual · IBGE 2022: 4.517.400)',
               icdRule: 'T63.2 · X22',
-              scopeNote: menuEspecialRepoScope === 'series2015_2025'
-                ? (isEn ? 'Preview notice: 2024 verified counts (12 DBCs) are displayed below. The full 2015–2025 Study B aggregation (132 DBCs) runs locally and is pending batch execution.' : 'Aviso de escopo: abaixo estão os dados verificados de 2024 (12 DBCs). O consolidado 2015–2025 do Estudo B (132 DBCs) roda localmente e aguarda execução do lote.')
+              scopeNote: isS132
+                ? (isEn ? 'Reconciled 2015–2025 MG series (132/132 DBCs): 5,515 T63.2 AIHs (122.08/100k; 95% CI 118.88–125.35); 416 in 2024.' : 'Série MG 2015–2025 reconciliada (132/132 DBCs): 5.515 AIHs T63.2 (122,08/100 mil; IC 95% 118,88–125,35); 416 em 2024.')
                 : (menuEspecialRepoScope === 'pilot'
                   ? (isEn ? 'Funnel & receipt reflect the 2024-01 pilot (36 T63.2); the age chart below shows the verified full-year 2024 cohort (416 T63.2).' : 'Funil e recibo refletem o piloto 2024-01 (36 T63.2); o gráfico etário abaixo exibe a coorte anual verificada de 2024 (416 T63.2).')
                   : ''),
-              ageChartLabel: isEn ? 'MG 2024 Cohort (416 T63.2)' : 'Coorte MG 2024 (416 T63.2)',
-              stages: menuEspecialRepoScope === 'pilot'
-                ? [[isEn ? '0. Raw MG (RDMG2401)' : '0. Brutos MG (RDMG2401)', 122143], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 14684], [isEn ? '2. Primary T63.2' : '2. Principal T63.2', 36], [isEn ? '3. Secondary X22' : '3. Secundário X22', 27], [isEn ? '4. Paired T63.2 + X22' : '4. Pareadas T63.2 + X22', 24]]
-                : [[isEn ? '0. Raw MG (2024 · 12 DBCs)' : '0. Brutos MG (2024 · 12 DBCs)', 1558079], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 205540], [isEn ? '2. Primary T63.2' : '2. Principal T63.2', 416], [isEn ? '3. Secondary X22' : '3. Secundário X22', 248], [isEn ? '4. Paired T63.2 + X22' : '4. Pareadas T63.2 + X22', 223]],
-              ageRows: (meData.study_b_scorpionism ? meData.study_b_scorpionism.ageRows : []).map(r => [isEn ? r.stratumEn : r.stratumPt, r.count, r.display]),
-              sql: `SELECT FAIXA_ETARIA, COUNT(DISTINCT N_AIH) AS t632_aihs,\n       SUM(CASE WHEN DIAGSEC1 LIKE 'X22%' THEN 1 ELSE 0 END) AS x22_paired\nFROM read_parquet('data/bronze/RDMG_2024_2024_pediatric_bronze.parquet')\nWHERE IDADE_ANOS BETWEEN 0 AND 17 AND UPPER(TRIM(DIAG_PRINC)) LIKE 'T632%'\nGROUP BY FAIXA_ETARIA ORDER BY FAIXA_ETARIA;`,
+              ageChartLabel: isS132
+                ? (isEn ? 'MG 2015–2025 Cohort (5,515 T63.2)' : 'Coorte MG 2015–2025 (5.515 T63.2)')
+                : (isEn ? 'MG 2024 Cohort (416 T63.2)' : 'Coorte MG 2024 (416 T63.2)'),
+              stages: isS132
+                ? [[isEn ? '0. Raw MG (2015–2025 · 132 DBCs)' : '0. Brutos MG (2015–2025 · 132 DBCs)', 14430324], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 1982744], [isEn ? '2. Primary T63.2' : '2. Principal T63.2', 5515], [isEn ? '3. Paired T63.2 + X22' : '3. Pareadas T63.2 + X22', 3209], [isEn ? '4. Union T63.2 or X22' : '4. União T63.2 ou X22', 5771]]
+                : (menuEspecialRepoScope === 'pilot'
+                  ? [[isEn ? '0. Raw MG (RDMG2401)' : '0. Brutos MG (RDMG2401)', 122143], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 14684], [isEn ? '2. Primary T63.2' : '2. Principal T63.2', 36], [isEn ? '3. Secondary X22' : '3. Secundário X22', 27], [isEn ? '4. Paired T63.2 + X22' : '4. Pareadas T63.2 + X22', 24]]
+                  : [[isEn ? '0. Raw MG (2024 · 12 DBCs)' : '0. Brutos MG (2024 · 12 DBCs)', 1558079], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 205540], [isEn ? '2. Primary T63.2' : '2. Principal T63.2', 416], [isEn ? '3. Secondary X22' : '3. Secundário X22', 248], [isEn ? '4. Paired T63.2 + X22' : '4. Pareadas T63.2 + X22', 223]]),
+              ageRows: (isS132 ? bFull.ageStrata : (meData.study_b_scorpionism ? meData.study_b_scorpionism.ageRows : [])).map(r => [isEn ? r.stratumEn : r.stratumPt, r.count, r.display]),
+              sql: `SELECT FAIXA_ETARIA, COUNT(DISTINCT N_AIH) AS t632_aihs,\n       SUM(CASE WHEN COALESCE(DIAGSEC1,'')||COALESCE(DIAGSEC2,'')||COALESCE(DIAGSEC3,'') LIKE '%X22%' THEN 1 ELSE 0 END) AS x22_paired\nFROM read_parquet('data/bronze/RDMG_2015_2025_pediatric_bronze.parquet')\nWHERE IDADE_ANOS BETWEEN 0 AND 17 AND UPPER(TRIM(DIAG_PRINC)) LIKE 'T632%'\nGROUP BY FAIXA_ETARIA ORDER BY FAIXA_ETARIA;`,
               resultJson: menuEspecialRepoScope === 'pilot'
                 ? { pediatric_denominator_aihs: 14684, t632_primary_pediatric_aihs: 36, x22_secondary: 27, deaths: 0, adults_included: 0 }
-                : (menuEspecialRepoScope === 'series2015_2025'
-                  ? { status: 'PENDING_LOCAL_BATCH_132_DBCS', preview_shown: '2024_verified_12_dbcs', adults_included: 0 }
+                : (isS132
+                  ? { status: 'VALIDATED (132/132)', pediatric_denominator_aihs: 1982744, t632_primary_aihs: 5515, t632_with_x22: 3209, rate_per_100k: 122.08, icu_aihs: 405, deaths_hospital: 70, adults_included: 0 }
                   : { pediatric_denominator_aihs: 205540, t632_primary_pediatric_aihs: 416, x22_secondary: 248, t632_with_x22_confirmed: 223, mean_los_days: 1.88, deaths_public: '<5', adults_included: 0 })
-            } : {
+            }; })() : (() => {
+              const cFull = (window.BC_SERIES_2015_2025 || {}).study_c_covid19;
+              const isS132 = menuEspecialRepoScope === 'series2015_2025' && cFull;
+              return {
               id: 'study_c_covid19', accent: 'niche-emerald', barCls: 'bar-emerald', badgeCls: 'badge-teal',
               lblEn: 'C · COVID-19 (0–17y)', lblPt: 'C · COVID-19 (0–17a)',
               iconHtml: meIcons.covid19 ? meIcons.covid19(30) : 'C',
-              territory: isEn ? 'Minas Gerais (statewide)' : 'Minas Gerais (estadual)',
+              territory: isEn ? 'Minas Gerais (statewide · IBGE 2022: 4,517,400)' : 'Minas Gerais (estadual · IBGE 2022: 4.517.400)',
               icdRule: 'B34.2 · U07.1/U07.2',
-              scopeNote: menuEspecialRepoScope === 'series2015_2025'
-                ? (isEn ? 'Preview notice: 2024 verified counts (12 DBCs) are displayed below. The full 2015–2025 Study C aggregation (132 DBCs) runs locally and is pending batch execution.' : 'Aviso de escopo: abaixo estão os dados verificados de 2024 (12 DBCs). O consolidado 2015–2025 do Estudo C (132 DBCs) roda localmente e aguarda execução do lote.')
+              scopeNote: isS132
+                ? (isEn ? 'Reconciled 2015–2025 MG series (132/132 DBCs): 2015–2019 = 0 (pre-pandemic); 2020–2025 = 3,992 B34.2 AIHs (88.37/100k); U07.1/U07.2 = 0.' : 'Série MG 2015–2025 reconciliada (132/132 DBCs): 2015–2019 = 0 (pré-pandemia); 2020–2025 = 3.992 AIHs B34.2 (88,37/100 mil); U07.1/U07.2 = 0.')
                 : (menuEspecialRepoScope === 'pilot'
                   ? (isEn ? 'Funnel & receipt reflect the 2024-01 pilot (11 B34.2); the age chart below shows the verified full-year 2024 cohort (150 union).' : 'Funil e recibo refletem o piloto 2024-01 (11 B34.2); o gráfico etário abaixo exibe a coorte anual verificada de 2024 (150 união).')
                   : ''),
-              ageChartLabel: isEn ? 'MG 2024 Cohort (150 union)' : 'Coorte MG 2024 (150 união)',
-              stages: menuEspecialRepoScope === 'pilot'
-                ? [[isEn ? '0. Raw MG (RDMG2401)' : '0. Brutos MG (RDMG2401)', 122143], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 14684], [isEn ? '2. Primary B34.2' : '2. Principal B34.2', 11], [isEn ? '3. Secondary B34.2' : '3. Secundário B34.2', 0], [isEn ? '4. WHO U07.1 / U07.2' : '4. OMS U07.1 / U07.2', 0]]
-                : [[isEn ? '0. Raw MG (2024 · 12 DBCs)' : '0. Brutos MG (2024 · 12 DBCs)', 1558079], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 205540], [isEn ? '2. Primary B34.2' : '2. Principal B34.2', 123], [isEn ? '3. Secondary B34.2' : '3. Secundário B34.2', 27], [isEn ? '4. WHO U07.1 / U07.2' : '4. OMS U07.1 / U07.2', 0]],
-              ageRows: (meData.study_c_covid19 ? meData.study_c_covid19.ageRows : []).map(r => [isEn ? r.stratumEn : r.stratumPt, r.count, r.display]),
-              sql: `SELECT FAIXA_ETARIA, COUNT(DISTINCT N_AIH) AS covid_union_aihs,\n       SUM(CASE WHEN DIAG_PRINC LIKE 'B342%' THEN 1 ELSE 0 END) AS b342_primary,\n       SUM(CASE WHEN DIAG_PRINC LIKE 'U07%' THEN 1 ELSE 0 END) AS who_u07\nFROM read_parquet('data/bronze/RDMG_2024_2024_pediatric_bronze.parquet')\nWHERE IDADE_ANOS BETWEEN 0 AND 17 AND (DIAG_PRINC LIKE 'B342%' OR DIAGSEC1 LIKE 'B342%')\nGROUP BY FAIXA_ETARIA ORDER BY FAIXA_ETARIA;`,
+              ageChartLabel: isS132
+                ? (isEn ? 'MG 2020–2025 Cohort (3,992 B34.2)' : 'Coorte MG 2020–2025 (3.992 B34.2)')
+                : (isEn ? 'MG 2024 Cohort (150 union)' : 'Coorte MG 2024 (150 união)'),
+              stages: isS132
+                ? [[isEn ? '0. Raw MG (2015–2025 · 132 DBCs)' : '0. Brutos MG (2015–2025 · 132 DBCs)', 14430324], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 1982744], [isEn ? '2. COVID-19 B34.2 (2020–2025)' : '2. COVID-19 B34.2 (2020–2025)', 3992], [isEn ? '3. ICU Admissions' : '3. Internações em UTI', 527], [isEn ? '4. WHO U07.1 / U07.2' : '4. OMS U07.1 / U07.2', 0]]
+                : (menuEspecialRepoScope === 'pilot'
+                  ? [[isEn ? '0. Raw MG (RDMG2401)' : '0. Brutos MG (RDMG2401)', 122143], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 14684], [isEn ? '2. Primary B34.2' : '2. Principal B34.2', 11], [isEn ? '3. Secondary B34.2' : '3. Secundário B34.2', 0], [isEn ? '4. WHO U07.1 / U07.2' : '4. OMS U07.1 / U07.2', 0]]
+                  : [[isEn ? '0. Raw MG (2024 · 12 DBCs)' : '0. Brutos MG (2024 · 12 DBCs)', 1558079], [isEn ? '1. Barrier 0–17y (MG)' : '1. Barreira 0–17a (MG)', 205540], [isEn ? '2. Primary B34.2' : '2. Principal B34.2', 123], [isEn ? '3. Secondary B34.2' : '3. Secundário B34.2', 27], [isEn ? '4. WHO U07.1 / U07.2' : '4. OMS U07.1 / U07.2', 0]]),
+              ageRows: (isS132 ? cFull.ageStrata : (meData.study_c_covid19 ? meData.study_c_covid19.ageRows : [])).map(r => [isEn ? r.stratumEn : r.stratumPt, r.count, r.display]),
+              sql: `SELECT SUBSTR(_bronze_competency,1,4) AS yr, COUNT(DISTINCT N_AIH) AS covid_union_aihs\nFROM read_parquet('data/bronze/RDMG_2015_2025_pediatric_bronze.parquet')\nWHERE IDADE_ANOS BETWEEN 0 AND 17 AND (DIAG_PRINC LIKE 'B342%' OR DIAGSEC1 LIKE 'B342%')\nGROUP BY yr ORDER BY yr;`,
               resultJson: menuEspecialRepoScope === 'pilot'
                 ? { pediatric_denominator_aihs: 14684, b342_primary_pediatric_aihs: 11, u071_u072_aihs: 0, adults_included: 0 }
-                : (menuEspecialRepoScope === 'series2015_2025'
-                  ? { status: 'PENDING_LOCAL_BATCH_132_DBCS', preview_shown: '2024_verified_12_dbcs', adults_included: 0 }
+                : (isS132
+                  ? { status: 'VALIDATED (132/132)', pediatric_denominator_aihs: 1982744, pre_pandemic_2015_2019: 0, b342_union_2020_2025: 3992, rate_per_100k: 88.37, icu_aihs: 527, deaths_hospital: 97, u071_u072_aihs: 0, adults_included: 0 }
                   : { pediatric_denominator_aihs: 205540, b342_primary_pediatric_aihs: 123, b342_secondary: 27, total_covid_union: 150, u071_u072_aihs: 0, adults_included: 0 })
-            });
+            }; })());
             const repoScopes = {
               pilot: { lblEn: 'Pilot 2024-01 (1 DBC)', lblPt: 'Piloto 2024-01 (1 DBC)' },
               annual2024: { lblEn: 'Full 2024 (12 DBCs · MG)', lblPt: 'Ano 2024 (12 DBCs · MG)' },
@@ -16586,17 +16600,83 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           })()}
         </div>
 
-        ${menuEspecialStudy !== 'study_a_pediatric_mh' ? `
+        ${menuEspecialStudy !== 'study_a_pediatric_mh' ? (() => {
+          const bcData = (window.BC_SERIES_2015_2025 || {})[menuEspecialStudy];
+          if (!bcData) return '';
+          const fmtD = (v) => (v === null || v === undefined ? '' : (isEn ? String(v) : String(v).replace('.', ',')));
+          const fmtS = (d) => (isEn && d === 'supr.' ? 'suppr.' : d);
+          const maxYr = Math.max(1, ...bcData.byYear.map(y => Number(y.count || 0)));
+          const maxMo = bcData.byMonth ? Math.max(1, ...bcData.byMonth.map(m => Number(m.count || 0))) : 1;
+          const barCls = isStudyB ? 'bar-amber' : 'bar-emerald';
+          const rateUnit = isEn ? '/100k' : '/100 mil';
+          const ciLbl = isEn ? '95% CI' : 'IC 95%';
+          return `
           <div class="card">
-            <div class="callout info" style="padding:12px 14px;">
-              <p style="margin:0; font-size:13px;">
-                ${isEn
-                  ? 'Detailed depressive-episode and 2015–2025 monthly charts below belong exclusively to <strong>Study A (Pediatric Mental Health)</strong> so denominators never mix. Click <strong>A · Mental Health</strong> above to inspect them.'
-                  : 'Os gráficos detalhados de episódios depressivos e a série mensal pertencem exclusivamente ao <strong>Estudo A (Saúde Mental)</strong> para não misturar denominadores. Clique em <strong>A · Saúde Mental</strong> acima para abri-los.'}
-              </p>
+            <div class="ws-niche-hero ${isStudyB ? 'niche-amber' : 'niche-emerald'}" style="margin-bottom:14px;">
+              <p class="q-eyebrow" style="margin:0 0 4px;">${isStudyB ? (isEn ? 'Niche B · Complete 2015–2025 Charts & Scientific Answers' : 'Nicho B · Gráficos Completos & Respostas Científicas (2015–2025)') : (isEn ? 'Niche C · Complete 2015–2025 Charts & Scientific Answers' : 'Nicho C · Gráficos Completos & Respostas Científicas (2015–2025)')}</p>
+              <h2 style="margin:0 0 6px;">${isStudyB ? (isEn ? 'Pediatric Scorpionism in Minas Gerais (T63.2 · X22)' : 'Escorpionismo Pediátrico em Minas Gerais (T63.2 · X22)') : (isEn ? 'Pediatric COVID-19 in Minas Gerais (B34.2 · U07.1/U07.2=0)' : 'COVID-19 Pediátrica em Minas Gerais (B34.2 · U07.1/U07.2=0)')}</h2>
+              <p class="muted" style="margin:0; font-size:13px;">${isEn ? `Minas Gerais · 0–17y strictly · IBGE Censo 2022 = 4,517,400 · ${bcData.totalAih.toLocaleString('en-US')} AIHs (${fmtD(bcData.rate100k.cumulative_rate_per_100k)}${rateUnit}, ${ciLbl} ${fmtD(bcData.rate100k.cumulative_ci95_low)}–${fmtD(bcData.rate100k.cumulative_ci95_high)}).` : `Minas Gerais · Faixa Estrita 0–17a · IBGE Censo 2022 = 4.517.400 · ${bcData.totalAih.toLocaleString('pt-BR')} AIHs (${fmtD(bcData.rate100k.cumulative_rate_per_100k)}${rateUnit}, ${ciLbl} ${fmtD(bcData.rate100k.cumulative_ci95_low)}–${fmtD(bcData.rate100k.cumulative_ci95_high)}).`}</p>
+            </div>
+
+            <div class="ws-kpi-grid" style="margin-bottom:14px;">
+              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Total AIHs (0–17y)' : 'Total AIHs (0–17a)'}</p><p class="kpi-num mono">${bcData.totalAih.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">${isStudyB ? '2015–2025 (416 in 2024)' : '2020–2025 (150 in 2024)'}</p></div>
+              <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'Rate (IBGE 2022)' : 'Taxa (IBGE 2022)'}</p><p class="kpi-num mono">${fmtD(bcData.rate100k.cumulative_rate_per_100k)}${rateUnit}</p><p class="muted">${ciLbl} ${fmtD(bcData.rate100k.cumulative_ci95_low)}–${fmtD(bcData.rate100k.cumulative_ci95_high)}</p></div>
+              <div class="kpi-tile accent-rose"><p class="kpi-lbl">${isEn ? 'ICU · In-Hospital Death' : 'UTI · Óbito Hospitalar'}</p><p class="kpi-num mono">${escapeHtml(bcData.icuYesDisplay)} · ${escapeHtml(bcData.deathYesDisplay)}</p><p class="muted">${isEn ? `Median LOS ${fmtD(bcData.los.median)}d` : `Mediana Perm. ${fmtD(bcData.los.median)}d`}</p></div>
+              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isStudyB ? (isEn ? 'Paired X22 · <=7y' : 'Pareadas X22 · <=7a') : (isEn ? 'Pre-Pandemic 2015–2019' : 'Pré-Pandemia 2015–2019')}</p><p class="kpi-num mono">${isStudyB ? `${bcData.sensitivity.t632_with_x22} · ${bcData.le7Display}` : '0 AIHs'}</p><p class="muted">${isStudyB ? (isEn ? '73.87% aged <=7y' : '73,87% com <=7 anos') : (isEn ? 'U07.1 / U07.2 = 0' : 'U07.1 / U07.2 = 0')}</p></div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="subcard">
+                <h3 style="margin:0 0 10px; font-size:14px;">${isEn ? 'Annual Hospitalization Series (2015–2025)' : 'Série Anual de Internações (2015–2025)'}</h3>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  ${bcData.byYear.map(y => {
+                    const w = y.count > 0 ? Math.max(4, Math.round((y.count / maxYr) * 100)) : 0;
+                    return `<div><div style="display:flex; justify-content:space-between; font-size:12px;"><span class="mono">${escapeHtml(y.year)}</span><span class="mono">${y.prePandemic ? (isEn ? '0 (pre-pandemic)' : '0 (pré-pandemia)') : `<strong>${escapeHtml(y.display)}</strong> AIHs`}</span></div><div class="bar-bg"><div class="hbar-fill ${barCls}" style="width:${w}%;"></div></div></div>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="subcard">
+                ${isStudyB && bcData.byMonth ? `
+                  <h3 style="margin:0 0 10px; font-size:14px;">${isEn ? `Monthly Seasonality (Dec–Mar = ${bcData.decMarDisplay} AIHs)` : `Sazonalidade Mensal (Dez–Mar = ${bcData.decMarDisplay} AIHs)`}</h3>
+                  <div style="display:flex; flex-direction:column; gap:5px;">
+                    ${bcData.byMonth.map(m => {
+                      const w = m.count > 0 ? Math.max(4, Math.round((m.count / maxMo) * 100)) : 0;
+                      return `<div><div style="display:flex; justify-content:space-between; font-size:11.5px;"><span class="mono">${escapeHtml(m.month)}</span><span class="mono"><strong>${escapeHtml(m.display)}</strong></span></div><div class="bar-bg"><div class="hbar-fill bar-amber" style="width:${w}%;"></div></div></div>`;
+                    }).join('')}
+                  </div>
+                ` : `
+                  <h3 style="margin:0 0 10px; font-size:14px;">${isEn ? 'Age Severity & Outcomes (2020–2025)' : 'Gravidade por Idade & Desfechos (2020–2025)'}</h3>
+                  <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+                    <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Stratum' : 'Faixa'}</th><th style="text-align:right; padding:4px 6px;">${isEn ? 'ICU' : 'UTI'}</th><th style="text-align:right; padding:4px 6px;">${isEn ? 'Death' : 'Óbito'}</th><th style="text-align:right; padding:4px 6px;">LOS</th></tr></thead>
+                    <tbody>${bcData.outcomesByAge.map(o => `<tr><td style="padding:4px 6px;">${escapeHtml(isEn ? o.stratumEn : o.stratumPt)}</td><td style="padding:4px 6px; text-align:right;" class="mono">${escapeHtml(fmtS(o.icuDisplay))}</td><td style="padding:4px 6px; text-align:right;" class="mono">${escapeHtml(fmtS(o.deathDisplay))}</td><td style="padding:4px 6px; text-align:right;" class="mono">${escapeHtml(fmtD(o.losMedian))}d</td></tr>`).join('')}</tbody>
+                  </table>
+                `}
+              </div>
+            </div>
+
+            <div class="subcard" style="margin-bottom:12px;">
+              <h3 style="margin:0 0 8px; font-size:14px;">${isEn ? 'Top Scientific & Public Questions (SIH/SUS vs. External Systems)' : 'Principais Perguntas Científicas & Públicas (SIH/SUS vs. Sistemas Externos)'}</h3>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${bcData.questions.map(q => `
+                  <div style="padding:8px 10px; border:1px solid var(--border); border-radius:8px;">
+                    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                      <strong style="font-size:12.5px;">${escapeHtml(q.id)} · ${escapeHtml(isEn ? q.question_en : q.question_pt)}</strong>
+                      <span class="badge ${q.sihsus_answerable === 'not_answerable' ? 'badge-warning' : 'badge-cyan'}">${q.sihsus_answerable === 'not_answerable' ? (isEn ? 'NOT ANSWERABLE HERE' : 'NÃO RESPONDÍVEL AQUI') : (isEn ? 'ANSWERED (SIH/SUS)' : 'RESPONDIDA (SIH/SUS)')}</span>
+                    </div>
+                    <p class="muted" style="margin:4px 0 0; font-size:12px;">${escapeHtml(isEn ? q.limit_en : q.limit_pt)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="ws-thoth-guardrail">
+              ${isEn
+                ? '<strong>Methodological Guardrail:</strong> AIH ≠ patient · SUS admission ≠ population incidence · Association ≠ causality · Residence ≠ occurrence · Missing record ≠ absence of event.'
+                : '<strong>Salvaguarda Metodológica:</strong> AIH ≠ paciente · Internação SUS ≠ incidência populacional · Associação ≠ causalidade · Residência ≠ ocorrência · Ausência de registro ≠ ausência do evento.'}
             </div>
           </div>
-        ` : `
+          `;
+        })() : `
         <div class="card">
           <div class="callout ${isRealLog ? '' : 'info'}" style="padding:14px 16px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px;">

@@ -560,8 +560,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 889039,
-      "sha256": "24d9314669a5d2b4fd489cd90379243c5bf2ac169e05d578d9b4045a688f1a58"
+      "size_bytes": 898516,
+      "sha256": "760a93d806d2dadbbb41d066369f83343c9fb06e6bd78c5f0e01ad945e470311"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -810,8 +810,8 @@
     },
     {
       "path": "tests/test_etapa4_bc_panels.py",
-      "size_bytes": 2443,
-      "sha256": "1977e6b8651a68ef62fea9cc7e63576959a75c6e1dcdfb7e167c8c2cbbc1a119"
+      "size_bytes": 2630,
+      "sha256": "993c317bd136c928220904358575096758cfa9334741884377a2ca0a2c4afe14"
     },
     {
       "path": "tests/test_etapa4_ssot_gate_manifest_truth.py",
@@ -845,8 +845,8 @@
     },
     {
       "path": "tests/test_niche_hub_and_symbols.py",
-      "size_bytes": 5614,
-      "sha256": "3f5900d93e71c7d39d2667efca16121a6031807ea9d6ad523d293109b6cb7787"
+      "size_bytes": 5695,
+      "sha256": "8e18e8e6d9084f26e0b887bf875d1ea03a3675d20e0fce71cb71fe35927386fa"
     },
     {
       "path": "tests/test_operational_truth_sync.py",
