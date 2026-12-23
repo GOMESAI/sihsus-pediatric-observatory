@@ -905,3 +905,25 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei nesta etapa:** sub-estratificação `<1 ano` (`0–27d` vs `28d–11m`), agregação municipal/regional com supressão complementar 2D (Etapa 2) e sincronização ao vivo do painel HTML/JS (Etapa 4).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** Revisar a reconciliação da Etapa 1 + confirmação das 10 revistas-alvo para liberar a **Etapa 2 (Faixas Etárias Sem Buraco & Ataque de Derivação)**.
+
+---
+
+### Entrada 53 — 2026-12-22 (`feat/grande-atualizacao-etapa2-faixas-etarias`) · Confirmação das 10 Revistas-Alvo & Etapa 2: Faixas Etárias Sem Buraco + Ataque de Derivação 2D
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. **Confirmação das 10 Revistas-Alvo (`autorizado por Gabriel`):** consolidar o parâmetro de rigor editorial/metodológico (*RESS*, *CSP*, *RSP*, *RBE*, *Jornal de Pediatria*, *BMC Public Health*, *BMJ Open*, *PLOS ONE*, *The Lancet Child & Adolescent Health*, *Pediatrics*) sob o padrão **STROBE/RECORD** (*REporting of studies Conducted using Observational Routinely-collected health Data*), sem promessa de publicação.
+  2. **Fechar as 4 ressalvas P1 de `Ma'at` da Etapa 1** em `studies/series_2015_2025.py`: mascaramento `<5` em `_los_stats.n` e `reconciliation_*`, guarda de intervalo (`k`/`4k`) em `suppress_count_map` e nota explícita de eixo temporal (`_bronze_competency` vs `DT_INTER`).
+  3. **Executar a Etapa 2 (`studies/etapa2_age_matrix.py`):** auditar fronteiras reais em `1.982.744` registros Bronze, gerar matrizes 2D completas (`ano × faixa`, `sexo × faixa`, `fluxo × faixa`) e sub-estratificação `<1 ano` (`0–27d` vs `28d–11m`) para A, B e C com supressão complementar iterativa 2D e **Solver de Ataque de Derivação** (`run_derivation_attack`).
+* **Eu observei (evidência reproduzível):**
+  * **Auditoria de fronteira Bronze (`1.982.744` AIHs `0–17`):** `0` registros fora de faixa (`out_of_bounds_rows = 0`), `0` estratos inválidos e `0` divergências entre `IDADE_ANOS` e `FAIXA_ETARIA`.
+  * **Captura real pelo Ataque de Derivação (antes → depois):** na primeira execução sobre o **Estudo A** (Montes Claros), `run_derivation_attack` detectou `col_bound_pinned:< 1 year(k=5)` (5 células `<5` somando `5` no total de coluna aberto `5`, o que revelaria `1` em cada célula). Corrigido com proteção de limite `k/4k` nos totais marginais e supressão complementar marginal (`< 1 year` e `1 to 4 years` suprimidos como `supr.` nos totais de coluna de A).
+  * **Resultado pós-correção nos 3 nichos (`A`, `B` e `C`):** `100%` dos ataques de derivação falharam (`passed = True`, `leaks_found = []` em todas as `4` matrizes de cada nicho).
+  * **Sub-estratificação `<1 ano`:**
+    - Estudo A (MOC): `0–27d` e `28d–11m` ambos `<5` (suprimidos).
+    - Estudo B (MG, `207` AIHs `<1a`): `12` (`0–27d`) e `195` (`28d–11m`), zero células `<5`.
+    - Estudo C (MG, `1.479` AIHs `<1a` em `2020–2025`): `309` (`0–27d`) e `1.170` (`28d–11m`), zero células `<5`.
+* **O que eu não verifiquei nesta etapa:** pesquisa de perguntas públicas/científicas B e C com literatura e classificação de respondibilidade (Etapa 3) e sincronização HTML/JS (Etapa 4).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 2 para liberar a **Etapa 3 (Perguntas Públicas/Científicas & Respondibilidade B/C)**.
+* **Revalidação após veto de `Ma'at` (`P0-A`, `P0-B`, `P1-A`, `P2-A`):** Corrigidos na fonte em `studies/etapa2_age_matrix.py` (guarda linear mista `1*n_lt5 + 5*n_comp` + sincronização de `col_totals` entre matrizes do mesmo nicho + `run_niche_cross_matrix_attack`), `studies/series_2015_2025.py` (`_dedup_by_naih` contra `1 <= dup <= 4`) e `README.md:252` (`163` testes), com novos testes sintéticos em `tests/test_etapa2_age_matrix.py`.

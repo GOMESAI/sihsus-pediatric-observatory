@@ -26,7 +26,7 @@ DEFAULT_IBGE_JSON = Path("config/ibge_censo_2022_pediatric.json")
 
 
 def suppress_count_map(counts: Dict[str, int]) -> Dict[str, Dict[str, Any]]:
-    """Apply <5 primary suppression + complementary suppression across a 1D partition.
+    """Apply <5 primary suppression + complementary & interval-feasibility suppression across a 1D partition.
 
     Never emits raw integers in 1..4; returns structured cells with `count` (int or None),
     `display` (str), and `suppressed` (bool).
@@ -34,22 +34,31 @@ def suppress_count_map(counts: Dict[str, int]) -> Dict[str, Dict[str, Any]]:
     keys = list(counts.keys())
     small_keys = [k for k in keys if 1 <= int(counts[k]) <= 4]
     comp_key: Optional[str] = None
+    suppress_all_nonzero = False
+
     if len(small_keys) == 1:
         candidates = [(int(counts[k]), k) for k in keys if k not in small_keys and int(counts[k]) >= 5]
         if candidates:
             candidates.sort(key=lambda item: (item[0], item[1]))
             comp_key = candidates[0][1]
         else:
-            zero_candidates = [k for k in keys if k not in small_keys and int(counts[k]) == 0]
-            if zero_candidates:
-                comp_key = zero_candidates[0]
+            suppress_all_nonzero = True
+    elif len(small_keys) >= 2:
+        small_sum = sum(int(counts[k]) for k in small_keys)
+        if small_sum in (len(small_keys), 4 * len(small_keys)):
+            candidates = [(int(counts[k]), k) for k in keys if k not in small_keys and int(counts[k]) >= 5]
+            if candidates:
+                candidates.sort(key=lambda item: (item[0], item[1]))
+                comp_key = candidates[0][1]
+            else:
+                suppress_all_nonzero = True
 
     out: Dict[str, Dict[str, Any]] = {}
     for k in keys:
         val = int(counts[k])
         if 1 <= val <= 4:
             out[k] = {"count": None, "display": "<5", "suppressed": True, "reason": "primary_lt5"}
-        elif k == comp_key:
+        elif k == comp_key or (suppress_all_nonzero and k not in small_keys):
             out[k] = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
         else:
             out[k] = {"count": val, "display": str(val), "suppressed": False, "reason": None}
@@ -86,12 +95,15 @@ def _rate_block(count: Optional[int], population: int, years: int = 11) -> Dict[
 
 def _los_stats(df: pd.DataFrame) -> Dict[str, Any]:
     if df.empty or "DIAS_PERM" not in df.columns:
-        return {"n": int(len(df)), "median": None, "q1": None, "q3": None, "mean": None, "max": None}
+        n_cell = _safe_total_cell(int(len(df)))
+        return {"n": n_cell["count"], "n_display": n_cell["display"], "median": None, "q1": None, "q3": None, "mean": None, "max": None}
     s = pd.to_numeric(df["DIAS_PERM"], errors="coerce").dropna()
-    if s.empty:
-        return {"n": int(len(df)), "median": None, "q1": None, "q3": None, "mean": None, "max": None}
+    n_cell = _safe_total_cell(int(len(s)))
+    if s.empty or n_cell["suppressed"]:
+        return {"n": None if n_cell["suppressed"] else n_cell["count"], "n_display": n_cell["display"], "median": None, "q1": None, "q3": None, "mean": None, "max": None}
     return {
-        "n": int(len(s)),
+        "n": n_cell["count"],
+        "n_display": n_cell["display"],
         "median": round(float(s.median()), 2),
         "q1": round(float(s.quantile(0.25)), 2),
         "q3": round(float(s.quantile(0.75)), 2),
@@ -183,17 +195,31 @@ def _summarize_cohort(
     }
 
 
-def _dedup_by_naih(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, int]]:
+def _dedup_by_naih(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     raw_rows = int(len(df))
     if raw_rows == 0:
-        return df.copy(), {"raw_matching_rows": 0, "dedup_aih_rows": 0, "duplicate_aih_rows": 0}
+        return df.copy(), {
+            "raw_matching_rows": 0, "raw_matching_rows_display": "0",
+            "dedup_aih_rows": 0, "dedup_aih_rows_display": "0",
+            "duplicate_aih_rows": 0, "duplicate_aih_rows_display": "0",
+        }
     ordered = df.sort_values(by=["_bronze_competency", "DT_INTER", "N_AIH"], kind="mergesort")
     dedup = ordered.drop_duplicates(subset=["N_AIH"], keep="first").copy()
     dedup_rows = int(len(dedup))
+    dup_rows = raw_rows - dedup_rows
+    c_raw = _safe_total_cell(raw_rows)
+    c_ded = _safe_total_cell(dedup_rows)
+    c_dup = _safe_total_cell(dup_rows)
+    if 1 <= dup_rows <= 4 or (1 <= dedup_rows <= 4 and dup_rows >= 5):
+        # Complementary suppression so raw_matching_rows - dedup_aih_rows (or raw - dup) cannot recover <5
+        c_raw = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
     return dedup, {
-        "raw_matching_rows": raw_rows,
-        "dedup_aih_rows": dedup_rows,
-        "duplicate_aih_rows": raw_rows - dedup_rows,
+        "raw_matching_rows": c_raw["count"],
+        "raw_matching_rows_display": c_raw["display"],
+        "dedup_aih_rows": c_ded["count"],
+        "dedup_aih_rows_display": c_ded["display"],
+        "duplicate_aih_rows": c_dup["count"],
+        "duplicate_aih_rows_display": c_dup["display"],
     }
 
 
@@ -257,6 +283,7 @@ def run_2015_2025_studies(
         "study_id": "study_b_scorpionism",
         "scope_territory": "Minas Gerais (UF 31)",
         "period": "2015-2025",
+        "temporal_axis_note": "Stratified by SIH/SUS presentation competency (_bronze_competency YYYY-MM), standard for DATASUS RD microdata; admission date (DT_INTER) may differ at year/month boundaries.",
         "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
         "fixed_denominator_label": "IBGE Censo 2022 MG 0-17 (4.517.400)",
         "reconciliation_t632_primary": b_t632_rec,
@@ -319,6 +346,7 @@ def run_2015_2025_studies(
         "study_id": "study_c_covid19",
         "scope_territory": "Minas Gerais (UF 31)",
         "period": "2015-2025 (2015-2019 pre-pandemic structural boundary; 2020-2025 COVID-19 coding)",
+        "temporal_axis_note": "Stratified by SIH/SUS presentation competency (_bronze_competency YYYY-MM), standard for DATASUS RD microdata; admission date (DT_INTER) may differ at year/month boundaries.",
         "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
         "fixed_denominator_label": "IBGE Censo 2022 MG 0-17 (4.517.400)",
         "reconciliation_union": c_union_rec,

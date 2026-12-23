@@ -300,3 +300,12 @@
 * **Descoberta metodológica relevante (Estudo C):** Na base SIH/SUS MG `0–17` (`2020–2025`), `100%` das `3.992` AIHs identificadas estão codificadas em `B34.2` (`U07.1 = 0`, `U07.2 = 0`), refletindo a regra de faturamento hospitalar do SUS e exigindo transparência explícita nos termos do *RECORD Statement* (não tratar `B34.2` como sinônimo de confirmação laboratorial sem vínculo SIVEP-Gripe).
 * **Nova regra permanente derivada:**
   - **`R-BRONZE-02` (Partição Explícita de Rejeições Etárias):** Toda ingestão Bronze separa `rejected_adults_18_plus`, `rejected_invalid_age` e `rejected_unknown_age`, mantendo a soma exata `rejected_adults_or_invalid_age` sem misturar adultos com registros ignorados ou inválidos.
+
+---
+
+## Entrada 20 — `2026-12-22` (`feat/grande-atualizacao-etapa2-faixas-etarias`) · Etapa 2: Supressão 2D, Ataque de Derivação `k/4k` & Fechamento das Ressalvas P1
+
+* **Escopo:** `studies/series_2015_2025.py`, `studies/etapa2_age_matrix.py`, `tests/test_etapa2_age_matrix.py`.
+* **Causa raiz capturada pelo próprio solver:** em matrizes esparsas (Estudo A, `<1 ano` em Montes Claros), `k` células `<5` cuja soma iguala `k` ou `4k` em um total marginal aberto (`5 = 5×1`) permitem reconstrução exata mesmo quando `k >= 2`.
+* **Nova regra permanente derivada:**
+  - **`R-PRIV-03` (Supressão 2D Iterativa & Guarda de Limite `k/4k`):** Toda matriz 2D executa supressão complementar iterativa em linhas, colunas e marginais, bloqueando totais onde `residual == k` ou `residual == 4k`, com verificação automática via `run_derivation_attack`.
