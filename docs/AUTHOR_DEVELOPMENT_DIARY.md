@@ -1079,3 +1079,14 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   4. **Auditoria Ma'at em contexto separado (`93117041`):** vetou a primeira passada por artefatos `thoth_waves_2015_2025.json` / `thoth-wave-data.js` não regenerados (pois `python -m studies.thoth_wave_engine` não invocava `run_thoth_wave_engine()`) e registrou para a **Etapa P0-4** o vazamento de precisão em `raca_completeness_pct` quando `Missing/Unknown` é `<5` (`2016`, `2019`). Regeneração explícita executada em seguida e revalidada com `pytest` (`170 passed`) e `7/7` gates.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Submeter **P0-1** à auditoria em contexto separado de **Ma'at** e aguardar autorização de Gabriel para a Etapa **P0-2**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED` até aprovação na parada P0-1).*
+
+---
+
+### Entrada 64 — 2026-12-23 (`main`, pós-`7a8afd5`) · Etapa P0-2 (Auditoria Externa de Gestor): Contrato Único de Filtros Combinados & Isolamento Entre Nichos
+
+* **Papel:** `Ptah (Executor)` + `Ma'at (Auditora — em passada separada)` + `Thoth (Comunicação)`.
+* **Eu tentei & observei:**
+  1. Em [assets/js/thoth-wave-ui.js](../assets/js/thoth-wave-ui.js), implementei isolamento automático entre nichos (`studyId !== global.__thothWaveState.studyId` reseta filtros e URL) e o contrato único: quando `age !== 'ALL'` (ex.: `Ano=2025 + Faixa=<1 ano`), `#thothKpiNumerator` lê exclusivamente `year_x_age.cells[year][age]` (exibindo `<5` ou a contagem exata da faixa, nunca o total do ano inteiro `125`/`581`), enquanto cartões sem cruzamento etário/mensal exibem `"Indisponível para esta combinação de filtros"` / `"Not available for this filter combination"`.
+  2. Adicionei matriz de testes em [tests/test_p0_2_filter_contract.py](../tests/test_p0_2_filter_contract.py) cobrindo `3 nichos × 11 anos × 5 faixas etárias`.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo:** Rodar gates, `pytest`, prova ao vivo em navegador (`127.0.0.1:8771`) e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-3**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*

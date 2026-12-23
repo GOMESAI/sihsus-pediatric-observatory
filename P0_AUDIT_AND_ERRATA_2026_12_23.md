@@ -29,3 +29,13 @@
   - **Study C (MG COVID-19 B34.2, `n = 3,992`):** `03 Parda = 1,949` · `01 Branca = 1,139` · `99 Ignorada = 721` · `02 Preta = 116` · `04 Amarela = 41` · `05 Indígena = 26` (`81.94%` filled).
 - **Methodological Limitation Preserved:** Race/color distributions describe AIHs with known `RACA_COR` only (non-population-based; no race-specific IBGE denominator applied).
 - **Carried to Stage P0-4 (Ma'at Finding):** `raca_completeness_pct` (`2` decimal places) on small annual slices (`2016`, `2019` in Study A) where `Missing/Unknown` is `<5` can leak `Missing/Unknown` count by precision and will be suppressed/resolved in **Stage P0-4**.
+
+---
+
+## Stage P0-2 — Combined Filters Single Contract: **IMPLEMENTED (Pending Ma'at Audit)**
+
+1. **Cross-Niche Isolation:** Switching between Study A, B, and C automatically resets `global.__thothWaveState` (`studyId !== st.studyId`) and clears URL query params so filters never silently leak across niches.
+2. **Exact Numerator & Blocked Unsupported Surfaces (`assets/js/thoth-wave-ui.js`):**
+   - When `age !== 'ALL'` (e.g., `Year = 2025` + `Age = < 1 year`), `#thothKpiNumerator` reads directly from `year_x_age.cells[year][age]` (or `full_period.age_strata[age]` when `year === 'ALL'`) — displaying `<5` or the exact age-band count instead of whole-year `125`/`581`.
+   - When `age !== 'ALL'` or `scale === 'month'` with a partial `monthFrom..monthTo` range (`!= 01..12`), sub-surfaces without that breakdown (`Proporção · Taxa`, `UTI · Óbito · Perm.`, `VAL_TOT`, `Sexo & Fluxo`, `Raça/Cor`) are blocked with `"Indisponível para esta combinação de filtros"` / `"Not available for this filter combination"`.
+3. **Chart = Table = Download Parity:** `buildPoints()` filters `targetYears` by `st.year` and `year_x_age` when `st.age !== 'ALL'`, guaranteeing KPI = Wave SVG = Accessible Table = CSV Export.

@@ -32,7 +32,24 @@
 
   let playTimer = null;
 
-  function getState() {
+  function defaultState(studyId) {
+    return {
+      studyId: studyId || '',
+      scale: 'year',
+      year: 'ALL',
+      age: 'ALL',
+      monthFrom: '01',
+      monthTo: '12',
+      indicator: 'aih',
+      cmpA: '2020',
+      cmpB: '2025',
+      playing: false,
+      playIdx: 0,
+      speedMs: 650,
+    };
+  }
+
+  function getState(studyId) {
     if (!global.__thothWaveState) {
       const sp = new URLSearchParams(global.location.search);
       const sc = sp.get('scale');
@@ -48,6 +65,7 @@
       const normMf = mf && MONTHS.includes(mf) ? mf : '01';
       const normMt = mt && MONTHS.includes(mt) ? mt : '12';
       global.__thothWaveState = {
+        ...defaultState(studyId),
         scale: normScale,
         year: yr && (/^(201[5-9]|202[0-5])$/.test(yr) || yr === 'ALL') ? yr : 'ALL',
         age: normAge,
@@ -56,10 +74,14 @@
         indicator: normInd,
         cmpA: sp.get('cmpA') || '2020',
         cmpB: sp.get('cmpB') || '2025',
-        playing: false,
-        playIdx: 0,
-        speedMs: 650,
       };
+    } else if (studyId && global.__thothWaveState.studyId && global.__thothWaveState.studyId !== studyId) {
+      // P0-2: never silently persist filters across niches
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      global.__thothWaveState = defaultState(studyId);
+      syncUrl(global.__thothWaveState);
+    } else if (studyId && !global.__thothWaveState.studyId) {
+      global.__thothWaveState.studyId = studyId;
     }
     return global.__thothWaveState;
   }
@@ -192,9 +214,20 @@
         }));
     }
     if (st.scale === 'full') {
+      if (st.age !== 'ALL' && st.indicator === 'aih') {
+        const fpCell = (niche.full_period.age_strata || {})[st.age] || { count: 0, display: '0', suppressed: false };
+        return [{
+          label: '2015–2025',
+          count: fpCell.count,
+          display: `${fmtS(fpCell.display, isEn)} AIHs`,
+          suppressed: Boolean(fpCell.suppressed),
+          prePandemic: false,
+        }];
+      }
       return [pointFromSlice('2015–2025', niche.full_period, st, isEn)];
     }
-    return years.map(y => {
+    const targetYears = st.year !== 'ALL' ? years.filter(y => y === st.year) : years;
+    return targetYears.map(y => {
       if (st.age !== 'ALL' && st.indicator === 'aih') {
         const cell = (niche.year_x_age.cells[y] || {})[st.age] || { count: 0, display: '0', suppressed: false };
         return {
@@ -328,7 +361,7 @@
     const waves = global.THOTH_WAVES_2015_2025;
     if (!waves || !waves.niches || !waves.niches[studyId]) return '';
     const niche = waves.niches[studyId];
-    const st = getState();
+    const st = getState(studyId);
     const rateUnit = isEn ? '/100k' : '/100 mil';
     const ciLbl = isEn ? '95% CI' : 'IC 95%';
     const reducedMotion = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -337,19 +370,63 @@
     const activeIdx = Math.min(Math.max(0, st.playIdx), Math.max(0, points.length - 1));
     const activePt = points[activeIdx] || { label: '—', display: '0 AIHs', suppressed: false };
 
-    const slice = st.year === 'ALL' ? niche.full_period : (niche.by_year[st.year] || niche.full_period);
+    const isAgeFiltered = st.age !== 'ALL';
+    const isYearAggregatedMonth = st.scale === 'month' && niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'year';
+    if (isYearAggregatedMonth) {
+      st.monthFrom = '01';
+      st.monthTo = '12';
+    }
+    if (st.scale === 'full' && st.year !== 'ALL') {
+      st.year = 'ALL';
+    }
+    const isMonthRangeFiltered = st.scale === 'month' && !isYearAggregatedMonth && (st.monthFrom !== '01' || st.monthTo !== '12');
+    const subTablesBlocked = isAgeFiltered || isMonthRangeFiltered;
+    const blockedMsg = isAgeFiltered
+      ? (isEn ? 'Not available for this filter combination (age-band slice)' : 'Indisponível para esta combinação de filtros (recorte por faixa etária)')
+      : (isEn ? 'Not available for this filter combination (month-range slice)' : 'Indisponível para esta combinação de filtros (recorte de intervalo mensal)');
+
+    const slice = (st.scale === 'full' || st.year === 'ALL') ? niche.full_period : (niche.by_year[st.year] || niche.full_period);
+    let filteredNumeratorDisplay = fmtS(slice.total.display, isEn);
+    let filteredUniverseText = isEn
+      ? `Universe: ${slice.universe_0_17.toLocaleString('en-US')} AIHs`
+      : `Universo: ${slice.universe_0_17.toLocaleString('pt-BR')} AIHs`;
+
+    if (isAgeFiltered) {
+      const ageCell = st.year === 'ALL'
+        ? ((niche.full_period.age_strata || {})[st.age] || { display: '0', suppressed: false })
+        : ((niche.year_x_age.cells[st.year] || {})[st.age] || { display: '0', suppressed: false });
+      filteredNumeratorDisplay = fmtS(ageCell.display, isEn);
+      filteredUniverseText = isEn
+        ? `Age filter: ${st.age}`
+        : `Filtro etário: ${STRATA_PT[st.age] || st.age}`;
+    } else if (isMonthRangeFiltered) {
+      const allSafe = points.length > 0 && points.every(p => !p.suppressed && p.count !== null);
+      if (allSafe) {
+        const sumM = points.reduce((acc, p) => acc + Number(p.count || 0), 0);
+        filteredNumeratorDisplay = (sumM > 0 && sumM < 5) ? '<5' : String(sumM);
+      } else {
+        filteredNumeratorDisplay = isEn ? 'See monthly table' : 'Ver tabela mensal';
+      }
+      filteredUniverseText = isEn
+        ? `Months ${st.monthFrom}–${st.monthTo}`
+        : `Meses ${st.monthFrom}–${st.monthTo}`;
+    }
     const cmpA = niche.by_year[st.cmpA];
     const cmpB = niche.by_year[st.cmpB];
     let cmpText = isEn ? 'Select two years to compare.' : 'Selecione dois anos para comparar.';
-    if (cmpA && cmpB) {
-      const ca = cmpA.total.count;
-      const cb = cmpB.total.count;
+    if (isMonthRangeFiltered) {
+      cmpText = blockedMsg;
+    } else if (cmpA && cmpB) {
+      const cellA = isAgeFiltered ? ((niche.year_x_age.cells[st.cmpA] || {})[st.age] || { count: null, display: 'supr.' }) : cmpA.total;
+      const cellB = isAgeFiltered ? ((niche.year_x_age.cells[st.cmpB] || {})[st.age] || { count: null, display: 'supr.' }) : cmpB.total;
+      const ca = cellA.count;
+      const cb = cellB.count;
       if (ca !== null && cb !== null) {
         const diff = cb - ca;
         const pct = ca > 0 ? ((diff / ca) * 100).toFixed(1) : 'N/A';
-        cmpText = `${st.cmpA} (${cmpA.total.display}) → ${st.cmpB} (${cmpB.total.display}): ${diff >= 0 ? '+' : ''}${diff} AIHs (${pct === 'N/A' ? 'N/A' : (diff >= 0 ? '+' : '') + fmtD(pct, isEn) + '%'})`;
+        cmpText = `${st.cmpA} (${cellA.display}) → ${st.cmpB} (${cellB.display}): ${diff >= 0 ? '+' : ''}${diff} AIHs (${pct === 'N/A' ? 'N/A' : (diff >= 0 ? '+' : '') + fmtD(pct, isEn) + '%'})`;
       } else {
-        cmpText = `${st.cmpA} (${fmtS(cmpA.total.display, isEn)}) → ${st.cmpB} (${fmtS(cmpB.total.display, isEn)}): ${isEn ? 'Suppressed (<5) comparison protected' : 'Comparação protegida por supressão (<5)'}`;
+        cmpText = `${st.cmpA} (${fmtS(cellA.display, isEn)}) → ${st.cmpB} (${fmtS(cellB.display, isEn)}): ${isEn ? 'Suppressed (<5) comparison protected' : 'Comparação protegida por supressão (<5)'}`;
       }
     }
 
@@ -386,7 +463,7 @@
             </select>
           </label>
 
-          ${st.scale === 'month' ? `
+          ${(st.scale === 'month' && !isYearAggregatedMonth) ? `
             <label style="font-size:12px; display:inline-flex; align-items:center; gap:4px;">
               <span class="muted">${isEn ? 'Months:' : 'Meses:'}</span>
               <select id="thothWaveMonthFromSel" aria-label="${isEn ? 'Start month' : 'Mês inicial'}" style="padding:4px 6px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);">
@@ -450,34 +527,46 @@
         </div>
 
         <div class="ws-kpi-grid" style="margin-bottom:12px;">
-          <div class="kpi-tile"><p class="kpi-lbl">${isEn ? `Numerator (${st.year})` : `Numerador (${st.year})`}</p><p class="kpi-num mono">${esc(fmtS(slice.total.display, isEn))}</p><p class="muted">${isEn ? `Universe: ${slice.universe_0_17.toLocaleString('en-US')} AIHs` : `Universo: ${slice.universe_0_17.toLocaleString('pt-BR')} AIHs`}</p></div>
-          <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'Proportion · Rate' : 'Proporção · Taxa'}</p><p class="kpi-num mono">${slice.proportion_pct !== null ? fmtD(slice.proportion_pct, isEn) + '%' : '<5'} · ${fmtD(slice.rate_100k, isEn)}${rateUnit}</p><p class="muted">${slice.ci95_low !== null ? `${ciLbl} ${fmtD(slice.ci95_low, isEn)}–${fmtD(slice.ci95_high, isEn)}` : (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)')}</p></div>
-          <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="kpi-num mono">${esc(fmtS(slice.icu.yes.display, isEn))} · ${esc(fmtS(slice.death.yes.display, isEn))} · ${fmtD(slice.los.median, isEn)}d</p><p class="muted">${isEn ? 'In-hospital AIH events' : 'Eventos intra-hospitalares AIH'}</p></div>
-          <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT)' : 'Custo SUS (VAL_TOT)'}</p><p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Median ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% filled)` : `Mediana ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% preench.)`}</p></div>
+          <div class="kpi-tile"><p class="kpi-lbl">${isEn ? `Numerator (${st.year}${isAgeFiltered ? ` · ${st.age}` : ''})` : `Numerador (${st.year}${isAgeFiltered ? ` · ${STRATA_PT[st.age] || st.age}` : ''})`}</p><p class="kpi-num mono" id="thothKpiNumerator">${esc(filteredNumeratorDisplay)}</p><p class="muted">${esc(filteredUniverseText)}</p></div>
+          ${subTablesBlocked ? `
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'Proportion · Rate' : 'Proporção · Taxa'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT)' : 'Custo SUS (VAL_TOT)'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
+          ` : `
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'Proportion · Rate' : 'Proporção · Taxa'}</p><p class="kpi-num mono">${slice.proportion_pct !== null ? fmtD(slice.proportion_pct, isEn) + '%' : '<5'} · ${fmtD(slice.rate_100k, isEn)}${rateUnit}</p><p class="muted">${slice.ci95_low !== null ? `${ciLbl} ${fmtD(slice.ci95_low, isEn)}–${fmtD(slice.ci95_high, isEn)}` : (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)')}</p></div>
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="kpi-num mono">${esc(fmtS(slice.icu.yes.display, isEn))} · ${esc(fmtS(slice.death.yes.display, isEn))} · ${fmtD(slice.los.median, isEn)}d</p><p class="muted">${isEn ? 'In-hospital AIH events' : 'Eventos intra-hospitalares AIH'}</p></div>
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT)' : 'Custo SUS (VAL_TOT)'}</p><p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Median ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% filled)` : `Mediana ${fmtBrl(slice.val_tot.median_brl, isEn)} (${fmtD(slice.val_tot.completeness_pct, isEn)}% preench.)`}</p></div>
+          `}
         </div>
 
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div class="subcard">
-            <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Sex & Residence→Occurrence Flow (${st.year})` : `Sexo & Fluxo Residência→Ocorrência (${st.year})`}</h4>
-            <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
-              <tbody>
-                <tr><td style="padding:4px 6px;">${isEn ? 'Male / Female / Unknown' : 'Masculino / Feminino / Ignorado'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.sex.male.display, isEn))} / ${esc(fmtS(slice.sex.female.display, isEn))} / ${esc(fmtS(slice.sex.unknown.display, isEn))}</td></tr>
-                <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
-                <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
-              </tbody>
-            </table>
+        ${subTablesBlocked ? `
+          <div class="ws-thoth-guardrail" style="margin-bottom:12px;">
+            <strong>${isEn ? 'Filter Contract Active:' : 'Contrato de Filtro Ativo:'}</strong> ${esc(blockedMsg)}
           </div>
-          <div class="subcard">
-            <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${fmtD(slice.raca_completeness_pct, isEn)}% filled)` : `Raça/Cor Registrada (${fmtD(slice.raca_completeness_pct, isEn)}% preench.)`}</h4>
-            <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
-              <tbody>
-                ${Object.entries(slice.raca_cor).map(([rk, rv]) => `
-                  <tr><td style="padding:3px 6px;">${esc(isEn ? rk : (RACA_PT[rk] || rk))}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(fmtS(rv.display, isEn))}</td></tr>
-                `).join('')}
-              </tbody>
-            </table>
+        ` : `
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="subcard">
+              <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Sex & Residence→Occurrence Flow (${st.year})` : `Sexo & Fluxo Residência→Ocorrência (${st.year})`}</h4>
+              <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+                <tbody>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Male / Female / Unknown' : 'Masculino / Feminino / Ignorado'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.sex.male.display, isEn))} / ${esc(fmtS(slice.sex.female.display, isEn))} / ${esc(fmtS(slice.sex.unknown.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="subcard">
+              <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${fmtD(slice.raca_completeness_pct, isEn)}% filled)` : `Raça/Cor Registrada (${fmtD(slice.raca_completeness_pct, isEn)}% preench.)`}</h4>
+              <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+                <tbody>
+                  ${Object.entries(slice.raca_cor).map(([rk, rv]) => `
+                    <tr><td style="padding:3px 6px;">${esc(isEn ? rk : (RACA_PT[rk] || rk))}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(fmtS(rv.display, isEn))}</td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        `}
 
         <details class="subcard" style="margin-bottom:12px;">
           <summary style="cursor:pointer; font-weight:700; font-size:12.5px;">${isEn ? `Equivalent Accessible Wave Table (${points.length} periods)` : `Tabela Acessível Equivalente da Onda (${points.length} períodos)`}</summary>
@@ -528,12 +617,19 @@
     const root = document.getElementById('thothWaveExplorer');
     if (!root) return;
     const studyId = root.dataset.studyId;
-    const st = getState();
+    const st = getState(studyId);
 
     root.querySelectorAll('[data-wave-scale]').forEach(btn => {
       btn.addEventListener('click', () => {
         st.scale = btn.dataset.waveScale;
-        if (st.scale === 'month' && st.indicator !== 'aih') st.indicator = 'aih';
+        if (st.scale === 'month') {
+          st.indicator = 'aih';
+          st.age = 'ALL';
+        } else if (st.scale === 'full') {
+          st.year = 'ALL';
+          st.monthFrom = '01';
+          st.monthTo = '12';
+        }
         st.playing = false;
         st.playIdx = 0;
         if (playTimer) { clearInterval(playTimer); playTimer = null; }
@@ -546,6 +642,7 @@
     if (yrSel) {
       yrSel.addEventListener('change', () => {
         st.year = yrSel.value;
+        if (st.year !== 'ALL' && st.scale === 'full') st.scale = 'year';
         st.playIdx = 0;
         syncUrl(st);
         rerenderFn();
