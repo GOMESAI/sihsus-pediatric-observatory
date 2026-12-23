@@ -850,3 +850,145 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei (limites remanescentes):** Leitor de tela (NVDA/VoiceOver), zoom `200/400%`, mobile real (`360/390/768px`), Lighthouse (LCP/INP/CLS) e cliques completos do shell/runtime JS (detalhados em `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md`).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar decisão explícita de Gabriel sobre `push`, `merge`, `tag`/`release` `v5.7.0`, Pages antigo ou verificação ao vivo em servidor externo. `[Registro original do autor]`
+
+
+---
+
+### Entrada 50 — `2026-12-22` (`main` `e7e60cb`) · Controle Direto do Autor na Resolução Final do PR `#34` & Assimalidade Local × GitHub
+
+* **Papel:** `Gabriel Gomes da Silva (Autor · Controle Direto)` + `Tríade (Ptah · Ma'at · Thoth)`.
+* **Contexto e decisão:** Após o merge do PR `#33` (`3378502`, consolidando as Etapas `0–6`), o CI real em Ubuntu (`node`) revelou `1` falha em `f01_distinct_cnes_count` (`'<5'` em vez de `null`, sem vazamento) e o Gate `7` revelou `7` divergências de fim de linha `CRLF × LF` entre Windows e Linux. A correção foi enviada ao PR `#34` (`12096d6` + `b189223`).
+* **Ação direta do Autor (`BROWSER_USER_TAKEOVER`):** Eu assumi o controle direto da aba do navegador (`agent-tab-12`), concluí a conferência dos checks e executei a resolução final realizando o **merge do PR `#34` em `main`** (`e7e60cbce7518de2f68abf08f3ed185f8ef1e3b0`), com `origin/main` e `main` local em paridade exata (`tree eb7c7e87a1affe101d8b1c3f0ff6ae8fe054668e`).
+* **Lição aprendida:** Scripts auxiliares no Windows que gravam arquivos rastreados no manifesto SHA-256 devem sempre gravar em **LF (`\n`)** para manter paridade binária exata entre Windows e o runner Linux do GitHub Actions (`7/7` gates + `153/153` `pytest`).
+* **Tokens:** `não medido/não exportável`. `[Registro original do autor]`
+
+
+---
+
+### Entrada 51 — `2026-12-22` (`fix/terminologia-etaria-0-17-eca`) · Terminologia Etária ECA (`0–17`), Regra Permanente de Otimização & Proveniência do Selo
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando auditoria de `Ma'at`).
+* **Eu tentei:** Corrigir todas as ocorrências em que o recorte `0–17` chamava adolescentes de "crianças" (ou `children`/`teenagers`), mantendo números, faixas, denominadores e definições intactos, além de registrar a regra permanente de otimização de prompts SIH/SUS (10 revistas-alvo como parâmetro de rigor, prospecção visual sutil, origem dos juízes, localização/hash do selo e motivo da não introdução).
+* **Tabela Antes → Depois (`assets/js/workspace-shell.js` — sem alterar número, faixa ou denominador):**
+  1. `L1069` (EN/PT): `not unique children` / `não crianças únicas` → `not unique children and adolescents` / `não crianças e adolescentes únicos`.
+  2. `L1330` (EN/PT): `unique children` / `crianças únicas` → `unique children and adolescents` / `crianças e adolescentes únicos`.
+  3. `L1398` (EN): `children and teenagers` → `children and adolescents`.
+  4. `L1401` (EN): `children and teenagers (ages 0 to 17)` → `children and adolescents (ages 0 to 17)`.
+  5. `L1416` (EN): `children and teenagers` → `children and adolescents`.
+  6. `L1432` (EN/PT): `One child ... 115 different children` / `Uma mesma criança ... 115 crianças diferentes` → `One child or adolescent ... 115 different children and adolescents` / `Uma mesma criança ou adolescente ... 115 crianças e adolescentes diferentes`.
+  7. `L1433` (EN/PT): `families and children` / `das famílias e das crianças` → `families, children, and adolescents` / `das famílias, das crianças e dos adolescentes`.
+  8. `L1458` (EN): `children and teenagers` → `children and adolescents`.
+  9. `L1176` (PT, achado de `Ma'at`): `a COVID-19 em crianças é registrada` → `a COVID-19 em crianças e adolescentes é registrada`.
+  *(Nota: `L1417` — `most frequent in children aged 1 to 4` — foi preservado por referir-se estritamente à faixa `1 a 4 anos`, `<12` pelo ECA.)*
+* **Implementação do Selo da Tríade (`IN DEVELOPMENT`) + Localização/Hash:**
+  - **Origem dos juízes:** Primeiro nasceram os `2` juízes gêmeos (`Executor` + `Auditor`), depois nasceu o `3º` juiz (*Assinatura, Expansão e Evidência Pública*, com selo verificável) e em seguida os nomes egípcios (`Ptah` · `Ma'at` · `Thoth`).
+  - **Imagem de referência enviada:** `media_1797967364202_2fc2e0ad.jpg` (`209.329` bytes · SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c`), somada aos protótipos vetoriais em `seal_prototypes_triad_review.md`.
+  - **Por que NÃO estava renderizado nos painéis antes e o que foi implementado agora:** não existia componente JS/CSS no painel (`assets/js/triad-seal.js`), e o estado `VERIFIED EVIDENCE` permanecia vetado por `Ma'at` (`D7 = 1/3`, `D12 = 1/3`). Implementado agora **`assets/js/triad-seal.js`** + CSS discreto em `assets/css/workspace.css` + `#wsTriadSealHost` em `index.html` + indexação `"selo"`/`"seal"` em `assets/js/search-index.js`, aplicando o carimbo vetorial translúcido em estado travado **`IN DEVELOPMENT`** em **todos os painéis** (novos `B`/`C` e anteriores), com modal de evidência clicável (`Ptah`/`Ma'at`/`Thoth`) e aviso explícito (*Internal audit only — not peer review*).
+* **Regras registradas:** **Seção 4** de `.agent/rules/triad-harness-designer-judge.md`, raiz `README.md` e **`R-TERM-01`** / **`R-PUB-01`** em `docs/TWIN_JUDGES_LEARNING_LOG.md` (**Entrada `18`**), com `tests/test_terminologia_etaria_eca.py` (`155` testes totais, `181` artefatos).
+* **Auditoria de `Ma'at (Auditor)`:** Auditoria cega independente concluída (`fddf1616-3822-45c0-81e6-906b15dd0197`, somente leitura, sem shell/browser) sobre `fix/terminologia-etaria-0-17-eca`: confirmados `workspace-shell.js:1176` (`"crianças e adolescentes"`) e `L2427-2429` (`WS_TRIAD_SEAL.mount`), `triad-seal.js` travado em `SEAL_STATES.IN_DEVELOPMENT` com `TRIAD OF JUDGES • SIH/SUS`, `AIH ≠ PATIENT`, `PTAH • MA'AT • THOTH`, aviso `not peer review` / `não substitui revisão por pares`, zero linguagem promocional e `role="dialog" aria-modal="true" aria-labelledby` (adicionado handler `Escape` para o achado P2 menor), `search-index.js` com `"selo"`/`"seal"` restritos a `keywords`, `workspace.css:1650-1686`, `index.html:220,18610` e `tests/test_terminologia_etaria_eca.py`. Bloco 1 **APROVADO** em estado `IN DEVELOPMENT` (`D1–D6,D8–D11=2/3; D7=1/3; D12=1/3`), mantendo **VETO GERAL** sobre `VERIFIED EVIDENCE` e `WCAG AA` até prova ao vivo.
+* **Tokens:** `não medido/não exportável`.
+
+---
+
+### Entrada 52 — 2026-12-22 (`feat/grande-atualizacao-etapa1-coleta-bc`) · Etapa 1: Coleta Bronze `2015–2025` (132 DBCs MG), Separação de Rejeições Etárias, Reconciliação B/C & Régua das 10 Revistas-Alvo
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Separar `rejected_adults_18_plus`, `rejected_invalid_age` e `rejected_unknown_age` em `core/contracts.py`, `core/bronze.py` e `core/protocol_gate.py` (preservando `rejected_adults_or_invalid_age` como soma exata) e ampliar `BRONZE_SERIES_COLUMNS` com `MARCA_UTI`, `UTI_MES_TO`, `VAL_UTI`, `PROC_REA` e `CID_MORTE`.
+  2. Reutilizar integralmente os `132` arquivos `.dbc` locais (`RDMG1501..2512.dbc`, zero downloads extras) para construir o Parquet Bronze Neutro `2015–2025` e executar a agregação determinística dos Estudos **B** (`T63.2`/`X22`, Minas Gerais) e **C** (`B34.2`/`U07.1`/`U07.2`, Minas Gerais) em `studies/series_2015_2025.py`, com supressão `<5` + complementar e taxas `/100 mil` (`IBGE Censo 2022 = 4.517.400`, IC 95% Garwood).
+  3. Recuperar e documentar o escopo editorial das **10 revistas-alvo** (*RESS*, *Cadernos de Saúde Pública*, *Revista de Saúde Pública*, *Revista Brasileira de Epidemiologia*, *Jornal de Pediatria*, *BMC Public Health*, *BMJ Open*, *PLOS ONE*, *The Lancet Child & Adolescent Health*, *Pediatrics*) e o alinhamento ao **STROBE/RECORD** (*REporting of studies Conducted using Observational Routinely-collected health Data*) como régua de rigor metodológico (não promessa de publicação).
+* **Eu observei (evidência reproduzível):**
+  * **Bronze Neutro `2015–2025` (`132/132` DBCs MG):** `14.430.324` linhas brutas → `1.982.744` AIHs `0–17` retidas (`49` colunas) e `12.447.580` rejeitadas (`12.447.577` adultos `18+`, `0` idade inválida, `<5` idade ignorada sobre 14,4M registros).
+  * **Estudo B (Escorpionismo MG `0–17`, `2015–2025`):** `5.515` AIHs primárias `T63.2` (`0` duplicatas de `N_AIH`), taxa acumulada `122,08 / 100 mil` (IC 95%: `118,88–125,35`; média anual `11,10 / 100 mil/ano`). Sensibilidade: `3.209` (`T63.2+X22`) + `2.306` (`T63.2` sem `X22`) = `5.515`; `256` (`X22` sem `T63.2`); união deduplicada `5.771`; outros `T63` = `3.004`. Ano `2024 = 416` (100% alinhado ao painel). Faixas: `<1` (`207`), `1–4` (`2.636`), `5–9` (`1.783`), `10–14` (`746`), `15–17` (`143`). UTI: `405` sim; óbito hospitalar: `70`; permanência mediana `2,0` dias (IIQ `1,0–2,0`).
+  * **Estudo C (COVID-19 MG `0–17`, `2015–2025`):** `2015–2019` pré-pandemia = `0` AIHs (`U07.1`/`U07.2` inativos). `2020–2025` = `3.992` AIHs (`0` duplicatas de `N_AIH`), **100% codificadas como `B34.2`** (`U07.1 = 0`, `U07.2 = 0` na base SIH/SUS MG `0–17`), taxa acumulada `2020–2025` = `88,37 / 100 mil` (IC 95%: `85,65–91,15`; média anual `14,73 / 100 mil/ano`). Ano `2024 = 150` (100% alinhado ao painel). Faixas `2020–2025`: `<1` (`1.479`), `1–4` (`1.143`), `5–9` (`550`), `10–14` (`410`), `15–17` (`410`). UTI: `527` sim; óbito hospitalar: `97`; permanência mediana `4,0` dias (IIQ `2,0–6,0`).
+  * **Anti-oráculo:** `small_count_leaks = []` na saída JSON e nos testes sintéticos em `tests/test_series_2015_2025.py`.
+* **O que eu não verifiquei nesta etapa:** sub-estratificação `<1 ano` (`0–27d` vs `28d–11m`), agregação municipal/regional com supressão complementar 2D (Etapa 2) e sincronização ao vivo do painel HTML/JS (Etapa 4).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a reconciliação da Etapa 1 + confirmação das 10 revistas-alvo para liberar a **Etapa 2 (Faixas Etárias Sem Buraco & Ataque de Derivação)**.
+
+---
+
+### Entrada 53 — 2026-12-22 (`feat/grande-atualizacao-etapa2-faixas-etarias`) · Confirmação das 10 Revistas-Alvo & Etapa 2: Faixas Etárias Sem Buraco + Ataque de Derivação 2D
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. **Confirmação das 10 Revistas-Alvo (`autorizado por Gabriel`):** consolidar o parâmetro de rigor editorial/metodológico (*RESS*, *CSP*, *RSP*, *RBE*, *Jornal de Pediatria*, *BMC Public Health*, *BMJ Open*, *PLOS ONE*, *The Lancet Child & Adolescent Health*, *Pediatrics*) sob o padrão **STROBE/RECORD** (*REporting of studies Conducted using Observational Routinely-collected health Data*), sem promessa de publicação.
+  2. **Fechar as 4 ressalvas P1 de `Ma'at` da Etapa 1** em `studies/series_2015_2025.py`: mascaramento `<5` em `_los_stats.n` e `reconciliation_*`, guarda de intervalo (`k`/`4k`) em `suppress_count_map` e nota explícita de eixo temporal (`_bronze_competency` vs `DT_INTER`).
+  3. **Executar a Etapa 2 (`studies/etapa2_age_matrix.py`):** auditar fronteiras reais em `1.982.744` registros Bronze, gerar matrizes 2D completas (`ano × faixa`, `sexo × faixa`, `fluxo × faixa`) e sub-estratificação `<1 ano` (`0–27d` vs `28d–11m`) para A, B e C com supressão complementar iterativa 2D e **Solver de Ataque de Derivação** (`run_derivation_attack`).
+* **Eu observei (evidência reproduzível):**
+  * **Auditoria de fronteira Bronze (`1.982.744` AIHs `0–17`):** `0` registros fora de faixa (`out_of_bounds_rows = 0`), `0` estratos inválidos e `0` divergências entre `IDADE_ANOS` e `FAIXA_ETARIA`.
+  * **Captura real pelo Ataque de Derivação (antes → depois):** na primeira execução sobre o **Estudo A** (Montes Claros), `run_derivation_attack` detectou `col_bound_pinned:< 1 year(k=5)` (5 células `<5` somando `5` no total de coluna aberto `5`, o que revelaria `1` em cada célula). Corrigido com proteção de limite `k/4k` nos totais marginais e supressão complementar marginal (`< 1 year` e `1 to 4 years` suprimidos como `supr.` nos totais de coluna de A).
+  * **Resultado pós-correção nos 3 nichos (`A`, `B` e `C`):** `100%` dos ataques de derivação falharam (`passed = True`, `leaks_found = []` em todas as `4` matrizes de cada nicho).
+  * **Sub-estratificação `<1 ano`:**
+    - Estudo A (MOC): `0–27d` e `28d–11m` ambos `<5` (suprimidos).
+    - Estudo B (MG, `207` AIHs `<1a`): `12` (`0–27d`) e `195` (`28d–11m`), zero células `<5`.
+    - Estudo C (MG, `1.479` AIHs `<1a` em `2020–2025`): `309` (`0–27d`) e `1.170` (`28d–11m`), zero células `<5`.
+* **O que eu não verifiquei nesta etapa:** pesquisa de perguntas públicas/científicas B e C com literatura e classificação de respondibilidade (Etapa 3) e sincronização HTML/JS (Etapa 4).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 2 para liberar a **Etapa 3 (Perguntas Públicas/Científicas & Respondibilidade B/C)**.
+* **Revalidação após veto de `Ma'at` (`P0-A`, `P0-B`, `P1-A`, `P2-A`):** Corrigidos na fonte em `studies/etapa2_age_matrix.py` (guarda linear mista `1*n_lt5 + 5*n_comp` + sincronização de `col_totals` entre matrizes do mesmo nicho + `run_niche_cross_matrix_attack`), `studies/series_2015_2025.py` (`_dedup_by_naih` contra `1 <= dup <= 4`) e `README.md:252` (`163` testes), com novos testes sintéticos em `tests/test_etapa2_age_matrix.py`.
+
+---
+
+### Entrada 54 — 2026-12-22 (`feat/grande-atualizacao-etapa3-perguntas-bc`) · Etapa 3: Perguntas Científicas/Públicas & Respondibilidade (Estudos B e C)
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Pesquisar literatura e órgãos oficiais (SES-MG, Ministério da Saúde, *Tityus serrulatus*, SINAN/SIM, Fiocruz/InfoGripe/SIVEP-Gripe, SBP, *Jornal de Pediatria*, *RESS*, *RECORD Statement*) para estruturar o catálogo de perguntas respondíveis vs. não respondíveis de **Escorpionismo Pediátrico (B)** e **COVID-19 Pediátrica (C)**.
+  2. Implementar `studies/etapa3_questions_bc.py` calculando sobre o Bronze `2015–2025` (`1.982.744` AIHs): indicadores suplementares `<=7` e `<=10` anos em B (sem quebrar as 5 faixas canônicas), sazonalidade `dez–mar` vs `abr–nov`, completude anual de `X22`, desfechos por idade (`UTI`, `óbito hospitalar`, `permanência mediana`) com supressão 2D, top-10 municípios com cauda agrupada e declaração explícita de perguntas **não respondíveis neste recorte** (`B-Q6`, `C-Q4`, exigindo `SINAN`/`SIM`/`SIVEP-Gripe`/`e-SUS`/`SI-PNI`).
+* **Eu observei (evidência reproduzível):**
+  * **Estudo B (`5.515` AIHs `T63.2`, MG `2015–2025`):** `<=7` anos concentram `4.074` AIHs (`73,87%`); `<=10` anos concentram `4.869` (`88,29%`); `dez–mar` soma `1.853` (`33,60%` em 4 meses); óbitos por faixa usaram supressão 2D segura (`<1a`: `<5`/`supr.`, `1–4a`: `40`, `5–9a`: `22`, `10–14a`: `supr.`, `15–17a`: `<5`/`supr.`); polo líder de residência: `314330` (Montes Claros, `717` AIHs).
+  * **Estudo C (`3.992` AIHs `B34.2`, MG `2020–2025`):** `100%` codificadas em `B34.2` (`U07.1 = 0`, `U07.2 = 0`); lactentes `<1` ano respondem por `1.479` AIHs (`215` UTI, `31` óbitos hospitalares, mediana `4,0` dias), enquanto adolescentes `15–17` somam `410` AIHs (`75` UTI, `21` óbitos hospitalares, mediana `4,0` dias).
+  * **Anti-oráculo:** `anti_oracle_small_int_scan = {'passed': True, 'leaks': []}` e `run_derivation_attack` aprovado em todas as matrizes de desfecho e `X22`.
+* **O que eu não verifiquei nesta etapa:** renderização visual, gráficos e filtros interativos nos painéis B/C do `index.html` (Etapas 4 e 5) e testes ao vivo em navegador (`D7`/`D12`).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 3 para liberar a **Etapa 4 — Painéis B e C com Rigor do A** e **Etapa 5 — Design Thoth & Selo da Tríade**.
+
+---
+
+### Entrada 55 — 2026-12-22 (`feat/grande-atualizacao-etapa4-paineis-bc`) · Etapa 4: Painéis B e C `2015–2025` no Frontend Estático (PT/EN), Tabelas Acessíveis, Filtros & Exportação Segura
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Criar o gerador determinístico `scripts/sync_bc_2015_2025_payload.py` para materializar `assets/js/bc-series-data.js` diretamente dos JSONs auditados das Etapas 1–3 (`study_b_2015_2025_summary.json`, `study_c_2015_2025_summary.json`, `etapa3_questions_bc_2015_2025.json`), sem hardcode manual.
+  2. Atualizar os cartões da Capa/Home e `renderNicheHubPage` em `assets/js/workspace-shell.js` (e carregar `assets/js/bc-series-data.js?v=5.7.0` em `index.html`) para exibir a série completa `2015–2025` de **Escorpionismo (B: `5.515` AIHs; `416` em 2024; `122,08/100 mil`)** e **COVID-19 (C: `3.992` AIHs em `2020–2025`; `150` em 2024; `2015–2019 = 0` pré-pandemia; `88,37/100 mil`)** em PT e EN.
+  3. Incluir filtro interativo de período (`2015–2025` vs `2024`), botão `Reset`, exportação CSV pública segura (`Export Safe CSV`), tabelas acessíveis para série anual (`2015–2025`), gravidade por idade (`UTI`, `óbito hospitalar`, `mediana de permanência` com `<5`/`supr.`), fluxo residência→ocorrência, top municípios agrupados, cartões explícitos `NÃO RESPONDÍVEL AQUI` (`SINAN`/`SIM` em B; `SIVEP-Gripe`/`e-SUS`/`SI-PNI` em C) e aviso de comparação exclusivamente estrutural entre A, B e C.
+* **Eu observei (evidência reproduzível):**
+  * `assets/js/bc-series-data.js` gerado (`25.169` bytes), `index.html` atualizado e `tests/test_etapa4_bc_panels.py` validando zero inteiros `1–4` e paridade bilíngue.
+  * Todos os indicadores de `2024` (`416` B, `150` C) permanecem preservados como recorte de `2024` dentro da série `2015–2025`.
+* **O que eu não verifiquei nesta etapa:** refino visual avançado de `Thoth` (contraste WCAG AA, daltonismo, brilho baixo, zoom 200%, leitura de tela ao vivo) e clique em 100% das rotas em navegador real (Etapas 5 e 6).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 4 para liberar a **Etapa 5 — Design Thoth & Selo da Tríade** e **Etapa 6 — Testes & Auditoria Final em Navegador**.
+
+---
+
+### Entrada 56 — 2026-12-22 (`feat/grande-atualizacao-etapa5-design-thoth`) · Etapa 5: Refino Científico `Thoth`, Fechamento dos 3 Achados P2 de Locale/Capa & Selo Honesto `IN DEVELOPMENT`
+
+* **Papel:** `Thoth (Assinatura, Expansão, Evidência Pública & Design Científico)` + `Ptah (Executor)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Fechar os `3` achados **P2** da auditoria da Etapa 4: atualizar o rodapé da Capa em `assets/js/workspace-shell.js` (`Studies A/B/C 2015–2025 Verified · 132/132 MG DBCs`), aplicar formatação por locale (`fmtDec` com vírgula em PT e ponto em EN, `IC 95%` vs `95% CI`, `/100 mil` vs `/100k`, `supr.` vs `suppr.`) e separar `nameEn`/`namePt` para `other_municipalities` em `scripts/sync_bc_2015_2025_payload.py` e `assets/js/bc-series-data.js`.
+  2. Aplicar o refino transversal de **`Thoth`** em todo o painel (`assets/css/workspace.css`, `assets/js/workspace-shell.js`, `assets/js/triad-seal.js`): estilização acessível de `.data-table`, anel `:focus-visible`, suporte a `@media (prefers-reduced-motion: reduce)`, barra discreta `.ws-thoth-guardrail` (*AIH ≠ paciente · Internação SUS ≠ incidência · Associação ≠ causalidade · Residência ≠ ocorrência · Ausência de registro ≠ ausência do evento*), bloco de navegação **"Explorar & Auditar Este Número"** (`Metodologia`, `Validação & Integridade`, `README`, `Capa`) e atualização do modal do selo `IN DEVELOPMENT` (`132/132 DBCs MG`, aviso *não substitui revisão por pares*).
+* **Eu observei (evidência reproduzível):**
+  * `scripts/sync_bc_2015_2025_payload.py` regenerou `assets/js/bc-series-data.js` em LF; `tests/test_etapa4_bc_panels.py::test_etapa5_thoth_polish_and_locale_parity` validou todos os tokens de locale, capa e acessibilidade CSS.
+  * `assets/js/triad-seal.js` permanece travado em `IN DEVELOPMENT` até conclusão da **Etapa 6** (prova ao vivo em navegador, teclado, leitor de tela e mobile).
+* **O que eu não verifiquei nesta etapa:** inspeção ao vivo em navegador desktop/mobile, leitura de tela (NVDA/VoiceOver), zoom 200% e cliques de 100% das rotas (escopo exclusivo da **Etapa 6**).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 5 para liberar a **Etapa 6 — Testes, Auditoria ao Vivo em Navegador & Passada Cega Final de `Ma'at`**.
+
+---
+
+### Entrada 57 — 2026-12-22 (`feat/grande-atualizacao-etapa6-auditoria-final`) · Etapa 6: Reconciliação SQL Independente, Prova Ao Vivo em Navegador & Fechamento da Grande Atualização
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega final de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Fechar o P2 menor de `workspace-shell.js:1157` (`fmtDec(b.meanLosDays)` no modo `2024` de B).
+  2. Executar reconciliação independente em **DuckDB SQL puro** diretamente sobre `data/bronze/RDMG_2015_2025_pediatric_bronze.parquet` contra as saídas Python/JS.
+  3. Executar **prova ao vivo em navegador real** (`http://127.0.0.1:8766/index.html`, servidor HTTP/1.1 em memória) cobrindo Capa PT/EN, modal do Selo da Tríade (`IN DEVELOPMENT` + `Escape`), Nicho B (`2015–2025` → `2024` → `Resetar`), Nicho C (`2015–2019` zero estrutural + `2020–2025`), locale EN (`95% CI`, `/100k`, `suppr.`, `NOT ANSWERABLE HERE`), busca `Ctrl+K` (`"selo"` + `Escape`), temas Escuro/Claro e viewport mobile `375×812`.
+* **Eu observei (evidência reproduzível):**
+  * **Reconciliação SQL independente (`DuckDB`):** `sql_bronze_0_17 = 1.982.744`, `sql_study_a = 715`, `sql_study_b = 5.515`, `sql_study_c = 3.992` (`match = True`).
+  * **Prova ao vivo em navegador (`0` erros de console, `0` falhas de rede):** Capa PT/EN, Selo `IN DEVELOPMENT` + `Escape`, Nicho B (`5.515` → `416` → `5.515`, `<=7 anos = 4074 [73,87%]`, `<5`/`supr.`, `NÃO RESPONDÍVEL AQUI`, `.ws-thoth-guardrail`), Nicho C (`3.992`, `2015–2019 = 0`), busca `Ctrl+K` (`"selo"` = `1` resultado), tema Claro/Escuro e mobile `375×812` (`360px <= 375px`, sem overflow horizontal) **todos aprovados**.
+  * **Gates & Testes:** `scripts/verify_release_gates.py` → `7/7 PASSED` (`190` artefatos SHA-256); `pytest -q` → `168 passed`.
+* **O que permanece honestamente declarado (sem superdeclaração):**
+  * Auditoria completa com leitor de tela nativo (NVDA/VoiceOver) e cálculo automatizado de contraste composto pixel-a-pixel permanecem fora do escopo desta rodada; o selo permanece honestamente em **`IN DEVELOPMENT`** até revisão externa / decisão de Gabriel.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar o relatório final da Etapa 6 para autorizar (ou não) `merge`, `push`, `PR` ou `release`.

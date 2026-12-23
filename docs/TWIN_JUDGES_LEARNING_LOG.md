@@ -280,3 +280,64 @@
 * **Nova regra permanente derivada:**
   - **`R-A11Y-01` (Tokens de Contraste & Limites ao Vivo Declarados):** `aria-live` aplica-se apenas a regiões de status dedicadas (nunca ao palco inteiro); nenhuma afirmação `WCAG AA` é publicada sem prova ao vivo em navegador, teclado e leitor de tela.
 * **Passada cega de `Ma'at (Auditor)`:** Concluída (`3735c1de-f253-4298-8919-2abfa69140f8`, somente leitura) sobre `fix/etapa6-a11y-mobile-ci-closure`. Tokens CSS, `<noscript>`, `aria-labelledby`, remoção de `aria-live` em `#wsCustomStage`, `pip==24.3.1` no CI e inventário final confirmados (`D7=1/3` teto sem prova ao vivo, `D12=1/3`; typo `178→179` corrigido). **Etapa 6 APROVADA**; **VETO GERAL** mantido até autorização de Gabriel e prova ao vivo.
+
+
+---
+
+## Entrada 18 — `2026-12-22` (`fix/terminologia-etaria-0-17-eca`) · Terminologia Etária ECA (`0–17`), Revistas-Parâmetro & Proveniência do Selo
+
+* **Escopo:** substituição de `8` ocorrências em `assets/js/workspace-shell.js` (`L1069, 1330, 1398, 1401, 1416, 1432, 1433, 1458`) para `crianças e adolescentes` / `children and adolescents` segundo o ECA (`<12` criança, `12–17` adolescente), preservando `L1417` (`1 to 4`), sem alterar número, faixa, denominador ou definição; registro da regra permanente em `.agent/rules/triad-harness-designer-judge.md` e `README.md` com as `10` revistas-parâmetro e o SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c` de `media_1797967364202_2fc2e0ad.jpg`.
+* **Novas regras permanentes derivadas:**
+  - **`R-TERM-01` (Terminologia Etária ECA `0–17`):** o recorte `0–17` nunca reduz adolescentes (`12–17`) a "crianças"; usa `crianças e adolescentes` / `infantojuvenil` (`children and adolescents aged 0–17`), reservando `Pediatric` ao nome técnico do observatório/serviço quando definido.
+  - **`R-PUB-01` (Rigor de Revistas-Alvo & Bloqueio de Selo):** publicações seguem o parâmetro editorial das `10` revistas de saúde pública/pediatria listadas; risco à publicação científica ou veto de `Ma'at` bloqueia prospecção e aplicação do selo `VERIFIED EVIDENCE`.
+* **Auditoria de `Ma'at (Auditor)`:** Auditoria cega concluída (`fddf1616-3822-45c0-81e6-906b15dd0197`, somente leitura) sobre `fix/terminologia-etaria-0-17-eca`. Terminologia ECA (`8` + `L1176`), Selo `IN DEVELOPMENT` discreto em todos os painéis, aviso `not peer review` e busca `"selo"` confirmados (`D1–D6,D8–D11=2/3; D7=1/3; D12=1/3`; handler `Escape` adicionado ao modal). Bloco 1 **APROVADO**; **VETO GERAL** mantido sobre `VERIFIED EVIDENCE` e `WCAG AA` até prova ao vivo.
+
+---
+
+## Entrada 19 — `2026-12-22` (`feat/grande-atualizacao-etapa1-coleta-bc`) · Etapa 1: Bronze `2015–2025`, Separação de Rejeições & Régua RECORD/10 Revistas
+
+* **Escopo:** `core/contracts.py`, `core/bronze.py`, `core/protocol_gate.py`, `studies/series_2015_2025.py`, `tests/test_menu_especial_and_studies.py`, `tests/test_series_2015_2025.py`.
+* **Descoberta metodológica relevante (Estudo C):** Na base SIH/SUS MG `0–17` (`2020–2025`), `100%` das `3.992` AIHs identificadas estão codificadas em `B34.2` (`U07.1 = 0`, `U07.2 = 0`), refletindo a regra de faturamento hospitalar do SUS e exigindo transparência explícita nos termos do *RECORD Statement* (não tratar `B34.2` como sinônimo de confirmação laboratorial sem vínculo SIVEP-Gripe).
+* **Nova regra permanente derivada:**
+  - **`R-BRONZE-02` (Partição Explícita de Rejeições Etárias):** Toda ingestão Bronze separa `rejected_adults_18_plus`, `rejected_invalid_age` e `rejected_unknown_age`, mantendo a soma exata `rejected_adults_or_invalid_age` sem misturar adultos com registros ignorados ou inválidos.
+
+---
+
+## Entrada 20 — `2026-12-22` (`feat/grande-atualizacao-etapa2-faixas-etarias`) · Etapa 2: Supressão 2D, Ataque de Derivação `k/4k` & Fechamento das Ressalvas P1
+
+* **Escopo:** `studies/series_2015_2025.py`, `studies/etapa2_age_matrix.py`, `tests/test_etapa2_age_matrix.py`.
+* **Causa raiz capturada pelo próprio solver:** em matrizes esparsas (Estudo A, `<1 ano` em Montes Claros), `k` células `<5` cuja soma iguala `k` ou `4k` em um total marginal aberto (`5 = 5×1`) permitem reconstrução exata mesmo quando `k >= 2`.
+* **Nova regra permanente derivada:**
+  - **`R-PRIV-03` (Supressão 2D Iterativa & Guarda de Limite `k/4k`):** Toda matriz 2D executa supressão complementar iterativa em linhas, colunas e marginais, bloqueando totais onde `residual == k` ou `residual == 4k`, com verificação automática via `run_derivation_attack`.
+
+---
+
+## Entrada 21 — `2026-12-22` (`feat/grande-atualizacao-etapa3-perguntas-bc`) · Etapa 3: Catálogo de Respondibilidade B/C & Fronteira SIH/SUS vs SINAN/SIVEP-Gripe
+
+* **Escopo:** `studies/etapa3_questions_bc.py`, `tests/test_etapa3_questions_bc.py`.
+* **Nova regra permanente derivada:**
+  - **`R-SCI-01` (Fronteira Explícita de Respondibilidade):** Perguntas sobre incidência populacional, letalidade geral, efetividade vacinal, variantes, soroterapia pré-hospitalar ou óbitos fora do hospital são marcadas `not_answerable` no SIH/SUS isolado, declarando os sistemas externos necessários (`SINAN`, `SIM`, `SIVEP-Gripe`, `e-SUS Notifica`, `SI-PNI`).
+
+---
+
+## Entrada 22 — `2026-12-22` (`feat/grande-atualizacao-etapa4-paineis-bc`) · Etapa 4: Payload B/C `2015–2025` Sem Hardcode & Exportação Segura
+
+* **Escopo:** `scripts/sync_bc_2015_2025_payload.py`, `assets/js/bc-series-data.js`, `assets/js/workspace-shell.js`, `index.html`, `tests/test_etapa4_bc_panels.py`.
+* **Nova regra permanente derivada:**
+  - **`R-UI-02` (Payload Estático Derivado & Exportação Agregada):** Todo payload JS de painel nasce exclusivamente de gerador determinístico sobre JSONs já auditados (`scripts/sync_bc_2015_2025_payload.py`), e botões de exportação pública emitem somente as linhas agregadas já suprimidas exibidas na tela.
+
+---
+
+## Entrada 23 — `2026-12-22` (`feat/grande-atualizacao-etapa5-design-thoth`) · Etapa 5: Design `Thoth`, Paridade de Locale PT↔EN & Movimento Reduzido
+
+* **Escopo:** `assets/css/workspace.css`, `assets/js/workspace-shell.js`, `assets/js/triad-seal.js`, `scripts/sync_bc_2015_2025_payload.py`, `assets/js/bc-series-data.js`, `tests/test_etapa4_bc_panels.py`.
+* **Nova regra permanente derivada:**
+  - **`R-THOTH-01` (Paridade de Locale & Salvaguarda Científica Transversal):** Todo indicador numérico e célula suprimida respeita o locale ativo (`95% CI` / ponto / `suppr.` em EN; `IC 95%` / vírgula / `supr.` / `/100 mil` em PT), acompanhado da salvaguarda `AIH ≠ paciente` e suporte CSS a `:focus-visible` e `prefers-reduced-motion`.
+
+---
+
+## Entrada 24 — `2026-12-22` (`feat/grande-atualizacao-etapa6-auditoria-final`) · Etapa 6: Reconciliação SQL Independente & Prova Ao Vivo em Navegador
+
+* **Escopo:** Reconciliação DuckDB SQL vs Python/JSON, prova ao vivo em navegador (Capa, Nichos B/C, filtros, PT/EN, busca `Ctrl+K`, Selo `IN DEVELOPMENT`, temas Claro/Escuro, mobile `375×812`), `scripts/verify_release_gates.py`, `pytest`.
+* **Nova regra permanente derivada:**
+  - **`R-LIVE-01` (Servidor Local em Memória para Prova Estática em Windows/OneDrive):** Em auditorias ao vivo locais sob diretórios sincronizados pelo OneDrive, servir assets estáticos via `ThreadingHTTPServer` pré-carregado em RAM elimina `ERR_CONNECTION_RESET` em arquivos JS maiores (`workspace-shell.js`) e permite verificação determinística sem alterar o repositório.

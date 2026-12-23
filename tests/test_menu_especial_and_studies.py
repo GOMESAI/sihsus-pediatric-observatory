@@ -198,3 +198,54 @@ def test_shared_repository_series_reuses_raw_dbcs_without_duplication(tmp_path: 
         assert dec.proceeded is True
         assert dec.summary["pediatric_envelope"]["adults_included_count"] == 0
 
+
+def test_barreira1_age_boundaries_and_rejection_partition() -> None:
+    """Verify exact 0-17 boundary mapping and partition into 18+ adults, invalid age, and unknown age."""
+    base = {
+        "MUNIC_RES": "310620", "MUNIC_MOV": "310620", "SEXO": "1",
+        "DT_INTER": "20240110", "DT_SAIDA": "20240112", "DIAG_PRINC": "T632",
+        "IDENT": "1", "DIAS_PERM": "2", "VAL_TOT": "100.00",
+        "_bronze_source_file": "SYNTH.dbc", "_bronze_sha256": "c" * 64,
+        "_bronze_competency": "2024-01", "_bronze_uf": "MG",
+        "_bronze_ingested_at": "2026-12-22T00:00:00+00:00",
+    }
+    cases = [
+        ("9901", "2", "15", "< 1 year"),       # 15 days -> 0y
+        ("9902", "3", "11", "< 1 year"),       # 11 months -> 0y
+        ("9903", "4", "0", "< 1 year"),        # 0y
+        ("9904", "4", "1", "1 to 4 years"),    # 1y
+        ("9905", "4", "4", "1 to 4 years"),    # 4y
+        ("9906", "4", "5", "5 to 9 years"),    # 5y
+        ("9907", "4", "9", "5 to 9 years"),    # 9y
+        ("9908", "4", "10", "10 to 14 years"), # 10y
+        ("9909", "4", "14", "10 to 14 years"), # 14y
+        ("9910", "4", "15", "15 to 17 years"), # 15y
+        ("9911", "4", "17", "15 to 17 years"), # 17y
+        ("9912", "4", "18", None),             # 18y -> adult 18+
+        ("9913", "5", "2", None),              # 102y -> adult 18+
+        ("9914", "4", "-3", None),             # negative -> invalid age
+        ("9915", "8", "10", None),             # bad COD_IDADE -> invalid age
+        ("9916", "9", "99", None),             # unknown COD_IDADE='9' -> unknown age
+        ("9917", "4", "", None),               # blank IDADE -> unknown age
+    ]
+    rows = [{**base, "N_AIH": nid, "COD_IDADE": cod, "IDADE": age} for nid, cod, age, _ in cases]
+    df = validate_bronze_schema(pd.DataFrame(rows))
+    ped_df, rej_df, stats = enforce_pediatric_envelope(df)
+
+    expected_ped = {nid: stratum for nid, _, _, stratum in cases if stratum is not None}
+    assert len(ped_df) == len(expected_ped) == 11
+    for nid, stratum in expected_ped.items():
+        actual = ped_df.loc[ped_df["N_AIH"] == nid, "FAIXA_ETARIA"].iloc[0]
+        assert actual == stratum
+
+    assert len(rej_df) == 6
+    assert stats["rejected_adults_18_plus"] == 2
+    assert stats["rejected_invalid_age"] == 2
+    assert stats["rejected_unknown_age"] == 2
+    assert (
+        stats["rejected_adults_18_plus"] + stats["rejected_invalid_age"] + stats["rejected_unknown_age"]
+        == stats["rejected_adults_or_invalid_age"]
+        == 6
+    )
+
+

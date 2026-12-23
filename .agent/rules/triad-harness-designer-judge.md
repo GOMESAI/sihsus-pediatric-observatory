@@ -55,3 +55,17 @@ Este documento institui permanentemente **`Thoth (Assinatura/Expansão/Evidênci
 2. **Executar com escopo mínimo (`NIST AI RMF`):** **`Thoth`** (evidência pública/selo/Harness/design científico) e/ou **`Ptah (Executor)`** (engenharia/privacidade/testes/CI) implementam mudanças determinísticas, zero microdado bruto e zero nova dependência não autorizada.
 3. **Auditar independentemente:** **`Ma'at (Auditor)`** tenta refutar cada conclusão em passada cega com a rubrica `D1–D12` + lentes **Chartability/Okabe-Ito**, **Kahn/RECORD** e **CDC/Eurostat SDC** (vetando qualquer selo/afirmação sem evidência).
 4. **Documentar e travar:** atualizar `docs/TWIN_JUDGES_LEARNING_LOG.md`, cumprir **`R-DIARY-01`** (`docs/AUTHOR_DEVELOPMENT_DIARY.md` + SSOT), rodar gates e `pytest`, e **parar aguardando autorização explícita** para `push`, merge, tag ou release.
+
+
+---
+
+## 4. Regra Permanente — Otimização de Prompts SIH/SUS, Revistas-Parâmetro, Terminologia ECA (`0–17`) & Proveniência do Selo
+
+1. **Pré-análise obrigatória (somente leitura):** antes de executar qualquer alteração, realizar varredura somente leitura; qualquer nova ferramenta ou função exige registro prévio de ganho, custo, risco e teste.
+2. **Parâmetro de rigor científico (10 revistas-alvo):** todo conteúdo científico publicado toma como referência editorial e metodológica: *Epidemiologia e Serviços de Saúde*, *Cadernos de Saúde Pública*, *Revista de Saúde Pública*, *Jornal de Pediatria*, *Revista Brasileira de Epidemiologia*, *BMC Public Health*, *PLOS ONE*, *BMJ Open*, *The Lancet Child & Adolescent Health* e *Pediatrics*.
+3. **Terminologia etária ECA (`0–17`):** pelo Estatuto da Criança e do Adolescente (Lei 8.069/1990), **criança** é a pessoa até 12 anos incompletos (`0–11`) e **adolescente** a de 12 a 18 incompletos (`12–17`). O recorte completo `0–17` do observatório deve ser nomeado **`crianças e adolescentes`** ou **`infantojuvenil`** (em inglês: **`children and adolescents aged 0–17`**). `Pediatric` / `Pediátrico` pode permanecer como nome técnico do observatório/serviço quando definido, jamais convertendo adolescentes em crianças.
+4. **Prospecção visual honesta (`Thoth`) & Veto Científico (`Ma'at`):** sinalização de valor para recrutadores, empresas e instituições ocorre de forma sutil e visual (selo, assinatura e microinteração sem poluição), exclusivamente sobre evidência verificada. `Ma'at` aplica rubricas explícitas em todas as etapas; qualquer risco à publicação científica bloqueia prospecção e selo.
+5. **Origem dos juízes, localização/hash do selo & motivo de não introdução no painel:**
+   - **Origem:** a identidade da Tríade Egípcia (`Ptah` · `Ma'at` · `Thoth`) foi formalizada no Diário (`docs/AUTHOR_DEVELOPMENT_DIARY.md`) antes da etapa do selo, sem substituir as funções técnicas.
+   - **Localização e hash da imagem de referência do selo atualizada:** `media_1797967364202_2fc2e0ad.jpg` (`209.329` bytes · SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c`), complementando os protótipos vetoriais em `seal_prototypes_triad_review.md` (`VERIFIED EVIDENCE` / `IN DEVELOPMENT` / sem selo).
+   - **Por que o selo ainda NÃO foi introduzido no painel:** o **VETO GERAL de `Ma'at`** permanece ativo enquanto `D7 = 1/3` (contraste/teclado/leitor de tela/mobile ao vivo), `D12 = 1/3` e runtime JS/browser permanecem `NÃO VERIFICADO`. Pela regra da Tríade, nenhum selo `VERIFIED EVIDENCE` entra no painel com `D7`/`D12` ou prova ao vivo em aberto.

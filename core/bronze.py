@@ -35,6 +35,11 @@ BRONZE_SERIES_COLUMNS: tuple[str, ...] = (
     "DIAS_PERM",
     "VAL_TOT",
     "MORTE",
+    "CID_MORTE",
+    "MARCA_UTI",
+    "UTI_MES_TO",
+    "VAL_UTI",
+    "PROC_REA",
     "CAR_INT",
     "ESPEC",
     "CNES",
@@ -225,6 +230,9 @@ def ingest_repository_series_to_bronze(
     total_raw_rows = 0
     total_ped_rows = 0
     total_rejected_adults = 0
+    total_rejected_adults_18_plus = 0
+    total_rejected_invalid_age = 0
+    total_rejected_unknown_age = 0
     per_file_stats: List[Dict[str, Any]] = []
     ingested_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -248,6 +256,9 @@ def ingest_repository_series_to_bronze(
             ped_df, _, env_stats = enforce_pediatric_envelope(raw_df)
             total_ped_rows += int(env_stats["pediatric_0_17_rows"])
             total_rejected_adults += int(env_stats["rejected_adults_or_invalid_age"])
+            total_rejected_adults_18_plus += int(env_stats.get("rejected_adults_18_plus", 0))
+            total_rejected_invalid_age += int(env_stats.get("rejected_invalid_age", 0))
+            total_rejected_unknown_age += int(env_stats.get("rejected_unknown_age", 0))
 
             for col in BRONZE_SERIES_COLUMNS:
                 if col not in ped_df.columns:
@@ -272,6 +283,9 @@ def ingest_repository_series_to_bronze(
                     "raw_rows": int(env_stats["input_rows"]),
                     "pediatric_0_17_rows": int(env_stats["pediatric_0_17_rows"]),
                     "rejected_18_plus_or_invalid": int(env_stats["rejected_adults_or_invalid_age"]),
+                    "rejected_adults_18_plus": int(env_stats.get("rejected_adults_18_plus", 0)),
+                    "rejected_invalid_age": int(env_stats.get("rejected_invalid_age", 0)),
+                    "rejected_unknown_age": int(env_stats.get("rejected_unknown_age", 0)),
                 }
             )
     finally:
@@ -298,6 +312,9 @@ def ingest_repository_series_to_bronze(
             "raw_rows_scanned": total_raw_rows,
             "pediatric_0_17_retained": total_ped_rows,
             "rejected_adults_or_invalid_age": total_rejected_adults,
+            "rejected_adults_18_plus": total_rejected_adults_18_plus,
+            "rejected_invalid_age": total_rejected_invalid_age,
+            "rejected_unknown_age": total_rejected_unknown_age,
             "supports_all_studies": ["study_a_pediatric_mh", "study_b_scorpionism", "study_c_covid19"],
             "per_file_receipts": per_file_stats,
         },

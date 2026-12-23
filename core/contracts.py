@@ -147,6 +147,9 @@ class GateDecisionReceipt:
     output_namespace: str
     proceeded: bool
     summary: Dict[str, Any] = field(default_factory=dict)
+    rejected_adults_18_plus: int = 0
+    rejected_invalid_age: int = 0
+    rejected_unknown_age: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -183,11 +186,37 @@ def enforce_pediatric_envelope(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataF
     if len(pediatric_df) > 0:
         validate_pediatric_study_frame(pediatric_df)
 
+    adults_mask = working["IDADE_ANOS"].notna() & (working["IDADE_ANOS"] > PEDIATRIC_AGE_MAX)
+    non_adult_rejected_mask = ~valid_mask & ~adults_mask
+
+    raw_idade = (
+        working["IDADE"].astype(str).str.strip()
+        if "IDADE" in working.columns
+        else pd.Series("", index=working.index)
+    )
+    raw_cod = (
+        working["COD_IDADE"].astype(str).str.strip()
+        if "COD_IDADE" in working.columns
+        else pd.Series("", index=working.index)
+    )
+    unknown_tokens = {"", "nan", "None", "NA", "NaN", "<NA>"}
+    unknown_mask = non_adult_rejected_mask & (
+        raw_idade.isin(unknown_tokens) | raw_cod.isin(unknown_tokens | {"0", "9"})
+    )
+    invalid_mask = non_adult_rejected_mask & ~unknown_mask
+
+    rejected_adults_18_plus = int(adults_mask.sum())
+    rejected_unknown_age = int(unknown_mask.sum())
+    rejected_invalid_age = int(invalid_mask.sum())
+
     stats = {
         "barrier": "PEDIATRIC_ENVELOPE_0_17",
         "input_rows": int(len(working)),
         "pediatric_0_17_rows": int(len(pediatric_df)),
         "rejected_adults_or_invalid_age": int(len(rejected_df)),
+        "rejected_adults_18_plus": rejected_adults_18_plus,
+        "rejected_invalid_age": rejected_invalid_age,
+        "rejected_unknown_age": rejected_unknown_age,
         "adults_included_count": 0,
     }
     return pediatric_df, rejected_df, stats
