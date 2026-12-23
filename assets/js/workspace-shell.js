@@ -1117,6 +1117,8 @@
     } else if (isB) {
       const b = nd.study_b_scorpionism;
       const bFull = (global.BC_SERIES_2015_2025 || {}).study_b_scorpionism;
+      const urlPeriod = new URLSearchParams(global.location.search).get('period');
+      if (urlPeriod === '2024' || urlPeriod === '2015-2025') global.__bcPeriodFilter = urlPeriod;
       const periodMode = (global.__bcPeriodFilter || '2015-2025');
       const use2024 = periodMode === '2024';
       const activeTotal = use2024 ? b.primaryAihs : (bFull ? bFull.totalAih : b.primaryAihs);
@@ -1181,6 +1183,8 @@
     } else {
       const c = nd.study_c_covid19;
       const cFull = (global.BC_SERIES_2015_2025 || {}).study_c_covid19;
+      const urlPeriod = new URLSearchParams(global.location.search).get('period');
+      if (urlPeriod === '2024' || urlPeriod === '2015-2025') global.__bcPeriodFilter = urlPeriod;
       const periodMode = (global.__bcPeriodFilter || '2015-2025');
       const use2024 = periodMode === '2024';
       const activeTotal = use2024 ? c.unionTotal : (cFull ? cFull.totalAih : c.unionTotal);
@@ -2643,7 +2647,14 @@
 
     document.querySelectorAll('[data-bc-period]').forEach(btn => {
       btn.addEventListener('click', () => {
-        global.__bcPeriodFilter = btn.dataset.bcPeriod === '2024' ? '2024' : '2015-2025';
+        const nextP = btn.dataset.bcPeriod === '2024' ? '2024' : '2015-2025';
+        global.__bcPeriodFilter = nextP;
+        try {
+          const u = new URL(global.location.href);
+          if (nextP === '2024') u.searchParams.set('period', '2024');
+          else u.searchParams.delete('period');
+          global.history.replaceState(null, '', u.toString());
+        } catch (_) {}
         renderWorkspaceShell();
       });
     });
@@ -2651,6 +2662,11 @@
     document.querySelectorAll('[data-bc-reset]').forEach(btn => {
       btn.addEventListener('click', () => {
         global.__bcPeriodFilter = '2015-2025';
+        try {
+          const u = new URL(global.location.href);
+          u.searchParams.delete('period');
+          global.history.replaceState(null, '', u.toString());
+        } catch (_) {}
         renderWorkspaceShell();
       });
     });

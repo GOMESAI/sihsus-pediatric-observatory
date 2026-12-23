@@ -225,8 +225,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 249645,
-      "sha256": "8591783575ee08f99fdce70396080d2ba3fbc31960514fa26e89681521c0aba9"
+      "size_bytes": 250499,
+      "sha256": "5e79693e507f6485f2d0d771f93fd008d5fb68dc961254fa500ece55df660df3"
     },
     {
       "path": "bi/POWERBI_INTEGRATION_GUIDE.md",
@@ -316,7 +316,7 @@
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
       "size_bytes": 5555,
-      "sha256": "962b418328f4807a28f3d8ce46d0581ac06c4de0ad926208befea66be2178930"
+      "sha256": "6ac83effe13c65d4663d527c2607837b15a2c27c8a646ed358bb59d5fcb2ed56"
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
@@ -326,7 +326,7 @@
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 15777,
-      "sha256": "2f99d6c9ef3f81097bca27dc83cd87f0587bd212dac3613e9d059086f5e0f162"
+      "sha256": "629b035d57d0c9547b7caeaeb33085acebe8d13ab2c0f282978e2ecb579a1025"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -561,7 +561,7 @@
     {
       "path": "index.html",
       "size_bytes": 889039,
-      "sha256": "51cb2026093796138ad6c4578aa6a432e7fc39f657f3dcfa3057bc54aad2a34a"
+      "sha256": "24d9314669a5d2b4fd489cd90379243c5bf2ac169e05d578d9b4045a688f1a58"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -810,8 +810,8 @@
     },
     {
       "path": "tests/test_etapa4_bc_panels.py",
-      "size_bytes": 2383,
-      "sha256": "0edae719a12a0f5bf213a8d0207599705e23ec776a6c9eb40cb14d86b44b8d0b"
+      "size_bytes": 2443,
+      "sha256": "1977e6b8651a68ef62fea9cc7e63576959a75c6e1dcdfb7e167c8c2cbbc1a119"
     },
     {
       "path": "tests/test_etapa4_ssot_gate_manifest_truth.py",
@@ -871,7 +871,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "bcbf70cd9a073c88c9987804e1afe0c9a0808e3ee1612331ed3d4edc8ecb4ec8"
+      "sha256": "d8551a2610ec1d060df43ef5abedce436213161df3c4e1b46531dc1e1a7ab8ce"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",

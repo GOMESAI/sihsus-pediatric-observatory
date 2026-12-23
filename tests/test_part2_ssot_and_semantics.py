@@ -49,8 +49,8 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert "104 pytest" not in html
     assert "104 testes" not in html
     assert "104 Pytest" not in html
-    assert "155 pytest" in html
-    assert "155 testes" in html
+    assert "168 pytest" in html
+    assert "168 testes" in html
 
     # 3. Scientific semantics fixed in annual 2024 report
     ann = Path("docs/annual_2024_report.md").read_text(encoding="utf-8")
@@ -62,13 +62,13 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     # 4. Build Journal & AI Disclosure aligned (no stale 63/96 test claims or v5.3.0 header)
     bj = Path("docs/BUILD_JOURNAL.md").read_text(encoding="utf-8")
     assert "`v1.0` → `v5.7.0`" in bj
-    assert "`51` Diary Entries" in bj
+    assert "`57` Diary Entries" in bj
     assert "`96` automated checks" not in bj
     assert "`96` testes `pytest`" not in bj
 
     aid = Path("docs/AI_DISCLOSURE_AND_PROVENANCE.md").read_text(encoding="utf-8")
     assert "`63` automated `pytest`" not in aid
-    assert "`155` automated `pytest`" in aid
+    assert "`168` automated `pytest`" in aid
 
     # 5. Zero live broken old Pages URL in tracked public docs/UI
     for rel in ("README.md", "PROJECT_METADATA.json", "CITATION.cff", "index.html", "assets/js/project-profile.js", "assets/js/workspace-shell.js"):

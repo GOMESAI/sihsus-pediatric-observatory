@@ -58,6 +58,7 @@ def test_etapa5_thoth_polish_and_locale_parity() -> None:
     assert "132-DBC CLI batch Pending" not in ws
     assert "95% CI" in ws and "/100 mil" in ws
     assert "suppr." in ws and "ws-thoth-guardrail" in ws
+    assert "URLSearchParams" in ws and "replaceState" in ws
     assert "prefers-reduced-motion" in wcss
     bc_js = Path("assets/js/bc-series-data.js").read_text(encoding="utf-8")
     assert "Other municipalities (>=5 & grouped tail)" in bc_js
