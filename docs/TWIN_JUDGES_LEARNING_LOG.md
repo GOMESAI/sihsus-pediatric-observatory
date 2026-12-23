@@ -333,3 +333,11 @@
 * **Escopo:** `assets/css/workspace.css`, `assets/js/workspace-shell.js`, `assets/js/triad-seal.js`, `scripts/sync_bc_2015_2025_payload.py`, `assets/js/bc-series-data.js`, `tests/test_etapa4_bc_panels.py`.
 * **Nova regra permanente derivada:**
   - **`R-THOTH-01` (Paridade de Locale & Salvaguarda Científica Transversal):** Todo indicador numérico e célula suprimida respeita o locale ativo (`95% CI` / ponto / `suppr.` em EN; `IC 95%` / vírgula / `supr.` / `/100 mil` em PT), acompanhado da salvaguarda `AIH ≠ paciente` e suporte CSS a `:focus-visible` e `prefers-reduced-motion`.
+
+---
+
+## Entrada 24 — `2026-12-22` (`feat/grande-atualizacao-etapa6-auditoria-final`) · Etapa 6: Reconciliação SQL Independente & Prova Ao Vivo em Navegador
+
+* **Escopo:** Reconciliação DuckDB SQL vs Python/JSON, prova ao vivo em navegador (Capa, Nichos B/C, filtros, PT/EN, busca `Ctrl+K`, Selo `IN DEVELOPMENT`, temas Claro/Escuro, mobile `375×812`), `scripts/verify_release_gates.py`, `pytest`.
+* **Nova regra permanente derivada:**
+  - **`R-LIVE-01` (Servidor Local em Memória para Prova Estática em Windows/OneDrive):** Em auditorias ao vivo locais sob diretórios sincronizados pelo OneDrive, servir assets estáticos via `ThreadingHTTPServer` pré-carregado em RAM elimina `ERR_CONNECTION_RESET` em arquivos JS maiores (`workspace-shell.js`) e permite verificação determinística sem alterar o repositório.

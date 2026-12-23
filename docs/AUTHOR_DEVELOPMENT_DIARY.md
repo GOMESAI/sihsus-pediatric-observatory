@@ -974,3 +974,21 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei nesta etapa:** inspeção ao vivo em navegador desktop/mobile, leitura de tela (NVDA/VoiceOver), zoom 200% e cliques de 100% das rotas (escopo exclusivo da **Etapa 6**).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 5 para liberar a **Etapa 6 — Testes, Auditoria ao Vivo em Navegador & Passada Cega Final de `Ma'at`**.
+
+---
+
+### Entrada 57 — 2026-12-22 (`feat/grande-atualizacao-etapa6-auditoria-final`) · Etapa 6: Reconciliação SQL Independente, Prova Ao Vivo em Navegador & Fechamento da Grande Atualização
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega final de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Fechar o P2 menor de `workspace-shell.js:1157` (`fmtDec(b.meanLosDays)` no modo `2024` de B).
+  2. Executar reconciliação independente em **DuckDB SQL puro** diretamente sobre `data/bronze/RDMG_2015_2025_pediatric_bronze.parquet` contra as saídas Python/JS.
+  3. Executar **prova ao vivo em navegador real** (`http://127.0.0.1:8766/index.html`, servidor HTTP/1.1 em memória) cobrindo Capa PT/EN, modal do Selo da Tríade (`IN DEVELOPMENT` + `Escape`), Nicho B (`2015–2025` → `2024` → `Resetar`), Nicho C (`2015–2019` zero estrutural + `2020–2025`), locale EN (`95% CI`, `/100k`, `suppr.`, `NOT ANSWERABLE HERE`), busca `Ctrl+K` (`"selo"` + `Escape`), temas Escuro/Claro e viewport mobile `375×812`.
+* **Eu observei (evidência reproduzível):**
+  * **Reconciliação SQL independente (`DuckDB`):** `sql_bronze_0_17 = 1.982.744`, `sql_study_a = 715`, `sql_study_b = 5.515`, `sql_study_c = 3.992` (`match = True`).
+  * **Prova ao vivo em navegador (`0` erros de console, `0` falhas de rede):** Capa PT/EN, Selo `IN DEVELOPMENT` + `Escape`, Nicho B (`5.515` → `416` → `5.515`, `<=7 anos = 4074 [73,87%]`, `<5`/`supr.`, `NÃO RESPONDÍVEL AQUI`, `.ws-thoth-guardrail`), Nicho C (`3.992`, `2015–2019 = 0`), busca `Ctrl+K` (`"selo"` = `1` resultado), tema Claro/Escuro e mobile `375×812` (`360px <= 375px`, sem overflow horizontal) **todos aprovados**.
+  * **Gates & Testes:** `scripts/verify_release_gates.py` → `7/7 PASSED` (`190` artefatos SHA-256); `pytest -q` → `168 passed`.
+* **O que permanece honestamente declarado (sem superdeclaração):**
+  * Auditoria completa com leitor de tela nativo (NVDA/VoiceOver) e cálculo automatizado de contraste composto pixel-a-pixel permanecem fora do escopo desta rodada; o selo permanece honestamente em **`IN DEVELOPMENT`** até revisão externa / decisão de Gabriel.
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar o relatório final da Etapa 6 para autorizar (ou não) `merge`, `push`, `PR` ou `release`.
