@@ -291,3 +291,12 @@
   - **`R-TERM-01` (Terminologia Etária ECA `0–17`):** o recorte `0–17` nunca reduz adolescentes (`12–17`) a "crianças"; usa `crianças e adolescentes` / `infantojuvenil` (`children and adolescents aged 0–17`), reservando `Pediatric` ao nome técnico do observatório/serviço quando definido.
   - **`R-PUB-01` (Rigor de Revistas-Alvo & Bloqueio de Selo):** publicações seguem o parâmetro editorial das `10` revistas de saúde pública/pediatria listadas; risco à publicação científica ou veto de `Ma'at` bloqueia prospecção e aplicação do selo `VERIFIED EVIDENCE`.
 * **Auditoria de `Ma'at (Auditor)`:** Auditoria cega concluída (`fddf1616-3822-45c0-81e6-906b15dd0197`, somente leitura) sobre `fix/terminologia-etaria-0-17-eca`. Terminologia ECA (`8` + `L1176`), Selo `IN DEVELOPMENT` discreto em todos os painéis, aviso `not peer review` e busca `"selo"` confirmados (`D1–D6,D8–D11=2/3; D7=1/3; D12=1/3`; handler `Escape` adicionado ao modal). Bloco 1 **APROVADO**; **VETO GERAL** mantido sobre `VERIFIED EVIDENCE` e `WCAG AA` até prova ao vivo.
+
+---
+
+## Entrada 19 — `2026-12-22` (`feat/grande-atualizacao-etapa1-coleta-bc`) · Etapa 1: Bronze `2015–2025`, Separação de Rejeições & Régua RECORD/10 Revistas
+
+* **Escopo:** `core/contracts.py`, `core/bronze.py`, `core/protocol_gate.py`, `studies/series_2015_2025.py`, `tests/test_menu_especial_and_studies.py`, `tests/test_series_2015_2025.py`.
+* **Descoberta metodológica relevante (Estudo C):** Na base SIH/SUS MG `0–17` (`2020–2025`), `100%` das `3.992` AIHs identificadas estão codificadas em `B34.2` (`U07.1 = 0`, `U07.2 = 0`), refletindo a regra de faturamento hospitalar do SUS e exigindo transparência explícita nos termos do *RECORD Statement* (não tratar `B34.2` como sinônimo de confirmação laboratorial sem vínculo SIVEP-Gripe).
+* **Nova regra permanente derivada:**
+  - **`R-BRONZE-02` (Partição Explícita de Rejeições Etárias):** Toda ingestão Bronze separa `rejected_adults_18_plus`, `rejected_invalid_age` e `rejected_unknown_age`, mantendo a soma exata `rejected_adults_or_invalid_age` sem misturar adultos com registros ignorados ou inválidos.

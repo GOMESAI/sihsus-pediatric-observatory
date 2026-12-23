@@ -6,7 +6,7 @@
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
   "git_commit": "8675df26f29866ef209b9c32fca908aa1cd4112e",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 181,
+  "artifact_count": 183,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -96,7 +96,7 @@
     {
       "path": "README.md",
       "size_bytes": 46702,
-      "sha256": "ecf8b72865bbf4c38a1ce592302f77f076a0080d7542733e52a39e545b32ffcd"
+      "sha256": "bdb22ca0d42fe3e0be589c267d9b6c7a16c8570e3e492be420ce8464729f06a0"
     },
     {
       "path": "SECURITY.md",
@@ -196,7 +196,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "f8aa98ff679df8b3aba03ccede52e11788930aeecb177c16eacefdc373449c19"
+      "sha256": "29e87bd49f12e7d2596c755e0296bdbe0f6ab1c96c4e330b72e46aa9b64f94c6"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -285,13 +285,13 @@
     },
     {
       "path": "core/bronze.py",
-      "size_bytes": 12218,
-      "sha256": "ec6cd17af51c25108035fdd6606d61809becacb4f6d1a2fbaa3deb2e7c5ce26e"
+      "size_bytes": 13156,
+      "sha256": "4509f48eef90be63976784331c623b2fbe2094849c9d17fc8dbc822316bf8ad6"
     },
     {
       "path": "core/contracts.py",
-      "size_bytes": 6785,
-      "sha256": "d6d5cad066c83a81fbdef681e610eddd92e81fbacd16fee97777a7b815589f2f"
+      "size_bytes": 7948,
+      "sha256": "2d51629c4bdfb0113e3690418ff2adeed9c4d4fed0e0b0665a558cc1c471b38e"
     },
     {
       "path": "core/dbc_adapter.py",
@@ -305,8 +305,8 @@
     },
     {
       "path": "core/protocol_gate.py",
-      "size_bytes": 6446,
-      "sha256": "c3601abc2f9e3a347c07988104d6cb156fee47570ced87337ea2c9312e6a55c8"
+      "size_bytes": 6896,
+      "sha256": "63e341115aeec9ff8d5f6f62599fd92cd64569d6f22e40424e726a4a62ef8756"
     },
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
@@ -315,8 +315,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 220787,
-      "sha256": "97572aba41e44883f1fc9f0a13c9450b001512efa831319f5c449ec062befbf4"
+      "size_bytes": 224559,
+      "sha256": "0661933259fcfe366e3bf927b01616f5848fbe9ba4b3f94be508e587512d6311"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -450,8 +450,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 58818,
-      "sha256": "4fb7576a00aa59daf673239181378ea3bcc5863a36240a832a53b2f5f0228c18"
+      "size_bytes": 59914,
+      "sha256": "d4dc299a4e2e88ccea7d81b3aac0700c3e717636dc4d651d6d0e65446ad16555"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -684,6 +684,11 @@
       "sha256": "aacea8f5e1eccedb2b0bc6a811214fb478cddccf0d6c34b0f2008b2ec72628d7"
     },
     {
+      "path": "studies/series_2015_2025.py",
+      "size_bytes": 14986,
+      "sha256": "28ca716bc95f7eddf5109a8d7f0576747ff1f5e775dd85c2e7251b366dd329fd"
+    },
+    {
       "path": "studies/study_a_pediatric_mh/__init__.py",
       "size_bytes": 100,
       "sha256": "410730c7f47003daba6198ab7f4f70ffe4030292b83b25ccb5831419f51429c6"
@@ -800,8 +805,8 @@
     },
     {
       "path": "tests/test_menu_especial_and_studies.py",
-      "size_bytes": 9650,
-      "sha256": "dac4e9112be38e586de4ff367ad17b12dd72c65c9ab2ffd632914a9625c6f0fa"
+      "size_bytes": 12174,
+      "sha256": "f58303ef19db7f03ccc6f0867f2e309214509953b445874c8628b4c7523d9f9b"
     },
     {
       "path": "tests/test_niche_hub_and_symbols.py",
@@ -826,12 +831,12 @@
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
       "size_bytes": 9142,
-      "sha256": "ea052337478c46ee8b8149c90cc5e02f529360cfe7a4760f7b55162d38873d42"
+      "sha256": "636115a509d7b11729e41f892950421505e294d05f9b310c5586e3644b6ebc81"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "61ddb7d438bdd1eaa371df9404a3ae4854d7a77e419c5f5e28b1c917db669a38"
+      "sha256": "c11b1b9cf9395ff68ae8a42051be63d5e026d543f3067a78a66d3322ebe57db7"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -882,6 +887,11 @@
       "path": "tests/test_security.py",
       "size_bytes": 2391,
       "sha256": "379548b55f0e55de2243ff284a3b3d1fe7fa943a9d825ad69ebacb07343e7372"
+    },
+    {
+      "path": "tests/test_series_2015_2025.py",
+      "size_bytes": 3941,
+      "sha256": "ed23df2c81507e09d9ce46e2ad42a6797da30c6c92eaf43d821420e1bae46892"
     },
     {
       "path": "tests/test_sql_warehouse_and_bi.py",
