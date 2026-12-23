@@ -943,3 +943,19 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei nesta etapa:** renderização visual, gráficos e filtros interativos nos painéis B/C do `index.html` (Etapas 4 e 5) e testes ao vivo em navegador (`D7`/`D12`).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 3 para liberar a **Etapa 4 — Painéis B e C com Rigor do A** e **Etapa 5 — Design Thoth & Selo da Tríade**.
+
+---
+
+### Entrada 55 — 2026-12-22 (`feat/grande-atualizacao-etapa4-paineis-bc`) · Etapa 4: Painéis B e C `2015–2025` no Frontend Estático (PT/EN), Tabelas Acessíveis, Filtros & Exportação Segura
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Criar o gerador determinístico `scripts/sync_bc_2015_2025_payload.py` para materializar `assets/js/bc-series-data.js` diretamente dos JSONs auditados das Etapas 1–3 (`study_b_2015_2025_summary.json`, `study_c_2015_2025_summary.json`, `etapa3_questions_bc_2015_2025.json`), sem hardcode manual.
+  2. Atualizar os cartões da Capa/Home e `renderNicheHubPage` em `assets/js/workspace-shell.js` (e carregar `assets/js/bc-series-data.js?v=5.7.0` em `index.html`) para exibir a série completa `2015–2025` de **Escorpionismo (B: `5.515` AIHs; `416` em 2024; `122,08/100 mil`)** e **COVID-19 (C: `3.992` AIHs em `2020–2025`; `150` em 2024; `2015–2019 = 0` pré-pandemia; `88,37/100 mil`)** em PT e EN.
+  3. Incluir filtro interativo de período (`2015–2025` vs `2024`), botão `Reset`, exportação CSV pública segura (`Export Safe CSV`), tabelas acessíveis para série anual (`2015–2025`), gravidade por idade (`UTI`, `óbito hospitalar`, `mediana de permanência` com `<5`/`supr.`), fluxo residência→ocorrência, top municípios agrupados, cartões explícitos `NÃO RESPONDÍVEL AQUI` (`SINAN`/`SIM` em B; `SIVEP-Gripe`/`e-SUS`/`SI-PNI` em C) e aviso de comparação exclusivamente estrutural entre A, B e C.
+* **Eu observei (evidência reproduzível):**
+  * `assets/js/bc-series-data.js` gerado (`25.169` bytes), `index.html` atualizado e `tests/test_etapa4_bc_panels.py` validando zero inteiros `1–4` e paridade bilíngue.
+  * Todos os indicadores de `2024` (`416` B, `150` C) permanecem preservados como recorte de `2024` dentro da série `2015–2025`.
+* **O que eu não verifiquei nesta etapa:** refino visual avançado de `Thoth` (contraste WCAG AA, daltonismo, brilho baixo, zoom 200%, leitura de tela ao vivo) e clique em 100% das rotas em navegador real (Etapas 5 e 6).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 4 para liberar a **Etapa 5 — Design Thoth & Selo da Tríade** e **Etapa 6 — Testes & Auditoria Final em Navegador**.

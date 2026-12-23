@@ -317,3 +317,11 @@
 * **Escopo:** `studies/etapa3_questions_bc.py`, `tests/test_etapa3_questions_bc.py`.
 * **Nova regra permanente derivada:**
   - **`R-SCI-01` (Fronteira Explícita de Respondibilidade):** Perguntas sobre incidência populacional, letalidade geral, efetividade vacinal, variantes, soroterapia pré-hospitalar ou óbitos fora do hospital são marcadas `not_answerable` no SIH/SUS isolado, declarando os sistemas externos necessários (`SINAN`, `SIM`, `SIVEP-Gripe`, `e-SUS Notifica`, `SI-PNI`).
+
+---
+
+## Entrada 22 — `2026-12-22` (`feat/grande-atualizacao-etapa4-paineis-bc`) · Etapa 4: Payload B/C `2015–2025` Sem Hardcode & Exportação Segura
+
+* **Escopo:** `scripts/sync_bc_2015_2025_payload.py`, `assets/js/bc-series-data.js`, `assets/js/workspace-shell.js`, `index.html`, `tests/test_etapa4_bc_panels.py`.
+* **Nova regra permanente derivada:**
+  - **`R-UI-02` (Payload Estático Derivado & Exportação Agregada):** Todo payload JS de painel nasce exclusivamente de gerador determinístico sobre JSONs já auditados (`scripts/sync_bc_2015_2025_payload.py`), e botões de exportação pública emitem somente as linhas agregadas já suprimidas exibidas na tela.
