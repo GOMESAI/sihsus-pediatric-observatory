@@ -6,7 +6,7 @@
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
   "git_commit": "8675df26f29866ef209b9c32fca908aa1cd4112e",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 185,
+  "artifact_count": 187,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -96,7 +96,7 @@
     {
       "path": "README.md",
       "size_bytes": 46702,
-      "sha256": "ef02c9d38d7d40a1e3da3bd289ca59dc76bfeec1f23e2a4b051da849a81a7f61"
+      "sha256": "a7ef9676c575f00fe7446e6af95ba3e6d32cc1434563ac0bece1f8bb60d4bc79"
     },
     {
       "path": "SECURITY.md",
@@ -196,7 +196,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "14e3f6890a0ff26421a111486d51b22a1dc0a0c449e24e8db3f40fe9b7e1b8ce"
+      "sha256": "fe2755107ea5337db6df0d951e225dceb42d26a65459a25a2da97a176406d911"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -315,8 +315,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 228060,
-      "sha256": "ca5f8a1cf5ea192392ac80de0bcd85ac9cb2c80ad8d39111c49eefcc88ff5004"
+      "size_bytes": 230627,
+      "sha256": "b38e5d25bec9d5cbabeaf6a035f4d8366915fb672b58d2dc0aa3f920bfc70e5f"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -450,8 +450,8 @@
     },
     {
       "path": "docs/TWIN_JUDGES_LEARNING_LOG.md",
-      "size_bytes": 60769,
-      "sha256": "4fd88dbb5f1cc5fae063ce3dde7ecf5c78cf523f4f5f7fb2bd09657a79f16c93"
+      "size_bytes": 61433,
+      "sha256": "31af6b10da4416f595ccb137ba0b96c4fdaab5cd99d9d98a14830e643670b833"
     },
     {
       "path": "docs/WORKBENCH_VS_PUBLICATION_DECISION.md",
@@ -684,6 +684,11 @@
       "sha256": "ae0e24f59e893afc2e677bc93c093993cb24e553162399f014b433717ee53db5"
     },
     {
+      "path": "studies/etapa3_questions_bc.py",
+      "size_bytes": 17220,
+      "sha256": "1dae6aa8c6254e0b895e142e401127cf1990afc003a8676ba4ee814fbdce81e6"
+    },
+    {
       "path": "studies/registry.py",
       "size_bytes": 1137,
       "sha256": "aacea8f5e1eccedb2b0bc6a811214fb478cddccf0d6c34b0f2008b2ec72628d7"
@@ -789,6 +794,11 @@
       "size_bytes": 8079
     },
     {
+      "path": "tests/test_etapa3_questions_bc.py",
+      "size_bytes": 3614,
+      "sha256": "f9e62f5485cf168637fda5e8e9ca7558d3bf62ca78f4aea2282fb9e581906569"
+    },
+    {
       "path": "tests/test_etapa4_ssot_gate_manifest_truth.py",
       "sha256": "2ca2fd20b41b13652cabe1bf8acb05e4a02315a392d8940d138e756d05df44b3",
       "size_bytes": 2990
@@ -841,12 +851,12 @@
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
       "size_bytes": 9142,
-      "sha256": "d7e52af017ff6bb4934d6fd65c5ef04e2a907e5086bf4a3bc704b2ae325bdeab"
+      "sha256": "1fb0b2802022e17ad75e31b894371e9bbb194629ec8e79ad353f88a779f25c8f"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "32751059b2052862ed6b577b93826ad18cb449fb1afff20e856067c5e44686a3"
+      "sha256": "e46705bfedc9c9477503d5c714fd159224fc6c8e96e11f2de024bf9e8c854516"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",

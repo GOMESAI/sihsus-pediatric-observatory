@@ -309,3 +309,11 @@
 * **Causa raiz capturada pelo próprio solver:** em matrizes esparsas (Estudo A, `<1 ano` em Montes Claros), `k` células `<5` cuja soma iguala `k` ou `4k` em um total marginal aberto (`5 = 5×1`) permitem reconstrução exata mesmo quando `k >= 2`.
 * **Nova regra permanente derivada:**
   - **`R-PRIV-03` (Supressão 2D Iterativa & Guarda de Limite `k/4k`):** Toda matriz 2D executa supressão complementar iterativa em linhas, colunas e marginais, bloqueando totais onde `residual == k` ou `residual == 4k`, com verificação automática via `run_derivation_attack`.
+
+---
+
+## Entrada 21 — `2026-12-22` (`feat/grande-atualizacao-etapa3-perguntas-bc`) · Etapa 3: Catálogo de Respondibilidade B/C & Fronteira SIH/SUS vs SINAN/SIVEP-Gripe
+
+* **Escopo:** `studies/etapa3_questions_bc.py`, `tests/test_etapa3_questions_bc.py`.
+* **Nova regra permanente derivada:**
+  - **`R-SCI-01` (Fronteira Explícita de Respondibilidade):** Perguntas sobre incidência populacional, letalidade geral, efetividade vacinal, variantes, soroterapia pré-hospitalar ou óbitos fora do hospital são marcadas `not_answerable` no SIH/SUS isolado, declarando os sistemas externos necessários (`SINAN`, `SIM`, `SIVEP-Gripe`, `e-SUS Notifica`, `SI-PNI`).

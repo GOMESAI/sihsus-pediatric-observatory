@@ -927,3 +927,19 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 2 para liberar a **Etapa 3 (Perguntas Públicas/Científicas & Respondibilidade B/C)**.
 * **Revalidação após veto de `Ma'at` (`P0-A`, `P0-B`, `P1-A`, `P2-A`):** Corrigidos na fonte em `studies/etapa2_age_matrix.py` (guarda linear mista `1*n_lt5 + 5*n_comp` + sincronização de `col_totals` entre matrizes do mesmo nicho + `run_niche_cross_matrix_attack`), `studies/series_2015_2025.py` (`_dedup_by_naih` contra `1 <= dup <= 4`) e `README.md:252` (`163` testes), com novos testes sintéticos em `tests/test_etapa2_age_matrix.py`.
+
+---
+
+### Entrada 54 — 2026-12-22 (`feat/grande-atualizacao-etapa3-perguntas-bc`) · Etapa 3: Perguntas Científicas/Públicas & Respondibilidade (Estudos B e C)
+
+* **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
+* **Eu tentei:**
+  1. Pesquisar literatura e órgãos oficiais (SES-MG, Ministério da Saúde, *Tityus serrulatus*, SINAN/SIM, Fiocruz/InfoGripe/SIVEP-Gripe, SBP, *Jornal de Pediatria*, *RESS*, *RECORD Statement*) para estruturar o catálogo de perguntas respondíveis vs. não respondíveis de **Escorpionismo Pediátrico (B)** e **COVID-19 Pediátrica (C)**.
+  2. Implementar `studies/etapa3_questions_bc.py` calculando sobre o Bronze `2015–2025` (`1.982.744` AIHs): indicadores suplementares `<=7` e `<=10` anos em B (sem quebrar as 5 faixas canônicas), sazonalidade `dez–mar` vs `abr–nov`, completude anual de `X22`, desfechos por idade (`UTI`, `óbito hospitalar`, `permanência mediana`) com supressão 2D, top-10 municípios com cauda agrupada e declaração explícita de perguntas **não respondíveis neste recorte** (`B-Q6`, `C-Q4`, exigindo `SINAN`/`SIM`/`SIVEP-Gripe`/`e-SUS`/`SI-PNI`).
+* **Eu observei (evidência reproduzível):**
+  * **Estudo B (`5.515` AIHs `T63.2`, MG `2015–2025`):** `<=7` anos concentram `4.074` AIHs (`73,87%`); `<=10` anos concentram `4.869` (`88,29%`); `dez–mar` soma `1.853` (`33,60%` em 4 meses); óbitos por faixa usaram supressão 2D segura (`<1a`: `<5`/`supr.`, `1–4a`: `40`, `5–9a`: `22`, `10–14a`: `supr.`, `15–17a`: `<5`/`supr.`); polo líder de residência: `314330` (Montes Claros, `717` AIHs).
+  * **Estudo C (`3.992` AIHs `B34.2`, MG `2020–2025`):** `100%` codificadas em `B34.2` (`U07.1 = 0`, `U07.2 = 0`); lactentes `<1` ano respondem por `1.479` AIHs (`215` UTI, `31` óbitos hospitalares, mediana `4,0` dias), enquanto adolescentes `15–17` somam `410` AIHs (`75` UTI, `21` óbitos hospitalares, mediana `4,0` dias).
+  * **Anti-oráculo:** `anti_oracle_small_int_scan = {'passed': True, 'leaks': []}` e `run_derivation_attack` aprovado em todas as matrizes de desfecho e `X22`.
+* **O que eu não verifiquei nesta etapa:** renderização visual, gráficos e filtros interativos nos painéis B/C do `index.html` (Etapas 4 e 5) e testes ao vivo em navegador (`D7`/`D12`).
+* **Tokens:** `não medido/não exportável`.
+* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 3 para liberar a **Etapa 4 — Painéis B e C com Rigor do A** e **Etapa 5 — Design Thoth & Selo da Tríade**.
