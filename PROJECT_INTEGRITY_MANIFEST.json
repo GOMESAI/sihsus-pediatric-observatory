@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-23T14:51:03+00:00",
+  "release_date": "2026-12-23T15:07:31+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "a0f02f122be4264753d561167907b66ff0c330dd",
+  "git_commit": "57f44c1b9f4415fd1c3063a672821f7e339f78da",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 203,
   "artifacts": [
@@ -25,8 +25,8 @@
     },
     {
       "path": ".gitattributes",
-      "size_bytes": 782,
-      "sha256": "ff0c070c1e2872e9513f70b82604f4f4d169e89f80eec9b9e075ab982caa1dc1"
+      "size_bytes": 808,
+      "sha256": "568224a67b9214351b40efa77dc77d2dadf18f6c9c4d75f683c2dbb9540c1833"
     },
     {
       "path": ".github/dependabot.yml",

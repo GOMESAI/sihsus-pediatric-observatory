@@ -6,6 +6,8 @@
 *.parquet binary
 *.png binary
 *.zip binary
+*.cnv binary
+*.CNV binary
 
 # Keep Python and SQL as primary detected repository languages in GitHub Linguist
 *.py linguist-detectable=true
