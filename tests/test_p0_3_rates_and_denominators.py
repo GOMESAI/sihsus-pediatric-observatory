@@ -12,15 +12,15 @@ def test_p0_3_recompute_mean_annual_and_cumulative_rates_abc() -> None:
     payload = json.loads(m.group(1))
 
     specs = [
-        ("study_a_pediatric_mh", 715, 97905, 11, 66.39, 730.3),
-        ("study_b_scorpionism", 5515, 4517400, 11, 11.10, 122.08),
-        ("study_c_covid19", 3992, 4517400, 6, 14.73, 88.37),
+        ("study_a_pediatric_mh", 715, 715, 97905, 11, 66.39, 730.3),
+        ("study_b_scorpionism", 5515, 5485, 4517400, 11, 11.04, 121.42),
+        ("study_c_covid19", 3992, 3967, 4517400, 6, 14.64, 87.82),
     ]
-    for study_id, expected_n, pop, span, expected_ann, expected_cum in specs:
+    for study_id, expected_occ, expected_res, pop, span, expected_ann, expected_cum in specs:
         fp = payload["niches"][study_id]["full_period"]
-        assert fp["total"]["count"] == expected_n
-        calc_ann = round((expected_n / span) / pop * 100_000.0, 2)
-        calc_cum = round(expected_n / pop * 100_000.0, 2)
+        assert fp["total"]["count"] == expected_occ
+        calc_ann = round((expected_res / span) / pop * 100_000.0, 2)
+        calc_cum = round(expected_res / pop * 100_000.0, 2)
         assert abs(fp["annual_mean_rate_100k"] - calc_ann) <= 0.02
         assert abs(fp["annual_mean_rate_100k"] - expected_ann) <= 0.02
         assert abs(fp["rate_100k"] - calc_cum) <= 0.02

@@ -425,21 +425,29 @@
     const popDenom = studyId === 'study_a_pediatric_mh' ? 97905 : 4517400;
     const geoLabel = studyId === 'study_a_pediatric_mh' ? 'Montes Claros/MG (314330)' : 'Minas Gerais (MG)';
     const popStr = popDenom.toLocaleString(isEn ? 'en-US' : 'pt-BR');
+    const isMocStudy = studyId === 'study_a_pediatric_mh';
+    const rateBasisShort = isMocStudy
+      ? (isEn ? 'Montes Claros residents treated in MG' : 'Residentes de Montes Claros tratados em MG')
+      : (isEn ? 'MG residents treated in MG (excl. outside MG)' : 'Residentes de MG tratados em MG (exclui fora de MG)');
     const rateSubDenominator = isEn
-      ? `Denom: IBGE Censo 2022 fixed (${popStr} · ${geoLabel} · 0–17y · exploratory)`
-      : `Denom.: IBGE Censo 2022 fixo (${popStr} · ${geoLabel} · 0–17a · exploratório)`;
+      ? `Num: ${rateBasisShort} · Denom: IBGE Censo 2022 fixed (${popStr} · ${geoLabel} · 0–17y · exploratory)`
+      : `Num.: ${rateBasisShort} · Denom.: IBGE Censo 2022 fixo (${popStr} · ${geoLabel} · 0–17a · exploratório)`;
     const smallNumFlag = (slice.total.count !== null && slice.total.count >= 5 && slice.total.count < 20)
       ? (isEn ? ' · Small numerator (5–19): interpret CI with caution' : ' · Numerador pequeno (5–19): interpretar IC com cautela')
       : '';
-    const headlineRateVal = isFullPeriodView ? slice.annual_mean_rate_100k : slice.rate_100k;
+    const headlineRateVal = isFullPeriodView ? slice.annual_mean_rate_100k : (slice.rate_100k === null ? null : slice.rate_100k);
     const rateTitleLbl = isFullPeriodView
-      ? (isEn ? 'Proportion · Mean Annual Rate' : 'Proporção · Taxa Média Anual')
-      : (isEn ? `Proportion · Annual Rate (${st.year})` : `Proporção · Taxa Anual (${st.year})`);
+      ? (isEn ? 'Proportion · Mean Annual Resident Rate' : 'Proporção · Taxa Média Anual Residente')
+      : (isEn ? `Proportion · Occurrence Count (${st.year})` : `Proporção · Ocorrência (${st.year})`);
     const cumWarning = (isFullPeriodView && slice.rate_100k !== null && slice.rate_100k !== '<5')
       ? (isEn
         ? `CUMULATIVE IN PERIOD (${spanYears}y): ${fmtD(slice.rate_100k, isEn)}/100k — NOT AN ANNUAL RATE · `
         : `ACUMULADA NO PERÍODO (${spanYears}a): ${fmtD(slice.rate_100k, isEn)}/100 mil — NÃO É TAXA ANUAL · `)
-      : '';
+      : ((!isFullPeriodView && slice.rate_100k === null && !isMocStudy)
+        ? (isEn
+          ? 'Single-year resident rate omitted (occurrence series; avoids mismatch & <5 cross-commit differencing) · '
+          : 'Taxa anual omitida (série de ocorrência; evita incompatibilidade e derivação <5 entre commits) · ')
+        : '');
     const racaCompStr = (slice.total.count === 0 && (slice.raca_completeness_pct === null || slice.raca_completeness_pct === undefined))
       ? (isEn ? 'N/A (0 AIHs)' : 'N/A (0 AIHs)')
       : (slice.raca_completeness_pct !== null && slice.raca_completeness_pct !== undefined
@@ -664,6 +672,83 @@
             </table>
           </div>
         </details>
+
+        ${(() => {
+          const rxo = niche.residence_x_occurrence;
+          if (!rxo) return '';
+          if (studyId === 'study_a_pediatric_mh') {
+            return `
+              <div class="subcard" style="margin-bottom:12px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center; margin-bottom:6px;">
+                  <h4 style="margin:0; font-size:13.5px;">${isEn ? 'Residence × Occurrence (Montes Claros · MUNIC_RES vs. MUNIC_MOV)' : 'Residência × Ocorrência (Montes Claros · MUNIC_RES vs. MUNIC_MOV)'}</h4>
+                  <span class="badge badge-cyan">${isEn ? 'Completeness' : 'Completude'} ${fmtD(rxo.munic_res_completeness_pct, isEn)}%</span>
+                </div>
+                <p class="muted" style="margin:0 0 8px; font-size:11.5px;">${esc(isEn ? rxo.cross_surface_note_en : rxo.cross_surface_note_pt)}</p>
+                <div style="overflow-x:auto;">
+                  <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+                    <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Definition' : 'Definição'}</th><th style="text-align:right; padding:4px 6px;">AIHs</th><th style="text-align:left; padding:4px 6px;">${isEn ? 'Note' : 'Observação'}</th></tr></thead>
+                    <tbody>
+                      <tr><td style="padding:4px 6px;">${isEn ? 'Montes Claros residents treated in MG (A_RES)' : 'Residentes de Montes Claros tratados em MG (A_RES)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.resident_total.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'Rate numerator ÷ 97,905 (IBGE 2022 fixed)' : 'Numerador da taxa ÷ 97.905 (IBGE 2022 fixo)'}</td></tr>
+                      <tr><td style="padding:4px 6px;">${isEn ? 'Occurred in Montes Claros hospitals (A_OCC, MUNIC_MOV=314330)' : 'Ocorridas em hospitais de Montes Claros (A_OCC, MUNIC_MOV=314330)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_total.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'Occurrence count only (no resident rate)' : 'Contagem de ocorrência (sem taxa residente)'}</td></tr>
+                      <tr><td style="padding:4px 6px;">${isEn ? 'Difference (occurrence − residence)' : 'Diferença (ocorrência − residência)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">+${esc(fmtS(rxo.diff_occ_minus_res.display, isEn))} (${fmtD(rxo.diff_pct_vs_res, isEn)}%)</td><td style="padding:4px 6px;">${isEn ? 'A_OCC breakdown suppressed (<5 cross-surface guard)' : 'Subdivisão A_OCC suprimida (proteção cruzada <5)'}</td></tr>
+                      <tr><td style="padding:4px 6px;">${isEn ? 'Other UF · Unknown/invalid MUNIC_RES' : 'Outras UFs · MUNIC_RES ignorada/inválida'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_other_UF.display, isEn))} · ${esc(fmtS(rxo.occurrence_unknown_or_invalid.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'True zeros verified' : 'Zeros verdadeiros verificados'}</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          }
+          const bands = rxo.by_safe_period || [];
+          const ufMap = rxo.other_uf_origin_safe || {};
+          const ufKeys = Object.keys(ufMap);
+          return `
+            <div class="subcard" style="margin-bottom:12px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center; margin-bottom:6px;">
+                <h4 style="margin:0; font-size:13.5px;">${isEn ? 'Residence × Occurrence (MG Residents Treated in MG vs. Occurrence in MG)' : 'Residência × Ocorrência (Residentes de MG Tratados em MG vs. Ocorrência em MG)'}</h4>
+                <span class="badge badge-cyan">${isEn ? 'MUNIC_RES Completeness' : 'Completude MUNIC_RES'}: ${fmtD(rxo.munic_res_completeness_pct, isEn)}%</span>
+              </div>
+              <p class="muted" style="margin:0 0 8px; font-size:11.5px;">
+                ${esc(isEn ? rxo.single_year_disclosure_note_en : rxo.single_year_disclosure_note_pt)}
+                <strong>${esc(isEn ? ' Limitation:' : ' Limitação:')}</strong> ${esc(isEn ? rxo.labels.limitation_outside_mg.en : rxo.labels.limitation_outside_mg.pt)}
+              </p>
+              <div style="overflow-x:auto;">
+                <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+                  <thead>
+                    <tr>
+                      <th style="text-align:left; padding:4px 6px;">${isEn ? 'Period' : 'Período'}</th>
+                      <th style="text-align:right; padding:4px 6px;">${isEn ? 'Occurrence in MG' : 'Ocorrência em MG'}</th>
+                      <th style="text-align:right; padding:4px 6px;">${isEn ? 'MG residents treated in MG' : 'Residentes MG em MG'}</th>
+                      <th style="text-align:right; padding:4px 6px;">${isEn ? 'Other UFs' : 'Outras UFs'}</th>
+                      <th style="text-align:right; padding:4px 6px;">${isEn ? 'Unknown/inv.' : 'Ign./inv.'}</th>
+                      <th style="text-align:right; padding:4px 6px;">${isEn ? 'Diff. (Occ − Res)' : 'Dif. (Ocor − Res)'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="font-weight:700;">
+                      <td class="mono" style="padding:4px 6px;">${isEn ? 'Total' : 'Total'}</td>
+                      <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_total.display, isEn))}</td>
+                      <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.resident_MG.display, isEn))}</td>
+                      <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.resident_other_UF.display, isEn))}</td>
+                      <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.residence_unknown_or_invalid.display, isEn))}</td>
+                      <td class="mono" style="text-align:right; padding:4px 6px;">+${esc(fmtS(rxo.diff_occ_minus_res.display, isEn))} (+${fmtD(rxo.diff_pct_vs_res, isEn)}%)</td>
+                    </tr>
+                    ${bands.map(b => `
+                      <tr>
+                        <td class="mono" style="padding:4px 6px;">${esc(b.period)}</td>
+                        <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(b.occurrence_total.display, isEn))}</td>
+                        <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(b.resident_MG.display, isEn))}</td>
+                        <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(b.resident_other_UF.display, isEn))}</td>
+                        <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(b.residence_unknown_or_invalid.display, isEn))}</td>
+                        <td class="mono" style="text-align:right; padding:4px 6px;">+${esc(fmtS(b.diff_occ_minus_res.display, isEn))} (${b.diff_pct_vs_res !== null ? '+' + fmtD(b.diff_pct_vs_res, isEn) + '%' : '—'})</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              ${ufKeys.length ? `<p class="muted" style="margin:6px 0 0; font-size:11.5px;"><strong>${isEn ? 'Other-UF origin (≥5 only, <5 grouped):' : 'UF de origem (apenas ≥5; <5 agrupadas):'}</strong> ${ufKeys.map(k => `${esc(k.replace(/_/g, ' '))}=${esc(fmtS(ufMap[k].display, isEn))}`).join(' · ')}</p>` : ''}
+            </div>
+          `;
+        })()}
 
         ${qList.length ? `
           <div class="subcard">

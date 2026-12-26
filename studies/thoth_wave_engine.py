@@ -18,6 +18,16 @@ import duckdb
 import pandas as pd
 
 from core.contracts import PEDIATRIC_AGE_STRATA
+from core.residence import (
+    MOC_CODE,
+    RESIDENT_MG,
+    build_mg_residence_occurrence_summary,
+    build_moc_residence_occurrence_summary,
+    classify_residence_mg,
+    dedup_with_residence_audit,
+    sql_is_mg_resident_expr,
+    sql_is_moc_resident_expr,
+)
 from src.population_rates import compute_poisson_rate_ci95
 from studies.etapa2_age_matrix import run_derivation_attack, suppress_2d_matrix
 from studies.series_2015_2025 import (
@@ -91,6 +101,9 @@ def _slice_metrics(
     universe_df_count: int,
     pop_0_17: int,
     years_span: int = 1,
+    rate_numerator_override: int | None = None,
+    suppress_resident_rate: bool = False,
+    series_basis: str = "resident_in_MG",
 ) -> Dict[str, Any]:
     n = int(len(df))
     tot_cell = _safe_total_cell(n)
@@ -138,21 +151,31 @@ def _slice_metrics(
         sup_icu = suppress_count_map({"yes": 0, "no": 0})
         sup_dth = suppress_count_map({"yes": 0, "no": 0})
 
-    # Rate & Proportion
-    if is_safe and n >= 5 and pop_0_17 > 0:
-        ci = compute_poisson_rate_ci95(n, pop_0_17, multiplier=100_000)
+    # Rate & Proportion (NEVER divide occurrence counts by a resident denominator!)
+    rate_n = rate_numerator_override if rate_numerator_override is not None else n
+    rate_safe = (rate_n == 0 or rate_n >= 5) and (not suppress_resident_rate)
+    if suppress_resident_rate:
+        rate_100k, ci_low, ci_high, ann_rate = None, None, None, None
+        rate_basis = "omitted_occurrence_series"
+    elif is_safe and rate_n >= 5 and pop_0_17 > 0:
+        ci = compute_poisson_rate_ci95(rate_n, pop_0_17, multiplier=100_000)
         rate_100k = ci["rate_public"]
         ci_low = ci["ci95_low_public"]
         ci_high = ci["ci95_high_public"]
-        ann_rate = round((float(n) / float(years_span)) / float(pop_0_17) * 100_000.0, 2) if years_span > 0 else None
-    elif n == 0:
+        ann_rate = round((float(rate_n) / float(years_span)) / float(pop_0_17) * 100_000.0, 2) if years_span > 0 else None
+        rate_basis = "resident_treated_in_MG"
+    elif rate_n == 0:
         rate_100k, ci_low, ci_high, ann_rate = 0.0, 0.0, 0.0, 0.0
+        rate_basis = "resident_treated_in_MG"
     else:
         rate_100k, ci_low, ci_high, ann_rate = "<5", None, None, None
+        rate_basis = "resident_treated_in_MG"
 
     prop_pct = round((n / universe_df_count) * 100.0, 3) if (is_safe and universe_df_count > 0) else None
 
     return {
+        "series_basis": series_basis,
+        "rate_numerator_basis": rate_basis,
         "total": tot_cell,
         "universe_0_17": int(universe_df_count),
         "proportion_pct": prop_pct,
@@ -178,18 +201,28 @@ def _build_niche_wave(
     pop_0_17: int,
     active_years_span: int = 11,
     structural_zero_years: set[str] | None = None,
+    resident_mg_only_rates: bool = False,
+    series_basis: str = "resident_in_MG",
 ) -> Dict[str, Any]:
     struct_yrs = structural_zero_years or set()
     years = [str(y) for y in range(2015, 2026)]
     comp = df["_bronze_competency"].astype(str)
     comp_yr = comp.str.slice(0, 4)
 
-    # 1. Yearly series & slices
+    # 1. Yearly series & slices (suppress single-year rates on occurrence-based B/C to avoid mismatch & cross-commit <5 leak)
     by_year_slices: Dict[str, Any] = {}
     for y in years:
         sub = df.loc[comp_yr == y]
-        sm = _slice_metrics(sub, universe_by_year.get(y, 0), pop_0_17, years_span=1)
-        sm["structural_zero_pre_pandemic"] = y in struct_yrs
+        is_struct = y in struct_yrs
+        sm = _slice_metrics(
+            sub,
+            universe_by_year.get(y, 0),
+            pop_0_17,
+            years_span=1,
+            suppress_resident_rate=(resident_mg_only_rates and not is_struct),
+            series_basis=series_basis,
+        )
+        sm["structural_zero_pre_pandemic"] = is_struct
         by_year_slices[y] = sm
 
     # 2. Monthly 132-competency series with year-level complementary suppression
@@ -255,7 +288,17 @@ def _build_niche_wave(
     # 5. Full period slice & single-source-of-truth age_strata sync from mat_2d
     active_df = df.loc[~comp_yr.isin(struct_yrs)] if struct_yrs else df
     active_univ = sum(universe_by_year.get(y, 0) for y in years if y not in struct_yrs)
-    full_slice = _slice_metrics(active_df, active_univ, pop_0_17, years_span=active_years_span)
+    res_override: int | None = None
+    if resident_mg_only_rates and not active_df.empty:
+        res_override = int((active_df["MUNIC_RES"].map(classify_residence_mg) == RESIDENT_MG).sum())
+    full_slice = _slice_metrics(
+        active_df,
+        active_univ,
+        pop_0_17,
+        years_span=active_years_span,
+        rate_numerator_override=res_override,
+        series_basis=series_basis,
+    )
     for y in years:
         by_year_slices[y]["age_strata"] = {
             s: {
@@ -490,10 +533,10 @@ def _build_questions_catalog() -> Dict[str, List[Dict[str, Any]]]:
                 "source_pt": "SES-MG / Ministério da Saúde", "source_en": "SES-MG / Ministry of Health",
                 "question_pt": "As internações por escorpionismo (T63.2) em MG estão aumentando ou diminuindo entre 2015 e 2025?",
                 "question_en": "Are pediatric scorpionism hospitalizations (T63.2) in MG increasing or decreasing in 2015–2025?",
-                "finding_pt": "Passaram de 349 AIHs (2015) para pico de 647 (2020) e 581 (2025), somando 5.515 AIHs (média anual 11,10/100 mil/ano; acumulada em 11a: 122,08/100 mil — não é taxa anual).",
-                "finding_en": "Moved from 349 AIHs (2015) to a 647 peak (2020) and 581 (2025), totaling 5,515 AIHs (mean 11.10/100k/yr; cumulative in 11y: 122.08/100k — not an annual rate).",
-                "how_to_read_pt": "Acompanhe a linha anual com denominador fixo IBGE 2022 (4.517.400) e IC 95% Garwood (118,88–125,35).",
-                "how_to_read_en": "Follow the annual line using IBGE 2022 fixed denominator (4,517,400) and Garwood 95% CI (118.88–125.35).",
+                "finding_pt": "Passaram de 349 AIHs (2015) para pico de 647 (2020) e 581 (2025), somando 5.515 AIHs de ocorrência em MG (5.485 residentes de MG tratados em MG; 30 outros estados; 0 ignorada). Taxa residente IBGE 2022: média 11,04/100 mil/ano (acum. 11a: 121,42/100 mil — não é taxa anual).",
+                "finding_en": "Moved from 349 AIHs (2015) to a 647 peak (2020) and 581 (2025), totaling 5,515 MG occurrence AIHs (5,485 MG residents treated in MG; 30 other UFs; 0 unknown). Resident IBGE 2022 rate: mean 11.04/100k/yr (11y cum.: 121.42/100k — not an annual rate).",
+                "how_to_read_pt": "Séries anuais são contagens de ocorrência em MG; a taxa usa apenas residentes de MG tratados em MG ÷ IBGE 2022 fixo (4.517.400), sem capturar residentes atendidos fora de MG.",
+                "how_to_read_en": "Annual series are MG occurrence counts; rates use MG residents treated in MG ÷ fixed IBGE 2022 (4,517,400), excluding MG residents treated outside MG.",
                 "what_not_proves_pt": "Não mede total de picadas leves nem incidência comunitária (apenas internações SUS).",
                 "what_not_proves_en": "Does not measure mild stings or community incidence (SUS hospitalizations only).",
                 "triangulation": "SINAN",
@@ -557,8 +600,8 @@ def _build_questions_catalog() -> Dict[str, List[Dict[str, Any]]]:
                 "source_pt": "Fiocruz InfoGripe / SIVEP-Gripe / RESS", "source_en": "Fiocruz InfoGripe / SIVEP-Gripe / RESS",
                 "question_pt": "Como evoluíram as ondas de COVID-19 (B34.2 vs. U07.1/U07.2) em MG entre 2015 e 2025?",
                 "question_en": "How did COVID-19 waves (B34.2 vs. U07.1/U07.2) evolve in MG across 2015–2025?",
-                "finding_pt": "2015–2019 = 0 (pré-pandemia); 2020–2025 = 3.992 AIHs (pico 1.738 em 2021, queda para 95 em 2025), 100% em B34.2 (U07.1/U07.2 = 0).",
-                "finding_en": "2015–2019 = 0 (pre-pandemic); 2020–2025 = 3,992 AIHs (1,738 peak in 2021, down to 95 in 2025), 100% under B34.2 (U07.1/U07.2 = 0).",
+                "finding_pt": "2015–2019 = 0 (pré-pandemia); 2020–2025 = 3.992 AIHs de ocorrência em MG (3.967 residentes de MG tratados em MG; 25 outros estados; 0 ignorada; 3.823 primárias DIAG_PRINC / 3.798 residentes), 100% em B34.2 (U07.1/U07.2 = 0). Taxa residente: média 14,64/100 mil/ano (acum. 6a: 87,82/100 mil).",
+                "finding_en": "2015–2019 = 0 (pre-pandemic); 2020–2025 = 3,992 MG occurrence AIHs (3,967 MG residents treated in MG; 25 other UFs; 0 unknown; 3,823 primary DIAG_PRINC / 3,798 resident_MG), 100% under B34.2 (U07.1/U07.2 = 0). Resident rate: mean 14.64/100k/yr (6y cum.: 87.82/100k).",
                 "how_to_read_pt": "U07.1/U07.2 = 0 reflete regra de faturamento SIH/SUS no Brasil, não ausência de confirmação no SIVEP-Gripe.",
                 "how_to_read_en": "U07.1/U07.2 = 0 reflects Brazilian SIH/SUS billing rules, not lack of lab confirmation in SIVEP-Gripe.",
                 "what_not_proves_pt": "Não prova incidência populacional nem circulação isolada de variantes.",
@@ -620,55 +663,82 @@ def run_thoth_wave_engine(
     diag_cols = ", ".join(DIAGSEC_COLS)
     con = duckdb.connect(database=":memory:")
 
-    # Universe 0-17 deduplicated N_AIH counts by year for MOC (314330) and MG (all)
+    # Universe 0-17 deduplicated N_AIH counts by year for MOC (314330), MG residents (31*), and MG occurrence (all)
+    is_moc_sql = sql_is_moc_resident_expr("MUNIC_RES", MOC_CODE)
+    is_mg_sql = sql_is_mg_resident_expr("MUNIC_RES")
     univ_rows = con.execute(f"""
         SELECT SUBSTR(_bronze_competency, 1, 4) AS yr,
-               COUNT(DISTINCT N_AIH) AS mg_cnt,
-               COUNT(DISTINCT CASE WHEN TRIM(COALESCE(MUNIC_RES,'')) = '314330' THEN N_AIH ELSE NULL END) AS moc_cnt
+               COUNT(DISTINCT N_AIH) AS mg_occ_cnt,
+               COUNT(DISTINCT CASE WHEN {is_mg_sql} THEN N_AIH ELSE NULL END) AS mg_res_cnt,
+               COUNT(DISTINCT CASE WHEN {is_moc_sql} THEN N_AIH ELSE NULL END) AS moc_cnt
         FROM read_parquet('{pq_path}')
         GROUP BY yr ORDER BY yr
     """).fetchall()
-    mg_univ_yr = {str(r[0]): int(r[1]) for r in univ_rows}
-    moc_univ_yr = {str(r[0]): int(r[2]) for r in univ_rows}
+    mg_occ_univ_yr = {str(r[0]): int(r[1]) for r in univ_rows}
+    mg_res_univ_yr = {str(r[0]): int(r[2]) for r in univ_rows}
+    moc_univ_yr = {str(r[0]): int(r[3]) for r in univ_rows}
 
     pq_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{pq_path}')").fetchall()}
     ident_col = "IDENT, " if "IDENT" in pq_cols else ""
     base_cols = f"N_AIH, {ident_col}MUNIC_RES, MUNIC_MOV, FAIXA_ETARIA, SEXO, RACA_COR, DT_INTER, DIAG_PRINC, {diag_cols}, DIAS_PERM, VAL_TOT, MORTE, MARCA_UTI, UTI_MES_TO, _bronze_competency"
 
-    # Study A: MOC 314330, F00-F99 in DIAG_PRINC (canonical 715 Cap. V principal AIHs)
-    a_df = _dedup(con.execute(f"""
+    # Study A: MOC 314330 residence (715) vs MOC MUNIC_MOV occurrence (851)
+    a_res_df, a_res_audit = dedup_with_residence_audit(con.execute(f"""
         SELECT {base_cols} FROM read_parquet('{pq_path}')
-        WHERE TRIM(COALESCE(MUNIC_RES, '')) = '314330'
+        WHERE {is_moc_sql}
+          AND UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'F%'
+    """).df())
+    a_occ_df, a_occ_audit = dedup_with_residence_audit(con.execute(f"""
+        SELECT {base_cols} FROM read_parquet('{pq_path}')
+        WHERE {sql_is_moc_resident_expr('MUNIC_MOV', MOC_CODE)}
           AND UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'F%'
     """).df())
 
-    # Study B: MG, T63.2 in DIAG_PRINC
-    b_df = _dedup(con.execute(f"""
+    # Study B: MG occurrence (5,515) with resident_MG (5,485) aligned for population rates
+    b_df, b_audit = dedup_with_residence_audit(con.execute(f"""
         SELECT {base_cols} FROM read_parquet('{pq_path}')
         WHERE UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'T632%'
     """).df())
 
-    # Study C: MG, B342/U071/U072
+    # Study C: MG occurrence union (3,992) with resident_MG (3,967) aligned for population rates
     c_codes = "('B342', 'U071', 'U072')"
     c_sec = " OR ".join(f"SUBSTR(UPPER(TRIM(COALESCE({c}, ''))), 1, 4) IN {c_codes}" for c in DIAGSEC_COLS)
-    c_df = _dedup(con.execute(f"""
+    c_df, c_audit = dedup_with_residence_audit(con.execute(f"""
         SELECT {base_cols} FROM read_parquet('{pq_path}')
         WHERE SUBSTR(UPPER(TRIM(COALESCE(DIAG_PRINC, ''))), 1, 4) IN {c_codes} OR {c_sec}
     """).df())
     con.close()
+
+    a_wave = _build_niche_wave(a_res_df, moc_univ_yr, pop_moc, active_years_span=11, resident_mg_only_rates=False, series_basis="resident_MOC_treated_in_MG")
+    a_wave["residence_x_occurrence"] = build_moc_residence_occurrence_summary(a_res_df, a_occ_df, a_res_audit, a_occ_audit)
+
+    b_wave = _build_niche_wave(b_df, mg_occ_univ_yr, pop_mg, active_years_span=11, resident_mg_only_rates=True, series_basis="occurrence_in_MG")
+    b_wave["residence_x_occurrence"] = build_mg_residence_occurrence_summary(
+        b_df, [("2015-2019", 2015, 2019), ("2020-2022", 2020, 2022), ("2023-2025", 2023, 2025)], b_audit, "study_b_scorpionism"
+    )
+
+    c_struct = {"2015", "2016", "2017", "2018", "2019"}
+    c_active_df = c_df.loc[~c_df["_bronze_competency"].astype(str).str.slice(0, 4).isin(c_struct)].copy() if not c_df.empty else c_df
+    c_wave = _build_niche_wave(
+        c_df, mg_occ_univ_yr, pop_mg, active_years_span=6, structural_zero_years=c_struct, resident_mg_only_rates=True, series_basis="occurrence_in_MG"
+    )
+    c_wave["residence_x_occurrence"] = build_mg_residence_occurrence_summary(
+        c_active_df, [("2020-2021", 2020, 2021), ("2022-2025", 2022, 2025)], c_audit, "study_c_covid19"
+    )
 
     res = {
         "metadata": {
             "period": "2015-2025",
             "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
             "aggregation_rule": "month -> quarter -> semester -> year -> triennium -> full_period",
+            "residence_rule": "Shared core/residence.py: population rates use resident numerator (MG: MUNIC_RES LIKE '31%'; MOC: '314330') over fixed IBGE 2022 pop. Occurrence series omit resident rates. MG residents treated outside MG are not in RDMG*.dbc.",
+            "universe_resident_mg_2015_2025": sum(mg_res_univ_yr.values()),
+            "universe_occurrence_mg_2015_2025": sum(mg_occ_univ_yr.values()),
         },
         "niches": {
-            "study_a_pediatric_mh": _build_niche_wave(a_df, moc_univ_yr, pop_moc, active_years_span=11),
-            "study_b_scorpionism": _build_niche_wave(b_df, mg_univ_yr, pop_mg, active_years_span=11),
-            "study_c_covid19": _build_niche_wave(
-                c_df, mg_univ_yr, pop_mg, active_years_span=6, structural_zero_years={"2015", "2016", "2017", "2018", "2019"}
-            ),
+            "study_a_pediatric_mh": a_wave,
+            "study_b_scorpionism": b_wave,
+            "study_c_covid19": c_wave,
         },
         "questions": _build_questions_catalog(),
     }

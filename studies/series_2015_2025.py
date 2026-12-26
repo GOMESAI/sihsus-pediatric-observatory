@@ -18,6 +18,12 @@ import duckdb
 import pandas as pd
 
 from core.contracts import PEDIATRIC_AGE_STRATA
+from core.residence import (
+    RESIDENT_MG,
+    build_mg_residence_occurrence_summary,
+    classify_residence_mg,
+    dedup_with_residence_audit,
+)
 from src.population_rates import compute_poisson_rate_ci95
 
 DIAGSEC_COLS: Tuple[str, ...] = tuple(f"DIAGSEC{i}" for i in range(1, 10))
@@ -127,27 +133,48 @@ def _summarize_cohort(
     ibge_mg: Dict[str, Any],
     years_span: int = 11,
     year_range: Tuple[int, int] = (2015, 2025),
+    resident_df: Optional[pd.DataFrame] = None,
 ) -> Dict[str, Any]:
     total_aih = int(len(df))
     pop_0_17 = int(ibge_mg["total_0_17_2022"])
     strata_pop = ibge_mg["strata_2022"]
 
-    # Age strata
+    # Resident-aligned population rates (MG residents treated in MG / IBGE 2022 resident pop)
+    # Never divide an occurrence numerator by a resident denominator.
+    res_df = resident_df if resident_df is not None else df
+    res_total = int(len(res_df))
+    res_strata = {s: int((res_df["FAIXA_ETARIA"] == s).sum()) for s in PEDIATRIC_AGE_STRATA}
+
+    # Age strata (occurrence counts; resident-based rates suppressed if occurrence/resident delta leaks <5)
     raw_strata = {s: int((df["FAIXA_ETARIA"] == s).sum()) for s in PEDIATRIC_AGE_STRATA}
     sup_strata = suppress_count_map(raw_strata)
     for s in PEDIATRIC_AGE_STRATA:
-        sup_strata[s]["rate_ibge_2022"] = _rate_block(
-            sup_strata[s]["count"], int(strata_pop[s]), years=years_span
-        )
+        diff_s = raw_strata[s] - res_strata[s]
+        if 1 <= diff_s <= 4:
+            # Avoid back-calculating <5 non-residents in stratum via rate inversion
+            sup_strata[s]["rate_ibge_2022"] = _rate_block(None, int(strata_pop[s]), years=years_span)
+            sup_strata[s]["rate_ibge_2022"]["basis_note"] = "Suppressed to avoid <5 non-resident rate inversion"
+        else:
+            r_cnt = res_strata[s] if (res_strata[s] >= 5 or res_strata[s] == 0) else None
+            sup_strata[s]["rate_ibge_2022"] = _rate_block(r_cnt, int(strata_pop[s]), years=years_span)
+            sup_strata[s]["rate_ibge_2022"]["basis"] = "resident_MG_treated_in_MG"
 
-    # Yearly breakdown
+    # Yearly breakdown (occurrence counts ONLY — never divide single-year occurrence by resident pop)
     years_list = [str(y) for y in range(year_range[0], year_range[1] + 1)]
     comp_year = df["_bronze_competency"].astype(str).str.slice(0, 4)
     raw_years = {y: int((comp_year == y).sum()) for y in years_list}
     sup_years = suppress_count_map(raw_years)
     for y in years_list:
-        cnt = sup_years[y]["count"]
-        sup_years[y]["rate_ibge_2022_1yr"] = _rate_block(cnt, pop_0_17, years=1)
+        sup_years[y]["series_basis"] = "occurrence_in_MG"
+        sup_years[y]["rate_ibge_2022_1yr"] = {
+            "denominator_pop": pop_0_17,
+            "cumulative_rate_per_100k": None,
+            "cumulative_ci95_low": None,
+            "cumulative_ci95_high": None,
+            "annual_mean_rate_per_100k": None,
+            "suppressed": True,
+            "basis_note": "Occurrence series — resident rate omitted to avoid numerator/denominator mismatch and cross-commit <5 differencing.",
+        }
 
     # Monthly seasonality (01..12 aggregated over period)
     comp_month = df["_bronze_competency"].astype(str).str.slice(5, 7)
@@ -180,9 +207,12 @@ def _summarize_cohort(
     raw_death = {"death_yes": int(death_m.sum()), "death_no": int((~death_m).sum())}
 
     return {
+        "series_basis": "occurrence_in_MG",
+        "rate_numerator_basis": "resident_MG_treated_in_MG",
         "total_aih": _safe_total_cell(total_aih),
+        "resident_mg_total_aih": _safe_total_cell(res_total),
         "rate_0_17_ibge_2022": _rate_block(
-            total_aih if total_aih >= 5 or total_aih == 0 else None, pop_0_17, years=years_span
+            res_total if res_total >= 5 or res_total == 0 else None, pop_0_17, years=years_span
         ),
         "age_strata": sup_strata,
         "by_year": sup_years,
@@ -196,22 +226,14 @@ def _summarize_cohort(
 
 
 def _dedup_by_naih(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    raw_rows = int(len(df))
-    if raw_rows == 0:
-        return df.copy(), {
-            "raw_matching_rows": 0, "raw_matching_rows_display": "0",
-            "dedup_aih_rows": 0, "dedup_aih_rows_display": "0",
-            "duplicate_aih_rows": 0, "duplicate_aih_rows_display": "0",
-        }
-    ordered = df.sort_values(by=["_bronze_competency", "DT_INTER", "N_AIH"], kind="mergesort")
-    dedup = ordered.drop_duplicates(subset=["N_AIH"], keep="first").copy()
-    dedup_rows = int(len(dedup))
-    dup_rows = raw_rows - dedup_rows
+    dedup, audit = dedup_with_residence_audit(df)
+    raw_rows = audit["raw_rows"]
+    dedup_rows = audit["dedup_rows"]
+    dup_rows = audit["duplicate_naih_rows"]
     c_raw = _safe_total_cell(raw_rows)
     c_ded = _safe_total_cell(dedup_rows)
     c_dup = _safe_total_cell(dup_rows)
     if 1 <= dup_rows <= 4 or (1 <= dedup_rows <= 4 and dup_rows >= 5):
-        # Complementary suppression so raw_matching_rows - dedup_aih_rows (or raw - dup) cannot recover <5
         c_raw = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
     return dedup, {
         "raw_matching_rows": c_raw["count"],
@@ -220,7 +242,15 @@ def _dedup_by_naih(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, Any]]:
         "dedup_aih_rows_display": c_ded["display"],
         "duplicate_aih_rows": c_dup["count"],
         "duplicate_aih_rows_display": c_dup["display"],
+        "divergent_munic_res_naihs": _safe_cell_int(audit["divergent_munic_res_naihs"]),
+        "dedup_before_classification": True,
+        "tie_break_rule": audit["tie_break_rule"],
+        "_raw_audit": audit,
     }
+
+
+def _safe_cell_int(v: int) -> Optional[int]:
+    return None if 1 <= int(v) <= 4 else int(v)
 
 
 def run_2015_2025_studies(
@@ -273,29 +303,40 @@ def run_2015_2025_studies(
         b_has_x22 = b_has_x22 | b_raw[col].fillna("").astype(str).str.strip().str.upper().str.startswith("X22")
 
     b_t632_all, b_t632_rec = _dedup_by_naih(b_raw.loc[b_dp.str.startswith("T632")])
+    b_t632_res_mg = b_t632_all.loc[b_t632_all["MUNIC_RES"].map(classify_residence_mg) == RESIDENT_MG].copy()
     b_t632_with_x22, _ = _dedup_by_naih(b_raw.loc[b_dp.str.startswith("T632") & b_has_x22])
     b_t632_without_x22, _ = _dedup_by_naih(b_raw.loc[b_dp.str.startswith("T632") & ~b_has_x22])
     b_x22_without_t632, _ = _dedup_by_naih(b_raw.loc[~b_dp.str.startswith("T632") & b_has_x22])
     b_other_t63, _ = _dedup_by_naih(b_raw.loc[b_dp.str.startswith("T63") & ~b_dp.str.startswith("T632")])
     b_union, b_union_rec = _dedup_by_naih(b_raw.loc[b_dp.str.startswith("T632") | b_has_x22])
+    b_union_res_mg = b_union.loc[b_union["MUNIC_RES"].map(classify_residence_mg) == RESIDENT_MG].copy()
+    b_rxo = build_mg_residence_occurrence_summary(
+        b_t632_all,
+        [("2015-2019", 2015, 2019), ("2020-2022", 2020, 2022), ("2023-2025", 2023, 2025)],
+        b_t632_rec.pop("_raw_audit"),
+        "study_b_scorpionism",
+    )
+    b_union_rec.pop("_raw_audit", None)
 
     study_b_out = {
         "study_id": "study_b_scorpionism",
-        "scope_territory": "Minas Gerais (UF 31)",
+        "scope_territory": "Minas Gerais (UF 31) — occurrence counts vs. MG residents treated in MG rates",
         "period": "2015-2025",
         "temporal_axis_note": "Stratified by SIH/SUS presentation competency (_bronze_competency YYYY-MM), standard for DATASUS RD microdata; admission date (DT_INTER) may differ at year/month boundaries.",
+        "residence_limitation_note": "Population rates use MG residents treated in MG (MUNIC_RES LIKE '31%') divided by fixed IBGE 2022 MG 0-17 pop (4,517,400). MG residents treated outside MG are not captured in RDMG*.dbc.",
         "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
-        "fixed_denominator_label": "IBGE Censo 2022 MG 0-17 (4.517.400)",
+        "fixed_denominator_label": "IBGE Censo 2022 MG 0-17 (4.517.400) — fixed reference",
         "reconciliation_t632_primary": b_t632_rec,
         "reconciliation_union_t632_or_x22": b_union_rec,
+        "residence_x_occurrence": b_rxo,
         "sensitivity_counts": suppress_count_map({
             "t632_with_x22": int(len(b_t632_with_x22)),
             "t632_without_x22": int(len(b_t632_without_x22)),
             "x22_without_t632": int(len(b_x22_without_t632)),
             "other_t63_primary": int(len(b_other_t63)),
         }),
-        "primary_t632_summary": _summarize_cohort(b_t632_all, ibge_mg, years_span=11),
-        "union_t632_or_x22_summary": _summarize_cohort(b_union, ibge_mg, years_span=11),
+        "primary_t632_summary": _summarize_cohort(b_t632_all, ibge_mg, years_span=11, resident_df=b_t632_res_mg),
+        "union_t632_or_x22_summary": _summarize_cohort(b_union, ibge_mg, years_span=11, resident_df=b_union_res_mg),
     }
 
     # ---- Study C classification & coding transition ----
@@ -350,26 +391,48 @@ def run_2015_2025_studies(
             "codes": row_sup,
         }
 
-    # Restrict primary COVID-19 pandemic/post-pandemic rate to 2020-2025 (6 years) as well as 2015-2025
+    # Restrict primary COVID-19 pandemic/post-pandemic rate to 2020-2025 (6 years) using resident_MG only
     c_union_2020_2025 = c_union.loc[c_union["_bronze_competency"].str.slice(0, 4) >= "2020"].copy()
     c_prim_2020_2025 = c_b342_prim.loc[c_b342_prim["_bronze_competency"].str.slice(0, 4) >= "2020"].copy()
     c_sec_2020_2025 = c_b342_sec_only.loc[c_b342_sec_only["_bronze_competency"].str.slice(0, 4) >= "2020"].copy()
+    c_union_2020_2025_res = c_union_2020_2025.loc[c_union_2020_2025["MUNIC_RES"].map(classify_residence_mg) == RESIDENT_MG].copy()
+    c_prim_2020_2025_res = c_prim_2020_2025.loc[c_prim_2020_2025["MUNIC_RES"].map(classify_residence_mg) == RESIDENT_MG].copy()
+    c_union_res = c_union.loc[c_union["MUNIC_RES"].map(classify_residence_mg) == RESIDENT_MG].copy()
+    c_rxo_union = build_mg_residence_occurrence_summary(
+        c_union_2020_2025,
+        [("2020-2021", 2020, 2021), ("2022-2025", 2022, 2025)],
+        c_union_rec.pop("_raw_audit"),
+        "study_c_covid19",
+    )
+    c_rxo_primary = build_mg_residence_occurrence_summary(
+        c_prim_2020_2025,
+        [("2020-2021", 2020, 2021), ("2022-2025", 2022, 2025)],
+        dedup_with_residence_audit(c_raw.loc[m_b342_prim])[1],
+        "study_c_covid19_primary_diag_princ",
+    )
     study_c_out = {
         "study_id": "study_c_covid19",
-        "scope_territory": "Minas Gerais (UF 31)",
+        "scope_territory": "Minas Gerais (UF 31) — occurrence counts vs. MG residents treated in MG rates",
         "period": "2015-2025 (2015-2019 pre-pandemic structural boundary; 2020-2025 COVID-19 coding)",
         "temporal_axis_note": "Stratified by SIH/SUS presentation competency (_bronze_competency YYYY-MM), standard for DATASUS RD microdata; admission date (DT_INTER) may differ at year/month boundaries.",
-        "diagnosis_position_note": "TabNetBD reports DIAG_PRINC primary only (3,823 AIHs in 2020-2025); DIAGSEC1..9 secondary-only adds 169 AIHs (union = 3,992).",
+        "residence_limitation_note": "Population rates use MG residents treated in MG (MUNIC_RES LIKE '31%') divided by fixed IBGE 2022 MG 0-17 pop (4,517,400). MG residents treated outside MG are not captured in RDMG*.dbc.",
+        "diagnosis_position_note": "TabNetBD reports DIAG_PRINC primary only (3,823 occurrence / 3,798 resident_MG AIHs in 2020-2025); DIAGSEC1..9 secondary-only adds 169 AIHs (union = 3,992 occurrence / 3,967 resident_MG).",
         "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
-        "fixed_denominator_label": "IBGE Censo 2022 MG 0-17 (4.517.400)",
+        "fixed_denominator_label": "IBGE Censo 2022 MG 0-17 (4.517.400) — fixed reference",
         "reconciliation_union": c_union_rec,
+        "residence_x_occurrence": c_rxo_union,
+        "residence_x_occurrence_primary": c_rxo_primary,
         "primary_b342_2020_2025_total": int(len(c_prim_2020_2025)),
+        "primary_b342_resident_mg_2020_2025_total": int(len(c_prim_2020_2025_res)),
+        "union_resident_mg_2020_2025_total": int(len(c_union_2020_2025_res)),
         "secondary_only_b342_2020_2025_total": int(len(c_sec_2020_2025)),
         "coding_by_year": c_years,
         "union_2020_2025_summary": _summarize_cohort(
-            c_union_2020_2025, ibge_mg, years_span=6, year_range=(2020, 2025)
+            c_union_2020_2025, ibge_mg, years_span=6, year_range=(2020, 2025), resident_df=c_union_2020_2025_res
         ),
-        "union_2015_2025_summary": _summarize_cohort(c_union, ibge_mg, years_span=11),
+        "union_2015_2025_summary": _summarize_cohort(
+            c_union, ibge_mg, years_span=11, resident_df=c_union_res
+        ),
     }
 
     out_base = Path(out_dir_base)
