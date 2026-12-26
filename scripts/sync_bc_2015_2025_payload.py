@@ -151,11 +151,17 @@ def _build_c_payload(c_json: Dict[str, Any], q_json: Dict[str, Any]) -> Dict[str
 
     years = []
     for y, yd in c_json["coding_by_year"].items():
+        prim_cell = yd.get("primary_b342") or yd["codes"].get("b342_primary") or {"count": None, "display": "—"}
+        sec_cell = yd.get("secondary_only_b342") or yd["codes"].get("b342_secondary_only") or {"count": None, "display": "—"}
         years.append({
             "year": y,
             "prePandemic": bool(yd["pre_pandemic_structural_zero"]),
             "count": yd["union_dedup"]["count"],
             "display": yd["union_dedup"]["display"],
+            "primaryCount": prim_cell["count"],
+            "primaryDisplay": prim_cell["display"],
+            "secondaryOnlyCount": sec_cell["count"],
+            "secondaryOnlyDisplay": sec_cell["display"],
             "b342Display": yd["codes"]["b342"]["display"],
             "u071Display": yd["codes"]["u071"]["display"],
             "u072Display": yd["codes"]["u072"]["display"],
@@ -197,6 +203,8 @@ def _build_c_payload(c_json: Dict[str, Any], q_json: Dict[str, Any]) -> Dict[str
         "bronzeRejectedAdults": 12447580,
         "ibgePop017": 4517400,
         "totalAih": tot,
+        "primaryTotal": int(c_json.get("primary_b342_2020_2025_total", 3823)),
+        "secondaryOnlyTotal": int(c_json.get("secondary_only_b342_2020_2025_total", 169)),
         "rate100k": u["rate_0_17_ibge_2022"],
         "flow": {k: v["display"] for k, v in u["residence_vs_occurrence"].items()},
         "sex": {k: v["display"] for k, v in u["by_sex"].items()},

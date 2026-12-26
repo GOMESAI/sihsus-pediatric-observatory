@@ -1349,7 +1349,8 @@
                 <thead>
                   <tr>
                     <th style="text-align:left; padding:6px 8px;">${isEn ? 'Year' : 'Ano'}</th>
-                    <th style="text-align:right; padding:6px 8px;">${isEn ? 'AIHs (0–17)' : 'AIHs (0–17)'}</th>
+                    <th style="text-align:right; padding:6px 8px;">${isB ? (isEn ? 'AIHs (0–17)' : 'AIHs (0–17)') : (isEn ? 'Union (0–17)' : 'União (0–17)')}</th>
+                    ${isB ? '' : `<th style="text-align:right; padding:6px 8px;">${isEn ? 'Primary (DIAG_PRINC)' : 'Principal (DIAG_PRINC)'}</th><th style="text-align:right; padding:6px 8px;">${isEn ? 'Sec.-only (DIAGSEC1..9)' : 'Sec.-apenas (DIAGSEC1..9)'}</th>`}
                     <th style="text-align:left; padding:6px 8px;">${isB ? (isEn ? 'Scope' : 'Escopo') : (isEn ? 'Coding (B34.2 / U07.1 / U07.2)' : 'Codificação (B34.2 / U07.1 / U07.2)')}</th>
                   </tr>
                 </thead>
@@ -1358,6 +1359,7 @@
                     <tr>
                       <td style="padding:5px 8px;" class="mono">${esc(y.year)}</td>
                       <td style="padding:5px 8px; text-align:right;" class="mono"><strong>${esc(y.display)}</strong></td>
+                      ${isB ? '' : `<td style="padding:5px 8px; text-align:right;" class="mono">${y.prePandemic ? '0' : esc(y.primaryDisplay || '—')}</td><td style="padding:5px 8px; text-align:right;" class="mono">${y.prePandemic ? '0' : esc(y.secondaryOnlyDisplay || '—')}</td>`}
                       <td style="padding:5px 8px;">${isB
                         ? (isEn ? 'MG statewide T63.2' : 'MG estadual T63.2')
                         : (y.prePandemic
@@ -1368,6 +1370,13 @@
                 </tbody>
               </table>
             </div>
+            ${!isB ? `
+              <p class="muted" style="margin:10px 0 0; font-size:12px;">
+                ${isEn
+                  ? `TabNetBD reconciliation (12/12/2026 DB, DIAG_PRINC primary only): 2020–2025 Primary = <strong>${esc(String(spec.bcFull.primaryTotal || 3823))}</strong> (11/11 years inside TabNetBD [0–14, 0–19] bounds, incl. 2023=154 [149–155], 2024=123 [120–125], 2025=84 [84–86]) + Secondary-only (DIAGSEC1..9) = <strong>+${esc(String(spec.bcFull.secondaryOnlyTotal || 169))}</strong> = Union <strong>${esc(String(spec.bcFull.totalAih))}</strong>.`
+                  : `Reconciliação TabNetBD (banco 12/12/2026, apenas DIAG_PRINC principal): 2020–2025 Principal = <strong>${esc(String(spec.bcFull.primaryTotal || 3823))}</strong> (11/11 anos dentro de [0–14, 0–19] no TabNetBD, incl. 2023=154 [149–155], 2024=123 [120–125], 2025=84 [84–86]) + Secundário-apenas (DIAGSEC1..9) = <strong>+${esc(String(spec.bcFull.secondaryOnlyTotal || 169))}</strong> = União <strong>${esc(String(spec.bcFull.totalAih))}</strong>.`}
+              </p>
+            ` : ''}
             ${isB && spec.bcFull.byMonth ? `
               <p class="muted" style="margin:10px 0 0; font-size:12px;">
                 ${isEn
@@ -2140,6 +2149,7 @@
             <p class="muted">${isEn ? '7 DIO certificates (AI Foundations, Prompt Engineering, DIO Agent, Module 1 — 8h), Fiocruz Mental Health (xtYnZWyVqN), and OneForma Project Echo (93.52% / 93.33%).' : '7 certificados DIO (IA Moderna, Engenharia de Prompt, DIO Agent, Módulo 1 — 8h), Fiocruz Saúde Mental (xtYnZWyVqN) e OneForma Project Echo (93,52% / 93,33%).'}</p>
             <div class="btn-row" style="margin-top:10px;">
               <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="${repoBlob}/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Read docs/AUTHOR_DEVELOPMENT_DIARY.md (Consolidated) ↗' : 'Ler docs/AUTHOR_DEVELOPMENT_DIARY.md (Diário Completo) ↗'}</a>
+              <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--viz-cyan, #22d3ee); color:var(--text);" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL.pdf" target="_blank" rel="noopener noreferrer">${isEn ? 'Download Chronological PDF (Audited) ⬇' : 'Baixar Diário em PDF (Cronológico · Auditado) ⬇'}</a>
               <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBlob}/docs/BUILD_JOURNAL.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Read docs/BUILD_JOURNAL.md ↗' : 'Ler docs/BUILD_JOURNAL.md ↗'}</a>
               <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBlob}/docs/DIARY_SYNC_PROTOCOL.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Continuous Sync Protocol ↗' : 'Protocolo de Sincronização ↗'}</a>
               <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text);" href="${repoBlob}/docs/AI_DISCLOSURE_AND_PROVENANCE.md" target="_blank" rel="noopener noreferrer">${isEn ? 'ICMJE/CRediT Statement ↗' : 'Declaração ICMJE/CRediT ↗'}</a>

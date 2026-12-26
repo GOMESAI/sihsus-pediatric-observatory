@@ -8,6 +8,7 @@
 *.zip binary
 *.cnv binary
 *.CNV binary
+*.pdf binary
 
 # Keep Python and SQL as primary detected repository languages in GitHub Linguist
 *.py linguist-detectable=true
