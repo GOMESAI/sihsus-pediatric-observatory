@@ -2140,6 +2140,15 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           </div>
         </div>
         ` : `<p class="muted" style="margin:6px 0 0; font-size:12px;">${isEnQl ? 'Read-only public log snapshot. Enable Local Draft below to add personal notes in this browser.' : 'Registro público em modo somente leitura. Ative o Rascunho Local abaixo para adicionar anotações privadas neste navegador.'}</p>`}
+        <div class="callout" style="margin-top:10px;">
+          <p class="callout-title">${isEnQl ? 'External Validation — In Progress (Started 2026-12-23 · Weekly Updates)' : 'Validação Externa — Em Progresso (Início: 23/12/2026 · Atualização Semanal)'}</p>
+          <p style="margin:0; font-size:12.5px; line-height:1.5;">
+            ${isEnQl
+              ? 'Ongoing since 2026-12-23 with weekly updates of new professional validations via Google Forms (anonymized, authorized synthesis only; raw spreadsheet stays private). '
+              : 'Em andamento desde 23/12/2026, com atualização semanal das novas validações profissionais pelo Google Forms (somente síntese anonimizada e autorizada; planilha bruta privada). '}
+            <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform" target="_blank" rel="noopener noreferrer">${isEnQl ? 'Google Form (Respondents) ↗' : 'Google Forms (Validador) ↗'}</a>
+          </p>
+        </div>
         <div class="thoth-diary-bar">
           <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEnQl ? 'Read docs/AUTHOR_DEVELOPMENT_DIARY.md (Consolidated) ↗' : 'Ler docs/AUTHOR_DEVELOPMENT_DIARY.md (Diário Completo) ↗'}</a>
           <a class="thoth-pill-link thoth-pdf-pt" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" target="_blank" rel="noopener noreferrer">PDF · Português (PT-BR) ⬇</a>

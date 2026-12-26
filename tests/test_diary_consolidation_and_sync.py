@@ -118,3 +118,6 @@ def test_diary_pdf_links_mirrored_and_btn_primary_anchor_contrast() -> None:
         assert forbidden not in vh_txt.lower(), f"Third-party PII leaked in validation history: {forbidden}"
         assert forbidden not in diary.lower(), f"Third-party PII leaked in diary: {forbidden}"
     assert "I am happy with how this started. I will prospect more people" in diary
+    assert "23/12/2026" in shell_js and "atualização semanal" in shell_js.lower()
+    assert "23/12/2026" in idx_html and "atualização semanal" in idx_html.lower()
+    assert "1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg" in vh_txt

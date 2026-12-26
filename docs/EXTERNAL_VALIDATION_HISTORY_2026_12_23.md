@@ -4,7 +4,9 @@
 **Version referenced in first sends:** `v5.7.0` · **Timezone:** `America/Sao_Paulo` (`BRT`, `UTC-03`)  
 **Respondent form link (participant-only, no access to responses or spreadsheet):** https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform  
 **Related diary entry:** [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md) (*Entrada 74 — `DRAFT — NOT YET DEVELOPER-APPROVED`*)  
-**Status:** Internal audit record (`R-EXT-01` — external audit guided and reviewed by the developer). **Seal remains locked at `IN DEVELOPMENT`.**
+**Status:** **Em progresso desde `23/12/2026`** — atualização **semanal** das novas validações profissionais coletadas pelo Google Forms (*somente síntese anonimizada e autorizada; planilha bruta permanece privada*). Internal audit record (`R-EXT-01` — external audit guided and reviewed by the developer). **Seal remains locked at `IN DEVELOPMENT`.**
+
+> **Informativo de Validação Externa (`Em progresso` · Início: `23/12/2026`):** O processo de validação externa profissional deste observatório está **em andamento desde `23/12/2026`**, com **atualização semanal** das novas validações recebidas pelo [Google Forms (somente resposta)](https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform). A planilha bruta de respostas é privada e exclusiva do autor; apenas sínteses anonimizadas e citações expressamente autorizadas serão publicadas. Envio de convite ≠ validação, aprovação ou endosso institucional.
 
 > **LGPD & Citation-Authorization Redaction Notice:** Third-party personal e-mail addresses and names of invited individuals who have **not yet submitted explicit citation authorization** via the Google Form are **intentionally omitted** from this public repository and PDF exports (kept solely in Gabriel Gomes da Silva's private owner-only tracker outside Git). Invitations are logged here as **Send #1** and **Send #2**. Sending an invitation is **not** reading, validation, approval, or institutional endorsement.
 

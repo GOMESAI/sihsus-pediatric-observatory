@@ -2187,6 +2187,17 @@
               </div>
               <p class="muted" style="margin:8px 0 0; font-size:11.5px;"><strong>${isEn ? 'Skills (25):' : 'Competências (25):'}</strong> ${isEn ? 'Analytical skills, Prompt Engineering, Git, Pytest, Power BI, Pandas, SQL, Python, Text/Audio Transcription, AI Prompt Analysis, Proofreading, Nursing/ICU/Surgical/Emergency/Home Care, Customer Service, Leadership, Sales & Strategic Planning.' : 'Habilidades analíticas, Engenharia de prompts, Git, Pytest, Power BI, Pandas, SQL, Python, Transcrição de texto/áudio, Análise de prompts, Revisão, Enfermagem/CTI/Bloco/Pronto-socorro/Home care, Atendimento, Liderança, Vendas e Planejamento estratégico.'}</p>
             </details>
+            <div class="callout" style="margin-top:12px;">
+              <p class="callout-title">${isEn ? 'External Validation — In Progress (Started 2026-12-23 · Weekly Updates)' : 'Validação Externa — Em Progresso (Início: 23/12/2026 · Atualização Semanal)'}</p>
+              <p style="margin:0; font-size:12.5px; line-height:1.5;">
+                ${isEn
+                  ? 'Professional external validation is ongoing since 2026-12-23 with weekly updates of new responses received via Google Forms (anonymized, authorized synthesis only; raw spreadsheet stays private). Sending an invitation is not validation, approval, or institutional endorsement. '
+                  : 'O processo de validação externa profissional está em andamento desde 23/12/2026, com atualização semanal das novas validações recebidas pelo Google Forms (somente síntese anonimizada e autorizada; planilha bruta privada). Envio de convite ≠ validação, aprovação ou endosso institucional. '}
+                <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform" target="_blank" rel="noopener noreferrer">${isEn ? 'Open Google Form (Respondents) ↗' : 'Abrir Google Forms (Validador) ↗'}</a>
+                ·
+                <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="${repoBlob}/docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Validation History ↗' : 'Histórico de Validação ↗'}</a>
+              </p>
+            </div>
             <div class="thoth-diary-bar">
               <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="${repoBlob}/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Read docs/AUTHOR_DEVELOPMENT_DIARY.md (Consolidated) ↗' : 'Ler docs/AUTHOR_DEVELOPMENT_DIARY.md (Diário Completo) ↗'}</a>
               <a class="thoth-pill-link thoth-pdf-pt" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" target="_blank" rel="noopener noreferrer">${isEn ? 'PDF · Português (PT-BR) ⬇' : 'PDF · Português (PT-BR) ⬇'}</a>

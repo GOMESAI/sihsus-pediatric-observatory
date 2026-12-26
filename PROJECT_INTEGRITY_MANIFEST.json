@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-26T12:08:08+00:00",
+  "release_date": "2026-12-26T12:19:32+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "3658cf584cebb8873be14a384b1ce6f3dae40eba",
+  "git_commit": "7b79919f9c4259c6f093c064c16c717fbed1a75b",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 210,
   "artifacts": [
@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 266350,
-      "sha256": "95f151696c60258472a918225850dc01438d62a723807e16384dfa5f7f215a66"
+      "size_bytes": 268026,
+      "sha256": "62e190e1d394b53e83bab680ff72582284804d13be1df0126b85336e5e9f1562"
     },
     {
       "path": "AUTHORS.md",
@@ -300,8 +300,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 281366,
-      "sha256": "e3b6efba2eafd81e72ff18416d9b60b10b2756e1627ac143c6c75299dd9aa8fb"
+      "size_bytes": 281963,
+      "sha256": "d45af15c9ae52f264aefa0fda8ced8a5c0d702ac3fb1f742e7d4e861f7738087"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -355,18 +355,18 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 6024614,
-      "sha256": "ab37d741798e339102c1fc608cded4fb78c3d6288801b70c118d5220c6e2e309"
+      "size_bytes": 6032475,
+      "sha256": "1c36a1b080c2fdabd4ef0ad8db332910178ceaafc9ff3bfe3dac2280b0f71092"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 5960732,
-      "sha256": "51a129df63552a688a76b39bde4ff503c3501a77f7ec3665259f9a181ddf7e8a"
+      "size_bytes": 5968552,
+      "sha256": "a1f9afca68fbdec60b39fdf77af4072abab8f730fe963447ef5ec323d5dd02cc"
     },
     {
       "path": "docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md",
-      "size_bytes": 16423,
-      "sha256": "d094696357f080a8a5d2944946c1fb80b89669467000d0abced6d92ed57c6745"
+      "size_bytes": 17257,
+      "sha256": "81a616a21e9aba36349a2e4fe82f4d851af95dae542361dd20ed5be7aba7b242"
     },
     {
       "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_21.md",
@@ -560,8 +560,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 681419,
-      "sha256": "85e71e8a50aec6173460af30f7b3d13b19b56123cdc2d42d59502cd915cc7ae8"
+      "size_bytes": 682521,
+      "sha256": "b2a8bb226700430db42f0fe1b00ddf2bbab6652c9e7bc4271d7e868017e9d3c7"
     },
     {
       "path": "INTELLECTUAL_PROPERTY.md",
@@ -845,8 +845,8 @@
     },
     {
       "path": "tests/test_diary_consolidation_and_sync.py",
-      "size_bytes": 5470,
-      "sha256": "6d8e98aeb2c71d632d95071597fbf96ef833891f2aac5daa5aa1bb232a7e1c52"
+      "size_bytes": 5718,
+      "sha256": "fc82922973c8c7627ad9b92261a3575e99fa717fbc292f5954c3144416c87985"
     },
     {
       "path": "tests/test_epidemiology.py",
