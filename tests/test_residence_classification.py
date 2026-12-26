@@ -156,3 +156,81 @@ def test_generated_outputs_align_resident_rates_and_have_zero_leaks() -> None:
             if not yobj.get("structural_zero_pre_pandemic"):
                 assert yobj["rate_100k"] is None, f"Single-year occurrence rate leaked for {nid} {yr}"
                 assert yobj["annual_mean_rate_100k"] is None
+
+
+def test_ui_null_safety_and_localization_for_maat_veto() -> None:
+    """Regression test for Ma'at post-push audit veto items P1/P2/P3 on 01faa3e."""
+    import shutil
+    import subprocess
+
+    wave_ui = Path("assets/js/thoth-wave-ui.js").read_text(encoding="utf-8")
+    ws_shell = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
+
+    # P1: rate null-safety in pointFromSlice, SVG <title>, #thothKpiRate, and Accessible Table
+    assert "const isOmitted = r === null && !isSup && !isPre;" in wave_ui
+    assert "Omitted (occ.)" in wave_ui and "Omitida (ocor.)" in wave_ui
+    assert "rateOmitted: isOmitted" in wave_ui
+    assert "Omitted: occurrence basis" in wave_ui and "Omitida: base ocorrência" in wave_ui
+    assert "Rate omitted (occ.)" in wave_ui and "Taxa omitida (ocor.)" in wave_ui
+    assert "Omitted (occurrence basis)" in wave_ui and "Omitida (base ocorrência)" in wave_ui
+    assert "${slice.proportion_pct !== null ? fmtD(slice.proportion_pct, isEn) + '%' : '<5'} · ${fmtD(headlineRateVal, isEn)}" not in wave_ui
+    assert "const p = numOrNull(ys.proportion_pct);" in wave_ui
+    assert "(isSup ? fmtS(ys.total.display, isEn) : (isPre ? '0%' : '—'))" in wave_ui
+
+    # P2: age-distribution bar null-safety and PT-BR CI localization in workspace-shell.js
+    assert "const hasRate = r.rate100k !== null && r.rate100k !== undefined;" in ws_shell
+    assert "const hasCi = r.ciLow !== null && r.ciLow !== undefined && r.ciHigh !== null && r.ciHigh !== undefined;" in ws_shell
+    assert "const ciTxt = isEn ? '95% CI' : 'IC 95%';" in ws_shell
+    assert "taxa res. supr. <5/comp." in ws_shell and "res. rate suppressed <5/comp." in ws_shell
+    assert "r.pct !== undefined && r.rate100k !== undefined" not in ws_shell
+
+    # P3: safe diff sign/null formatting and localized other-UF keys
+    assert "const fmtDiff = (cell) =>" in wave_ui
+    assert "const fmtDiffPct = (val) =>" in wave_ui
+    assert "const fmtUfKey = (k) =>" in wave_ui
+    assert "outras ${m[1]} UFs (<5 agrupadas)" in wave_ui
+    assert "+${esc(fmtS(rxo.diff_occ_minus_res.display, isEn))}" not in wave_ui
+    assert "+${esc(fmtS(b.diff_occ_minus_res.display, isEn))}" not in wave_ui
+
+    # P3: dead legacy _dedup helper removed from thoth_wave_engine.py
+    tw_py = Path("studies/thoth_wave_engine.py").read_text(encoding="utf-8")
+    assert "def _dedup(" not in tw_py
+
+    # Run real JS syntax check & behavioral probe whenever Node is available (e.g., CI runner)
+    node = shutil.which("node")
+    if node:
+        for rel in ("assets/js/thoth-wave-ui.js", "assets/js/workspace-shell.js"):
+            subprocess.check_call([node, "--check", rel])
+        probe = (
+            "const fs=require('fs');const vm=require('vm');"
+            "const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\\"/g,'&quot;');"
+            "const ctx={window:{},document:{getElementById:()=>null,querySelectorAll:()=>[]},"
+            "location:{search:'?scale=year&year=2024&ind=rate',href:'https://x/?scale=year&year=2024&ind=rate'},"
+            "history:{replaceState:()=>{}},matchMedia:()=>({matches:false}),"
+            "URL,URLSearchParams,Blob,setInterval,clearInterval,console};"
+            "ctx.window=ctx;ctx.global=ctx;vm.createContext(ctx);"
+            "vm.runInContext(fs.readFileSync('assets/js/thoth-wave-data.js','utf8'),ctx);"
+            "vm.runInContext(fs.readFileSync('assets/js/thoth-wave-ui.js','utf8'),ctx);"
+            "const bPt=ctx.window.THOTH_WAVE_UI.renderPanel({isEn:false,isTech:true,escapeHtml:esc},'study_b_scorpionism');"
+            "if(!bPt.includes('Omitida (ocor.)')) throw new Error('missing Omitida (ocor.)');"
+            "if(!bPt.includes('Taxa omitida (ocor.)')) throw new Error('missing Taxa omitida (ocor.)');"
+            "if(!bPt.includes('Omitida (base ocorrência)')) throw new Error('missing table status PT');"
+            "if(!bPt.includes('outras 7 UFs (&lt;5 agrupadas)=11')) throw new Error('missing localized UF key PT');"
+            "if(bPt.includes('other 7 ufs lt5 grouped')) throw new Error('raw EN UF key leaked');"
+            "if(/>416<\\/td>/.test(bPt)) throw new Error('raw occurrence count leaked into Rate column');"
+            "ctx.__thothWaveState=null;"
+            "const bEn=ctx.window.THOTH_WAVE_UI.renderPanel({isEn:true,isTech:true,escapeHtml:esc},'study_b_scorpionism');"
+            "if(!bEn.includes('Omitted (occ.)')) throw new Error('missing Omitted (occ.)');"
+            "if(!bEn.includes('Rate omitted (occ.)')) throw new Error('missing Rate omitted (occ.)');"
+            "if(!bEn.includes('Omitted (occurrence basis)')) throw new Error('missing table status EN');"
+            "if(!bEn.includes('other 7 UFs (&lt;5 grouped)=11')) throw new Error('missing formatted UF key EN');"
+            "ctx.__thothWaveState=null;"
+            "const cPt=ctx.window.THOTH_WAVE_UI.renderPanel({isEn:false,isTech:true,escapeHtml:esc},'study_c_covid19');"
+            "if(!cPt.includes('outras 8 UFs (&lt;5 agrupadas)=20')) throw new Error('missing localized UF key Study C');"
+            "if(/>150<\\/td>/.test(cPt)) throw new Error('raw occurrence count 150 leaked into Study C Rate column');"
+            "ctx.__thothWaveState=null;"
+            "const aPt=ctx.window.THOTH_WAVE_UI.renderPanel({isEn:false,isTech:true,escapeHtml:esc},'study_a_pediatric_mh');"
+            "if(aPt.includes('Taxa omitida (ocor.)')) throw new Error('Study A resident rate should not be omitted');"
+            "if(!aPt.includes('117,46/100 mil')) throw new Error('Study A 2024 rate missing');"
+        )
+        subprocess.check_call([node, "-e", probe])

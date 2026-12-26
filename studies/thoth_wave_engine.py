@@ -58,18 +58,6 @@ RACA_LABELS = {
 }
 
 
-def _dedup(df: pd.DataFrame) -> pd.DataFrame:
-    if df.empty:
-        return df.copy()
-    work = df.copy()
-    if "IDENT" in work.columns:
-        work["_ident_rank"] = (work["IDENT"].astype(str).str.strip() != "1").astype(int)
-        ordered = work.sort_values(by=["N_AIH", "_ident_rank", "_bronze_competency", "DT_INTER"], kind="mergesort")
-        return ordered.drop_duplicates(subset=["N_AIH"], keep="first").drop(columns=["_ident_rank"]).copy()
-    ordered = work.sort_values(by=["_bronze_competency", "DT_INTER", "N_AIH"], kind="mergesort")
-    return ordered.drop_duplicates(subset=["N_AIH"], keep="first").copy()
-
-
 def _val_tot_stats(df: pd.DataFrame, total_safe: bool) -> Dict[str, Any]:
     if df.empty or not total_safe or "VAL_TOT" not in df.columns:
         return {"n_display": "<5" if not df.empty else "0", "total_brl": None, "mean_brl": None, "median_brl": None, "completeness_pct": None}

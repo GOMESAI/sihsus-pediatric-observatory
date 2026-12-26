@@ -141,24 +141,38 @@
   function pointFromSlice(label, ys, st, isEn) {
     if (st.indicator === 'rate') {
       const r = numOrNull(ys.rate_100k);
+      const isSup = Boolean(ys.total.suppressed);
+      const isPre = Boolean(ys.structural_zero_pre_pandemic);
+      const isOmitted = r === null && !isSup && !isPre;
       return {
         label,
         count: r,
-        display: r !== null ? `${fmtD(r, isEn)}${isEn ? '/100k' : '/100 mil'}` : fmtS(ys.total.display, isEn),
+        display: r !== null
+          ? `${fmtD(r, isEn)}${isEn ? '/100k' : '/100 mil'}`
+          : (isSup
+            ? fmtS(ys.total.display, isEn)
+            : (isPre
+              ? (isEn ? '0/100k' : '0/100 mil')
+              : (isEn ? 'Omitted (occ.)' : 'Omitida (ocor.)'))),
         ciLow: numOrNull(ys.ci95_low),
         ciHigh: numOrNull(ys.ci95_high),
-        suppressed: Boolean(ys.total.suppressed),
-        prePandemic: Boolean(ys.structural_zero_pre_pandemic),
+        suppressed: isSup,
+        rateOmitted: isOmitted,
+        prePandemic: isPre,
       };
     }
     if (st.indicator === 'prop') {
       const p = numOrNull(ys.proportion_pct);
+      const isSup = Boolean(ys.total.suppressed);
+      const isPre = Boolean(ys.structural_zero_pre_pandemic);
       return {
         label,
         count: p,
-        display: p !== null ? `${fmtD(p, isEn)}%` : fmtS(ys.total.display, isEn),
-        suppressed: Boolean(ys.total.suppressed),
-        prePandemic: Boolean(ys.structural_zero_pre_pandemic),
+        display: p !== null
+          ? `${fmtD(p, isEn)}%`
+          : (isSup ? fmtS(ys.total.display, isEn) : (isPre ? '0%' : '—')),
+        suppressed: isSup,
+        prePandemic: isPre,
       };
     }
     if (st.indicator === 'los') {
@@ -324,7 +338,7 @@
           const r = isSel ? 5.5 : (points.length > 30 ? 2.6 : 4);
           return `
             <g class="ws-wave-point" tabindex="0" role="button" data-wave-point="${c.i}" aria-label="${esc(c.p.label)}: ${esc(c.p.display)}">
-              <title>${esc(c.p.label)}: ${esc(c.p.display)}${c.p.ciLow !== null && c.p.ciLow !== undefined ? ` (95% CI ${c.p.ciLow}–${c.p.ciHigh})` : ''}${c.p.suppressed ? (isEn ? ' [Suppressed <5/comp.]' : ' [Suprimido <5/comp.]') : ''}</title>
+              <title>${esc(c.p.label)}: ${esc(c.p.display)}${c.p.ciLow !== null && c.p.ciLow !== undefined ? ` (${isEn ? '95% CI' : 'IC 95%'} ${fmtD(c.p.ciLow, isEn)}–${fmtD(c.p.ciHigh, isEn)})` : ''}${c.p.suppressed ? (isEn ? ' [Suppressed <5/comp.]' : ' [Suprimido <5/comp.]') : ''}${c.p.rateOmitted ? (isEn ? ' [Omitted: occurrence basis]' : ' [Omitida: base ocorrência]') : ''}</title>
               <circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${fill}" stroke="var(--surface, #060b17)" stroke-width="1.2" />
               ${(c.i % labelStep === 0 || (isSel && c.i % labelStep !== 0 && points.length <= 24)) ? `<text x="${c.x}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="var(--text, #f8fafc)">${esc(c.p.label)}</text>` : ''}
             </g>
@@ -438,7 +452,9 @@
     const headlineRateVal = isFullPeriodView ? slice.annual_mean_rate_100k : (slice.rate_100k === null ? null : slice.rate_100k);
     const rateTitleLbl = isFullPeriodView
       ? (isEn ? 'Proportion · Mean Annual Resident Rate' : 'Proporção · Taxa Média Anual Residente')
-      : (isEn ? `Proportion · Occurrence Count (${st.year})` : `Proporção · Ocorrência (${st.year})`);
+      : ((!isMocStudy && headlineRateVal === null && !slice.total.suppressed && !slice.structural_zero_pre_pandemic)
+        ? (isEn ? `Proportion · Resident Rate (${st.year})` : `Proporção · Taxa Residente (${st.year})`)
+        : (isEn ? `Proportion · Annual Rate (${st.year})` : `Proporção · Taxa Anual (${st.year})`));
     const cumWarning = (isFullPeriodView && slice.rate_100k !== null && slice.rate_100k !== '<5')
       ? (isEn
         ? `CUMULATIVE IN PERIOD (${spanYears}y): ${fmtD(slice.rate_100k, isEn)}/100k — NOT AN ANNUAL RATE · `
@@ -622,7 +638,22 @@
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT)' : 'Custo SUS (VAL_TOT)'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
           ` : `
-            <div class="kpi-tile"><p class="kpi-lbl">${esc(rateTitleLbl)}</p><p class="kpi-num mono" id="thothKpiRate">${slice.proportion_pct !== null ? fmtD(slice.proportion_pct, isEn) + '%' : '<5'} · ${fmtD(headlineRateVal, isEn)}${rateUnit}${isFullPeriodView ? (isEn ? '/yr' : '/ano') : ''}</p><p class="muted">${esc(cumWarning + ciLine + rateSubDenominator)}</p></div>
+            <div class="kpi-tile"><p class="kpi-lbl">${esc(rateTitleLbl)}</p><p class="kpi-num mono" id="thothKpiRate">${(() => {
+              const propStr = slice.proportion_pct !== null && slice.proportion_pct !== undefined ? `${fmtD(slice.proportion_pct, isEn)}%` : '<5';
+              let rateStr;
+              if (headlineRateVal !== null && headlineRateVal !== undefined) {
+                rateStr = `${fmtD(headlineRateVal, isEn)}${rateUnit}${isFullPeriodView ? (isEn ? '/yr' : '/ano') : ''}`;
+              } else if (slice.total.suppressed) {
+                rateStr = fmtS(slice.total.display, isEn);
+              } else if (slice.structural_zero_pre_pandemic) {
+                rateStr = `0${rateUnit}`;
+              } else if (!isFullPeriodView && !isMocStudy) {
+                rateStr = isEn ? 'Rate omitted (occ.)' : 'Taxa omitida (ocor.)';
+              } else {
+                rateStr = '—';
+              }
+              return esc(`${propStr} · ${rateStr}`);
+            })()}</p><p class="muted">${esc(cumWarning + ciLine + rateSubDenominator)}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="kpi-num mono">${esc(fmtS(slice.icu.yes.display, isEn))} · ${esc(fmtS(slice.death.yes.display, isEn))} · ${fmtD(slice.los.median, isEn)}d</p><p class="muted">${isEn ? 'In-hospital AIH events' : 'Eventos intra-hospitalares AIH'}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT · Exploratory)' : 'Custo SUS (VAL_TOT · Exploratório)'}</p>${ctx.isTech ? `<p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Nominal BRL (no IPCA deflation; SH/SP combined; n=${esc(String(slice.val_tot.n_display || '—'))}/${esc(String(slice.total.display))} · ${fmtD(slice.val_tot.completeness_pct, isEn)}% filled${slice.val_tot.median_brl !== null && slice.val_tot.median_brl !== undefined ? ` · median ${esc(fmtBrl(slice.val_tot.median_brl, isEn))}` : ''} — not budget evidence)` : `BRL nominal (sem deflação IPCA; SH/SP juntos; n=${esc(String(slice.val_tot.n_display || '—'))}/${esc(String(slice.total.display))} · ${fmtD(slice.val_tot.completeness_pct, isEn)}% preench.${slice.val_tot.median_brl !== null && slice.val_tot.median_brl !== undefined ? ` · mediana ${esc(fmtBrl(slice.val_tot.median_brl, isEn))}` : ''} — não é prova orçamentária)`}</p>` : `<p class="muted" style="margin-top:6px; font-size:12px;">${isEn ? 'Exploratory technical only (nominal billing, incomplete fields — omitted from executive budget view).' : 'Apenas técnico exploratório (faturamento nominal, campos incompletos — omitido da visão executiva).'}</p>`}</div>
           `}
@@ -667,7 +698,7 @@
             <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
               <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Period' : 'Período'}</th><th style="text-align:right; padding:4px 6px;">${esc(indLabels[st.indicator])}</th>${st.indicator === 'rate' ? `<th style="text-align:right; padding:4px 6px;">${esc(ciLbl)}</th><th style="text-align:left; padding:4px 6px;">${isEn ? 'Denominator' : 'Denominador'}</th>` : ''}<th style="text-align:left; padding:4px 6px;">${isEn ? 'Status' : 'Estado'}</th></tr></thead>
               <tbody>
-                ${points.map(p => `<tr><td class="mono" style="padding:4px 6px;">${esc(p.label)}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(p.display)}</td>${st.indicator === 'rate' ? `<td class="mono" style="text-align:right; padding:4px 6px;">${p.ciLow !== null && p.ciLow !== undefined ? `${fmtD(p.ciLow, isEn)}–${fmtD(p.ciHigh, isEn)}` : '—'}</td><td style="padding:4px 6px;">IBGE 2022 (${esc(popStr)})</td>` : ''}<td style="padding:4px 6px;">${p.suppressed ? (isEn ? 'Suppressed (<5/comp.)' : 'Suprimido (<5/comp.)') : (p.prePandemic ? (isEn ? 'Pre-pandemic (0)' : 'Pré-pandemia (0)') : (isEn ? 'Available' : 'Disponível'))}</td></tr>`).join('')}
+                ${points.map(p => `<tr><td class="mono" style="padding:4px 6px;">${esc(p.label)}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(p.display)}</td>${st.indicator === 'rate' ? `<td class="mono" style="text-align:right; padding:4px 6px;">${p.ciLow !== null && p.ciLow !== undefined ? `${fmtD(p.ciLow, isEn)}–${fmtD(p.ciHigh, isEn)}` : '—'}</td><td style="padding:4px 6px;">IBGE 2022 (${esc(popStr)})</td>` : ''}<td style="padding:4px 6px;">${p.suppressed ? (isEn ? 'Suppressed (<5/comp.)' : 'Suprimido (<5/comp.)') : (p.rateOmitted ? (isEn ? 'Omitted (occurrence basis)' : 'Omitida (base ocorrência)') : (p.prePandemic ? (isEn ? 'Pre-pandemic (0)' : 'Pré-pandemia (0)') : (isEn ? 'Available' : 'Disponível')))}</td></tr>`).join('')}
               </tbody>
             </table>
           </div>
@@ -676,6 +707,20 @@
         ${(() => {
           const rxo = niche.residence_x_occurrence;
           if (!rxo) return '';
+          const fmtDiff = (cell) => {
+            if (!cell) return '—';
+            if (cell.suppressed || cell.count === null || cell.count === undefined) return fmtS(cell.display, isEn);
+            return `${Number(cell.count) > 0 ? '+' : ''}${fmtS(cell.display, isEn)}`;
+          };
+          const fmtDiffPct = (val) => {
+            if (val === null || val === undefined) return '—';
+            return `${Number(val) > 0 ? '+' : ''}${fmtD(val, isEn)}%`;
+          };
+          const fmtUfKey = (k) => {
+            const m = /^other_(\d+)_ufs_lt5_grouped$/i.exec(String(k));
+            if (m) return isEn ? `other ${m[1]} UFs (<5 grouped)` : `outras ${m[1]} UFs (<5 agrupadas)`;
+            return String(k).replace(/_/g, ' ');
+          };
           if (studyId === 'study_a_pediatric_mh') {
             return `
               <div class="subcard" style="margin-bottom:12px;">
@@ -690,7 +735,7 @@
                     <tbody>
                       <tr><td style="padding:4px 6px;">${isEn ? 'Montes Claros residents treated in MG (A_RES)' : 'Residentes de Montes Claros tratados em MG (A_RES)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.resident_total.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'Rate numerator ÷ 97,905 (IBGE 2022 fixed)' : 'Numerador da taxa ÷ 97.905 (IBGE 2022 fixo)'}</td></tr>
                       <tr><td style="padding:4px 6px;">${isEn ? 'Occurred in Montes Claros hospitals (A_OCC, MUNIC_MOV=314330)' : 'Ocorridas em hospitais de Montes Claros (A_OCC, MUNIC_MOV=314330)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_total.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'Occurrence count only (no resident rate)' : 'Contagem de ocorrência (sem taxa residente)'}</td></tr>
-                      <tr><td style="padding:4px 6px;">${isEn ? 'Difference (occurrence − residence)' : 'Diferença (ocorrência − residência)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">+${esc(fmtS(rxo.diff_occ_minus_res.display, isEn))} (${fmtD(rxo.diff_pct_vs_res, isEn)}%)</td><td style="padding:4px 6px;">${isEn ? 'A_OCC breakdown suppressed (<5 cross-surface guard)' : 'Subdivisão A_OCC suprimida (proteção cruzada <5)'}</td></tr>
+                      <tr><td style="padding:4px 6px;">${isEn ? 'Difference (occurrence − residence)' : 'Diferença (ocorrência − residência)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtDiff(rxo.diff_occ_minus_res))} (${esc(fmtDiffPct(rxo.diff_pct_vs_res))})</td><td style="padding:4px 6px;">${isEn ? 'A_OCC breakdown suppressed (<5 cross-surface guard)' : 'Subdivisão A_OCC suprimida (proteção cruzada <5)'}</td></tr>
                       <tr><td style="padding:4px 6px;">${isEn ? 'Other UF · Unknown/invalid MUNIC_RES' : 'Outras UFs · MUNIC_RES ignorada/inválida'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_other_UF.display, isEn))} · ${esc(fmtS(rxo.occurrence_unknown_or_invalid.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'True zeros verified' : 'Zeros verdadeiros verificados'}</td></tr>
                     </tbody>
                   </table>
@@ -730,7 +775,7 @@
                       <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.resident_MG.display, isEn))}</td>
                       <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.resident_other_UF.display, isEn))}</td>
                       <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.residence_unknown_or_invalid.display, isEn))}</td>
-                      <td class="mono" style="text-align:right; padding:4px 6px;">+${esc(fmtS(rxo.diff_occ_minus_res.display, isEn))} (+${fmtD(rxo.diff_pct_vs_res, isEn)}%)</td>
+                      <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtDiff(rxo.diff_occ_minus_res))} (${esc(fmtDiffPct(rxo.diff_pct_vs_res))})</td>
                     </tr>
                     ${bands.map(b => `
                       <tr>
@@ -739,13 +784,13 @@
                         <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(b.resident_MG.display, isEn))}</td>
                         <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(b.resident_other_UF.display, isEn))}</td>
                         <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(b.residence_unknown_or_invalid.display, isEn))}</td>
-                        <td class="mono" style="text-align:right; padding:4px 6px;">+${esc(fmtS(b.diff_occ_minus_res.display, isEn))} (${b.diff_pct_vs_res !== null ? '+' + fmtD(b.diff_pct_vs_res, isEn) + '%' : '—'})</td>
+                        <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtDiff(b.diff_occ_minus_res))} (${esc(fmtDiffPct(b.diff_pct_vs_res))})</td>
                       </tr>
                     `).join('')}
                   </tbody>
                 </table>
               </div>
-              ${ufKeys.length ? `<p class="muted" style="margin:6px 0 0; font-size:11.5px;"><strong>${isEn ? 'Other-UF origin (≥5 only, <5 grouped):' : 'UF de origem (apenas ≥5; <5 agrupadas):'}</strong> ${ufKeys.map(k => `${esc(k.replace(/_/g, ' '))}=${esc(fmtS(ufMap[k].display, isEn))}`).join(' · ')}</p>` : ''}
+              ${ufKeys.length ? `<p class="muted" style="margin:6px 0 0; font-size:11.5px;"><strong>${isEn ? 'Other-UF origin (≥5 only, <5 grouped):' : 'UF de origem (apenas ≥5; <5 agrupadas):'}</strong> ${ufKeys.map(k => `${esc(fmtUfKey(k))}=${esc(fmtS(ufMap[k].display, isEn))}`).join(' · ')}</p>` : ''}
             </div>
           `;
         })()}

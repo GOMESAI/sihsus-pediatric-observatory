@@ -165,8 +165,8 @@
     },
     {
       "path": "assets/js/thoth-wave-ui.js",
-      "size_bytes": 60129,
-      "sha256": "98e7ded42092d3313652d739483daff7c276069348c947f5d200df827716c515"
+      "size_bytes": 62394,
+      "sha256": "9d5eb1a09f812b2795063ad89e0e1eb758bbbad4191c541bbaa8e79e6afa4437"
     },
     {
       "path": "assets/js/triad-seal.js",
@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 268381,
-      "sha256": "5c93306b819ddaaeb482959978b7584d5c74a8c5b0a0c776efcf85a7d61e6e7c"
+      "size_bytes": 268773,
+      "sha256": "6942cce148d82be23d4f63b5fb391957dd7eb268c6174b2aec559a90e0181d7d"
     },
     {
       "path": "AUTHORS.md",
@@ -285,8 +285,8 @@
     },
     {
       "path": "core/residence.py",
-      "size_bytes": 21097,
-      "sha256": "7cf857e36f86f55d35f13ffcccadf73dca2d24eb6f1e37dcb0b426a7e4fb72b2"
+      "size_bytes": 21301,
+      "sha256": "26c46f9a156c590770e6851bc9c3dbfdb2b7c739b3052d849ab07a2627d3c95b"
     },
     {
       "path": "CREATOR_GLOSSARY.md",
@@ -800,8 +800,8 @@
     },
     {
       "path": "studies/thoth_wave_engine.py",
-      "size_bytes": 42919,
-      "sha256": "e4d438ea61953f65d2ec8e42901e10169dbb921bfdc6208f90c817f555f2166d"
+      "size_bytes": 42292,
+      "sha256": "6a3da2ffac8eceec59b1c19124ffeef3e723d89c3dbf4dc0119ad25800a60ae7"
     },
     {
       "path": "tests/test_acquisition.py",
@@ -1015,8 +1015,8 @@
     },
     {
       "path": "tests/test_residence_classification.py",
-      "size_bytes": 7986,
-      "sha256": "772d240f0a4265d67cd3b6e66f406964a3db160a861203b16805e8e5475e3394"
+      "size_bytes": 13644,
+      "sha256": "c66d13511c7665e197caf876be467e5965c3efc065c5daf86db7980a955db739"
     },
     {
       "path": "tests/test_security.py",
