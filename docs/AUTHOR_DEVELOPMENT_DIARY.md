@@ -2,7 +2,11 @@
 
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
 **Contexto do Autor:** Técnico em Enfermagem servidor público (`HUCF/Unimontes`, 8+ anos no SUS) · Estudante de Análise e Desenvolvimento de Sistemas (`Afya`, ingresso `Dez/2026`) · Avaliador de Modelos de IA (`Outlier AI` & `OneForma`) · Aluno `Bootcamp Itaú + DIO — Java com IA` (`22%`) · Inglês `A2` em curso remoto.  
-**Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação) · **[⬇️ Baixar Diário Completo em PDF (Cronológico · Auditado)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL.pdf)** *(gerado via [`scripts/export_diary_pdf.py`](../scripts/export_diary_pdf.py) com gate anti-oráculo/LGPD/ECA fail-closed; inclui entradas `1–71`, com Entradas `63–71` marcadas `DRAFT`)*.
+**Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação).  
+**Download Bilíngue em PDF (Auditado · Entradas `1–71` · Selo `IN DEVELOPMENT`):**  
+- **[⬇️ Português (PT-BR) — Diário Cronológico Completo (PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf)**  
+- **[⬇️ English (EN Companion + Verbatim PT-BR Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
+*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–71` marcadas `DRAFT`.)*
 
 > **Regra de Integridade Narrativa & Proveniência:** Este diário preserva a perspectiva real de um estudante em transição para Engenharia e Ciência de Dados em Saúde, sem inventar datas, citações ou conhecimentos não documentados. Cada registro distingue explicitamente:
 > - **`[Registro original do autor]`** — decisões, descobertas ou pedidos registrados diretamente por mim ao longo do projeto;

@@ -76,3 +76,15 @@ def test_maat_d01_blockers_closed() -> None:
     for forbidden in ("37 - 34 = 3", "49 - 47 = 2", "14 - 10 = 4", "depressive_raw = 10"):
         assert forbidden not in diary, f"Anti-oracle equation leaked in diary: {forbidden}"
     assert "Today I cross-checked my observatory against TabNetBD" in diary
+
+
+def test_bilingual_diary_pdfs_and_safety_gate() -> None:
+    from scripts.export_diary_pdf import DIARY_MD, OUT_PDF_EN, OUT_PDF_PT, audit_diary_safety
+
+    assert audit_diary_safety(DIARY_MD.read_bytes().decode("utf-8")) == []
+    assert OUT_PDF_PT.exists() and OUT_PDF_PT.stat().st_size > 100_000
+    assert OUT_PDF_EN.exists() and OUT_PDF_EN.stat().st_size > 100_000
+    diary_txt = DIARY_MD.read_text(encoding="utf-8")
+    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" in diary_txt
+    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" in diary_txt
+    assert "python -m acquisition.cli export-diary-pdf --lang both" in Path("docs/DIARY_SYNC_PROTOCOL.md").read_text(encoding="utf-8")

@@ -37,6 +37,7 @@ A partir da consolidação `v4.1.0`, **nenhuma atualização técnica, metodoló
 7. Atualizar `docs/AUTHOR_DEVELOPMENT_DIARY.md` em primeira pessoa com etiquetas explícitas de proveniência (`[Registro original do autor]`, `[Registro técnico verificado]`, `[Reconstrução retrospectiva]`, `[Limitação documental]`).
 8. Auditar privacidade pública (`audit_public_artifact_privacy == []`, zero `CNES`/`NASC`/`N_AIH`/`CEP`/caminhos locais).
 9. Confirmar coerência com `README.md`, `index.html` (`#docs/build-journal`), `PROJECT_METADATA.json`, `manifests/auditable_files_inventory.json` e `PROJECT_INTEGRITY_MANIFEST.json`.
+10. **Regenerar automaticamente os PDFs cronológicos bilíngues (`PT-BR` e `EN Companion`)** executando `python -m acquisition.cli export-diary-pdf --lang both` (gate fail-closed de segurança/privacidade/anti-oráculo) antes de `build-manifest`.
 
 ### Regra Permanente `R-DIARY-01` (Bloqueio de Fechamento & Juízes Gêmeos)
 

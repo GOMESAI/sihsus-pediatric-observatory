@@ -22,7 +22,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     manifest = json.loads(Path("PROJECT_INTEGRITY_MANIFEST.json").read_text(encoding="utf-8"))
     assert f"officialTitle: '{official_en}'" in profile
     assert f"releaseVersion: 'v{ver}'" in profile
-    assert "automatedTestCount: 185" in profile
+    assert "automatedTestCount: 186" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
     assert "diaryEntryCount: 71" in profile
 
@@ -31,7 +31,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert f"**Current Real State (`v{ver}`):**" in readme
     assert "?v=5.4.0" not in readme
     assert "102` automated `pytest`" not in readme
-    assert "`185` automated `pytest`" in readme
+    assert "`186` automated `pytest`" in readme
     assert "Peak Prevalence Months" not in readme
     assert "Quantum Research Workspace" not in readme
     assert "Quantum Workspace" not in readme

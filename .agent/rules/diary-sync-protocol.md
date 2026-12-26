@@ -35,6 +35,7 @@ Evaluate and update the diary whenever any of the following occurs:
    - Distinguish `[Registro original do autor]`, `[Registro técnico verificado]`, `[Reconstrução retrospectiva]`, and `[Limitação documental]`.
 8. **Verify privacy compliance & file integrity:** run `audit_public_artifact_privacy(...) == []` (zero `N_AIH`, `NASC`, `nascYm`, `CNES`, `CEP`, `CPF_AUT`, or local host paths).
 9. **Confirm repository consistency** across `README.md`, `index.html` (`sync-dashboard`), `PROJECT_METADATA.json`, `manifests/auditable_files_inventory.json`, and `PROJECT_INTEGRITY_MANIFEST.json`.
+10. **Regenerate both bilingual chronological diary PDFs** via `python -m acquisition.cli export-diary-pdf --lang both` (enforces fail-closed PII/path/secret/anti-oracle checks and writes `docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf` and `_EN.pdf`) before running `build-manifest`.
 
 **Strict Prohibition:** Never record a planned, partial, or unvalidated feature as completed in the Development Diary.
 

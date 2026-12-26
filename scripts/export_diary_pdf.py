@@ -1,8 +1,13 @@
-"""Fail-closed generator for the sanitized, chronological PDF of docs/AUTHOR_DEVELOPMENT_DIARY.md.
+"""Fail-closed bilingual generator for the chronological PDFs of docs/AUTHOR_DEVELOPMENT_DIARY.md.
 
-Uses Python stdlib + local headless Chromium (Chrome or Edge) so zero extra Python
-packages are added to requirements.lock. Refuses to generate the PDF if any PII,
-local filesystem path, secret token, or anti-oracle <5 leak pattern is detected.
+Generates two sanitized editions with zero extra Python packages (uses stdlib + local Chromium):
+  - docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf (Full Portuguese edition)
+  - docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf (English executive & navigation
+    companion + bilingual headers + verbatim original PT-BR record for strict fidelity)
+
+Automatically invoked by `python -m acquisition.cli export-diary-pdf --lang both` during every
+first-person diary update under docs/DIARY_SYNC_PROTOCOL.md. Fails closed if any PII, local path,
+secret token, or anti-oracle <5 leak pattern is detected.
 """
 
 from __future__ import annotations
@@ -18,7 +23,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIARY_MD = ROOT / "docs" / "AUTHOR_DEVELOPMENT_DIARY.md"
-OUT_PDF = ROOT / "docs" / "exports" / "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL.pdf"
+OUT_DIR = ROOT / "docs" / "exports"
+OUT_PDF_PT = OUT_DIR / "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf"
+OUT_PDF_EN = OUT_DIR / "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf"
 
 SAFETY_PATTERNS = {
     "windows_user_path": r"[A-Za-z]:\\Users\\[^\s\"'`]+",
@@ -52,7 +59,32 @@ def _inline_md(s: str) -> str:
     return esc
 
 
-def md_to_html(md: str, sha256_src: str) -> str:
+def _en_companion_block(entry_count: int) -> str:
+    return f"""
+  <div class="en-companion">
+    <h2>English Executive Guide &amp; Chronological Milestones (Companion Overview)</h2>
+    <p><strong>Why this edition includes the verbatim Portuguese record:</strong> Per the project's Narrative Integrity Rule (never inventing or paraphrasing author statements as original quotes), this English edition pairs a complete <strong>English executive timeline, governance guide, and bilingual terminology glossary</strong> with the <strong>verbatim original Portuguese diary ({entry_count} entries)</strong> below.</p>
+    <table>
+      <thead><tr><th>Phase / Entries</th><th>Date Range</th><th>Key Engineering, Epidemiological &amp; Audit Milestones</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Entries 01–10</strong></td><td>2026-11-28 → 2026-12-14</td><td>Initial spreadsheet concept replaced by Python/Pandas Extraction Harness (`RDMG2401.dbc`), stage reconciliation, bilingual EN/PT workspace, SQLite Star Schema, and LGPD/ECA 2-environment `<5` privacy isolation.</td></tr>
+        <tr><td><strong>Entries 11–20</strong></td><td>2026-12-18 → 2026-12-19</td><td>Full 2015–2025 MG extraction (132/132 DBCs, 14.43M raw rows → 1.98M pediatric 0–17y), Neutral Bronze layer (`DuckDB` + `Pandera`), symmetric A/B/C Niche Hub (`Mental Health`, `Scorpionism`, `COVID-19`), and IBGE Censo 2022 rates.</td></tr>
+        <tr><td><strong>Entries 21–42</strong></td><td>2026-12-19 → 2026-12-21</td><td>Security hardening, `requirements.lock`, CI gates, removal of client-side PIN copy lock, public-privacy anti-differencing (`v2.0.0`), Twin Judges protocol, and permanent first-person diary rule (`R-DIARY-01`).</td></tr>
+        <tr><td><strong>Entries 43–62</strong></td><td>2026-12-21 → 2026-12-23</td><td>Triad of Judges identity (**Ptah** Executor · **Ma'at** Auditor w/ Veto · **Thoth** Signature/Expansion/Public Evidence), `0–17` ECA terminology harmonization, Neo-Blue `IN DEVELOPMENT` seal, temporal wave explorer, and Study C `2020–2025` active window.</td></tr>
+        <tr><td><strong>Entries 63–69</strong> *(DRAFT)*</td><td>2026-12-23</td><td>External Manager Audit (`P0-1`..`P0-6`, `P1-1`..`P1-10`): official `RACACOR.CNV` dictionary proof (`03=Brown/Parda`, `04=Yellow`), filter contract, annual vs. cumulative rates, cross-year `<5` protection, universe bridge, and `VAL_TOT` exploratory label.</td></tr>
+        <tr><td><strong>Entry 70</strong> *(DRAFT)*</td><td>2026-12-23 → 2026-12-26</td><td>Alternative Path — 10 Simultaneous Blind Specialist Agents on `0695db6`, exact interval-feasibility hardening (`hi - lo &ge; 2`), monthly &times; quarterly anti-differencing, 132 DBC SHA-256 manifest, `model.bim` parity, and `F320`/`top_category` closure.</td></tr>
+        <tr><td><strong>Entry 71</strong> *(DRAFT)*</td><td>2026-12-26</td><td>Independent TabNetBD cross-check (`12/12/2026` database): Niches A &amp; B inside `[0–14, 0–19]` in 11/11 years; Niche C divergence above ceiling from 2023 onward **proven** to be `DIAG_PRINC` primary (`3,823`, 11/11 inside bounds) vs. `DIAG_PRINC ∪ DIAGSEC1..9` union (`3,992`, `+169` secondary-only). Ma'at recommendation: `publish after correction`.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Bilingual Glossary:</strong> <em>Entrada</em> = Entry · <em>Registro original do autor</em> = Author's original log · <em>Registro técnico verificado</em> = Verified technical record · <em>Reconstrução retrospectiva</em> = Retrospective reconstruction · <em>Limitação documental</em> = Documentary limitation · <em>Internações</em> = Hospitalizations (AIH billing records, not unique patients) · <em>Supressão complementar (`supr.`)</em> = Complementary suppression preventing reconstruction of `<5` cells.</p>
+  </div>
+  <hr />
+  <h2>Complete Verbatim Original Record (PT-BR · Entries 1–{entry_count})</h2>
+"""
+
+
+def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
+    is_en = lang == "en"
     lines = md.splitlines()
     entries = re.findall(r"^### (Entrada \d+.*)$", md, re.M)
     toc_items = "".join(
@@ -147,11 +179,37 @@ def md_to_html(md: str, sha256_src: str) -> str:
     close_lists_and_table()
 
     body = "\n".join(out)
+    html_lang = "en" if is_en else "pt-BR"
+    page_title = (
+        "Chronological Engineering & Audit Diary (EN Companion + PT-BR Record) — SIH/SUS Pediatric Observatory (v5.7.0)"
+        if is_en
+        else "Diário de Desenvolvimento Cronológico (PT-BR) — SIH/SUS Pediatric Observatory (v5.7.0)"
+    )
+    banner_html = (
+        f"""<div class="cover-banner">
+    <span class="tag">SEAL: IN DEVELOPMENT · INTERNAL AUDIT DIARY — NOT PEER REVIEW · EN COMPANION</span>
+    <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
+    <p><strong>Chronological Development &amp; Audit Diary — English Companion + Verbatim Record (Entries 1–{len(entries)})</strong> · Author: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Version: <code>v5.7.0</code></p>
+    <p><strong>Guardrails:</strong> AIH &ne; patient · Hospitalization &ne; incidence · LGPD Art. 14 / ECA privacy (&lt;5 suppressed; zero PII/CNES/N_AIH/oracle equations) · Entries 63–71 marked <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
+    <p><strong>Markdown Source SHA-256:</strong> <code>{sha256_src}</code> · <strong>Other Edition:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf</code></p>
+  </div>"""
+        if is_en
+        else f"""<div class="cover-banner">
+    <span class="tag">SEAL: IN DEVELOPMENT · DIÁRIO INTERNO DE AUDITORIA — NÃO É REVISÃO POR PARES · PT-BR</span>
+    <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
+    <p><strong>Diário Cronológico de Desenvolvimento &amp; Auditoria (Entradas 1–{len(entries)})</strong> · Autor: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Versão: <code>v5.7.0</code></p>
+    <p><strong>Guardrails:</strong> AIH &ne; paciente · Hospitalização &ne; incidência · Privacidade LGPD Art. 14 / ECA (&lt;5 suprimido; zero PII/CNES/N_AIH/equações-oráculo) · Entradas 63–71 marcadas <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
+    <p><strong>Fonte Markdown SHA-256:</strong> <code>{sha256_src}</code> · <strong>Outra Edição:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf</code></p>
+  </div>"""
+    )
+    toc_title = f"Chronological Table of Contents ({len(entries)} entries)" if is_en else f"Sumário Cronológico ({len(entries)} entradas)"
+    en_guide = _en_companion_block(len(entries)) if is_en else ""
+
     return f"""<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{html_lang}">
 <head>
 <meta charset="utf-8" />
-<title>Diário de Desenvolvimento Cronológico — SIH/SUS Pediatric Observatory (v5.7.0)</title>
+<title>{page_title}</title>
 <style>
   @page {{ size: A4; margin: 16mm 14mm 18mm 14mm; }}
   body {{ font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; font-size: 9.5pt; line-height: 1.45; }}
@@ -163,12 +221,14 @@ def md_to_html(md: str, sha256_src: str) -> str:
     border-radius: 6px;
     margin-bottom: 14px;
   }}
-  .cover-banner .tag {{ display:inline-block; background:#fef08a; color:#713f12; font-weight:700; font-size:7.8pt; padding:2px 7px; border-radius:4px; margin-bottom:6px; }}
-  .cover-banner h1 {{ margin: 2px 0 4px; font-size: 14pt; color: #14532d; border: none; }}
-  .cover-banner p {{ margin: 2px 0; font-size: 8.4pt; color: #1e293b; }}
+  .cover-banner .tag {{ display:inline-block; background:#fef08a; color:#713f12; font-weight:700; font-size:7.6pt; padding:2px 7px; border-radius:4px; margin-bottom:6px; }}
+  .cover-banner h1 {{ margin: 2px 0 4px; font-size: 13.8pt; color: #14532d; border: none; }}
+  .cover-banner p {{ margin: 2px 0; font-size: 8.2pt; color: #1e293b; }}
+  .en-companion {{ background: #f8fafc; border: 1.5px solid #0284c7; border-left: 6px solid #0284c7; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; page-break-after: always; }}
+  .en-companion h2 {{ margin: 0 0 6px; color: #075985; border-bottom: 1px solid #bae6fd; font-size: 11.5pt; }}
   .toc {{ background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; page-break-after: always; }}
   .toc h2 {{ margin: 0 0 6px; font-size: 11pt; color: #0f172a; }}
-  .toc ol {{ margin: 0; padding-left: 18px; columns: 1; font-size: 7.4pt; line-height: 1.38; }}
+  .toc ol {{ margin: 0; padding-left: 18px; font-size: 7.4pt; line-height: 1.38; }}
   .toc a {{ color: #1e3a8a; text-decoration: none; }}
   h1 {{ font-size: 15pt; border-bottom: 2px solid #166534; padding-bottom: 4px; color: #14532d; }}
   h2 {{ font-size: 12pt; color: #166534; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-top: 14px; page-break-after: avoid; }}
@@ -187,15 +247,10 @@ def md_to_html(md: str, sha256_src: str) -> str:
 </style>
 </head>
 <body>
-  <div class="cover-banner">
-    <span class="tag">SEAL: IN DEVELOPMENT · INTERNAL AUDIT DIARY — NOT PEER REVIEW</span>
-    <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
-    <p><strong>Diário Cronológico de Desenvolvimento &amp; Auditoria (Entradas 1–{len(entries)})</strong> · Autor: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Versão: <code>v5.7.0</code></p>
-    <p><strong>Guardrails:</strong> AIH ≠ paciente · Hospitalização ≠ incidência · Privacidade LGPD Art. 14 / ECA (&lt;5 suprimido; zero PII/CNES/N_AIH/equações-oráculo) · Entradas 63–71 marcadas <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
-    <p><strong>Fonte Markdown SHA-256:</strong> <code>{sha256_src}</code></p>
-  </div>
+  {banner_html}
+  {en_guide}
   <div class="toc">
-    <h2>Sumário Cronológico ({len(entries)} entradas)</h2>
+    <h2>{toc_title}</h2>
     <ol>{toc_items}</ol>
   </div>
   {body}
@@ -219,13 +274,53 @@ def _find_browser() -> Path | None:
     return None
 
 
+def export_diary_pdfs(lang: str = "both") -> dict[str, str]:
+    md_bytes = DIARY_MD.read_bytes()
+    md_text = md_bytes.decode("utf-8")
+    findings = audit_diary_safety(md_text)
+    if findings:
+        raise RuntimeError("DIARY_SAFETY_FAIL: " + ", ".join(findings))
+
+    browser = _find_browser()
+    if browser is None:
+        raise RuntimeError("No headless Chrome/Edge binary found.")
+
+    src_sha = hashlib.sha256(md_bytes).hexdigest()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    targets = []
+    if lang in ("pt", "both"):
+        targets.append(("pt", OUT_PDF_PT))
+    if lang in ("en", "both"):
+        targets.append(("en", OUT_PDF_EN))
+
+    outputs: dict[str, str] = {}
+    with tempfile.TemporaryDirectory() as td:
+        for code, out_pdf in targets:
+            hp = Path(td) / f"diary_{code}.html"
+            hp.write_text(md_to_html(md_text, src_sha, lang=code), encoding="utf-8")
+            cmd = [
+                str(browser),
+                "--headless=new",
+                "--disable-gpu",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={out_pdf}",
+                hp.as_uri(),
+            ]
+            res = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=90)
+            if res.returncode != 0 or not out_pdf.exists():
+                raise RuntimeError(f"PDF_EXPORT_FAIL ({code}) rc={res.returncode}: {res.stderr}")
+            pdf_sha = hashlib.sha256(out_pdf.read_bytes()).hexdigest()
+            outputs[code] = f"{out_pdf.relative_to(ROOT).as_posix()} ({out_pdf.stat().st_size} bytes, SHA-256={pdf_sha})"
+    return outputs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="Run fail-closed safety audit only.")
+    parser.add_argument("--lang", choices=("pt", "en", "both"), default="both", help="PDF language edition to generate.")
     args = parser.parse_args()
 
-    md_bytes = DIARY_MD.read_bytes()
-    md_text = md_bytes.decode("utf-8")
+    md_text = DIARY_MD.read_bytes().decode("utf-8")
     findings = audit_diary_safety(md_text)
     if findings:
         print("DIARY_SAFETY_FAIL:", ", ".join(findings), file=sys.stderr)
@@ -234,31 +329,13 @@ def main() -> int:
     if args.check:
         return 0
 
-    browser = _find_browser()
-    if browser is None:
-        print("ERROR: No headless Chrome/Edge binary found.", file=sys.stderr)
+    try:
+        outputs = export_diary_pdfs(lang=args.lang)
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
         return 2
-
-    src_sha = hashlib.sha256(md_bytes).hexdigest()
-    html_doc = md_to_html(md_text, src_sha)
-    OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as td:
-        hp = Path(td) / "diary.html"
-        hp.write_text(html_doc, encoding="utf-8")
-        cmd = [
-            str(browser),
-            "--headless=new",
-            "--disable-gpu",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={OUT_PDF}",
-            hp.as_uri(),
-        ]
-        res = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=60)
-        if res.returncode != 0 or not OUT_PDF.exists():
-            print(f"PDF_EXPORT_FAIL rc={res.returncode}: {res.stderr}", file=sys.stderr)
-            return 3
-    pdf_sha = hashlib.sha256(OUT_PDF.read_bytes()).hexdigest()
-    print(f"WROTE_PDF: {OUT_PDF.relative_to(ROOT)} ({OUT_PDF.stat().st_size} bytes, SHA-256={pdf_sha})")
+    for code, info in outputs.items():
+        print(f"WROTE_PDF_{code.upper()}: {info}")
     return 0
 
 

@@ -193,6 +193,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_srv.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     p_srv.add_argument("--port", type=int, default=8766, help="Bind port (default: 8766)")
     p_srv.add_argument("--directory", default=".", help="Directory to serve (default: repo root)")
+
+    p_dp = sub.add_parser("export-diary-pdf", help="Audit AUTHOR_DEVELOPMENT_DIARY.md (fail-closed) and export bilingual chronological PDFs (PT-BR & EN companion)")
+    p_dp.add_argument("--lang", choices=("pt", "en", "both"), default="both", help="Language edition to export (default: both)")
+    p_dp.add_argument("--check", action="store_true", help="Run safety audit only without regenerating PDFs")
     return parser
 
 
@@ -492,6 +496,19 @@ def main() -> int:
                 )
                 results.append(decision.to_dict())
         print(json.dumps(results[0] if len(results) == 1 else {"studies": results}, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "export-diary-pdf":
+        from scripts.export_diary_pdf import DIARY_MD, audit_diary_safety, export_diary_pdfs
+        findings = audit_diary_safety(DIARY_MD.read_bytes().decode("utf-8"))
+        if findings:
+            print(json.dumps({"status": "FAIL", "findings": findings}, ensure_ascii=False))
+            return 1
+        if args.check:
+            print(json.dumps({"status": "OK", "check_only": True, "findings": []}, ensure_ascii=False))
+            return 0
+        outputs = export_diary_pdfs(lang=args.lang)
+        print(json.dumps({"status": "OK", "outputs": outputs}, indent=2, ensure_ascii=False))
         return 0
 
     if args.command == "serve-dashboard":

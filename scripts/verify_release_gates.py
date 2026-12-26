@@ -225,6 +225,18 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
                 _scan_json_lt5(json.loads(jp.read_text(encoding="utf-8")), str(jp.relative_to(root)))
             except Exception as exc:
                 errs.append(f"Invalid JSON in {jp.relative_to(root)}: {exc}")
+
+    # Verify fail-closed diary PDF safety gate and bilingual PDF exports
+    from scripts.export_diary_pdf import audit_diary_safety
+    diary_p = root / "docs" / "AUTHOR_DEVELOPMENT_DIARY.md"
+    if diary_p.exists():
+        d_findings = audit_diary_safety(diary_p.read_bytes().decode("utf-8"))
+        for df in d_findings:
+            errs.append(f"Diary PDF safety gate failure: {df}")
+        for pdf_name in ("AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf", "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf"):
+            pdf_p = root / "docs" / "exports" / pdf_name
+            if not pdf_p.exists() or pdf_p.stat().st_size < 100_000:
+                errs.append(f"Missing/invalid bilingual diary PDF: docs/exports/{pdf_name}")
     return errs
 
 
