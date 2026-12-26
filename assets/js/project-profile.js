@@ -12,7 +12,7 @@
     subtitlePt: 'Pipeline reprodutível de engenharia de dados e observatório epidemiológico descritivo de internações pediátricas do SIH/SUS (0–17 anos, 2015–2025), com ingestão Bronze neutra, portões automatizados de qualidade, denominadores IBGE 2022 (IC 95% de Garwood) e supressão de pequenas células (<5, LGPD/ECA).',
     releaseVersion: 'v5.7.0',
     automatedTestCount: 185,
-    manifestArtifactCount: 206,
+    manifestArtifactCount: 208,
     diaryEntryCount: 71,
     creatorName: 'Gabriel Gomes da Silva',
     creatorHandle: 'GOMESAI',
