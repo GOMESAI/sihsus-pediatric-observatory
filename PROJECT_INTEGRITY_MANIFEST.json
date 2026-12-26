@@ -2,11 +2,11 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-26T09:35:55+00:00",
+  "release_date": "2026-12-26T09:56:33+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "3b9169643e910a8dcabb9e77e79a2fb24db2f3d3",
+  "git_commit": "230c524282ba438dba8d5418c6b1294806aa8a4e",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 206,
+  "artifact_count": 208,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -25,8 +25,8 @@
     },
     {
       "path": ".gitattributes",
-      "size_bytes": 808,
-      "sha256": "568224a67b9214351b40efa77dc77d2dadf18f6c9c4d75f683c2dbb9540c1833"
+      "size_bytes": 821,
+      "sha256": "c8d20f1a240ce6c22752ea19381bb6aea4d2011da6276db1f7965c586eaa4506"
     },
     {
       "path": ".github/dependabot.yml",
@@ -141,7 +141,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7328,
-      "sha256": "bce5b40a0076f0bcc5356e5be9c1c6ff9d2cc04a76221d99085fb5e1f1dad3d1"
+      "sha256": "e42cf21935f558c0b5de353a63cd483c8431a257699c54b3647def446f24582e"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 259093,
-      "sha256": "b7bf516f4bdc1d49bc96fd2953033a2980c75262c34d9e9a6ed6da2d18bf06d9"
+      "size_bytes": 259512,
+      "sha256": "d952ad3e5438c0ef46b1804856aff32d5568b4adb41a0beb192f962be89bc22b"
     },
     {
       "path": "AUTHORS.md",
@@ -300,8 +300,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 265321,
-      "sha256": "65f241f91e3964f2de06af601ba68c7f41c1c20564f3f06bf6ea0e06adc1a0fb"
+      "size_bytes": 265883,
+      "sha256": "669d53fdc28eb7bebbf07a4d5a08c0339332b238dabdf1f0271760c873199bd5"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -352,6 +352,11 @@
       "path": "docs/EXECUTIVE_REDUNDANCY_AND_UX_AUDIT.md",
       "size_bytes": 2852,
       "sha256": "d1d6bd2eb5105f8bc90ffd023ab0f69108d9c405b97bc33b349fa856c241dca0"
+    },
+    {
+      "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL.pdf",
+      "size_bytes": 5703359,
+      "sha256": "5ee22d184f2343b3ce083ec537c13bf420b79457d32f9721d46d54783b1c37b9"
     },
     {
       "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_21.md",
@@ -602,6 +607,11 @@
       "path": "requirements.txt",
       "size_bytes": 162,
       "sha256": "35f1474b8bc6eecaa2de80cd8ce621933bb982ff3765ac9975a6e1dad27244fd"
+    },
+    {
+      "path": "scripts/export_diary_pdf.py",
+      "size_bytes": 10824,
+      "sha256": "c4454905bfa8c7714b390912075b761a59b4de4a2162641682ae4a8b7cb4c33e"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
