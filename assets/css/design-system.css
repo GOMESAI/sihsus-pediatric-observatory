@@ -16,6 +16,7 @@
   --primary: #166534;
   --primary-hover: #14532d;
   --primary-text: #ffffff;
+  --link-accent: #34d399;
   --success: #22c55e;
   --warning: #facc15;
   --danger: #f43f5e;
@@ -75,6 +76,7 @@ html[data-theme="light"] {
   --primary: #166534;
   --primary-hover: #14532d;
   --primary-text: #ffffff;
+  --link-accent: #166534;
   --success: #15803d;
   --warning: #854d0e;
   --thoth-green: #15803d;
@@ -492,4 +494,160 @@ html[data-theme="light"] .terminal-box {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+}
+
+/* ==========================================================================
+   Thoth Futuristic Observatory Action Surfaces (WCAG AA/AAA · Subtle Glass)
+   Zero promotional clutter; respects prefers-reduced-motion & light theme.
+   ========================================================================== */
+@keyframes thothHairlineSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.thoth-diary-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(34, 211, 238, 0.08), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(34, 197, 94, 0.08), transparent 55%),
+    rgba(11, 18, 34, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 24px rgba(2, 6, 23, 0.34);
+  overflow: hidden;
+}
+
+.thoth-diary-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.15) 0%,
+    rgba(34, 211, 238, 0.75) 28%,
+    rgba(34, 197, 94, 0.75) 55%,
+    rgba(250, 204, 21, 0.6) 78%,
+    rgba(34, 211, 238, 0.15) 100%
+  );
+  background-size: 200% 100%;
+  animation: thothHairlineSweep 10s linear infinite;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .thoth-diary-bar {
+  border-color: rgba(14, 116, 144, 0.24);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(14, 116, 144, 0.05), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(21, 128, 61, 0.06), transparent 55%),
+    #f8faff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.thoth-pill-link {
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  background: rgba(14, 23, 41, 0.55);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.thoth-pill-link:hover {
+  transform: translateY(-1px);
+  border-color: var(--viz-cyan);
+  background: rgba(19, 32, 56, 0.9);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 6px 16px rgba(2, 6, 23, 0.35);
+}
+
+.thoth-pdf-pt {
+  border-color: rgba(34, 211, 238, 0.65);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(14, 23, 41, 0.68));
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.12);
+}
+
+.thoth-pdf-pt:hover {
+  border-color: var(--viz-cyan);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 18px rgba(34, 211, 238, 0.24);
+}
+
+.thoth-pdf-en {
+  border-color: rgba(34, 197, 94, 0.65);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(14, 23, 41, 0.68));
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.12);
+}
+
+.thoth-pdf-en:hover {
+  border-color: var(--thoth-green);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35), 0 0 18px rgba(34, 197, 94, 0.24);
+}
+
+html[data-theme="light"] .thoth-pill-link {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .thoth-pill-link:hover {
+  background: #f1f5f9;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .thoth-pdf-pt {
+  border-color: #0e7490;
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.1), #ffffff);
+}
+
+html[data-theme="light"] .thoth-pdf-en {
+  border-color: #15803d;
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.1), #ffffff);
+}
+
+.site-footer {
+  position: relative;
+  border-top: 1px solid rgba(34, 211, 238, 0.22);
+  background:
+    radial-gradient(90% 120% at 50% 0%, rgba(34, 197, 94, 0.06), transparent 65%),
+    var(--surface);
+}
+
+.site-footer a {
+  color: var(--link-accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thoth-diary-bar::before {
+    animation: none !important;
+  }
+  .thoth-pill-link,
+  a.btn-primary,
+  button.btn-primary,
+  .site-footer a {
+    transition: none !important;
+    transform: none !important;
+  }
 }

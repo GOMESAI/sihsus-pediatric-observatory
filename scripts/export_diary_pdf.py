@@ -190,7 +190,7 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
     <span class="tag">SEAL: IN DEVELOPMENT · INTERNAL AUDIT DIARY — NOT PEER REVIEW · EN COMPANION</span>
     <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
     <p><strong>Chronological Development &amp; Audit Diary — English Companion + Verbatim Record (Entries 1–{len(entries)})</strong> · Author: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Version: <code>v5.7.0</code></p>
-    <p><strong>Guardrails:</strong> AIH &ne; patient · Hospitalization &ne; incidence · LGPD Art. 14 / ECA privacy (&lt;5 suppressed; zero PII/CNES/N_AIH/oracle equations) · Entries 63–71 marked <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
+    <p><strong>Guardrails:</strong> AIH &ne; patient · Hospitalization &ne; incidence · LGPD Art. 14 / ECA privacy (&lt;5 suppressed; zero PII/CNES/N_AIH/oracle equations) · Entries 63–{len(entries)} marked <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
     <p><strong>Markdown Source SHA-256:</strong> <code>{sha256_src}</code> · <strong>Other Edition:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf</code></p>
   </div>"""
         if is_en
@@ -198,7 +198,7 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
     <span class="tag">SEAL: IN DEVELOPMENT · DIÁRIO INTERNO DE AUDITORIA — NÃO É REVISÃO POR PARES · PT-BR</span>
     <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
     <p><strong>Diário Cronológico de Desenvolvimento &amp; Auditoria (Entradas 1–{len(entries)})</strong> · Autor: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Versão: <code>v5.7.0</code></p>
-    <p><strong>Guardrails:</strong> AIH &ne; paciente · Hospitalização &ne; incidência · Privacidade LGPD Art. 14 / ECA (&lt;5 suprimido; zero PII/CNES/N_AIH/equações-oráculo) · Entradas 63–71 marcadas <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
+    <p><strong>Guardrails:</strong> AIH &ne; paciente · Hospitalização &ne; incidência · Privacidade LGPD Art. 14 / ECA (&lt;5 suprimido; zero PII/CNES/N_AIH/equações-oráculo) · Entradas 63–{len(entries)} marcadas <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
     <p><strong>Fonte Markdown SHA-256:</strong> <code>{sha256_src}</code> · <strong>Outra Edição:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf</code></p>
   </div>"""
     )

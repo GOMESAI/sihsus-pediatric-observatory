@@ -63,7 +63,7 @@
           <span id="progressSummaryLabel"></span>
           <div class="btn-row">
             <span id="saveStatusBadge" class="badge badge-success mono"></span>
-            <span id="totalPctLabel" class="mono" style="color: var(--primary); font-weight: 700;">0%</span>
+            <span id="totalPctLabel" class="mono" style="color: var(--link-accent, #34d399); font-weight: 700;">0%</span>
           </div>
         </div>
         <div class="bar-bg"><div id="totalProgressBar" class="bar-fill" style="width: 0%"></div></div>
@@ -1467,7 +1467,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           <span><strong>${escapeHtml(tr.footerMeta.attribution)}</strong></span>
           <span class="btn-row">
             <span class="badge badge-muted mono">${escapeHtml(tr.footerMeta.version)}</span>
-            <a href="https://github.com/GOMESAI/sihsus-pediatric-observatory" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:none;">${escapeHtml(tr.footerMeta.repoLabel)} ↗</a>
+            <a href="https://github.com/GOMESAI/sihsus-pediatric-observatory" target="_blank" rel="noopener noreferrer" style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;">${escapeHtml(tr.footerMeta.repoLabel)} ↗</a>
           </span>
         `;
       }
@@ -1697,7 +1697,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         const isCurrent = row.id === activeWeekForTable;
         return `
           <tr class="${isCurrent ? 'highlight' : ''}">
-            <td data-label="${escapeHtml(tr.scheduleHeaders[0])}" class="mono" style="${isCurrent ? 'color:var(--primary); font-weight:700;' : 'font-weight:700;'}">${escapeHtml(row.label)}${isCurrent ? ' ★' : ''}</td>
+            <td data-label="${escapeHtml(tr.scheduleHeaders[0])}" class="mono" style="${isCurrent ? 'color:var(--link-accent, #34d399); font-weight:700;' : 'font-weight:700;'}">${escapeHtml(row.label)}${isCurrent ? ' ★' : ''}</td>
             <td data-label="${escapeHtml(tr.scheduleHeaders[1])}"><strong>${escapeHtml(row.focus)}</strong></td>
             <td data-label="${escapeHtml(tr.scheduleHeaders[2])}" class="mono" style="font-size:12px;">${escapeHtml(row.tool)}</td>
             <td data-label="${escapeHtml(tr.scheduleHeaders[3])}">${escapeHtml(row.meta)}</td>
@@ -1775,7 +1775,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                 </div>
                 <p class="muted" style="margin-top:4px;">${escapeHtml(sec.subtitle[state.lang])}</p>
               </div>
-              <span class="mono" style="color:var(--primary); font-weight:700;">${done}/${total} (${pct}%)</span>
+              <span class="mono" style="color:var(--link-accent, #34d399); font-weight:700;">${done}/${total} (${pct}%)</span>
             </div>
             <div>
               ${items.map(item => `
@@ -1854,7 +1854,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               </div>
               <p class="muted" style="margin-top:4px;">${escapeHtml(tr.automationSection.subtitle)}</p>
             </div>
-            <span class="mono" style="color:var(--primary); font-weight:700;">${autoDoneCount}/${AUTOMATION_META.length} (${autoPct}%)</span>
+            <span class="mono" style="color:var(--link-accent, #34d399); font-weight:700;">${autoDoneCount}/${AUTOMATION_META.length} (${autoPct}%)</span>
           </div>
           <div class="callout" style="margin-bottom:10px; padding:8px 12px;">
             <p class="muted" style="margin:0; color:var(--text);">${escapeHtml(tr.automationSection.lockNotice)}</p>
@@ -1893,7 +1893,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         ${tr.routineBlocks.map(b => `
           <div class="subcard">
             <div style="display:flex; justify-content:space-between; font-weight:700;">
-              <span>${escapeHtml(b.title)}</span><span class="mono" style="color:var(--primary);">${escapeHtml(b.pct)}</span>
+              <span>${escapeHtml(b.title)}</span><span class="mono" style="color:var(--link-accent, #34d399);">${escapeHtml(b.pct)}</span>
             </div>
             <p class="muted">${escapeHtml(b.desc)}</p>
           </div>
@@ -2041,7 +2041,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         const st = state.fields[f.id];
         return `
           <tr>
-            <td data-label="${escapeHtml(tr.fieldsHeaders[0])}" class="mono" style="font-weight:700; color:var(--primary);">${escapeHtml(f.name)}</td>
+            <td data-label="${escapeHtml(tr.fieldsHeaders[0])}" class="mono" style="font-weight:700; color:var(--link-accent, #34d399);">${escapeHtml(f.name)}</td>
             <td data-label="${escapeHtml(tr.fieldsHeaders[1])}">${escapeHtml(f[state.lang])}</td>
             <td data-label="${escapeHtml(tr.fieldsHeaders[2])}">
               <label style="display:inline-flex; align-items:center; gap:6px; cursor:${localWorkbenchEdit ? 'pointer' : 'default'}; font-size:12px;">
@@ -2140,11 +2140,11 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           </div>
         </div>
         ` : `<p class="muted" style="margin:6px 0 0; font-size:12px;">${isEnQl ? 'Read-only public log snapshot. Enable Local Draft below to add personal notes in this browser.' : 'Registro público em modo somente leitura. Ative o Rascunho Local abaixo para adicionar anotações privadas neste navegador.'}</p>`}
-        <div class="btn-row" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+        <div class="thoth-diary-bar">
           <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEnQl ? 'Read docs/AUTHOR_DEVELOPMENT_DIARY.md (Consolidated) ↗' : 'Ler docs/AUTHOR_DEVELOPMENT_DIARY.md (Diário Completo) ↗'}</a>
-          <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--viz-cyan, #22d3ee); color:var(--text); font-size:12px; font-weight:600; display:inline-flex; align-items:center;" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" target="_blank" rel="noopener noreferrer">PDF · Português (PT-BR) ⬇</a>
-          <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--thoth-green, #22c55e); color:var(--text); font-size:12px; font-weight:600; display:inline-flex; align-items:center;" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" target="_blank" rel="noopener noreferrer">${isEnQl ? 'PDF · English (EN Companion) ⬇' : 'PDF · English (Guia EN + Original) ⬇'}</a>
-          <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text); font-size:12px; font-weight:600; display:inline-flex; align-items:center;" href="#docs/build-journal">${isEnQl ? 'Build Journal & Provenance →' : 'Diário de Construção & Proveniência →'}</a>
+          <a class="thoth-pill-link thoth-pdf-pt" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" target="_blank" rel="noopener noreferrer">PDF · Português (PT-BR) ⬇</a>
+          <a class="thoth-pill-link thoth-pdf-en" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" target="_blank" rel="noopener noreferrer">${isEnQl ? 'PDF · English (EN Companion) ⬇' : 'PDF · English (Guia EN + Original) ⬇'}</a>
+          <a class="thoth-pill-link" href="#docs/build-journal">${isEnQl ? 'Build Journal & Provenance →' : 'Diário de Construção & Proveniência →'}</a>
         </div>
         ${logsHtml}
       `;
@@ -2433,7 +2433,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
         <div class="subcard">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
-              <span class="mono" style="color:var(--primary); font-size:12px; font-weight:700;">${escapeHtml(d.step)}</span>
+              <span class="mono" style="color:var(--link-accent, #34d399); font-size:12px; font-weight:700;">${escapeHtml(d.step)}</span>
               <h3 style="margin-top:2px;" class="${d.done ? 'done-text' : ''}">${escapeHtml(d.title)}</h3>
             </div>
             <div class="btn-row">
@@ -3200,7 +3200,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
 
           <div class="progress-head">
             <span>${isEn ? (isRealLog ? 'Imported Execution Trace' : 'Simulated Pipeline Replay') : (isRealLog ? 'Trilha da Execução Importada' : 'Progresso Simulado do Pipeline')}</span>
-            <span class="mono" style="color:var(--primary); font-weight:700;">${isRealLog ? '100%' : stepPct + '%'}</span>
+            <span class="mono" style="color:var(--link-accent, #34d399); font-weight:700;">${isRealLog ? '100%' : stepPct + '%'}</span>
           </div>
           <div class="bar-bg"><div class="bar-fill ${showResults && !isFailedOrIncomplete ? 'success' : ''}" style="width:${isRealLog ? 100 : stepPct}%"></div></div>
 
@@ -4158,7 +4158,7 @@ python -m acquisition.cli sync-dashboard</pre>
                 </div>
               ` : ''}
               <details ${epiFilter.year !== 'all' ? 'open' : ''}>
-                <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? 'Open Year-by-Year Consolidated Table (2015–2025)' : 'Abrir Tabela Consolidada Ano a Ano (2015–2025)'}</summary>
+                <summary style="cursor:pointer; font-weight:600; color:var(--link-accent, #34d399);">${isEn ? 'Open Year-by-Year Consolidated Table (2015–2025)' : 'Abrir Tabela Consolidada Ano a Ano (2015–2025)'}</summary>
                 <div class="table-wrap" style="margin-top:8px;">
                   <table class="responsive-cards">
                     <thead><tr><th>${isEn ? 'Year' : 'Ano'}</th><th>${isEn ? 'Months' : 'Meses'}</th><th>${isEn ? 'Accepted 0–17' : 'Aceitas 0–17'}</th><th>Cap. V</th><th>F32–F33</th><th>X60–X84</th><th>${isEn ? 'Mean LOS Cap. V' : 'Média DIAS_PERM'}</th></tr></thead>
@@ -4184,7 +4184,7 @@ python -m acquisition.cli sync-dashboard</pre>
               ${buildAnnualHighlightsCardsHtml(annual, isEn)}
               ${buildMonthlyChartBlockHtml(annual, annualChartMetric, isEn, 'data-anchart-metric')}
               <details style="margin-top:12px;">
-                <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? 'Open Month-by-Month Consolidated Table & Full Chapter V ICD-10 Ranking' : 'Abrir Tabela Mês a Mês Consolidada & Ranking Completo CID-10 Cap. V'}</summary>
+                <summary style="cursor:pointer; font-weight:600; color:var(--link-accent, #34d399);">${isEn ? 'Open Month-by-Month Consolidated Table & Full Chapter V ICD-10 Ranking' : 'Abrir Tabela Mês a Mês Consolidada & Ranking Completo CID-10 Cap. V'}</summary>
                 <div class="table-wrap" style="margin-top:8px;">
                   <table class="responsive-cards">
                     <thead><tr><th>${isEn ? 'Competency' : 'Competência'}</th><th>${isEn ? 'Accepted 0–17' : 'Aceitas 0–17'}</th><th>Cap. V</th><th>F32–F33</th><th>${isEn ? 'Mean LOS Cap. V' : 'Média DIAS_PERM Cap. V'}</th></tr></thead>
@@ -4289,7 +4289,7 @@ python -m acquisition.cli sync-dashboard</pre>
             </table>
           </div>`}
           <details id="epiCapVDrilldown" style="margin-top:10px;" ${hasAnyActiveFilter ? 'open' : ''}>
-            <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? `View filtered age × subgroup drill-down rows (${filteredDrilldownRows.length} / ${allDrilldownRows.length})` : `Abrir detalhamento filtrado por faixa etária × subgrupo (${filteredDrilldownRows.length} / ${allDrilldownRows.length})`}</summary>
+            <summary style="cursor:pointer; font-weight:600; color:var(--link-accent, #34d399);">${isEn ? `View filtered age × subgroup drill-down rows (${filteredDrilldownRows.length} / ${allDrilldownRows.length})` : `Abrir detalhamento filtrado por faixa etária × subgrupo (${filteredDrilldownRows.length} / ${allDrilldownRows.length})`}</summary>
             <div class="table-wrap">
               <table class="responsive-cards">
                 <thead><tr><th>${isEn ? 'Diagnostic Subgroup' : 'Subgrupo Diagnóstico'}</th><th>${isEn ? 'Age Group' : 'Faixa Etária'}</th><th>${analyticsMode === 'pct' ? (isEn ? '% in Subgroup' : '% no Subgrupo') : (isEn ? 'AIH Count' : 'AIHs')}</th><th>${analyticsMode === 'pct' ? (isEn ? 'AIH Count' : 'AIHs') : (isEn ? '% in Subgroup' : '% no Subgrupo')}</th></tr></thead>
@@ -4363,7 +4363,7 @@ python -m acquisition.cli sync-dashboard</pre>
                       <td data-label="${isEn ? 'Evidence' : 'Evidência'}">
                         <div class="btn-row">
                           <button type="button" class="btn-primary" data-inspect-alert="${escapeHtml(rec.alertId)}">🔍 ${isEn ? 'Inspect Evidence' : 'Inspecionar Evidência'}</button>
-                          <a href="${escapeHtml(safeUrl(rec.githubAuditUrl || '#'))}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-size:12px; font-weight:600; text-decoration:none;">GitHub Audit ↗</a>
+                          <a href="${escapeHtml(safeUrl(rec.githubAuditUrl || '#'))}" target="_blank" rel="noopener noreferrer" style="color:var(--link-accent, #34d399); font-size:12px; font-weight:600; text-decoration:none;">GitHub Audit ↗</a>
                         </div>
                       </td>
                     </tr>
@@ -4417,7 +4417,7 @@ python -m acquisition.cli sync-dashboard</pre>
               ${useHistorical ? `<p class="muted" style="margin-top:4px; font-size:11.5px;">${isEn ? 'Unit note: 4,792 refers to unique AIHs with DIAGSEC1 populated (10.4% of 46,134); the SQL table fact_secondary_diagnoses row total is complementarily suppressed (suppr.) because DIAGSEC2..9 holds <5 rows.' : 'Nota de unidade: 4.792 refere-se a AIHs únicas com DIAGSEC1 preenchido (10,4% de 46.134); o total de linhas da tabela SQL fact_secondary_diagnoses recebe supressão complementar (supr.) pois DIAGSEC2..9 contém <5 linhas.'}</p>` : ''}
             </div>
             <details style="margin-top:8px;">
-              <summary style="cursor:pointer; font-weight:600; color:var(--primary);">${isEn ? `Secondary Chapter V subgroup & detail (${(sec.detail_rows || []).length} combinations)` : `Subgrupos e tabela detalhada (${(sec.detail_rows || []).length} combinações)`}</summary>
+              <summary style="cursor:pointer; font-weight:600; color:var(--link-accent, #34d399);">${isEn ? `Secondary Chapter V subgroup & detail (${(sec.detail_rows || []).length} combinations)` : `Subgrupos e tabela detalhada (${(sec.detail_rows || []).length} combinações)`}</summary>
               <p class="muted" style="margin:6px 0;">${(sec.detail_rows || []).length ? '' : (isEn ? 'No accepted non-Chapter-V AIH carried a Chapter V secondary code in this competency (reflects DIAGSEC2..9 non-population at local billing level, unlike statewide MG).' : 'Nenhuma AIH aceita nesta competência apresentou diagnóstico secundário do Capítulo V (reflete ausência de preenchimento em DIAGSEC2..9 no nível hospitalar local, diferentemente da média estadual MG).')}</p>
               ${(sec.detail_rows || []).length ? `<div class="table-wrap"><table class="responsive-cards"><thead><tr><th>DIAG_PRINC</th><th>${isEn ? 'Secondary Cap. V' : 'Cap. V Secundário'}</th><th>AIHs</th></tr></thead><tbody>${sec.detail_rows.map(r => `<tr><td data-label="DIAG_PRINC" class="mono">${escapeHtml(r.diagPrinc)}</td><td data-label="Cap. V Sec." class="mono">${escapeHtml(r.secondaryCode)} (${escapeHtml(isEn ? r.subgroupEn : r.subgroupPt)})</td><td data-label="AIHs" class="mono">${r.aihCount}</td></tr>`).join('')}</tbody></table></div>` : ''}
             </details>

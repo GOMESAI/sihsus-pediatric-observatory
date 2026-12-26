@@ -85,3 +85,13 @@ def test_diary_pdf_links_mirrored_and_btn_primary_anchor_contrast() -> None:
     assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" in ql_block
     assert "docs/AUTHOR_DEVELOPMENT_DIARY.md" in ql_block
     assert '#docs/build-journal' in ql_block
+    assert "thoth-diary-bar" in ql_block
+
+    ds_css = Path("assets/css/design-system.css").read_text(encoding="utf-8")
+    assert "--link-accent: #34d399;" in ds_css
+    assert "--link-accent: #166534;" in ds_css
+    assert "prefers-reduced-motion: reduce" in ds_css
+    assert ".site-footer a" in ds_css
+    import re
+
+    assert re.search(r"(?<![a-zA-Z-])color\s*:\s*var\(--primary\)", idx_html) is None

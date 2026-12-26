@@ -3,10 +3,10 @@
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
 **Contexto do Autor:** Técnico em Enfermagem servidor público (`HUCF/Unimontes`, 8+ anos no SUS) · Estudante de Análise e Desenvolvimento de Sistemas (`Afya`, ingresso `Dez/2026`) · Avaliador de Modelos de IA (`Outlier AI` & `OneForma`) · Aluno `Bootcamp Itaú + DIO — Java com IA` (`22%`) · Inglês `A2` em curso remoto.  
 **Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação).  
-**Download Bilíngue em PDF (Auditado · Entradas `1–71` · Selo `IN DEVELOPMENT`):**  
+**Download Bilíngue em PDF (Auditado · Entradas `1–72` · Selo `IN DEVELOPMENT`):**  
 - **[⬇️ Português (PT-BR) — Diário Cronológico Completo (PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf)**  
 - **[⬇️ English (EN Companion + Verbatim PT-BR Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
-*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–71` marcadas `DRAFT`.)*
+*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–72` marcadas `DRAFT`.)*
 
 > **Regra de Integridade Narrativa & Proveniência:** Este diário preserva a perspectiva real de um estudante em transição para Engenharia e Ciência de Dados em Saúde, sem inventar datas, citações ou conhecimentos não documentados. Cada registro distingue explicitamente:
 > - **`[Registro original do autor]`** — decisões, descobertas ou pedidos registrados diretamente por mim ao longo do projeto;
@@ -1192,5 +1192,18 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - Causas eliminadas: `IDENT='5' = 0`, duplicidades `N_AIH = 0`, `U07.1/U07.2 = 0`, `COD_IDADE` consistente e processamento vs. admissão alinhado por competência.
   - Em `2020–2022`, o buffer `18–19` anos dentro do teto `0–19` absorvia as secundárias; em `2023–2025`, o buffer caiu para `<5` *(valor omitido por anti-oráculo)* enquanto a fração secundária-apenas subiu para `11,6%–18,0%`, rompendo o teto.
 * **Parecer de Ma'at (`publish after correction`):** adicionar decomposição anual `Primário (DIAG_PRINC)` × `Secundário-apenas (DIAGSEC1..9)` × `União` no Estudo C (`study_c_2015_2025_summary.json`, `bc-series-data.js`, `thoth-wave-data.js`, `workspace-shell.js`, `Menu Especial`) e manter o selo em **`IN DEVELOPMENT`**.
+
+*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+
+---
+
+### Entrada 72 — Contraste WCAG em Fundo Escuro, Protocolo de 10 Etapas, Espelhamento de PDFs em `#docs/diary` e Refinamento Visual Thoth *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+
+* `[Registro técnico verificado]` Após publicar `2fabe5e` e inspecionar ao vivo `#docs/build-journal` e `#docs/diary` no GitHub Pages (com CI `#86`, Pages `#51` e CodeQL `#71` em `Success`), identifiquei quatro oportunidades objetivas de qualidade e usabilidade:
+  1. **Contraste de `<a class="btn-primary">` e textos `color: var(--primary)` em fundo escuro:** o seletor `button.btn-primary` em `assets/css/index-core.css` ignorava âncoras (`<a>`), deixando links de ação como azul padrão sobre fundo azul-marinho; além disso, textos de destaque (`#ownershipFooter`, resumos de tabelas, porcentagens e `.callout.info .callout-title`) usavam `--primary` (`#166534`, apenas `2.51:1` sobre `#0e1729`). Corrigido com seletor `a.btn-primary` (gradiente `#14532d → #166534`, texto `#ffffff`, contraste **`7.13:1–9.11:1`** WCAG AAA) e novo token `--link-accent` (`#34d399` no tema escuro = **`9.31:1`** sobre `#0e1729`; `#166534` no tema claro = **`7.13:1`** sobre `#ffffff`), além de `:focus-visible` em `var(--viz-cyan)`.
+  2. **Alinhamento `9 → 10` etapas:** rótulos em `assets/js/workspace-shell.js`, `docs/DIARY_SYNC_PROTOCOL.md` e `.agent/rules/diary-sync-protocol.md` atualizados para refletir o Passo 10 (`export-diary-pdf --lang both`), preservando intactas as referências às 9 etapas do Sandbox Operacional do Harness.
+  3. **Espelhamento em `#docs/diary`:** os botões bilíngues de PDF (`PT-BR` e `EN Companion`), o link do diário no GitHub e o atalho para `#docs/build-journal` foram espelhados em `renderQuickLogs()` (`#quickLogCard` em `index.html`).
+  4. **Refinamento visual sóbrio de Thoth (`assets/css/design-system.css`):** adicionadas classes `.thoth-diary-bar`, `.thoth-pill-link`, `.thoth-pdf-pt`, `.thoth-pdf-en` e filete luminoso no rodapé (`.site-footer`), com vidro escuro sutil, varredura contínua lenta desabilitada sob `prefers-reduced-motion`, suporte completo ao tema claro e zero poluição promocional.
+* **Governança e selo:** nenhum número epidemiológico foi alterado, nenhuma célula `<5` foi exposta e o selo da Tríade permanece travado em **`IN DEVELOPMENT`**. Este registro segue marcado como `DRAFT` até revisão e aprovação expressa de Gabriel.
 
 *(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*

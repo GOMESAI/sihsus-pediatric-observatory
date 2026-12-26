@@ -10,6 +10,7 @@
       --primary: #166534;
       --primary-hover: #14532d;
       --primary-text: #ffffff;
+      --link-accent: #34d399;
       --success: #22c55e;
       --warning: #f59e0b;
       --danger: #ef4444;
@@ -31,6 +32,7 @@
       --primary: #166534;
       --primary-hover: #14532d;
       --primary-text: #ffffff;
+      --link-accent: #166534;
       --success: #15803d;
       --warning: #854d0e;
       --danger: #dc2626;
@@ -42,7 +44,7 @@
     }
 
     * { box-sizing: border-box; }
-    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--viz-cyan, #22d3ee); outline-offset: 2px; }
     html {
       -webkit-text-size-adjust: 100%;
       max-width: 100%;
@@ -150,21 +152,24 @@
     }
     button.btn-primary,
     a.btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, #14532d 0%, var(--primary) 100%);
       color: var(--primary-text);
-      border: 1px solid var(--primary);
+      border: 1px solid rgba(52, 211, 153, 0.55);
       font-size: 12px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s ease;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
     button.btn-primary:hover,
     a.btn-primary:hover {
-      background: var(--primary-hover);
+      background: linear-gradient(135deg, #14532d 0%, #14532d 100%);
       color: var(--primary-text);
-      border-color: var(--primary-hover);
+      border-color: #34d399;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 6px 18px rgba(34, 197, 94, 0.25);
     }
     button.danger-confirm {
       border-color: var(--danger);
@@ -532,7 +537,7 @@
       margin: 0 0 4px;
       color: var(--warning);
     }
-    .callout.info .callout-title { color: var(--primary); }
+    .callout.info .callout-title { color: var(--link-accent, var(--thoth-green, #34d399)); }
     .toast {
       font-size: 12px;
       color: var(--success);
