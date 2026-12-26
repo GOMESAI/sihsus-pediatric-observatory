@@ -151,7 +151,11 @@ def sql_normalized_munic_expr(col: str = "MUNIC_RES") -> str:
 
 
 def sql_is_mg_resident_expr(col: str = "MUNIC_RES") -> str:
-    """DuckDB SQL boolean predicate for valid 6-digit MG residence (`SUBSTR(...,1,2)='31'`)."""
+    """DuckDB SQL boolean predicate for canonical 6-digit SIH/SUS MG residence (`SUBSTR(...,1,2)='31'`).
+
+    Note: Python `normalize_munic_code` additionally validates 7-digit IBGE mod-10 check digits
+    and the full 27-UF whitelist; SIH/SUS RD Parquet files store canonical 6-digit codes.
+    """
     norm = sql_normalized_munic_expr(col)
     return (
         f"(LENGTH({norm}) = 6 AND REGEXP_MATCHES({norm}, '^[0-9]{{6}}$') "

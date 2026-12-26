@@ -1323,8 +1323,14 @@
             ${spec.ageRows.map(r => {
               const pct = r.suppressed ? 14 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
               const supStyle = r.suppressed ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
-              const extraMeta = (!r.suppressed && r.pct !== undefined && r.rate100k !== undefined)
-                ? ` · ${fmtDec(r.pct)}% · ${fmtDec(r.rate100k)}${fmtRateUnit}${r.ciLow !== undefined && r.ciHigh !== undefined ? ` (95% CI ${fmtDec(r.ciLow)}–${fmtDec(r.ciHigh)})` : ''} ${isEn ? '(cum. period) · IBGE 2022' : '(acum. período) · IBGE 2022'}`
+              const hasPct = r.pct !== null && r.pct !== undefined;
+              const hasRate = r.rate100k !== null && r.rate100k !== undefined;
+              const hasCi = r.ciLow !== null && r.ciLow !== undefined && r.ciHigh !== null && r.ciHigh !== undefined;
+              const ciTxt = isEn ? '95% CI' : 'IC 95%';
+              const extraMeta = (!r.suppressed && hasPct)
+                ? (hasRate
+                  ? ` · ${fmtDec(r.pct)}% · ${fmtDec(r.rate100k)}${fmtRateUnit}${hasCi ? ` (${ciTxt} ${fmtDec(r.ciLow)}–${fmtDec(r.ciHigh)})` : ''} ${isEn ? '(cum. period) · IBGE 2022' : '(acum. período) · IBGE 2022'}`
+                  : ` · ${fmtDec(r.pct)}% · ${isEn ? '(res. rate suppressed <5/comp.)' : '(taxa res. supr. <5/comp.)'}`)
                 : '';
               return `
                 <div>

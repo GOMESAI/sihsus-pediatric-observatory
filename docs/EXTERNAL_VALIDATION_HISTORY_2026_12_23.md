@@ -3,7 +3,7 @@
 **Repository:** `GOMESAI/sihsus-pediatric-observatory` · **Live panel:** https://gomesai.github.io/sihsus-pediatric-observatory/  
 **Version referenced in first sends:** `v5.7.0` · **Timezone:** `America/Sao_Paulo` (`BRT`, `UTC-03`)  
 **Respondent form link (participant-only, no access to responses or spreadsheet):** https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform  
-**Related diary entry:** [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md) (*Entrada 74 — `DRAFT — NOT YET DEVELOPER-APPROVED`*)  
+**Related diary entries:** [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md) (*Entradas `74` e `76` — `DRAFT — NOT YET DEVELOPER-APPROVED`*)  
 **Status:** **Em progresso desde `23/12/2026`** — atualização **semanal** das novas validações profissionais coletadas pelo Google Forms (*somente síntese anonimizada e autorizada; planilha bruta permanece privada*). Internal audit record (`R-EXT-01` — external audit guided and reviewed by the developer). **Seal remains locked at `IN DEVELOPMENT`.**
 
 > **Informativo de Validação Externa (`Em progresso` · Início: `23/12/2026`):** O processo de validação externa profissional deste observatório está **em andamento desde `23/12/2026`**, com **atualização semanal** das novas validações recebidas pelo [Google Forms (somente resposta)](https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform). A planilha bruta de respostas é privada e exclusiva do autor; apenas sínteses anonimizadas e citações expressamente autorizadas serão publicadas. Envio de convite ≠ validação, aprovação ou endosso institucional.
@@ -85,3 +85,14 @@
 - **Format invariant:** only 2 links (panel + Form), `10 to 20 minutes`, zero attachments, personal presentation by Gabriel, no patient/sensitive data, `AIH ≠ patient`, reply-confirmation request, citation only with authorization, optional forwarding request when approved.
 - **Private tracker fields (owner-only outside Git):** person, track, sent date/time (`America/Sao_Paulo`), version referenced, reply/confirmation, form completion, citation authorization.
 - **When responses arrive:** publish only anonymized authorized synthesis; log every resulting correction item by item (why, date/time, version); re-audit `<5` derivability and race/color proof before any wider dissemination or seal change.
+
+---
+
+## 5. Second Revision (`2026-12-24` — Part 2, Diary Entry `76` `DRAFT`)
+
+- **Technical/engineering track (`2B`):** expanded from `5` to `10` mandatory multiple-choice questions (`6` GitHub code organization; `7` source-to-chart reproducibility; `8` GitHub Actions `"Quality, Privacy & Security"` checks with example; `9` `<5` complementary-suppression derivability with subtraction example; `10` mobile and slow-internet rendering). Reviewed by an organization/orthography specialist agent; verified live after reload (**form total at that milestone: `56` questions**).
+- **Common identification:** `"Student"` split into `"Student — health area"`, `"Student — technology"`, `"Student — other area"`, plus optional `"If you are a student, what is your course?"`.
+- **Health data science track (`2C`):** expanded from `5` questions with `(6)` residence vs occurrence, `(7)` `AIH ≠ patient`, `(8)` correct population rates, `(9)` race/color completeness/reliability, `(10)` `2015–2025` as `11` complete calendar years (`6–10` mandatory marked options + optional comment), and `(11)` final open question on extending current niches or adding a new branch. Reviewed by specialist agent; verified live.
+- **Health/clinical/management/academic track (`2A`):** dropped duplicative *"limits clear to avoid wrong decisions"* item; Q5 rewritten in formal PT-BR (*"Há risco de interpretação incorreta dos dados nos âmbitos clínico, assistencial ou de gestão?"*, example: `AIH ≠ paciente`); added `(6)` residence vs occurrence, `(7)` `AIH ≠ patient`, and `(8)` final open question/niche item (same example as `2C`). Reviewed by PT-BR language/orthography specialist agent.
+- **Residence × occurrence integration prompt (`2026-12-24`):** drafted for niches `A/B/C` (charts, comparatives, verifiable infrastructure, blocking gates, Triad diary); code rollout later tracked in Diary Entry `75` (`01faa3e`) and UI null-safety hotfix (`8e2027b`).
+- **Open items:** no responses, approvals, or endorsements claimed; raw responses remain private. Items #8 and #20 above remain open; do not assume a post-`2C`/`2A` total count without fresh live form verification. **Seal remains `IN DEVELOPMENT`.**
