@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-26T04:17:26+00:00",
+  "release_date": "2026-12-26T08:17:17+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "0695db658877af9d99006255bf3ae4830cdfd666",
+  "git_commit": "a45e0d894f8eab85827fbc27a02f73b20b1568c5",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 205,
   "artifacts": [
@@ -300,8 +300,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 263817,
-      "sha256": "6eb18ae8f14c47d835e99488dc6a0fd06380cfc78a7f5022f287550c2516270e"
+      "size_bytes": 262643,
+      "sha256": "6d8f2589728ef65e7a240fc24f1909026c9d3ee8205b60f34d373c708a58d21c"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -525,8 +525,8 @@
     },
     {
       "path": "docs/temporal_coverage_report.md",
-      "size_bytes": 18307,
-      "sha256": "37cd591e9612f2239f1fb8613193cd0a43d06a03b4d211e7e1e532ad903133c7"
+      "size_bytes": 18135,
+      "sha256": "50f618562caebc7afcadca886eb2514b370a4a2a2ebba61a61e780bf32256519"
     },
     {
       "path": "docs/transformation_rules.md",
@@ -545,8 +545,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 684627,
-      "sha256": "eeb423737a56b1502fdcdd989ce9adf26b59315ff42c6a3ec0fdd748722f3f02"
+      "size_bytes": 679484,
+      "sha256": "391139d7f79841ba2886ccb4e8185195d598ca2278ef0bbafca893cc4bfc5f51"
     },
     {
       "path": "INTELLECTUAL_PROPERTY.md",
@@ -565,8 +565,8 @@
     },
     {
       "path": "manifests/datasus_132_dbc_hashes.json",
-      "size_bytes": 35951,
-      "sha256": "cf8736fded2c08e3a4b09c75a90c41ce4ade89ed0e8534735975ed8d72c7996e"
+      "size_bytes": 35018,
+      "sha256": "8683182c99b968545fbd0ae9e6bb515e397a2606b7c958f574a94fa6e7b66415"
     },
     {
       "path": "P0_AUDIT_AND_ERRATA_2026_12_23.md",
