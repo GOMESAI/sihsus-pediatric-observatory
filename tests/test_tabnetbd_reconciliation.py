@@ -63,8 +63,8 @@ def test_maat_d01_blockers_closed() -> None:
     hl = json.loads(m.group(1))["annual_analytics"]["highlights"]
     assert hl["overall_chapter_v_ranking"]["top_category"]["count"] == "suppr."
     assert hl["top_in_dominant_age_group_chapter_v"]["top_category"]["count"] == "suppr."
-    assert "cumulative_rate_per_100k: 122.08" in html
-    assert "cumulative_rate_per_100k: 88.37" in html
+    assert "cumulative_rate_per_100k: 121.42" in html
+    assert "cumulative_rate_per_100k: 87.82" in html
 
     # 2. model.bim synced with bi/dax_measures.dax
     bim = Path("bi/sihsus_analytics.SemanticModel/model.bim").read_text(encoding="utf-8")

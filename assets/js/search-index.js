@@ -265,8 +265,8 @@
         '02. Research & Epidemiology', '02. Pesquisa & Epidemiologia',
         'Study B · Pediatric Scorpionism (T63.2 · X22, 0–17y)',
         'Estudo B · Escorpionismo Pediátrico (T63.2 · X22, 0–17a)',
-        'Minas Gerais statewide 2015–2025 validated cohort (0–17y, 132/132 DBCs): 5,515 T63.2 AIHs (416 in 2024; 11.10/100k/yr; 122.08/100k 11y cumulative).',
-        'Coorte estadual Minas Gerais 2015–2025 validada (0–17a, 132/132 DBCs): 5.515 AIHs T63.2 (416 em 2024; 11,10/100 mil/ano; 122,08/100 mil acumulada 11a).',
+        'Minas Gerais 2015–2025 cohort (0–17y, 132/132 DBCs): 5,515 T63.2 occurrence AIHs in MG; 5,485 MG residents treated in MG (11.04/100k/yr; 121.42/100k 11y cumulative; excl. outside MG).',
+        'Coorte Minas Gerais 2015–2025 (0–17a, 132/132 DBCs): 5.515 AIHs T63.2 ocorridas em MG; 5.485 residentes de MG tratados em MG (11,04/100 mil/ano; 121,42/100 mil acum. 11a; exclui fora de MG).',
         'study b escorpionismo scorpionism t63.2 x22 minas gerais 5515 416 248 223 1.88 2015-2025 132/132 niche nicho'
       );
 
@@ -275,8 +275,8 @@
         '02. Research & Epidemiology', '02. Pesquisa & Epidemiologia',
         'Study C · Pediatric COVID-19 (B34.2 · U07.1/U07.2, 0–17y)',
         'Estudo C · COVID-19 Pediátrica (B34.2 · U07.1/U07.2, 0–17a)',
-        'Minas Gerais statewide 2020–2025 active validated cohort (0–17y, 72/72 active DBCs; 2015–2019 = 0 control): 3,992 B34.2 AIHs (150 in 2024; 14.73/100k/yr; 88.37/100k 6y cumulative; U07.1/U07.2 = 0).',
-        'Coorte estadual Minas Gerais ativa 2020–2025 validada (0–17a, 72/72 DBCs ativos; 2015–2019 = 0 controle): 3.992 AIHs B34.2 (150 em 2024; 14,73/100 mil/ano; 88,37/100 mil acumulada 6a; U07.1/U07.2 = 0).',
+        'Minas Gerais 2020–2025 active cohort (0–17y, 72/72 active DBCs; 2015–2019 = 0): 3,992 B34.2 occurrence AIHs in MG; 3,967 MG residents treated in MG (14.64/100k/yr; 87.82/100k 6y cum.; U07.1/U07.2 = 0).',
+        'Coorte Minas Gerais ativa 2020–2025 (0–17a, 72/72 DBCs ativos; 2015–2019 = 0): 3.992 AIHs B34.2 ocorridas em MG; 3.967 residentes de MG tratados em MG (14,64/100 mil/ano; 87,82/100 mil acum. 6a; U07.1/U07.2 = 0).',
         'study c covid covid-19 b34.2 u07.1 u07.2 coronavirus 3992 150 123 27 0 minas gerais 2020-2025 niche nicho'
       );
 

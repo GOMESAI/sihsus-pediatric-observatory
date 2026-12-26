@@ -50,6 +50,11 @@
 | **B · Scorpionism (MG)** | `2015–2025` (`11y`) | `5,515` | `4,517,400` (`MG`, `0–17y`) | **`11.10 / 100k / yr`** | `122.08 / 100k` *(CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE)* |
 | **C · COVID-19 (MG)** | `2020–2025` (`6y` active) | `3,992` | `4,517,400` (`MG`, `0–17y`) | **`14.73 / 100k / yr`** | `88.37 / 100k` *(CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE)* |
 
+> **Additive Errata (`2026-12-26`, branch `fix/residence-occurrence-abc-hugo` — external observation by Hugo Hoffmann on `2026-12-23`):** The historical `2026-12-23` table above divided MG **occurrence** numerators (`5,515` and `3,992`) by the **resident** IBGE 2022 denominator (`4,517,400`). After implementing shared `core/residence.py` (`MUNIC_RES LIKE '31%'`, `100.00%` completeness, `0` unknown/invalid across `1,982,744` pediatric rows), **resident-aligned rates (`MG residents treated in MG ÷ 4,517,400`, excluding MG residents treated outside MG)** are:
+> - **B · Scorpionism:** `5,485` resident AIHs (`-30` vs. `5,515` occurrence; `other_UF = 30`) → **`11.04 / 100k / yr`** mean (**`121.42 / 100k`** cum. 11y, `95% CI 118.23–124.68`).
+> - **C · COVID-19 (`2020–2025` union):** `3,967` resident AIHs (`-25` vs. `3,992` occurrence; `other_UF = 25`) → **`14.64 / 100k / yr`** mean (**`87.82 / 100k`** cum. 6y, `95% CI 85.10–90.59`). Primary `DIAG_PRINC`: `3,798` resident vs. `3,823` occurrence (`-25`).
+> - **A · Mental Health (`314330`):** `715` resident AIHs treated in MG (`66.39 / 100k / yr`; `730.30 / 100k` cum. 11y); `A_OCC` (`MUNIC_MOV = 314330`) = `851` (internal breakdown suppressed for cross-surface `<5` guard).
+
 - **UI Surface Declarations:** Both `assets/js/thoth-wave-ui.js` and `assets/js/workspace-shell.js` now display the **mean annual hospitalization rate** as the default full-period headline, explicitly label any cumulative rate as `CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE`, declare `IBGE Censo 2022 fixed` + population + geography + `0–17y` + `exploratory` on the same card, and flag small-numerator (`5–19`) annual rates for CI caution.
 
 ---

@@ -2896,7 +2896,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               territory: isEn ? 'Minas Gerais (statewide · IBGE 2022: 4,517,400)' : 'Minas Gerais (estadual · IBGE 2022: 4.517.400)',
               icdRule: 'T63.2 · X22',
               scopeNote: isS132
-                ? (isEn ? 'Reconciled 2015–2025 MG series (132/132 DBCs): 5,515 T63.2 AIHs (122.08/100k; 95% CI 118.88–125.35); 416 in 2024.' : 'Série MG 2015–2025 reconciliada (132/132 DBCs): 5.515 AIHs T63.2 (122,08/100 mil; IC 95% 118,88–125,35); 416 em 2024.')
+                ? (isEn ? 'Reconciled 2015–2025 MG series (132/132 DBCs): 5,515 T63.2 occurrence AIHs in MG; 5,485 MG residents treated in MG (11.04/100k/yr; 121.42/100k 11y cum., 95% CI 118.23–124.68; excl. outside MG).' : 'Série MG 2015–2025 reconciliada (132/132 DBCs): 5.515 AIHs T63.2 ocorridas em MG; 5.485 residentes de MG tratados em MG (11,04/100 mil/ano; 121,42/100 mil acum. 11a, IC 95% 118,23–124,68; exclui fora de MG).')
                 : (menuEspecialRepoScope === 'pilot'
                   ? (isEn ? 'Funnel & receipt reflect the 2024-01 pilot (36 T63.2); the age chart below shows the verified full-year 2024 cohort (416 T63.2).' : 'Funil e recibo refletem o piloto 2024-01 (36 T63.2); o gráfico etário abaixo exibe a coorte anual verificada de 2024 (416 T63.2).')
                   : ''),
@@ -2913,7 +2913,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               resultJson: menuEspecialRepoScope === 'pilot'
                 ? { pediatric_denominator_aihs: 14684, t632_primary_pediatric_aihs: 36, x22_secondary: 27, deaths: 0, adults_included: 0 }
                 : (isS132
-                  ? { status: 'VALIDATED (132/132)', pediatric_denominator_aihs: 1982744, t632_primary_aihs: 5515, t632_with_x22: 3209, annual_mean_rate_100k: 11.10, cumulative_rate_per_100k: 122.08, icu_aihs: 405, deaths_hospital: 70, adults_included: 0 }
+                  ? { status: 'VALIDATED (132/132)', pediatric_denominator_aihs: 1982744, t632_occurrence_mg: 5515, t632_resident_mg_in_mg: 5485, other_uf_aihs: 30, unknown_residence: 0, t632_with_x22: 3209, annual_mean_rate_100k: 11.04, cumulative_rate_per_100k: 121.42, icu_aihs: 405, deaths_hospital: 70, adults_included: 0 }
                   : { pediatric_denominator_aihs: 205540, t632_primary_pediatric_aihs: 416, x22_secondary: 248, t632_with_x22_confirmed: 223, mean_los_days: 1.88, deaths_public: '<5', adults_included: 0 })
             }; })() : (() => {
               const cFull = (window.BC_SERIES_2015_2025 || {}).study_c_covid19;
@@ -2925,7 +2925,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               territory: isEn ? 'Minas Gerais (statewide · IBGE 2022: 4,517,400)' : 'Minas Gerais (estadual · IBGE 2022: 4.517.400)',
               icdRule: 'B34.2 · U07.1/U07.2',
               scopeNote: isS132
-                ? (isEn ? 'Reconciled 2015–2025 MG series (132/132 DBCs): 2015–2019 = 0 (pre-pandemic); 2020–2025 = 3,823 primary B34.2 (TabNetBD-comparable) + 169 secondary-only (DIAGSEC1..9) = 3,992 union (14.73/100k/yr; 88.37/100k 6y cum.); U07.1/U07.2 = 0.' : 'Série MG 2015–2025 reconciliada (132/132 DBCs): 2015–2019 = 0 (pré-pandemia); 2020–2025 = 3.823 B34.2 primárias (comparável ao TabNetBD) + 169 secundárias-apenas (DIAGSEC1..9) = 3.992 união (14,73/100 mil/ano; 88,37/100 mil acum. 6a); U07.1/U07.2 = 0.')
+                ? (isEn ? 'Reconciled 2015–2025 MG series (132/132 DBCs): 2015–2019 = 0; 2020–2025 = 3,823 primary B34.2 (TabNetBD-comparable) + 169 secondary-only = 3,992 occurrence AIHs (3,967 MG residents treated in MG: 14.64/100k/yr; 87.82/100k 6y cum., 95% CI 85.10–90.59); U07.1/U07.2 = 0.' : 'Série MG 2015–2025 reconciliada (132/132 DBCs): 2015–2019 = 0; 2020–2025 = 3.823 B34.2 primárias (comparável ao TabNetBD) + 169 secundárias-apenas = 3.992 AIHs de ocorrência (3.967 residentes de MG tratados em MG: 14,64/100 mil/ano; 87,82/100 mil acum. 6a, IC 95% 85,10–90,59); U07.1/U07.2 = 0.')
                 : (menuEspecialRepoScope === 'pilot'
                   ? (isEn ? 'Funnel & receipt reflect the 2024-01 pilot (11 B34.2); the age chart below shows the verified full-year 2024 cohort (150 union).' : 'Funil e recibo refletem o piloto 2024-01 (11 B34.2); o gráfico etário abaixo exibe a coorte anual verificada de 2024 (150 união).')
                   : ''),
@@ -2942,7 +2942,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               resultJson: menuEspecialRepoScope === 'pilot'
                 ? { pediatric_denominator_aihs: 14684, b342_primary_pediatric_aihs: 11, u071_u072_aihs: 0, adults_included: 0 }
                 : (isS132
-                  ? { status: 'VALIDATED (132/132)', pediatric_denominator_aihs: 1982744, pre_pandemic_2015_2019: 0, b342_primary_2020_2025: 3823, b342_secondary_only_2020_2025: 169, b342_union_2020_2025: 3992, annual_mean_rate_100k: 14.73, cumulative_rate_per_100k: 88.37, icu_aihs: 527, deaths_hospital: 97, u071_u072_aihs: 0, adults_included: 0 }
+                  ? { status: 'VALIDATED (132/132)', pediatric_denominator_aihs: 1982744, pre_pandemic_2015_2019: 0, b342_primary_occurrence: 3823, b342_primary_resident_mg: 3798, b342_secondary_only: 169, b342_union_occurrence: 3992, b342_union_resident_mg: 3967, other_uf_aihs: 25, unknown_residence: 0, annual_mean_rate_100k: 14.64, cumulative_rate_per_100k: 87.82, icu_aihs: 527, deaths_hospital: 97, u071_u072_aihs: 0, adults_included: 0 }
                   : { pediatric_denominator_aihs: 205540, b342_primary_pediatric_aihs: 123, b342_secondary: 27, total_covid_union: 150, u071_u072_aihs: 0, adults_included: 0 })
             }; })());
             const repoScopes = {

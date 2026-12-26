@@ -22,21 +22,23 @@
 
 ## 2. Nicho B — Escorpionismo Pediátrico (`Minas Gerais · T63.2 + X22 · 0–17 anos`)
 
+> **Correção Residência × Ocorrência (`2026-12-26`, branch `fix/residence-occurrence-abc-hugo`):** Os arquivos `RDMG*.dbc` capturam **internações ocorridas em hospitais de MG** (`5.515` em `2015–2025`). Todas as taxas sobre a população residente IBGE 2022 (`4.517.400`) passaram a usar **exclusivamente `resident_MG` tratados em MG (`5.485`; `30` outros estados; `0` ignorada/inválida; completude `100,00%`)** via `core/residence.py`. **Limitação:** residentes de MG internados fora de MG não constam nesta base e não são estimados.
+
 | Número Principal | Fonte Primária | Extração / Escopo | Código Executor | Teste Automatizado | Saída Pública |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`416`** AIHs primárias `T63.2` (`2024`) | Camada Bronze neutra (`data/bronze/RDMG_2024_2024_pediatric_bronze.parquet`, `205.540` AIHs) | `2024` validado (`132` meses `B/C` **pendente**) | `core/bronze.py`, `studies/study_b_scorpionism/protocol.py` | `tests/test_menu_especial_and_studies.py`, `tests/test_architecture_boundaries.py` | `README.md`, `index.html#research/niche-scorpionism` |
-| **`4.517.400`** hab. `0–17a` · **`9,21/100k`** (`IC95% 8,35–10,14`) | IBGE SIDRA `t/9514` (Censo 2022, UF `31`) | Denominador fixo Censo 2022 (Garwood exato) | `config/ibge_censo_2022_pediatric.json`, `src/population_rates.py` | `tests/test_p1_ibge_rates_and_pages.py` | `docs/SCIENTIFIC_REVALIDATION_P1.md`, `index.html#research/niche-scorpionism` |
-| **`221`** AIHs `1–4a` · **`22,93/100k`** (`221 / 963.622`, `IC95% 20,01–26,17`) | IBGE SIDRA `t/9514` + Bronze `2024` MG | Estrato etário pediátrico (`T63.2 ≠ SINAN`) | `src/population_rates.py`, `studies/study_b_scorpionism/protocol.py` | `tests/test_p1_ibge_rates_and_pages.py` | `docs/SCIENTIFIC_REVALIDATION_P1.md` |
+| **`5.515`** ocorrência em MG / **`5.485`** residentes de MG tratados em MG (`2015–2025`) | Camada Bronze neutra (`RDMG_2015_2025_pediatric_bronze.parquet`, `1.982.744` AIHs `0–17`) | `132/132` meses (`30` outros estados · `0` ign./inv.) | `core/residence.py`, `studies/series_2015_2025.py`, `studies/thoth_wave_engine.py` | `tests/test_residence_classification.py`, `tests/test_p0_3_rates_and_denominators.py` | `README.md`, `index.html#research/niche-scorpionism` |
+| **`11,04/100k/ano`** · **`121,42/100k`** acum. 11a (`IC95% 118,23–124,68`) | IBGE SIDRA `t/9514` (`4.517.400`, fixo `2022`) + `resident_MG` (`5.485`) | Taxa residente-alinhada (exclui MG tratados fora de MG; `2024` ocorrência = `416`) | `core/residence.py`, `src/population_rates.py` | `tests/test_residence_classification.py`, `tests/test_p0_3_rates_and_denominators.py` | `assets/js/thoth-wave-data.js`, `assets/js/bc-series-data.js` |
 
 ---
 
 ## 3. Nicho C — COVID-19 Pediátrica (`Minas Gerais · B34.2 / U07.1 / U07.2 · 0–17 anos`)
 
+> **Correção Residência × Ocorrência (`2026-12-26`, branch `fix/residence-occurrence-abc-hugo`):** As séries `RDMG*.dbc` refletem **ocorrência em MG** (`3.992` união / `3.823` `DIAG_PRINC` em `2020–2025`). As taxas sobre a população residente IBGE 2022 (`4.517.400`) passaram a usar **exclusivamente `resident_MG` tratados em MG (`3.967` união / `3.798` `DIAG_PRINC`; `25` outros estados; `0` ign./inv.; completude `100,00%`)** via `core/residence.py`. **Limitação:** residentes de MG internados fora de MG não constam nesta base e não são estimados.
+
 | Número Principal | Fonte Primária | Extração / Escopo | Código Executor | Teste Automatizado | Saída Pública |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`150`** AIHs união `B34.2` (`2024`; `0` `U07.1/U07.2`) | Camada Bronze neutra (`data/bronze/RDMG_2024_2024_pediatric_bronze.parquet`) | `2024` validado (`132` meses `B/C` **pendente**) | `core/bronze.py`, `studies/study_c_covid19/protocol.py` | `tests/test_menu_especial_and_studies.py`, `tests/test_architecture_boundaries.py` | `README.md`, `index.html#research/niche-covid19` |
-| **`3,32/100k`** (`150 / 4.517.400`, `IC95% 2,81–3,90`) | IBGE SIDRA `t/9514` (Censo 2022, UF `31`) | Denominador fixo Censo 2022 (não substitui `SIVEP-Gripe`) | `src/population_rates.py` | `tests/test_p1_ibge_rates_and_pages.py` | `docs/SCIENTIFIC_REVALIDATION_P1.md`, `index.html#research/niche-covid19` |
-| **`97`** AIHs `<1a` · **`43,42/100k`** (`97 / 223.402`, `IC95% 35,21–52,97`) | IBGE SIDRA `t/9514` + Bronze `2024` MG | Estrato `<1a` (`B34.2 ≠ incidência laboratorial`) | `src/population_rates.py` | `tests/test_p1_ibge_rates_and_pages.py` | `docs/SCIENTIFIC_REVALIDATION_P1.md` |
+| **`3.992`** união / **`3.823`** `DIAG_PRINC` ocorrência MG · **`3.967`** / **`3.798`** residentes MG (`2020–2025`) | Camada Bronze neutra (`RDMG_2015_2025_pediatric_bronze.parquet`) | `72/72` meses ativos (`2015–2019 = 0`; `U07.1/U07.2 = 0`; `25` outros estados) | `core/residence.py`, `studies/series_2015_2025.py`, `studies/thoth_wave_engine.py` | `tests/test_residence_classification.py`, `tests/test_tabnetbd_reconciliation.py` | `README.md`, `index.html#research/niche-covid19` |
+| **`14,64/100k/ano`** · **`87,82/100k`** acum. 6a (`IC95% 85,10–90,59`) | IBGE SIDRA `t/9514` (`4.517.400`, fixo `2022`) + `resident_MG` (`3.967`) | Taxa residente-alinhada (exclui MG tratados fora de MG; `2024` ocorrência = `150`, `resident_MG = 150`, `0` outras UFs → **`3,32/100k`**) | `core/residence.py`, `src/population_rates.py` | `tests/test_residence_classification.py`, `tests/test_p0_3_rates_and_denominators.py` | `assets/js/thoth-wave-data.js`, `assets/js/bc-series-data.js` |
 
 ---
 

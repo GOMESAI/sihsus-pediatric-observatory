@@ -22,6 +22,7 @@ def main() -> None:
                 "monthly": v["monthly"],
                 "quarterly": v["quarterly"],
                 "year_x_age": v["year_x_age"],
+                "residence_x_occurrence": v.get("residence_x_occurrence"),
             }
             for k, v in data["niches"].items()
         },

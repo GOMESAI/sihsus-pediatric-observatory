@@ -10,12 +10,215 @@
     "bronzeRejectedAdults": 12447580,
     "ibgePop017": 4517400,
     "totalAih": 5515,
+    "residentMgTotal": 5485,
+    "residenceXOccurrence": {
+      "study_label": "study_b_scorpionism",
+      "labels": {
+        "occurrence_mg": {
+          "en": "Hospitalizations that occurred in MG (occurrence)",
+          "pt": "Internações ocorridas em MG (ocorrência)"
+        },
+        "resident_mg_in_mg": {
+          "en": "MG residents treated in MG",
+          "pt": "Residentes de MG tratados em MG"
+        },
+        "resident_moc_in_mg": {
+          "en": "Montes Claros residents treated in MG",
+          "pt": "Residentes de Montes Claros tratados em MG"
+        },
+        "occurrence_moc": {
+          "en": "Hospitalizations that occurred in Montes Claros hospitals (occurrence)",
+          "pt": "Internações ocorridas em hospitais de Montes Claros (ocorrência)"
+        },
+        "limitation_outside_mg": {
+          "en": "MG residents hospitalized outside MG are NOT captured in RDMG*.dbc and are not estimated.",
+          "pt": "Residentes de MG internados fora de MG NÃO constam nos arquivos RDMG*.dbc e não são estimados."
+        }
+      },
+      "lt5_includes_zero": false,
+      "zero_policy_note": "True zero (0) is displayed explicitly when no small-cell complement is exposed; '<5' strictly means integer counts 1–4.",
+      "dedup_audit": {
+        "dedup_before_classification": true,
+        "tie_break_rule": "IDENT=='1' -> _bronze_competency -> DT_INTER -> N_AIH",
+        "duplicate_naih_rows": {
+          "count": 0,
+          "display": "0",
+          "suppressed": false,
+          "reason": null
+        },
+        "divergent_munic_res_naihs": {
+          "count": 0,
+          "display": "0",
+          "suppressed": false,
+          "reason": null
+        }
+      },
+      "reconciliation_exact_zero": true,
+      "occurrence_total": {
+        "count": 5515,
+        "display": "5515",
+        "suppressed": false,
+        "reason": null
+      },
+      "resident_MG": {
+        "count": 5485,
+        "display": "5485",
+        "suppressed": false,
+        "reason": null
+      },
+      "resident_other_UF": {
+        "count": 30,
+        "display": "30",
+        "suppressed": false,
+        "reason": null
+      },
+      "residence_unknown_or_invalid": {
+        "count": 0,
+        "display": "0",
+        "suppressed": false,
+        "reason": null
+      },
+      "munic_res_completeness_pct": 100.0,
+      "diff_occ_minus_res": {
+        "count": 30,
+        "display": "30",
+        "suppressed": false,
+        "reason": null
+      },
+      "diff_pct_vs_res": 0.55,
+      "by_safe_period": [
+        {
+          "period": "2015-2019",
+          "occurrence_total": {
+            "count": 2276,
+            "display": "2276",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_MG": {
+            "count": 2269,
+            "display": "2269",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_other_UF": {
+            "count": 7,
+            "display": "7",
+            "suppressed": false,
+            "reason": null
+          },
+          "residence_unknown_or_invalid": {
+            "count": 0,
+            "display": "0",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_occ_minus_res": {
+            "count": 7,
+            "display": "7",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_pct_vs_res": 0.31
+        },
+        {
+          "period": "2020-2022",
+          "occurrence_total": {
+            "count": 1767,
+            "display": "1767",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_MG": {
+            "count": 1750,
+            "display": "1750",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_other_UF": {
+            "count": 17,
+            "display": "17",
+            "suppressed": false,
+            "reason": null
+          },
+          "residence_unknown_or_invalid": {
+            "count": 0,
+            "display": "0",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_occ_minus_res": {
+            "count": 17,
+            "display": "17",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_pct_vs_res": 0.97
+        },
+        {
+          "period": "2023-2025",
+          "occurrence_total": {
+            "count": 1472,
+            "display": "1472",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_MG": {
+            "count": 1466,
+            "display": "1466",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_other_UF": {
+            "count": 6,
+            "display": "6",
+            "suppressed": false,
+            "reason": null
+          },
+          "residence_unknown_or_invalid": {
+            "count": 0,
+            "display": "0",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_occ_minus_res": {
+            "count": 6,
+            "display": "6",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_pct_vs_res": 0.41
+        }
+      ],
+      "other_uf_origin_safe": {
+        "SP": {
+          "count": 13,
+          "display": "13",
+          "suppressed": false,
+          "reason": null
+        },
+        "BA": {
+          "count": 6,
+          "display": "6",
+          "suppressed": false,
+          "reason": null
+        },
+        "other_7_ufs_lt5_grouped": {
+          "count": 11,
+          "display": "11",
+          "suppressed": false,
+          "reason": null
+        }
+      },
+      "single_year_disclosure_note_pt": "As séries anuais/mensais mantêm base de ocorrência em MG (sem dividir por população residente) para preservar comparabilidade histórica sem expor células <5 por subtração entre commits; a comparação residência × ocorrência é exibida em períodos agrupados seguros (todos os campos 0 ou ≥5).",
+      "single_year_disclosure_note_en": "Annual/monthly series remain MG occurrence counts (never divided by resident population) to prevent cross-commit <5 subtraction leaks; residence × occurrence is shown in safe aggregated periods (all cells 0 or ≥5)."
+    },
     "rate100k": {
       "denominator_pop": 4517400,
-      "cumulative_rate_per_100k": 122.08,
-      "cumulative_ci95_low": 118.88,
-      "cumulative_ci95_high": 125.35,
-      "annual_mean_rate_per_100k": 11.1,
+      "cumulative_rate_per_100k": 121.42,
+      "cumulative_ci95_low": 118.23,
+      "cumulative_ci95_high": 124.68,
+      "annual_mean_rate_per_100k": 11.04,
       "suppressed": false
     },
     "sensitivity": {
@@ -56,9 +259,9 @@
         "display": "207",
         "suppressed": false,
         "pct": 3.75,
-        "rate100k": 92.66,
-        "ciLow": 80.46,
-        "ciHigh": 106.18
+        "rate100k": null,
+        "ciLow": null,
+        "ciHigh": null
       },
       {
         "stratumEn": "1 to 4 years",
@@ -67,9 +270,9 @@
         "display": "2636",
         "suppressed": false,
         "pct": 47.8,
-        "rate100k": 273.55,
-        "ciLow": 263.21,
-        "ciHigh": 284.2
+        "rate100k": 272.1,
+        "ciLow": 261.78,
+        "ciHigh": 282.72
       },
       {
         "stratumEn": "5 to 9 years",
@@ -78,9 +281,9 @@
         "display": "1783",
         "suppressed": false,
         "pct": 32.33,
-        "rate100k": 141.78,
-        "ciLow": 135.27,
-        "ciHigh": 148.52
+        "rate100k": 140.75,
+        "ciLow": 134.26,
+        "ciHigh": 147.46
       },
       {
         "stratumEn": "10 to 14 years",
@@ -89,9 +292,9 @@
         "display": "746",
         "suppressed": false,
         "pct": 13.53,
-        "rate100k": 59.05,
-        "ciLow": 54.89,
-        "ciHigh": 63.45
+        "rate100k": null,
+        "ciLow": null,
+        "ciHigh": null
       },
       {
         "stratumEn": "15 to 17 years",
@@ -478,13 +681,339 @@
     "ibgePop017": 4517400,
     "totalAih": 3992,
     "primaryTotal": 3823,
+    "primaryResidentMgTotal": 3798,
+    "residentMgTotal": 3967,
     "secondaryOnlyTotal": 169,
+    "residenceXOccurrence": {
+      "study_label": "study_c_covid19",
+      "labels": {
+        "occurrence_mg": {
+          "en": "Hospitalizations that occurred in MG (occurrence)",
+          "pt": "Internações ocorridas em MG (ocorrência)"
+        },
+        "resident_mg_in_mg": {
+          "en": "MG residents treated in MG",
+          "pt": "Residentes de MG tratados em MG"
+        },
+        "resident_moc_in_mg": {
+          "en": "Montes Claros residents treated in MG",
+          "pt": "Residentes de Montes Claros tratados em MG"
+        },
+        "occurrence_moc": {
+          "en": "Hospitalizations that occurred in Montes Claros hospitals (occurrence)",
+          "pt": "Internações ocorridas em hospitais de Montes Claros (ocorrência)"
+        },
+        "limitation_outside_mg": {
+          "en": "MG residents hospitalized outside MG are NOT captured in RDMG*.dbc and are not estimated.",
+          "pt": "Residentes de MG internados fora de MG NÃO constam nos arquivos RDMG*.dbc e não são estimados."
+        }
+      },
+      "lt5_includes_zero": false,
+      "zero_policy_note": "True zero (0) is displayed explicitly when no small-cell complement is exposed; '<5' strictly means integer counts 1–4.",
+      "dedup_audit": {
+        "dedup_before_classification": true,
+        "tie_break_rule": "IDENT=='1' -> _bronze_competency -> DT_INTER -> N_AIH",
+        "duplicate_naih_rows": {
+          "count": 0,
+          "display": "0",
+          "suppressed": false,
+          "reason": null
+        },
+        "divergent_munic_res_naihs": {
+          "count": 0,
+          "display": "0",
+          "suppressed": false,
+          "reason": null
+        }
+      },
+      "reconciliation_exact_zero": true,
+      "occurrence_total": {
+        "count": 3992,
+        "display": "3992",
+        "suppressed": false,
+        "reason": null
+      },
+      "resident_MG": {
+        "count": 3967,
+        "display": "3967",
+        "suppressed": false,
+        "reason": null
+      },
+      "resident_other_UF": {
+        "count": 25,
+        "display": "25",
+        "suppressed": false,
+        "reason": null
+      },
+      "residence_unknown_or_invalid": {
+        "count": 0,
+        "display": "0",
+        "suppressed": false,
+        "reason": null
+      },
+      "munic_res_completeness_pct": 100.0,
+      "diff_occ_minus_res": {
+        "count": 25,
+        "display": "25",
+        "suppressed": false,
+        "reason": null
+      },
+      "diff_pct_vs_res": 0.63,
+      "by_safe_period": [
+        {
+          "period": "2020-2021",
+          "occurrence_total": {
+            "count": 2275,
+            "display": "2275",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_MG": {
+            "count": 2259,
+            "display": "2259",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_other_UF": {
+            "count": 16,
+            "display": "16",
+            "suppressed": false,
+            "reason": null
+          },
+          "residence_unknown_or_invalid": {
+            "count": 0,
+            "display": "0",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_occ_minus_res": {
+            "count": 16,
+            "display": "16",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_pct_vs_res": 0.71
+        },
+        {
+          "period": "2022-2025",
+          "occurrence_total": {
+            "count": 1717,
+            "display": "1717",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_MG": {
+            "count": 1708,
+            "display": "1708",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_other_UF": {
+            "count": 9,
+            "display": "9",
+            "suppressed": false,
+            "reason": null
+          },
+          "residence_unknown_or_invalid": {
+            "count": 0,
+            "display": "0",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_occ_minus_res": {
+            "count": 9,
+            "display": "9",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_pct_vs_res": 0.53
+        }
+      ],
+      "other_uf_origin_safe": {
+        "RJ": {
+          "count": 5,
+          "display": "5",
+          "suppressed": false,
+          "reason": null
+        },
+        "other_8_ufs_lt5_grouped": {
+          "count": 20,
+          "display": "20",
+          "suppressed": false,
+          "reason": null
+        }
+      },
+      "single_year_disclosure_note_pt": "As séries anuais/mensais mantêm base de ocorrência em MG (sem dividir por população residente) para preservar comparabilidade histórica sem expor células <5 por subtração entre commits; a comparação residência × ocorrência é exibida em períodos agrupados seguros (todos os campos 0 ou ≥5).",
+      "single_year_disclosure_note_en": "Annual/monthly series remain MG occurrence counts (never divided by resident population) to prevent cross-commit <5 subtraction leaks; residence × occurrence is shown in safe aggregated periods (all cells 0 or ≥5)."
+    },
+    "residenceXOccurrencePrimary": {
+      "study_label": "study_c_covid19_primary_diag_princ",
+      "labels": {
+        "occurrence_mg": {
+          "en": "Hospitalizations that occurred in MG (occurrence)",
+          "pt": "Internações ocorridas em MG (ocorrência)"
+        },
+        "resident_mg_in_mg": {
+          "en": "MG residents treated in MG",
+          "pt": "Residentes de MG tratados em MG"
+        },
+        "resident_moc_in_mg": {
+          "en": "Montes Claros residents treated in MG",
+          "pt": "Residentes de Montes Claros tratados em MG"
+        },
+        "occurrence_moc": {
+          "en": "Hospitalizations that occurred in Montes Claros hospitals (occurrence)",
+          "pt": "Internações ocorridas em hospitais de Montes Claros (ocorrência)"
+        },
+        "limitation_outside_mg": {
+          "en": "MG residents hospitalized outside MG are NOT captured in RDMG*.dbc and are not estimated.",
+          "pt": "Residentes de MG internados fora de MG NÃO constam nos arquivos RDMG*.dbc e não são estimados."
+        }
+      },
+      "lt5_includes_zero": false,
+      "zero_policy_note": "True zero (0) is displayed explicitly when no small-cell complement is exposed; '<5' strictly means integer counts 1–4.",
+      "dedup_audit": {
+        "dedup_before_classification": true,
+        "tie_break_rule": "IDENT=='1' -> _bronze_competency -> DT_INTER -> N_AIH",
+        "duplicate_naih_rows": {
+          "count": 0,
+          "display": "0",
+          "suppressed": false,
+          "reason": null
+        },
+        "divergent_munic_res_naihs": {
+          "count": 0,
+          "display": "0",
+          "suppressed": false,
+          "reason": null
+        }
+      },
+      "reconciliation_exact_zero": true,
+      "occurrence_total": {
+        "count": 3823,
+        "display": "3823",
+        "suppressed": false,
+        "reason": null
+      },
+      "resident_MG": {
+        "count": 3798,
+        "display": "3798",
+        "suppressed": false,
+        "reason": null
+      },
+      "resident_other_UF": {
+        "count": 25,
+        "display": "25",
+        "suppressed": false,
+        "reason": null
+      },
+      "residence_unknown_or_invalid": {
+        "count": 0,
+        "display": "0",
+        "suppressed": false,
+        "reason": null
+      },
+      "munic_res_completeness_pct": 100.0,
+      "diff_occ_minus_res": {
+        "count": 25,
+        "display": "25",
+        "suppressed": false,
+        "reason": null
+      },
+      "diff_pct_vs_res": 0.66,
+      "by_safe_period": [
+        {
+          "period": "2020-2021",
+          "occurrence_total": {
+            "count": 2228,
+            "display": "2228",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_MG": {
+            "count": 2212,
+            "display": "2212",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_other_UF": {
+            "count": 16,
+            "display": "16",
+            "suppressed": false,
+            "reason": null
+          },
+          "residence_unknown_or_invalid": {
+            "count": 0,
+            "display": "0",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_occ_minus_res": {
+            "count": 16,
+            "display": "16",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_pct_vs_res": 0.72
+        },
+        {
+          "period": "2022-2025",
+          "occurrence_total": {
+            "count": 1595,
+            "display": "1595",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_MG": {
+            "count": 1586,
+            "display": "1586",
+            "suppressed": false,
+            "reason": null
+          },
+          "resident_other_UF": {
+            "count": 9,
+            "display": "9",
+            "suppressed": false,
+            "reason": null
+          },
+          "residence_unknown_or_invalid": {
+            "count": 0,
+            "display": "0",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_occ_minus_res": {
+            "count": 9,
+            "display": "9",
+            "suppressed": false,
+            "reason": null
+          },
+          "diff_pct_vs_res": 0.57
+        }
+      ],
+      "other_uf_origin_safe": {
+        "RJ": {
+          "count": 5,
+          "display": "5",
+          "suppressed": false,
+          "reason": null
+        },
+        "other_8_ufs_lt5_grouped": {
+          "count": 20,
+          "display": "20",
+          "suppressed": false,
+          "reason": null
+        }
+      },
+      "single_year_disclosure_note_pt": "As séries anuais/mensais mantêm base de ocorrência em MG (sem dividir por população residente) para preservar comparabilidade histórica sem expor células <5 por subtração entre commits; a comparação residência × ocorrência é exibida em períodos agrupados seguros (todos os campos 0 ou ≥5).",
+      "single_year_disclosure_note_en": "Annual/monthly series remain MG occurrence counts (never divided by resident population) to prevent cross-commit <5 subtraction leaks; residence × occurrence is shown in safe aggregated periods (all cells 0 or ≥5)."
+    },
     "rate100k": {
       "denominator_pop": 4517400,
-      "cumulative_rate_per_100k": 88.37,
-      "cumulative_ci95_low": 85.65,
-      "cumulative_ci95_high": 91.15,
-      "annual_mean_rate_per_100k": 14.73,
+      "cumulative_rate_per_100k": 87.82,
+      "cumulative_ci95_low": 85.1,
+      "cumulative_ci95_high": 90.59,
+      "annual_mean_rate_per_100k": 14.64,
       "suppressed": false
     },
     "flow": {
@@ -515,9 +1044,9 @@
         "display": "1479",
         "suppressed": false,
         "pct": 37.05,
-        "rate100k": 662.04,
-        "ciLow": 628.72,
-        "ciHigh": 696.66
+        "rate100k": null,
+        "ciLow": null,
+        "ciHigh": null
       },
       {
         "stratumEn": "1 to 4 years",
@@ -526,9 +1055,9 @@
         "display": "1143",
         "suppressed": false,
         "pct": 28.63,
-        "rate100k": 118.61,
-        "ciLow": 111.84,
-        "ciHigh": 125.7
+        "rate100k": 117.78,
+        "ciLow": 111.03,
+        "ciHigh": 124.84
       },
       {
         "stratumEn": "5 to 9 years",
@@ -537,9 +1066,9 @@
         "display": "550",
         "suppressed": false,
         "pct": 13.78,
-        "rate100k": 43.73,
-        "ciLow": 40.16,
-        "ciHigh": 47.55
+        "rate100k": null,
+        "ciLow": null,
+        "ciHigh": null
       },
       {
         "stratumEn": "10 to 14 years",
@@ -548,9 +1077,9 @@
         "display": "410",
         "suppressed": false,
         "pct": 10.27,
-        "rate100k": 32.45,
-        "ciLow": 29.39,
-        "ciHigh": 35.75
+        "rate100k": null,
+        "ciLow": null,
+        "ciHigh": null
       },
       {
         "stratumEn": "15 to 17 years",
@@ -559,9 +1088,9 @@
         "display": "410",
         "suppressed": false,
         "pct": 10.27,
-        "rate100k": 50.65,
-        "ciLow": 45.87,
-        "ciHigh": 55.8
+        "rate100k": 49.91,
+        "ciLow": 45.16,
+        "ciHigh": 55.02
       }
     ],
     "byYear": [
