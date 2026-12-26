@@ -95,3 +95,12 @@ def test_diary_pdf_links_mirrored_and_btn_primary_anchor_contrast() -> None:
     import re
 
     assert re.search(r"(?<![a-zA-Z-])color\s*:\s*var\(--primary\)", idx_html) is None
+
+    # Verify Entry 73 author snapshot respects LGPD minimization (no email, no recruiter-only field)
+    diary = Path("docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
+    bj = Path("docs/BUILD_JOURNAL.md").read_text(encoding="utf-8")
+    assert "linkedin.com/in/gabriel-gomes-599030142" in diary
+    assert "Sovrano AI" in diary and "Sovrano AI" in bj
+    assert "gmail.com" not in diary.lower() and "gmail.com" not in bj.lower()
+    assert "visível só para recrutadores" not in diary.lower()
+    assert "Transcricionista médico" not in diary

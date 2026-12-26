@@ -2082,13 +2082,13 @@
               <div>
                 <p class="q-eyebrow">${isEn ? 'Project Origins · First-Person Journal' : 'Origem do Projeto · Diário em 1ª Pessoa'}</p>
                 <h2>${isEn ? 'Build Journal, Consolidated History & ICMJE/CRediT Provenance' : 'Diário de Construção, Memória Histórica & Proveniência Científica'}</h2>
-                <p class="muted">${isEn ? 'How I—a public healthcare Nursing Technician (8+ yrs, HUCF/SUS), freshman ADS student, AI evaluator (OneForma), and DIO/Itaú student (English A2 in remote course)—built and audited this system with AI coding assistance.' : 'Como eu — Técnico em Enfermagem servidor público (8+ anos, HUCF/SUS), graduando recém-ingresso em ADS, avaliador de IA (OneForma) e aluno DIO/Itaú (Inglês A2 em curso remoto) — projetei, dirigi e auditei este sistema.'}</p>
+                <p class="muted">${isEn ? 'Gabriel Gomes da Silva (Montes Claros/MG) — Public Healthcare Nursing Technician (UNIMONTES, Mar 2020–Present; nursing since 2016), ADS student (Unigranrio | Afya EAD, Dec 2026–Jul 2029, classes Feb 2027), and active PT-BR AI evaluator/translator (OneForma, Oct 2026–Present). LinkedIn snapshot: 2026-12-26 (13 certs · 3 courses · 8 roles · 25 skills).' : 'Gabriel Gomes da Silva (Montes Claros/MG) — Técnico em Enfermagem servidor público (UNIMONTES, mar/2020–atual; Enfermagem desde 2016), graduando em ADS (Unigranrio | Afya EAD, dez/2026–jul/2029, aulas fev/2027) e avaliador/tradutor PT-BR de IA (OneForma, ativo out/2026–atual). Snapshot LinkedIn: 26/12/2026 (13 cert. · 3 cursos · 8 exp. · 25 competências).'}</p>
               </div>
               <span class="badge badge-cyan mono">2026-11-28 → ${verTag}</span>
             </div>
             <div class="ws-kpi-grid" style="margin-bottom:14px;">
               <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Project Origin' : 'Início Real'}</p><p class="kpi-num mono" style="font-size:17px;">28/11 → 03/12</p><p class="muted">${isEn ? 'Pre-Git Smartphone/PC -> 28+ commits' : 'Pré-Git Celular/PC -> 28+ commits'}</p></div>
-              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">DIO + Itaú Java+IA</p><p class="kpi-num mono">22%</p><p class="muted">${isEn ? '6/27 activities · Module 1 (8h) + Python/Trello lab' : '6/27 ativ. · Mód. 1 (8h) + Lab Python/Trello'}</p></div>
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Author Snapshot (26/12/2026)' : 'Perfil do Autor (26/12/2026)'}</p><p class="kpi-num mono" style="font-size:17px;">13 Cert · 8 Exp</p><p class="muted">${isEn ? '3 courses · 2 degrees · 2 projects · 25 skills' : '3 cursos · 2 formações · 2 projetos · 25 competências'}</p></div>
               <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'Deterministic Proof' : 'Prova Determinística'}</p><p class="kpi-num mono">SQL == Python</p><p class="muted">${isEn ? `0% LLM numbers · ${testTotal} pytest · <5 privacy` : `0% números de LLM · ${testTotal} testes · privacidade <5`}</p></div>
               <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'English Level' : 'Idioma Inglês'}</p><p class="kpi-num mono" style="font-size:17px;">A2 (In Progress)</p><p class="muted">${isEn ? 'Remote course · Targeting global & BR firms' : 'Curso remoto A2 · Empresas globais/BR'}</p></div>
             </div>
@@ -2145,8 +2145,48 @@
           </div>
 
           <div class="q-card">
-            <h3>${isEn ? 'Verified Certifications & Authoritative Diary Files' : 'Certificações Verificadas & Documentos Completos do Diário'}</h3>
-            <p class="muted">${isEn ? '7 DIO certificates (AI Foundations, Prompt Engineering, DIO Agent, Module 1 — 8h), Fiocruz Mental Health (xtYnZWyVqN), and OneForma Project Echo (93.52% / 93.33%).' : '7 certificados DIO (IA Moderna, Engenharia de Prompt, DIO Agent, Módulo 1 — 8h), Fiocruz Saúde Mental (xtYnZWyVqN) e OneForma Project Echo (93,52% / 93,33%).'}</p>
+            <h3>${isEn ? 'Author Technical Profile, Verified Certifications & Diary Files' : 'Perfil Técnico do Autor, Certificações & Documentos do Diário'}</h3>
+            <p class="muted">${isEn ? 'LinkedIn snapshot (2026-12-26): 13 certificates (4 Sovrano AI, 6 DIO, 1 OneForma Project Echo, 1 Fiocruz Mental Health, +1 prior Jul 2026 freelance cert detailed in the full diary), 3 courses, 8 roles, 2 degrees, 2 GitHub projects & 25 skills. Personal email and recruiter-only fields are intentionally omitted (LGPD minimization).' : 'Snapshot LinkedIn (26/12/2026): 13 certificados (4 Sovrano AI, 6 DIO, 1 OneForma Project Echo, 1 Fiocruz Saúde Mental e +1 certificação concluída em jul/2026 detalhada no diário completo), 3 cursos, 8 experiências, 2 formações, 2 projetos GitHub e 25 competências. E-mail pessoal e preferências privadas de recrutador foram omitidos (minimização LGPD).'}</p>
+            <details class="subcard" style="margin-top:10px; padding:10px 12px;">
+              <summary style="cursor:pointer; font-weight:700; font-size:13px; color:var(--link-accent, #34d399);">${isEn ? 'Expand Full Author Profile (Education, Experience, 13 Certs, Courses & Projects)' : 'Abrir Perfil Técnico Completo do Autor (Formação, Experiências, 13 Certificados, Cursos & Projetos)'}</summary>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:10px; font-size:12.5px; line-height:1.5;">
+                <div>
+                  <strong>${isEn ? 'Education (2)' : 'Formação Acadêmica (2)'}</strong>
+                  <ul style="margin:4px 0 0; padding-left:18px;">
+                    <li>Unigranrio | Afya — ${isEn ? 'Systems Analysis & Dev. (ADS, EAD)' : 'ADS (tecnólogo EAD)'} · ${isEn ? 'Dec 2026–Jul 2029 (classes Feb 2027)' : 'dez/2026–jul/2029 (aulas fev/2027)'}</li>
+                    <li>${isEn ? 'Unimontes Technical Health School — Nursing Tech (2015–2017)' : 'Escola Técnica de Saúde da Unimontes — Técnico em Enfermagem (2015–2017)'}</li>
+                  </ul>
+                  <strong style="display:block; margin-top:8px;">${isEn ? 'Projects (2)' : 'Projetos (2)'}</strong>
+                  <ul style="margin:4px 0 0; padding-left:18px;">
+                    <li><a style="color:var(--link-accent, #34d399); text-decoration:none;" href="https://github.com/GOMESAI/sihsus-pediatric-observatory" target="_blank" rel="noopener noreferrer">SIH/SUS Pediatric Observatory ↗</a> (${isEn ? 'Nov 2026–Present' : 'nov/2026–atual'})</li>
+                    <li><a style="color:var(--link-accent, #34d399); text-decoration:none;" href="https://github.com/GOMESAI/agente-organizador-tarefas-trello-dio" target="_blank" rel="noopener noreferrer">Python AI Agent — Trello Workflow Automation ↗</a> (${isEn ? 'Dec 2026–Present' : 'dez/2026–atual'})</li>
+                  </ul>
+                  <strong style="display:block; margin-top:8px;">${isEn ? 'Languages & Public Links' : 'Idiomas & Links Públicos'}</strong>
+                  <p class="muted" style="margin:4px 0 0; font-size:12px;">${isEn ? 'Portuguese (Native) · English (Basic A2)' : 'Português (nativo) · Inglês (A2, básico)'} · <a style="color:var(--link-accent, #34d399); text-decoration:none;" href="https://www.linkedin.com/in/gabriel-gomes-599030142" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> · <a style="color:var(--link-accent, #34d399); text-decoration:none;" href="https://github.com/GOMESAI" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                </div>
+                <div>
+                  <strong>${isEn ? 'Experience Summary (8)' : 'Experiências Profissionais (8)'}</strong>
+                  <ul style="margin:4px 0 0; padding-left:18px;">
+                    <li><strong>OneForma</strong> (${isEn ? 'Oct 2026–Present, active' : 'out/2026–atual, ativo'}) — ${isEn ? 'PT-BR AI annotation/evaluation & translation' : 'Anotação/avaliação PT-BR & tradução'}</li>
+                    <li><strong>UNIMONTES</strong> (${isEn ? 'Mar 2020–Present' : 'mar/2020–atual'}) — ${isEn ? 'Public servant Nursing Tech (ICU & Surgical)' : 'Servidor público · CTI e Bloco Cirúrgico'}</li>
+                    <li><strong>Home Care</strong> (${isEn ? 'Jul 2016–Present' : 'jul/2016–atual'}) — ${isEn ? 'Home nursing care' : 'Atendimentos domiciliares'}</li>
+                    <li>${isEn ? 'Prior AI Evaluator role (Jul–Dec 2026, concluded — details in Diary Entry 73)' : 'Avaliador de Modelos de IA anterior (jul–dez/2026, concluído — detalhe na Entrada 73)'}</li>
+                    <li>Irmandade N. Sra. das Mercês (${isEn ? 'Jan 2018–Nov 2023 · Hemodynamics' : 'jan/2018–nov/2023 · Hemodinâmica'}) · Hosp. Aroldo Tourinho (2019–2020) · VGX (2017) · Hosp. Dilson Godinho (2016–2017)</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>${isEn ? 'Certificates (13) & Courses (3)' : 'Certificados (13) & Cursos (3)'}</strong>
+                  <ul style="margin:4px 0 0; padding-left:18px;">
+                    <li><strong>Sovrano AI (4, Dec 2026):</strong> AI Agents, Spot AI Writing, Evaluating AI Answers, AI Training &amp; Evaluation</li>
+                    <li><strong>DIO (6, Nov–Dec 2026):</strong> DIO Agent, Prompt Eng., AI &amp; Agents, Studies w/ AI (2h), Modern AI (2h), Itaú Java+IA (1h)</li>
+                    <li><strong>OneForma (1, Nov 2026):</strong> Project Echo – Audio Quality Evaluation</li>
+                    <li><strong>Fiocruz (1, Nov 2017):</strong> ${isEn ? 'Mental Health, Alcohol & Other Drugs' : 'Saúde Mental, Álcool e outras Drogas'} · <strong>+1</strong> ${isEn ? 'Jul 2026 cert (Diary Entry 73)' : 'cert. jul/2026 (Entrada 73)'}</li>
+                    <li><strong>${isEn ? 'Courses (3):' : 'Cursos (3):'}</strong> ${isEn ? 'Surgical Instrumentation (Unimontes #707), Intro to Prompt Engineering, Intro to Rubrics' : 'Instrumentação cirúrgica (Unimontes nº 707), Intro to Prompt Engineering, Intro to Rubrics'}</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="muted" style="margin:8px 0 0; font-size:11.5px;"><strong>${isEn ? 'Skills (25):' : 'Competências (25):'}</strong> ${isEn ? 'Analytical skills, Prompt Engineering, Git, Pytest, Power BI, Pandas, SQL, Python, Text/Audio Transcription, AI Prompt Analysis, Proofreading, Nursing/ICU/Surgical/Emergency/Home Care, Customer Service, Leadership, Sales & Strategic Planning.' : 'Habilidades analíticas, Engenharia de prompts, Git, Pytest, Power BI, Pandas, SQL, Python, Transcrição de texto/áudio, Análise de prompts, Revisão, Enfermagem/CTI/Bloco/Pronto-socorro/Home care, Atendimento, Liderança, Vendas e Planejamento estratégico.'}</p>
+            </details>
             <div class="thoth-diary-bar">
               <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="${repoBlob}/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Read docs/AUTHOR_DEVELOPMENT_DIARY.md (Consolidated) ↗' : 'Ler docs/AUTHOR_DEVELOPMENT_DIARY.md (Diário Completo) ↗'}</a>
               <a class="thoth-pill-link thoth-pdf-pt" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" target="_blank" rel="noopener noreferrer">${isEn ? 'PDF · Português (PT-BR) ⬇' : 'PDF · Português (PT-BR) ⬇'}</a>

@@ -1,12 +1,12 @@
 # Diário de Desenvolvimento — Trajetória Cronológica em 1ª Pessoa (`2026-11-28` → `v5.7.0`)
 
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
-**Contexto do Autor:** Técnico em Enfermagem servidor público (`HUCF/Unimontes`, 8+ anos no SUS) · Estudante de Análise e Desenvolvimento de Sistemas (`Afya`, ingresso `Dez/2026`) · Avaliador de Modelos de IA (`Outlier AI` & `OneForma`) · Aluno `Bootcamp Itaú + DIO — Java com IA` (`22%`) · Inglês `A2` em curso remoto.  
+**Contexto do Autor (`2026-12-26`):** Técnico em Enfermagem servidor público (`UNIMONTES`, `mar/2020–atual` · atuação em Enfermagem desde `2016`) · Graduando em Análise e Desenvolvimento de Sistemas (`Unigranrio | Afya` EAD, `dez/2026–jul/2029`, aulas `fev/2027`) · Anotador/Avaliador de IA e Tradutor PT-BR (`OneForma`, ativo `out/2026–atual`; `Outlier AI`, concluído `jul–dez/2026`) · `13` certificados · `3` cursos · `8` experiências · `25` competências · Português (nativo) · Inglês (`A2`, básico) · [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) · *(detalhamento completo na Entrada `73`; e-mail pessoal e preferências privadas de recrutador omitidos por minimização LGPD)*.  
 **Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação).  
-**Download Bilíngue em PDF (Auditado · Entradas `1–72` · Selo `IN DEVELOPMENT`):**  
+**Download Bilíngue em PDF (Auditado · Entradas `1–73` · Selo `IN DEVELOPMENT`):**  
 - **[⬇️ Português (PT-BR) — Diário Cronológico Completo (PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf)**  
 - **[⬇️ English (EN Companion + Verbatim PT-BR Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
-*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–72` marcadas `DRAFT`.)*
+*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–73` marcadas `DRAFT`.)*
 
 > **Regra de Integridade Narrativa & Proveniência:** Este diário preserva a perspectiva real de um estudante em transição para Engenharia e Ciência de Dados em Saúde, sem inventar datas, citações ou conhecimentos não documentados. Cada registro distingue explicitamente:
 > - **`[Registro original do autor]`** — decisões, descobertas ou pedidos registrados diretamente por mim ao longo do projeto;
@@ -14,7 +14,7 @@
 > - **`[Reconstrução retrospectiva]`** — contextualização organizada posteriormente com base em histórico técnico verificável;
 > - **`[Limitação documental]`** — ponto em que não existem registros automáticos suficientes para precisar horário ou evidência primária.
 
-> **Errata Aditiva (`2026-12-19`):** Registros históricos anteriores citando `Outlier AI` são preservados intactos por integridade documental (refletem o contexto real de `2026-11` a `2026-12-18`). A plataforma foi definitivamente desativada e removida da apresentação ativa na `v5.3.0`.
+> **Errata Aditiva (`2026-12-19` · Atualizada em `2026-12-26`):** Registros históricos anteriores citando `Outlier AI` são preservados intactos por integridade documental. Conforme relatório oficial do perfil LinkedIn do autor lido em **`26/12/2026`** (**Entrada `73`**), **`Outlier AI` (`Aether Generalist`)** é um vínculo freelancer **concluído em `dez/2026`** (`jul/2026–dez/2026`, não mais ativo), enquanto **`OneForma`** segue **ativo** (`out/2026` até o momento). Na UI ativa (`workspace-shell.js`), o nome `Outlier` permanece omitido em conformidade com o teste `test_p0_ssot_and_privacy.py` (`v5.3.0`).
 
 ---
 
@@ -1205,5 +1205,53 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   3. **Espelhamento em `#docs/diary`:** os botões bilíngues de PDF (`PT-BR` e `EN Companion`), o link do diário no GitHub e o atalho para `#docs/build-journal` foram espelhados em `renderQuickLogs()` (`#quickLogCard` em `index.html`).
   4. **Refinamento visual sóbrio de Thoth (`assets/css/design-system.css`):** adicionadas classes `.thoth-diary-bar`, `.thoth-pill-link`, `.thoth-pdf-pt`, `.thoth-pdf-en` e filete luminoso no rodapé (`.site-footer`), com vidro escuro sutil, varredura contínua lenta desabilitada sob `prefers-reduced-motion`, suporte completo ao tema claro e zero poluição promocional.
 * **Governança e selo:** nenhum número epidemiológico foi alterado, nenhuma célula `<5` foi exposta e o selo da Tríade permanece travado em **`IN DEVELOPMENT`**. Este registro segue marcado como `DRAFT` até revisão e aprovação expressa de Gabriel.
+
+*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+
+---
+
+### Entrada 73 — `2026-12-26` · Atualização Oficial do Perfil Técnico, Formação, Experiências & Certificações do Autor (Snapshot LinkedIn) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+
+* `[Registro original do autor]` Incorporação factual do relatório técnico do perfil **LinkedIn** lido em **`26/12/2026`** (`13` certificados · `3` cursos · `8` experiências · `2` formações · `2` projetos · `25` competências).
+* **Nota de privacidade e governança (`LGPD` / `R-PUB-01`):** O **e-mail pessoal** e o campo de interesse exclusivo para recrutadores foram **intencionalmente omitidos** deste repositório público e dos PDFs por minimização de dados pessoais e bloqueio fail-closed do gate `email_address` em `scripts/export_diary_pdf.py`.
+* **Identificação Pública:** **Gabriel Gomes da Silva** · Montes Claros, Minas Gerais, Brasil · [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) · [Portfólio SIH/SUS](https://github.com/GOMESAI/sihsus-pediatric-observatory)
+* **Headline profissional:** *AI Annotation/Evaluator and Translator/AI Trainer | Student in development > Engineering de prompts/Health Data Engineer/Data Engineer | Nursing technician*
+* **Síntese de atuação:** Técnico de enfermagem com experiência na rede pública hospitalar do SUS (`HUCF`, Montes Claros/MG) em cuidados intensivos e hemodinâmica, em transição para dados e IA aplicada à saúde. Estudante de Análise e Desenvolvimento de Sistemas (`ADS`) e anotador/avaliador de IA e tradutor (`PT-BR`) em projetos freelancer remotos (`OneForma` ativo; `Outlier Aether Generalist` concluído em `dez/2026`). Em desenvolvimento: `Python`, `SQL`, `Pandas`, `Power BI`, `Git` e `Pytest` aplicados ao `SIH/SUS Pediatric Observatory`.
+* **Experiências (`8`):**
+  1. **Anotador/Avaliador de IA e Tradutor (PT-BR)** — *OneForma* (`out/2026–atual`, freelancer periódico ativo; anotação/avaliação texto/áudio e tradução PT-BR).
+  2. **Funcionário público (Técnico de Enfermagem)** — *UNIMONTES* (`mar/2020–atual`, Montes Claros/MG; CTI e Bloco Cirúrgico).
+  3. **Técnico em Enfermagem — Atendimentos domiciliares (Home care)** (`jul/2016–atual`, Montes Claros/MG; banhos, curativos, tratamento de feridas e administração de medicamentos conforme prescrição médica).
+  4. **Avaliador de Modelos de IA / AI Model Evaluator** — *Outlier AI* (`jul/2026–dez/2026`, freelancer **concluído**; avaliação baseada em rubricas e análise de prompts de texto, áudio e vídeo no projeto *Outlier Aether Generalist*).
+  5. **Técnico de Enfermagem em Hemodinâmica** — *Irmandade Nossa Senhora das Mercês de Montes Claros* (`jan/2018–nov/2023`, Montes Claros/MG).
+  6. **Técnico de Enfermagem (Bloco Cirúrgico)** — *Hospital Aroldo Tourinho* (`jun/2019–mar/2020`, Montes Claros/MG).
+  7. **Atendente de telemarketing** — *VGX Contact Center* (`mar/2017–dez/2017`).
+  8. **Estagiário (Técnico em Enfermagem)** — *Hospital Dilson Godinho* (`abr/2016–mar/2017`).
+* **Formação Acadêmica (`2`):**
+  1. **Universidade Unigranrio | Afya** — *Análise e Desenvolvimento de Sistemas* (tecnólogo EAD, `dez/2026–jul/2029`; aulas a partir de `fev/2027`).
+  2. **Escola Técnica de Saúde da Unimontes** — *Técnico em Enfermagem* (`2015–2017`).
+* **Certificados (`13`):**
+  1. *AI Agents: The Future of Work* — Sovrano AI (`dez/2026`)
+  2. *Spot AI Writing* — Sovrano AI (`dez/2026`)
+  3. *Evaluating AI Answers* — Sovrano AI (`dez/2026`)
+  4. *AI Training and Evaluation: The Basics* — Sovrano AI (`dez/2026`)
+  5. *DIO Agent: Nunca Mais Estude Sozinho* — DIO (`dez/2026`)
+  6. *Introdução à Engenharia de Prompts* — DIO (`dez/2026`)
+  7. *Potencializando Sua Jornada com Inteligência Artificial e Agentes* — DIO (`dez/2026`)
+  8. *Potencializando Seus Estudos e Carreira com IA (Chatbots, Copilotos e Agentes)* — DIO (`dez/2026`, `2h`)
+  9. *Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes* — DIO (`nov/2026`, `2h`)
+  10. *Boas-vindas ao Bootcamp Itaú — Java com Inteligência Artificial* — DIO (`nov/2026`, `1h`)
+  11. *Project Echo – Audio Quality Evaluation Certification* — OneForma (`nov/2026`)
+  12. *Aether Generalist* — Outlier (`jul/2026`)
+  13. *Atualização em Saúde Mental, Álcool e outras Drogas* — Fundação Oswaldo Cruz / Fiocruz (`nov/2017`)
+* **Cursos (`3`):**
+  1. *Instrumentação cirúrgica* — Escola Técnica de Saúde da Unimontes (`nº 707`)
+  2. *Outlier EDU: Intro to Prompt Engineering* — Outlier AI
+  3. *Outlier EDU: Intro to Rubrics* — Outlier AI
+* **Projetos (`2`):**
+  1. **SIH/SUS Pediatric Observatory** (`nov/2026–atual`) — https://github.com/GOMESAI/sihsus-pediatric-observatory
+  2. **Python AI Agent — Trello Workflow Automation** (*DIO Lab*, em desenvolvimento, `dez/2026–atual`) — https://github.com/GOMESAI/agente-organizador-tarefas-trello-dio
+* **Competências (`25`):** Habilidades analíticas; Engenharia de prompts; Git; Pytest; Microsoft Power BI; Pandas; SQL; Python; Transcrição de textos; Transcrição de áudios; *AI prompt analysis and transcription*; Revisão de texto; Enfermagem; Enfermagem geral; Bloco cirúrgico; Assistência em enfermagem; Pronto socorro; Atendimento ao Cliente; Liderança; Vendas; Liderança de equipe; Planejamento estratégico; Cuidados da saúde; Cuidados domiciliares; Cuidados de qualidade ao paciente.
+* **Idiomas:** Português (nativo) · Inglês (`A2`, básico).
+* **Sincronia:** Atualizados o subcabeçalho deste diário, `docs/BUILD_JOURNAL.md`, `assets/js/project-profile.js` (`diaryEntryCount: 73`), `assets/js/workspace-shell.js` (`#docs/build-journal`), e regenerados os PDFs bilíngues (`1–73`). Selo mantido em **`IN DEVELOPMENT`**.
 
 *(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*

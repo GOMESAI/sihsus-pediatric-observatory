@@ -1,9 +1,9 @@
 # Build Journal — How I Built SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)
 
 **Author:** Gabriel Gomes da Silva (`GOMESAI`)  
-**Timeline:** `2026-11-28` (Smartphone Draft) → `2026-12-03` (Desktop Migration) → `2026-12-07` to `2026-12-21` (`v1.0` → `v5.7.0`, `58` Diary Entries in [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md))  
-**Background:** Public Healthcare Nursing Technician (8+ yrs, HUCF/SUS) · Systems Analysis & Development (ADS) Student (`Unigranrio | Afya`) · AI Evaluator (`Outlier AI` & `OneForma`) · `Itaú + DIO — Java com IA` Bootcamp (`22%`)  
-**Languages:** Portuguese (Native) · English (`Elementary A2` — remote course in progress)
+**Timeline:** `2026-11-28` (Smartphone Draft) → `2026-12-03` (Desktop Migration) → `2026-12-07` to `2026-12-26` (`v1.0` → `v5.7.0`, `73` Diary Entries in [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md))  
+**Background (`2026-12-26`):** Public Healthcare Nursing Technician (`UNIMONTES`, `Mar 2020–Present`; nursing experience since `2016`) · ADS Student (`Unigranrio | Afya` EAD, `Dec 2026–Jul 2029`, classes `Feb 2027`) · AI Annotator/Evaluator & PT-BR Translator (`OneForma` active `Oct 2026–Present`; `Outlier AI` concluded `Jul–Dec 2026`) · `13` certificates · `3` courses · `8` roles · `25` skills · [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI)  
+**Languages:** Portuguese (Native) · English (`Basic A2`)
 
 ---
 
@@ -12,7 +12,7 @@
 
 ---
 
-> **Additive Errata (`2026-12-19`):** Historical mentions of `Outlier AI` below document the project's state when originally written (`2026-11` to `2026-12-18`) and are preserved for provenance integrity. `Outlier AI` is permanently deactivated and has been removed from active UI bios and metadata (`v5.3.0`).
+> **Additive Errata (`2026-12-19` · Updated `2026-12-26`):** Historical mentions of `Outlier AI` below reflect the project's state when originally written. Per the author's verified LinkedIn snapshot (`2026-12-26`, Diary Entry `73`), `Outlier AI` (`Aether Generalist`) was a freelance engagement **concluded in December 2026** (`Jul–Dec 2026`), while `OneForma` remains **active** (`Oct 2026–Present`). Personal e-mail and recruiter-only preferences are intentionally omitted for LGPD privacy minimization.
 
 ## 1. Where This Project Came From (And Why I Chose Real Public Health Data)
 
@@ -54,21 +54,20 @@ Because I am a freshman developer (`Dec 2026–Jul 2029` ADS cohort), I want to 
 
 ---
 
-## 4. Verified Learning & Certification Inventory (Factual Baseline)
+## 4. Verified Learning, Experience & Certification Inventory (`2026-12-26` LinkedIn Baseline)
 
-- **Formal Education:** Technologist in **Systems Analysis & Development (ADS)** — `Unigranrio | Afya` (`Dec 2026 – Jul 2029`, in progress); **Technical Nursing Qualification** — `Unimontes` (`2015 – 2017`).
-- **AI Evaluation & Applied Experience:** `Outlier AI — Aether Generalist` (`Jul 2026+`); `OneForma — Project Echo` (`Audio Transcription pt_BR 93.52%`, `Audio Quality Evaluation 93.33%`, passed `Nov 2026`).
-- **Bootcamp & DIO Certificates (Verified on `web.dio.me`, currently `Itaú - Java com IA` at `22%`):**
-  1. *Potencializando Sua Jornada com Inteligência Artificial e Agentes* (`8h`, `11/12/2026`, Code `ZKOVRE3L`)
-  2. *Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes* (`2h`, `30/11/2026`, Code `RARJAT92`)
-  3. *Potencializando Seus Estudos e Carreira com IA (Chatbots, Copilotos e Agentes)* (`2h`, `01/12/2026`, Code `2TU5VDU1`)
-  4. *Introdução à Engenharia de Prompts* (`1h`, `06/12/2026`, Code `UL0IJ8EE`)
-  5. *DIO Agent: Nunca Mais Estude Sozinho* (`1h`, `10/12/2026`, Code `Y10HSKHB`)
-  6. *Live de Abertura da Experiência Itaú* (`1h`, `11/12/2026`, Code `PVHXXVNE`)
-  7. *Boas vindas ao Bootcamp Itaú - Java com Inteligência Artificial* (`1h`, `30/11/2026`, Code `Q8QPOY2O`)
-  - *Note on Data Engineering skills:* Currently DIO hosts my **AI, Prompt Engineering, and Java (`25%` of Module 2)** progression, whereas **Python, Pandas, SQLite, Pytest, and Power BI** were learned hands-on through the **SIH/SUS Engineering Pipeline** and the **DIO Python/Trello Agent Lab**.
-- **Public Health Certification:** *Atualização em Saúde Mental, Álcool e outras Drogas* — **Fiocruz** (`Nov 2017`, Code `xtYnZWyVqN`).
-- **Languages:** **Portuguese** (Native) · **English** (`Elementary A2` — structured remote course in progress).
+- **Links:** [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) · [SIH/SUS Pediatric Observatory](https://github.com/GOMESAI/sihsus-pediatric-observatory) · [Python AI Agent — Trello Workflow Automation](https://github.com/GOMESAI/agente-organizador-tarefas-trello-dio) *(personal email and recruiter-only preferences omitted per LGPD minimization)*.
+- **Formal Education (`2`):** Technologist in **Systems Analysis & Development (ADS, EAD)** — `Unigranrio | Afya` (`Dec 2026 – Jul 2029`, classes starting `Feb 2027`); **Technical Nursing Qualification** — `Escola Técnica de Saúde da Unimontes` (`2015 – 2017`).
+- **Experience (`8`):** **OneForma** (`Oct 2026–Present`, active periodic PT-BR AI annotation/evaluation & translation) · **UNIMONTES** (`Mar 2020–Present`, civil servant Nursing Technician — ICU & Surgical Center) · **Home Care Nursing** (`Jul 2016–Present`) · **Outlier AI — Aether Generalist** (`Jul–Dec 2026`, *concluded*) · **Irmandade N. Sra. das Mercês** (`Jan 2018–Nov 2023`, Hemodynamics) · **Hospital Aroldo Tourinho** (`Jun 2019–Mar 2020`, Surgical Center) · **VGX Contact Center** (`Mar–Dec 2017`) · **Hospital Dilson Godinho** (`Apr 2016–Mar 2017`, Nursing Tech Intern).
+- **Certificates (`13` — verified `2026-12-26`):**
+  - *Sovrano AI (`4`, Dec 2026):* **AI Agents: The Future of Work** · **Spot AI Writing** · **Evaluating AI Answers** · **AI Training and Evaluation: The Basics**.
+  - *DIO (`6`, Nov–Dec 2026):* **DIO Agent: Nunca Mais Estude Sozinho** (`Y10HSKHB`) · **Introdução à Engenharia de Prompts** (`UL0IJ8EE`) · **Potencializando Sua Jornada com Inteligência Artificial e Agentes** (`ZKOVRE3L`) · **Potencializando Seus Estudos e Carreira com IA** (`2h`, `2TU5VDU1`) · **Fundamentos da IA Moderna** (`2h`, `RARJAT92`) · **Boas-vindas ao Bootcamp Itaú — Java com IA** (`1h`, `Q8QPOY2O`).
+  - *OneForma (`1`, Nov 2026):* **Project Echo – Audio Quality Evaluation Certification**.
+  - *Outlier (`1`, Jul 2026):* **Aether Generalist**.
+  - *Fiocruz (`1`, Nov 2017):* **Atualização em Saúde Mental, Álcool e outras Drogas** (`xtYnZWyVqN`).
+- **Courses (`3`):** *Instrumentação cirúrgica* (`Unimontes`, `#707`) · *Outlier EDU: Intro to Prompt Engineering* · *Outlier EDU: Intro to Rubrics*.
+- **Skills (`25`):** Analytical skills, Prompt Engineering, Git, Pytest, Power BI, Pandas, SQL, Python, Text & Audio Transcription, AI Prompt Analysis & Transcription, Proofreading, Nursing / ICU / Surgical / Emergency / Home Care, Customer Service, Leadership, Sales, Strategic Planning.
+- **Languages:** **Portuguese** (Native) · **English** (`Basic A2`).
 
 ---
 
@@ -76,4 +75,4 @@ Because I am a freshman developer (`Dec 2026–Jul 2029` ADS cohort), I want to 
 
 Comecei este projeto no dia **28/11** em um rascunho de planilha no celular, migrei para o computador em **03/12/2026** e publiquei os primeiros commits em **07/12/2026**. Sou Técnico em Enfermagem servidor público no **HUCF/Unimontes** (8+ anos em saúde pública), estudante recém-ingresso em **Análise e Desenvolvimento de Sistemas (Afya)**, avaliador de modelos de IA (**Outlier AI** e **OneForma**) e aluno do **Bootcamp Itaú + DIO — Java com IA (`22%`)**, onde também estou desenvolvendo na prática o agente em **Python (`Google ADK` + `Trello`)**.
 
-Não escondo que utilizei um agente de IA como apoio mecânico para acelerar código, testes e refatoração — exatamente aplicando a disciplina de **Engenharia de Prompt** e **Avaliação Baseada em Rubricas** que pratico diariamente. A definição do problema no SUS, as salvaguardas epidemiológicas (`AIH ≠ paciente único`, `X60–X84 ≠ tentativa de suicídio`), a auditoria humana que detectou o registro anômalo de `<1 ano` com episódio depressivo *(subcódigo omitido na camada pública conforme LGPD/ECA)*, a investigação forense dos `17` casos `F012`, a blindagem de privacidade infantojuvenil com supressão `<5` (`src/privacy_filter.py`), a modelagem **SQLite Star Schema (`SQL == Python`)**, o fechamento dos **`132/132` meses (`2015–2025`, `46.134` AIHs)**, as **7 barreiras preventivas + Camada Bronze neutra compartilhada (`core/` / `studies/` A, B e C `0–17a`)**, a **Capa observatório iluminada (`v5.1.0`)**, os **refinamentos da minha revisão real no celular (`v5.2.0`)**, a **blindagem documental `<5` + supressão complementar (Parte 1)** e o **alinhamento SSOT/semântico (`v5.7.0`, Parte 2)** foram dirigidos e validados com rigor determinístico (`170` testes `pytest`). Meu objetivo é consolidar um portfólio técnico honesto e verificável para atuar em **empresas de tecnologia internacionais e nacionais (incluindo filiais no Brasil)**, enquanto sigo evoluindo meu **Inglês (A2 em curso remoto)** e minha base em engenharia de software e dados. Veja o diário cronológico completo em 1ª pessoa (`58` entradas) e o protocolo permanente de sincronização em [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md) e [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md).
+Não escondo que utilizei um agente de IA como apoio mecânico para acelerar código, testes e refatoração — exatamente aplicando a disciplina de **Engenharia de Prompt** e **Avaliação Baseada em Rubricas** que pratico diariamente. A definição do problema no SUS, as salvaguardas epidemiológicas (`AIH ≠ paciente único`, `X60–X84 ≠ tentativa de suicídio`), a auditoria humana que detectou o registro anômalo de `<1 ano` com episódio depressivo *(subcódigo omitido na camada pública conforme LGPD/ECA)*, a investigação forense dos `17` casos `F012`, a blindagem de privacidade infantojuvenil com supressão `<5` (`src/privacy_filter.py`), a modelagem **SQLite Star Schema (`SQL == Python`)**, o fechamento dos **`132/132` meses (`2015–2025`, `46.134` AIHs)**, as **7 barreiras preventivas + Camada Bronze neutra compartilhada (`core/` / `studies/` A, B e C `0–17a`)**, a **Capa observatório iluminada (`v5.1.0`)**, os **refinamentos da minha revisão real no celular (`v5.2.0`)**, a **blindagem documental `<5` + supressão complementar (Parte 1)** e o **alinhamento SSOT/semântico (`v5.7.0`, Parte 2)** foram dirigidos e validados com rigor determinístico (`170` testes `pytest`). Meu objetivo é consolidar um portfólio técnico honesto e verificável para atuar em **empresas de tecnologia internacionais e nacionais (incluindo filiais no Brasil)**, enquanto sigo evoluindo meu **Inglês (A2 em curso remoto)** e minha base em engenharia de software e dados. Veja o diário cronológico completo em 1ª pessoa (`73` entradas) e o protocolo permanente de sincronização em [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md) e [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md).
