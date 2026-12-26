@@ -601,18 +601,6 @@ html, body {
   margin-bottom: 16px;
 }
 
-.ws-cover-scope-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--viz-cyan);
-  margin: 0 0 8px;
-}
-
 .ws-cover-title {
   margin: 0;
   font-size: clamp(27px, 3.7vw, 44px);
@@ -682,14 +670,24 @@ html[data-theme="light"] .ws-flow-strip {
   animation: flowPulseLine 2.8s ease-in-out infinite;
 }
 
-/* Light, Spacious Custom Research Niche Hub (Cover Menu) */
+/* Framed, Spacious Custom Research Niche Hub (Cover Menu) */
+.ws-niche-hub-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(20px, 2.8vw, 26px);
+  margin-top: 16px;
+  scroll-margin-top: 72px;
+  box-shadow: var(--shadow);
+}
+
 .ws-niche-section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin: 22px 0 12px;
+  margin: 0 0 14px;
 }
 
 .ws-niche-grid {
@@ -1278,6 +1276,8 @@ details.readme-section-details:not([open]) > summary::after {
     grid-template-columns: 1fr;
   }
   .ws-cover-hero,
+  .ws-niche-hub-panel,
+  .ws-niche-card,
   .ws-portal-card,
   .q-card {
     padding: 15px 14px;

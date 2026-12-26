@@ -65,7 +65,7 @@ def test_p0_small_cell_masking_and_honest_empty_state_and_safe_root() -> None:
     # Chart count matches 8 (not 6)
     assert "Six color-coded analytical charts" not in nav_js
     assert "Seis gráficos analíticos coloridos" not in nav_js
-    assert "Oito gráficos analíticos coloridos" in nav_js
+    assert "Gráficos analíticos do Estudo A (Montes Claros)" in nav_js
 
     # Search displayText uses active language only (no EN+PT concat and no internal keywords leakage — B6)
     assert "displayText: isEn ? String(r.descEn || '') : String(r.descPt || '')," in search_js

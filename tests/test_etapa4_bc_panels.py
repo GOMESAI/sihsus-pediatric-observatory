@@ -39,10 +39,10 @@ def test_workspace_shell_renders_etapa4_bc_panels_controls_and_tables() -> None:
         "data-bc-export",
         "NOT ANSWERABLE HERE",
         "NÃO RESPONDÍVEL AQUI",
-        "5,515 AIHs",
-        "5.515 AIHs",
-        "3,992 AIHs",
-        "3.992 AIHs",
+        "5,515 MG occurrence AIHs",
+        "5.515 AIHs de ocorrência em MG",
+        "3,992 MG occurrence AIHs",
+        "3.992 AIHs de ocorrência em MG",
         "416 AIHs",
         "150 AIHs",
         "Pre-pandemic structural zero (0)",
@@ -54,7 +54,7 @@ def test_workspace_shell_renders_etapa4_bc_panels_controls_and_tables() -> None:
 def test_etapa5_thoth_polish_and_locale_parity() -> None:
     ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
     wcss = Path("assets/css/workspace.css").read_text(encoding="utf-8")
-    assert "Studies A/B/C 2015–2025 Verified" in ws
+    assert "Studies A/B/C 2015–2025 internally checked" in ws
     assert "132-DBC CLI batch Pending" not in ws
     assert "95% CI" in ws and "/100 mil" in ws
     assert "suppr." in ws and "ws-thoth-guardrail" in ws

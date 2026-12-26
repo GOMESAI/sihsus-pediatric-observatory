@@ -22,7 +22,7 @@ def test_part3_mobile_topbar_i18n_a11y_filters_and_workbench_decision() -> None:
     # 3. Executive cover uses jargon-free copy + 3 quick-jump audience pills
     assert "ws-cover-quick-actions" in ws
     assert "overview/government-brief" in ws and "overview/public-plain" in ws
-    assert "Clear, verified public-health data on hospital admissions" in ws
+    assert "Clear, verified public data in pediatric public health on hospital admissions" in ws
 
     # 4. Mobile <=600px topbar CSS prevents hamburger/search overlap & keeps >=36px targets
     assert "@media (max-width: 600px)" in css

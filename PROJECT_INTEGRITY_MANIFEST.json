@@ -120,8 +120,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 43172,
-      "sha256": "8182306622e84bb41fac2ec1de22fb95fe5d8dfb1e10775f837fc588ec34d18e"
+      "size_bytes": 43209,
+      "sha256": "8e8eeb19ee3c315fafcbec6827ac7d604647948cd618af256a5cead571e2af38"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -130,8 +130,8 @@
     },
     {
       "path": "assets/js/navigation-schema.js",
-      "size_bytes": 30308,
-      "sha256": "d0535ff92e277ec7cac15a89cdbb86de840aa67a3290d590969794def767ccb4"
+      "size_bytes": 30468,
+      "sha256": "4fd419d5a61c44905551fc1c390bde82dce8c8cd677da2571121ceab6d9ecae1"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -140,8 +140,8 @@
     },
     {
       "path": "assets/js/project-profile.js",
-      "size_bytes": 7438,
-      "sha256": "c75418170bea6b95b1371eca31c20bcea8bb98302e7c3fde20d605e9aa712d50"
+      "size_bytes": 7263,
+      "sha256": "8ee8a78a93f08940669eb6b859fc005649f980ad415ade3fa138e8842f2cadf9"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 268773,
-      "sha256": "6942cce148d82be23d4f63b5fb391957dd7eb268c6174b2aec559a90e0181d7d"
+      "size_bytes": 270142,
+      "sha256": "91a96c6f3778049142a1928f3113a8b61ceb3b2b62aa48cf4effc88bcd07ee46"
     },
     {
       "path": "AUTHORS.md",
@@ -296,7 +296,7 @@
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
       "size_bytes": 5555,
-      "sha256": "2cdae00c555619847583746dcb8bccb133147a375da4875c90798585899f16d9"
+      "sha256": "94f766e1df5e2c00ae9e7f1d04ba07ad72e98c8ba2a7b5c7dc4655ff4bf92c3b"
     },
     {
       "path": "docs/annual_2024_report.md",
@@ -305,13 +305,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 292816,
-      "sha256": "1813fb9f794c9b264ce1d43bc45279a6dbdcb2b2ac5bbc7cad3418cca22f8cf3"
+      "size_bytes": 297536,
+      "sha256": "f0fd1498915599b082f3c54a47f672f6c8a51310805a5ca4aa27e67222ad98bf"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 17159,
-      "sha256": "1675a5b16e8bf13e79661f0df411e5fa7310b81e34eed7a7a107d4bc15f61c41"
+      "sha256": "25710b784b6a950a88d6009a9a5a4fd9009537daf12af6bec14fa705599bd5fc"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -360,13 +360,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 6237991,
-      "sha256": "62243283ad28e416b4efa5300d35d1d09d790c1d75e53e3b5d9949f1dc1da3d6"
+      "size_bytes": 6328906,
+      "sha256": "9e45e1391b4a246c6e4ab70765e0621e1195f9a9b979fde031dcba7be9d202b4"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 6158605,
-      "sha256": "5ae8f88b0b10ce3b17037be77f4f0153706cadbf6532d262098ab2f1dfa7d4dd"
+      "size_bytes": 6243681,
+      "sha256": "fb12c6a93ee9d62080a27346fb86c46fe8405d31efc9729b7dc40a5a2ac3557a"
     },
     {
       "path": "docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md",
@@ -566,7 +566,7 @@
     {
       "path": "index.html",
       "size_bytes": 682939,
-      "sha256": "18c4c72840389b55bf339b762a45b130fea9820b0b18afab59b0183cf4a42e89"
+      "sha256": "9ce8faecf645bfa23f8694943d9ce3916718dd08c5d1c546278607d4ac1c2d12"
     },
     {
       "path": "INTELLECTUAL_PROPERTY.md",
@@ -611,7 +611,7 @@
     {
       "path": "README.md",
       "size_bytes": 49876,
-      "sha256": "4c32168001d6e7cc58fdf7529dde2ca10ce7303e6caf5ee094371e57e55be6ad"
+      "sha256": "4d9a5bdd0793a620b13d3f0b7db2bed6248583746ad40e2672dec8ff6717e733"
     },
     {
       "path": "requirements.lock",
@@ -625,8 +625,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 20922,
-      "sha256": "b8918bc8d11cbeb860145b4013a83a022b3fc2c822aaeab8247136ea6677600d"
+      "size_bytes": 21537,
+      "sha256": "d06bb54f5d49b7ab11f6f04649615c1a93c400bbf72b8280cea5f951621fa28f"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -875,8 +875,8 @@
     },
     {
       "path": "tests/test_etapa4_bc_panels.py",
-      "size_bytes": 2630,
-      "sha256": "993c317bd136c928220904358575096758cfa9334741884377a2ca0a2c4afe14"
+      "size_bytes": 2710,
+      "sha256": "ef6500ec2de3a5288041241cfa7865828b8abaa189d5e5eae45083ba171132dd"
     },
     {
       "path": "tests/test_etapa4_ssot_gate_manifest_truth.py",
@@ -945,8 +945,8 @@
     },
     {
       "path": "tests/test_p0_ssot_and_privacy.py",
-      "size_bytes": 3873,
-      "sha256": "58ed23a1aab7fc8057ff05d06809dd29c2a20b9c35b2fc31b7ad5d2ec5588256"
+      "size_bytes": 3886,
+      "sha256": "11f4128c75f02059734d380f9e43d706376b5af2ff2d7ea2a63bea1ee2e93203"
     },
     {
       "path": "tests/test_p1_closure.py",
@@ -961,12 +961,12 @@
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
       "size_bytes": 9142,
-      "sha256": "c3b251d83e1f21591ed19045c84692d5464f7b0a94a8e5c2bcda5207615ecdbe"
+      "sha256": "3595d33b64fe0f577322506ba9afadbffccd13230a2d4f34f3ef4ef2b5e33dec"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "1f7031548cf42a30619e841bb923340ceb9351448adae06edcb46466a1024b7a"
+      "sha256": "51954780c00d53f182701c9e096cd7c79896365cb0f903e37dcb43cc887ffb66"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -975,8 +975,8 @@
     },
     {
       "path": "tests/test_part3_ui_a11y_and_workbench.py",
-      "size_bytes": 2106,
-      "sha256": "d19c6dc0a14f69a3ca3e9644ba1ac102757c7b1dc5df293fab880a85b9d21f89"
+      "size_bytes": 2126,
+      "sha256": "53f2a95319ac23f9738bc83f13ea16569d22a6898da6a7ae1fcd973d64d63250"
     },
     {
       "path": "tests/test_part4_engineering_gates_a11y.py",
@@ -995,8 +995,8 @@
     },
     {
       "path": "tests/test_part5_text_science_and_final_audit.py",
-      "size_bytes": 2911,
-      "sha256": "e8e1170628e87f3c4e1724f928c490def5c045010cc6cd78b598c5a19fd01088"
+      "size_bytes": 5018,
+      "sha256": "f602951d49c2a1c5ddf4aa281b18d2a5b99f5dbf470c8c0d6d2703c26d90d123"
     },
     {
       "path": "tests/test_platform_redesign.py",
@@ -1065,8 +1065,8 @@
     },
     {
       "path": "tests/test_workspace_architecture.py",
-      "size_bytes": 2790,
-      "sha256": "93660dec07c439445c2468c9fcc6aabd0527463916497198daa6f2cf454eb487"
+      "size_bytes": 2795,
+      "sha256": "53d021f394dab0c89b0ec78366d0cdb69a1bc4d88d2a302fb8959f52f73fbe79"
     }
   ]
 }
