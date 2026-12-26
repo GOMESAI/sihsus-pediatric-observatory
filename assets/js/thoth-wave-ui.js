@@ -409,6 +409,7 @@
     if (!waves || !waves.niches || !waves.niches[studyId]) return '';
     const niche = waves.niches[studyId];
     const st = getState(studyId);
+    st.lastIsEn = Boolean(isEn);
     const rateUnit = isEn ? '/100k' : '/100 mil';
     const ciLbl = isEn ? '95% CI' : 'IC 95%';
     const reducedMotion = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -610,11 +611,12 @@
         ` : ''}
 
         <div style="padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-alt); margin-bottom:12px;">
-          ${renderWaveSvg(points, activeIdx, st, isEn, esc)}
+          <div class="table-wrap" style="overflow-x:auto;">${renderWaveSvg(points, activeIdx, st, isEn, esc)}</div>
           <div id="thothWaveReadout" aria-live="polite" style="margin-top:8px; font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
             <span><strong style="color:var(--thoth-yellow, #facc15);">${esc(activePt.label)}</strong>: <strong class="mono">${esc(activePt.display)}</strong> ${activePt.ciLow !== null && activePt.ciLow !== undefined ? `(${ciLbl} ${fmtD(activePt.ciLow, isEn)}–${fmtD(activePt.ciHigh, isEn)})` : ''} ${activePt.prePandemic ? (isEn ? '(Pre-pandemic structural zero)' : '(Zero estrutural pré-pandemia)') : ''}</span>
-            <span class="muted">${isEn ? 'Unit: AIH (not patient)' : 'Unidade: AIH (não paciente)'}${st.indicator === 'rate' ? ` · ${rateSubDenominator}${ciIndependenceCaveat} · ${isEn ? 'Yellow band = 95% CI' : 'Faixa amarela = IC 95%'}` : ''}</span>
+            <span class="muted">${isEn ? 'Unit: AIH (not patient)' : 'Unidade: AIH (não paciente)'}${st.indicator === 'rate' ? ` · ${isEn ? 'Yellow band = 95% CI' : 'Faixa amarela = IC 95%'}` : ''}</span>
           </div>
+          ${st.monthResetNotice ? `<p class="muted" style="margin:6px 0 0; font-size:11.5px; color:var(--thoth-yellow, #facc15);">${isEn ? 'Monthly scale displays AIH volume for all ages 0–17y (previous rate/age filter reset).' : 'A escala mensal exibe volume de AIHs para todas as idades 0–17a (filtro anterior de taxa/faixa redefinido).'}</p>` : ''}
         </div>
 
         ${renderSmallMultiples(niche, st, isEn, esc, isStudyC)}
@@ -653,11 +655,12 @@
                 rateStr = '—';
               }
               return esc(`${propStr} · ${rateStr}`);
-            })()}</p><p class="muted">${esc(cumWarning + ciLine + rateSubDenominator)}</p></div>
+            })()}</p><p class="muted">${esc(isFullPeriodView ? (isEn ? 'Fixed IBGE 2022 denominator · see note below' : 'Denominador IBGE 2022 fixo · ver nota abaixo') : (!isMocStudy && headlineRateVal === null ? (isEn ? 'Occurrence series (no resident rate)' : 'Série de ocorrência (sem taxa residente)') : (isEn ? 'Fixed IBGE 2022 denominator' : 'Denominador IBGE 2022 fixo')))}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="kpi-num mono">${esc(fmtS(slice.icu.yes.display, isEn))} · ${esc(fmtS(slice.death.yes.display, isEn))} · ${fmtD(slice.los.median, isEn)}d</p><p class="muted">${isEn ? 'In-hospital AIH events' : 'Eventos intra-hospitalares AIH'}</p></div>
-            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT · Exploratory)' : 'Custo SUS (VAL_TOT · Exploratório)'}</p>${ctx.isTech ? `<p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Nominal BRL (no IPCA deflation; SH/SP combined; n=${esc(String(slice.val_tot.n_display || '—'))}/${esc(String(slice.total.display))} · ${fmtD(slice.val_tot.completeness_pct, isEn)}% filled${slice.val_tot.median_brl !== null && slice.val_tot.median_brl !== undefined ? ` · median ${esc(fmtBrl(slice.val_tot.median_brl, isEn))}` : ''} — not budget evidence)` : `BRL nominal (sem deflação IPCA; SH/SP juntos; n=${esc(String(slice.val_tot.n_display || '—'))}/${esc(String(slice.total.display))} · ${fmtD(slice.val_tot.completeness_pct, isEn)}% preench.${slice.val_tot.median_brl !== null && slice.val_tot.median_brl !== undefined ? ` · mediana ${esc(fmtBrl(slice.val_tot.median_brl, isEn))}` : ''} — não é prova orçamentária)`}</p>` : `<p class="muted" style="margin-top:6px; font-size:12px;">${isEn ? 'Exploratory technical only (nominal billing, incomplete fields — omitted from executive budget view).' : 'Apenas técnico exploratório (faturamento nominal, campos incompletos — omitido da visão executiva).'}</p>`}</div>
+            <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'SUS Cost (VAL_TOT · Exploratory)' : 'Custo SUS (VAL_TOT · Exploratório)'}</p>${ctx.isTech ? `<p class="kpi-num mono">${esc(fmtBrl(slice.val_tot.total_brl, isEn))}</p><p class="muted">${isEn ? `Nominal BRL (SH/SP; n=${esc(String(slice.val_tot.n_display || '—'))}/${esc(String(slice.total.display))} · ${fmtD(slice.val_tot.completeness_pct, isEn)}% filled${slice.val_tot.median_brl !== null && slice.val_tot.median_brl !== undefined ? ` · median ${esc(fmtBrl(slice.val_tot.median_brl, isEn))}` : ''} — not budget evidence)` : `BRL nominal (SH/SP; n=${esc(String(slice.val_tot.n_display || '—'))}/${esc(String(slice.total.display))} · ${fmtD(slice.val_tot.completeness_pct, isEn)}% preench.${slice.val_tot.median_brl !== null && slice.val_tot.median_brl !== undefined ? ` · mediana ${esc(fmtBrl(slice.val_tot.median_brl, isEn))}` : ''} — não é prova orçamentária)`}</p>` : `<p class="muted" style="margin-top:6px; font-size:12px;">${isEn ? 'Exploratory technical only (nominal billing, incomplete fields — omitted from executive budget view).' : 'Apenas técnico exploratório (faturamento nominal, campos incompletos — omitido da visão executiva).'}</p>`}</div>
           `}
         </div>
+        ${!subTablesBlocked ? `<p class="muted" style="margin:-6px 0 12px; font-size:11.5px; line-height:1.5;">${esc(cumWarning + ciLine + rateSubDenominator)}</p>` : ''}
 
         ${subTablesBlocked ? `
           <div class="ws-thoth-guardrail" style="margin-bottom:12px;">
@@ -836,14 +839,19 @@
 
     root.querySelectorAll('[data-wave-scale]').forEach(btn => {
       btn.addEventListener('click', () => {
+        const hadFilter = st.indicator !== 'aih' || st.age !== 'ALL';
         st.scale = btn.dataset.waveScale;
         if (st.scale === 'month') {
           st.indicator = 'aih';
           st.age = 'ALL';
+          st.monthResetNotice = hadFilter;
         } else if (st.scale === 'full') {
           st.year = 'ALL';
           st.monthFrom = '01';
           st.monthTo = '12';
+          st.monthResetNotice = false;
+        } else {
+          st.monthResetNotice = false;
         }
         st.playing = false;
         st.playIdx = 0;
@@ -939,6 +947,7 @@
         st.monthFrom = '01';
         st.monthTo = '12';
         st.indicator = 'aih';
+        st.monthResetNotice = false;
         st.cmpA = '2020';
         st.cmpB = '2025';
         st.playing = false;
@@ -955,7 +964,7 @@
         st.playing = !st.playing;
         if (playTimer) { clearInterval(playTimer); playTimer = null; }
         if (st.playing) {
-          const pts = buildPoints(global.THOTH_WAVES_2015_2025.niches[studyId], st, false);
+          const pts = buildPoints(global.THOTH_WAVES_2015_2025.niches[studyId], st, Boolean(st.lastIsEn));
           playTimer = setInterval(() => {
             if (!document.getElementById('thothWaveExplorer')) {
               clearInterval(playTimer); playTimer = null; st.playing = false; return;
@@ -993,14 +1002,16 @@
         const niche = global.THOTH_WAVES_2015_2025.niches[studyId];
         const pts = buildPoints(niche, st, true);
         const rows = [
-          'period,indicator,numeric_value,value_display,ci95_low,ci95_high,suppressed,denominator_scope,suppression_rule,extraction_ref,version',
+          'period,indicator,basis,numeric_value,value_display,ci95_low,ci95_high,suppressed,denominator_scope,suppression_rule,extraction_ref,version',
         ];
         const denomStr = studyId === 'study_a_pediatric_mh' ? 'IBGE_2022_MOC_97905' : 'IBGE_2022_MG_4517400';
+        const basisStr = studyId === 'study_a_pediatric_mh' ? 'resident_MOC_treated_in_MG' : (st.indicator === 'rate' && st.scale === 'full' ? 'resident_MG_treated_in_MG' : 'occurrence_in_MG');
+        const relVer = (global.PROJECT_PROFILE_CONFIG && global.PROJECT_PROFILE_CONFIG.releaseVersion) || 'v5.7.0';
         pts.forEach(p => {
           const numVal = (!p.suppressed && p.count !== null && p.count !== undefined) ? String(p.count) : '';
           const ciL = (p.ciLow !== null && p.ciLow !== undefined) ? String(p.ciLow) : '';
           const ciH = (p.ciHigh !== null && p.ciHigh !== undefined) ? String(p.ciHigh) : '';
-          rows.push(`"${p.label}","${st.indicator}","${numVal}","${String(p.display).replace(/"/g, '""')}","${ciL}","${ciH}",${p.suppressed},"${denomStr}","<5_and_2D_anti_differencing (0=true_zero, <5_or_supr.=privacy_suppressed(never_0), N/A=missing)","2026-12-13_to_2026-12-22","v5.7.0"`);
+          rows.push(`"${p.label}","${st.indicator}","${basisStr}","${numVal}","${String(p.display).replace(/"/g, '""')}","${ciL}","${ciH}",${p.suppressed},"${denomStr}","<5_and_2D_anti_differencing (0=true_zero, <5_or_supr.=privacy_suppressed(never_0), N/A=missing)","2026-12-13_to_2026-12-22","${relVer}"`);
         });
         const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);

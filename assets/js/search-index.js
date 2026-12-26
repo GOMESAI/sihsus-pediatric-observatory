@@ -52,7 +52,7 @@
     function catEnOr(r) { return r.catEn; }
 
     addDoc(
-      'audit/verification',
+      'audit/validation-reports',
       'audit',
       'Audit & Integrity',
       'Auditoria e Integridade',

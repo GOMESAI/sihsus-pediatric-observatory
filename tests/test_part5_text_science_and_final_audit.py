@@ -34,7 +34,7 @@ def test_c1_bilingual_concordance_locale_and_no_mojibake() -> None:
     ):
         assert bad not in ws, f"Unresolved C1 string in workspace-shell.js: {bad}"
 
-    assert "Faixa Estrita de 0 a 17 Anos" in ws
+    assert "faixa estrita de 0 a 17 anos" in ws
     assert "132 arquivos DBC" in ws
     assert "Publicação: Em preparação" in ws
     assert "Protocol Review Gate" in ws
@@ -72,3 +72,33 @@ def test_final_audit_inventory_covers_all_23_items() -> None:
         assert item_id in inv, f"Missing item {item_id} in FINAL_AUDIT_INVENTORY_2026_12_21.md"
     assert "PARCIAL INTENCIONAL" in inv
     assert "B9" in inv
+
+
+def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
+    """Tasks 1, 2, 3 (2026-12-26 mobile/desktop visual audit): cover de-dup, flow, MG qualifiers & framing."""
+    ws = _read("assets/js/workspace-shell.js")
+    wcss = _read("assets/css/workspace.css")
+    prof = _read("assets/js/project-profile.js")
+    nav = _read("assets/js/navigation-schema.js")
+
+    # Task 1: kicker removed, exact title preserved, single 'observatório' & single '0 a 17' in hero copy
+    assert 'class="ws-cover-scope-kicker"' not in ws
+    assert "Observatório Pediátrico de Internações <span class=\"ws-title-accent\">SIH/SUS</span>" in ws
+    assert "Dados públicos verificados e claros em saúde pediátrica sobre internações hospitalares de crianças e adolescentes no SUS — faixa estrita de 0 a 17 anos, com proteção rigorosa da privacidade infantil e limites metodológicos transparentes." in ws
+    assert "Escudo 0–17a" not in ws
+    assert "0–17y Shield" not in ws
+    assert "observatório" not in prof.split("subtitlePt:", 1)[1].split(",", 1)[0].lower()
+
+    # Task 2: deduplicated shortcuts, non-ambiguous scroll to niche hub, MG occurrence qualifiers, honest badges
+    assert 'data-scroll-target="coverNicheHub"' in ws
+    assert "Explorar Nichos A · B · C ↓" in ws
+    assert "132/132 verif. interna" in ws and "2015–2025 verif. interna" in ws
+    assert "5.515 AIHs de ocorrência em MG" in ws and "5.485 residentes de MG tratados em MG" in ws
+    assert "3.992 AIHs de ocorrência em MG" in ws and "3.967 residentes de MG tratados em MG" in ws
+    assert "base 2024 verificada" not in nav
+    assert "A: Montes Claros 314330 · B/C: Minas Gerais" in nav
+
+    # Task 3: framed niche menu container aligned with other panels on desktop & mobile (<=540px)
+    assert 'class="ws-niche-hub-panel" id="coverNicheHub"' in ws
+    assert re.search(r"\.ws-niche-hub-panel\s*\{[^}]*border:\s*1px solid var\(--border\);", wcss, re.S)
+    assert re.search(r"\.ws-cover-hero,\s*\.ws-niche-hub-panel,\s*\.ws-niche-card,\s*\.ws-portal-card,\s*\.q-card\s*\{\s*padding:\s*15px 14px;", wcss, re.S)

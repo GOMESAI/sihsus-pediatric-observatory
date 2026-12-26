@@ -601,18 +601,6 @@ html, body {
   margin-bottom: 16px;
 }
 
-.ws-cover-scope-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--viz-cyan);
-  margin: 0 0 8px;
-}
-
 .ws-cover-title {
   margin: 0;
   font-size: clamp(27px, 3.7vw, 44px);
@@ -682,14 +670,24 @@ html[data-theme="light"] .ws-flow-strip {
   animation: flowPulseLine 2.8s ease-in-out infinite;
 }
 
-/* Light, Spacious Custom Research Niche Hub (Cover Menu) */
+/* Framed, Spacious Custom Research Niche Hub (Cover Menu) */
+.ws-niche-hub-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(20px, 2.8vw, 26px);
+  margin-top: 16px;
+  scroll-margin-top: 72px;
+  box-shadow: var(--shadow);
+}
+
 .ws-niche-section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin: 22px 0 12px;
+  margin: 0 0 14px;
 }
 
 .ws-niche-grid {
@@ -1184,7 +1182,7 @@ details.readme-section-details:not([open]) > summary::after {
 @media (max-width: 1024px) {
   .ws-body {
     grid-template-columns: 1fr;
-    padding: 12px 14px 36px;
+    padding: 12px max(14px, env(safe-area-inset-right, 0px)) max(36px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
   }
   .ws-sidebar,
   #wsSidebarToggleBtn {
@@ -1270,7 +1268,10 @@ details.readme-section-details:not([open]) > summary::after {
 
 @media (max-width: 540px) {
   .ws-body {
-    padding: 10px 10px 32px;
+    padding: 10px max(10px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  }
+  .ws-page-header {
+    padding: 14px 14px;
   }
   .ws-kpi-grid,
   .ws-status-grid,
@@ -1278,6 +1279,8 @@ details.readme-section-details:not([open]) > summary::after {
     grid-template-columns: 1fr;
   }
   .ws-cover-hero,
+  .ws-niche-hub-panel,
+  .ws-niche-card,
   .ws-portal-card,
   .q-card {
     padding: 15px 14px;
@@ -1676,6 +1679,7 @@ details.readme-section-details:not([open]) > summary::after {
 .ws-triad-seal-btn {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   gap: 12px;
   padding: 8px 14px;
   border-radius: 999px;
@@ -1709,6 +1713,24 @@ html[data-theme="light"] .ws-triad-seal-btn {
   border-color: #38bdf8;
   box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(56, 189, 248, 0.14);
   transform: translateY(-1px);
+}
+.ws-triad-seal-btn.is-compact {
+  padding: 6px 12px;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .ws-triad-seal-bar {
+    justify-content: center;
+  }
+  .ws-triad-seal-btn {
+    border-radius: 14px;
+    padding: 7px 10px;
+    gap: 8px;
+  }
+  .ws-triad-seal-svg {
+    width: 44px;
+    height: 44px;
+  }
 }
 .ws-triad-seal-svg {
   flex-shrink: 0;
@@ -1831,6 +1853,7 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
 }
 .ws-wave-svg {
   width: 100%;
+  min-width: 540px;
   height: auto;
   display: block;
   overflow: visible;

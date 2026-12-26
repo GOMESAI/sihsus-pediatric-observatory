@@ -138,16 +138,16 @@
     if (!host || !ctx) return;
     const { isEn, escapeHtml: esc } = ctx;
     const isVerified = CURRENT_SEAL_STATE === SEAL_STATES.VERIFIED_EVIDENCE;
+    const isPlainPublic = routeId === 'overview/public-plain';
     const stateTxt = isEn ? 'IN DEVELOPMENT · Translucent validation mode' : 'EM DESENVOLVIMENTO · Modo translúcido em validação';
     const disclaimer = isEn ? 'Internal audit only — not peer review' : 'Auditoria interna — não substitui revisão por pares';
     host.innerHTML = `
       <aside class="ws-triad-seal-bar" aria-label="${isEn ? 'Triad provenance stamp' : 'Selo de proveniência da Tríade'}">
-        <button type="button" id="wsTriadSealEvidenceBtn" class="ws-triad-seal-btn ${isVerified ? 'is-verified' : 'is-in-dev'}" title="${esc(disclaimer)}">
-          ${renderSealSvg(isEn, CURRENT_SEAL_STATE, 62)}
+        <button type="button" id="wsTriadSealEvidenceBtn" class="ws-triad-seal-btn ${isVerified ? 'is-verified' : 'is-in-dev'} ${isPlainPublic ? 'is-compact' : ''}" title="${esc(disclaimer)}">
+          ${renderSealSvg(isEn, CURRENT_SEAL_STATE, isPlainPublic ? 40 : 62)}
           <span class="ws-triad-seal-meta">
             <strong class="mono">${CURRENT_SEAL_STATE}</strong>
-            <span>${esc(stateTxt)}</span>
-            <span class="muted">${esc(disclaimer)}</span>
+            ${isPlainPublic ? `<span>${esc(disclaimer)}</span>` : `<span>${esc(stateTxt)}</span><span class="muted">${esc(disclaimer)}</span>`}
           </span>
         </button>
       </aside>
@@ -167,6 +167,7 @@
       mount(ctx, routeId);
       document.getElementById('wsTriadSealEvidenceBtn')?.focus();
     };
+    global.__wsTriadCloseModal = closeModal;
     const cBtn = document.getElementById('wsTriadSealCloseBtn');
     const dBtn = document.getElementById('wsTriadSealDoneBtn');
     const mBack = document.getElementById('wsTriadSealModal');
@@ -183,6 +184,9 @@
     SEAL_STATES,
     CURRENT_SEAL_STATE,
     mount,
+    closeModal: () => {
+      if (typeof global.__wsTriadCloseModal === 'function') global.__wsTriadCloseModal();
+    },
     renderSealSvg
   };
 })(window);
