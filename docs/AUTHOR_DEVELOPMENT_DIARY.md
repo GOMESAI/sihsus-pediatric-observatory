@@ -1160,7 +1160,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   1. **Privacidade `<5` e Anti-Diferenciação (`P0`):**
      - `data/studies/study_a_pediatric_mh/study_a_summary.json` expunha inteiro bruto `<5` em `self_harm_x60_x84_aihs` e permitia reconstrução em `principal_cap_v_public_cell` (ignorado porque `scripts/verify_release_gates.py` pulava `data/`).
      - `index.html` (`DEFAULT_HARNESS_SNAPSHOT`, `Menu Especial`), `workspace-shell.js` (`#research/niche-mental-health`, `#research/age-distribution`) e `AUTHOR_DEVELOPMENT_DIARY.md` (Entrada 19) ainda expunham `< 1 year = 5` e `1 to 4 years = 14`, desfazendo a supressão `supr.` de `thoth-wave-data.js` e permitindo reconstruir os 5 anos `<5` de `<1a`.
-     - `index.html` (`annual_analytics.highlights`) permitia subtração `37 - 34 = 3` para `F33 (15–17a)` e `49 - 47 = 2` para `F320`, além de `depressive_raw = 10` em `2025-12` (`14 - 10 = 4`), `2024-05`/`2024-09` e multiplicidade em `cid10_semantic.blocks_summary`.
+     - `index.html` (`annual_analytics.highlights`) permitia derivação por subtração de subgrupos `<5` (`F33` em `15–17a` e `F320` em 4 caracteres), além de `depressive_raw` não suprimido em `2025-12`, janelas `2024-05`/`2024-09` e multiplicidade em `cid10_semantic.blocks_summary` *(valores literais e equações omitidos por regra anti-oráculo)*.
      - `assets/js/niche-icons.js` (2024) cruzado com `thoth-wave-data.js` permitia resolver `2025 10–14a` em COVID-19.
      - `_harden_cross_year_privacy` e `suppress_2d_matrix` não rejeitavam intervalos estreitos de 2 valores (`hi - lo < 2`) nem acoplamento mês×trimestre (`Q = M1+M2+M3`), permitindo estreitamento em `RACA_COR`, `MORTE` (`study_b` e `study_c`) e meses de `study_a`/`study_c`.
   2. **Engenharia, Taxas, Filtros, Acessibilidade e Governança (`P1`/`P2`):**
@@ -1170,5 +1170,23 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - Sincronização entre `niche-icons.js`, `thoth-wave-data.js`, `index.html`, `workspace-shell.js` e `AUTHOR_DEVELOPMENT_DIARY.md` (`supr.` consistente para `<1a` e `1–4a` em `2015–2025`).
   - Publicação dos 132 hashes SHA-256 em `manifests/datasus_132_dbc_hashes.json`, correção de `RACACOR.CNV` SHA-256 (64 hex) em `P0_AUDIT_AND_ERRATA_2026_12_23.md`, atualização de `PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md`, `data_dictionary.md`, `SCIENTIFIC_REVALIDATION_P1.md` (`n=241/715`), `SECURITY.md`, `bi/dax_measures.dax`, `workspace.css` (`:focus-visible` WCAG AA) e `scripts/verify_release_gates.py` (varredura em `data/studies/*.json` e links em raiz).
 * **Estado do Selo:** Mantido em **`IN DEVELOPMENT`** até autorização expressa de Gabriel e nova rodada de validação cega de **Ma'at**.
+
+*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+
+---
+
+### Entrada 71 — Auditoria Cruzada contra o TabNetBD (Primário `DIAG_PRINC` vs. União `DIAGSEC1..9` no Estudo C) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+
+> Today I cross-checked my observatory against TabNetBD, the new official SUS tabulation platform. Niches A and B matched the official source in every year from 2015 to 2025. Niche C matched through 2022 and then diverged above the official ceiling from 2023 onward. I do not yet know whether the error is in legacy files, in my extraction, or in the new government repository, and I will not guess. Finding this divergence is not a failure of the project; it is the audit working as designed. Truth in the data comes before defending my own numbers.
+
+* **Reconsulta independente ao TabNetBD (`tabaih/fat_aih.def`, dados atualizados em `12/12/2026`, `2015–2025`, `DIAG_PRINC`, `Quantidade de internações`):**
+  - Nicho A (`MOC 314330`, `F00–F99` residência): **11/11 anos** dentro de `[0–14, 0–19]` (`276 ≤ 715 ≤ 1.089`).
+  - Nicho B (`MG`, `T63.2` ocorrência): **11/11 anos** dentro de `[0–14, 0–19]` (`5.372 ≤ 5.515 ≤ 5.595`).
+  - Nicho C (`MG`, `B34.2` ocorrência): tetos da auditoria externa **confirmados exatamente** (`2023=155`, `2024=125`, `2025=86`; `U07.1/U07.2=0`).
+* **Causa raiz provada (sem erro em DBCs legados nem no TabNetBD):**
+  - Exclusivamente **posição diagnóstica**: TabNetBD filtra `DIAG_PRINC` (`3.823` em `2020–2025`: `521, 1.707, 1.234, 154, 123, 84` — **11/11 anos dentro de `[0–14, 0–19]`**), enquanto o Estudo C exibia a **união `DIAG_PRINC ∪ DIAGSEC1..9`** (`3.992` = `3.823 + 169` apenas secundárias: `+16, +31, +61, +23, +27, +11`).
+  - Causas eliminadas: `IDENT='5' = 0`, duplicidades `N_AIH = 0`, `U07.1/U07.2 = 0`, `COD_IDADE` consistente e processamento vs. admissão alinhado por competência.
+  - Em `2020–2022`, o buffer `18–19` anos dentro do teto `0–19` absorvia as secundárias; em `2023–2025`, o buffer caiu para `<5` *(valor omitido por anti-oráculo)* enquanto a fração secundária-apenas subiu para `11,6%–18,0%`, rompendo o teto.
+* **Parecer de Ma'at (`publish after correction`):** adicionar decomposição anual `Primário (DIAG_PRINC)` × `Secundário-apenas (DIAGSEC1..9)` × `União` no Estudo C (`study_c_2015_2025_summary.json`, `bc-series-data.js`, `thoth-wave-data.js`, `workspace-shell.js`, `Menu Especial`) e manter o selo em **`IN DEVELOPMENT`**.
 
 *(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*

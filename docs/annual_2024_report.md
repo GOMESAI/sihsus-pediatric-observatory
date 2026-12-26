@@ -39,13 +39,13 @@
 2. **Peak Month (All Pediatric `0–17`):** `2024-05` — `536` AIHs (`10.1%`)
 3. **Dominant Age Group (Chapter V):** `15 a 17 anos` (`15 to 17 years`) — `74` AIHs (`64.3%` of Cap. V; All `0–17` dominant: `Menores de 1 ano` with `1806`)
 4. **Top Pathology in Dominant Cap. V Age Group (`15 a 17 anos`):** Category `F32` (*Episódio depressivo*, `supr.` AIHs — complementary suppression applied to prevent `F33` age-band subtraction against `F32–F33` `15–17y = 37`); Specific ICD-10 `F329` (*Episódio depressivo não especificado*, `13` AIHs / `17.6%`)
-5. **Top Pathology Overall (Annual Chapter V Closing):** Category `F32` (*Episódio depressivo*, `49` AIHs / `42.6%`); Specific ICD-10 `F329` (*Episódio depressivo não especificado*, `20` AIHs / `17.4%`)
+5. **Top Pathology Overall (Annual Chapter V Closing):** Category `F32` (*Episódio depressivo*, `supr.` AIHs — complementary suppression applied to prevent `F320` `<5` 4-character subtraction); Specific ICD-10 `F329` (*Episódio depressivo não especificado*, `20` AIHs / `17.4%`)
 
 ## 4. Top-15 Chapter V 3-Character Category Ranking — Partial Display (`DIAG_PRINC`, `2024`)
 
 | ICD-10 | Description | AIHs | Share of Cap. V |
 | :--- | :--- | ---: | ---: |
-| `F32` | Episódio depressivo (Depressive episode) | 49 | 42.6% |
+| `F32` | Episódio depressivo (Depressive episode) | supr. | — |
 | `F01` | Demência vascular (Vascular dementia) | 9 | 7.8% |
 | `F20` | Esquizofrenia (Schizophrenia) | 8 | 7.0% |
 | `F33` | Transtorno depressivo recorrente (Recurrent depressive disorder) | 6 | 5.2% |

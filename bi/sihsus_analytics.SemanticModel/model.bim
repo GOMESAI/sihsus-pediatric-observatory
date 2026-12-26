@@ -499,27 +499,27 @@
           },
           {
             "name": "Depressive Share within Cap V %",
-            "expression": "VAR Num = [Depressive F32-F33 AIHs]\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
+            "expression": "VAR Num = [Depressive F32-F33 AIHs]\nVAR Den = [Chapter V Primary AIHs]\nVAR Comp = Den - Num\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Chapter V Female Share %",
-            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[sex_code] = \"3\")\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[sex_code] IN {\"2\", \"3\"})\nVAR Den = [Chapter V Primary AIHs]\nVAR Comp = Den - Num\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Chapter V Urgency Share %",
-            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[care_urgency_code] = \"02\")\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[care_urgency_code] = \"02\")\nVAR Den = [Chapter V Primary AIHs]\nVAR Comp = Den - Num\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Local Care Retention %",
-            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[in_municipality_care] = 1)\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[in_municipality_care] = 1)\nVAR Den = [Chapter V Primary AIHs]\nVAR Comp = Den - Num\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {
             "name": "Short Stay 1-3d Share %",
-            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[los_bucket] = \"1-3d\")\nVAR Den = [Chapter V Primary AIHs]\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))",
+            "expression": "VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[los_bucket] = \"1-3d\")\nVAR Den = [Chapter V Primary AIHs]\nVAR Comp = Den - Num\nRETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))",
             "formatString": "0.0%"
           },
           {

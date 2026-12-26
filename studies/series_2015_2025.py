@@ -307,25 +307,33 @@ def run_2015_2025_studies(
             m = m | (c_raw[col].fillna("").astype(str).str.strip().str.upper().str.slice(0, 4) == code4)
         return m
 
+    m_b342_prim = c_dp == "B342"
     m_b342 = _has_code_any("B342")
+    m_b342_sec_only = m_b342 & (~m_b342_prim)
     m_u071 = _has_code_any("U071")
     m_u072 = _has_code_any("U072")
 
     c_union, c_union_rec = _dedup_by_naih(c_raw)
+    c_b342_prim, _ = _dedup_by_naih(c_raw.loc[m_b342_prim])
+    c_b342_sec_only, _ = _dedup_by_naih(c_raw.loc[m_b342_sec_only])
     c_b342, _ = _dedup_by_naih(c_raw.loc[m_b342])
     c_u071, _ = _dedup_by_naih(c_raw.loc[m_u071])
     c_u072, _ = _dedup_by_naih(c_raw.loc[m_u072])
 
-    # Yearly coding matrix (2015-2025) with pre-pandemic structural annotation
+    # Yearly coding matrix (2015-2025) with pre-pandemic structural annotation & TabNetBD-comparable split
     c_years: Dict[str, Any] = {}
     for y in range(2015, 2026):
         ys = str(y)
+        sub_bp = int((c_b342_prim["_bronze_competency"].str.slice(0, 4) == ys).sum())
+        sub_bs = int((c_b342_sec_only["_bronze_competency"].str.slice(0, 4) == ys).sum())
         sub_b = int((c_b342["_bronze_competency"].str.slice(0, 4) == ys).sum())
         sub_u1 = int((c_u071["_bronze_competency"].str.slice(0, 4) == ys).sum())
         sub_u2 = int((c_u072["_bronze_competency"].str.slice(0, 4) == ys).sum())
         sub_un = int((c_union["_bronze_competency"].str.slice(0, 4) == ys).sum())
         row_sup = suppress_count_map({
             "b342": sub_b,
+            "b342_primary": sub_bp,
+            "b342_secondary_only": sub_bs,
             "u071": sub_u1,
             "u072": sub_u2,
         })
@@ -337,19 +345,26 @@ def run_2015_2025_studies(
                 else "Pandemic/post-pandemic period"
             ),
             "union_dedup": _safe_total_cell(sub_un),
+            "primary_b342": _safe_total_cell(sub_bp),
+            "secondary_only_b342": _safe_total_cell(sub_bs),
             "codes": row_sup,
         }
 
     # Restrict primary COVID-19 pandemic/post-pandemic rate to 2020-2025 (6 years) as well as 2015-2025
     c_union_2020_2025 = c_union.loc[c_union["_bronze_competency"].str.slice(0, 4) >= "2020"].copy()
+    c_prim_2020_2025 = c_b342_prim.loc[c_b342_prim["_bronze_competency"].str.slice(0, 4) >= "2020"].copy()
+    c_sec_2020_2025 = c_b342_sec_only.loc[c_b342_sec_only["_bronze_competency"].str.slice(0, 4) >= "2020"].copy()
     study_c_out = {
         "study_id": "study_c_covid19",
         "scope_territory": "Minas Gerais (UF 31)",
         "period": "2015-2025 (2015-2019 pre-pandemic structural boundary; 2020-2025 COVID-19 coding)",
         "temporal_axis_note": "Stratified by SIH/SUS presentation competency (_bronze_competency YYYY-MM), standard for DATASUS RD microdata; admission date (DT_INTER) may differ at year/month boundaries.",
+        "diagnosis_position_note": "TabNetBD reports DIAG_PRINC primary only (3,823 AIHs in 2020-2025); DIAGSEC1..9 secondary-only adds 169 AIHs (union = 3,992).",
         "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
         "fixed_denominator_label": "IBGE Censo 2022 MG 0-17 (4.517.400)",
         "reconciliation_union": c_union_rec,
+        "primary_b342_2020_2025_total": int(len(c_prim_2020_2025)),
+        "secondary_only_b342_2020_2025_total": int(len(c_sec_2020_2025)),
         "coding_by_year": c_years,
         "union_2020_2025_summary": _summarize_cohort(
             c_union_2020_2025, ibge_mg, years_span=6, year_range=(2020, 2025)

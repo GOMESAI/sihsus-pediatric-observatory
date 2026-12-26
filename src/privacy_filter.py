@@ -1500,6 +1500,18 @@ def _sanitize_highlights_block(
                                 if pk in item:
                                     item[pk] = None
 
+        # Sync top_category / top_code with suppressed list entries so summary cards never leak masked codes
+        for top_k, list_k in (("top_category", "categories_3char"), ("top_code", "specific_codes")):
+            top_obj = rk.get(top_k)
+            arr = rk.get(list_k)
+            if isinstance(top_obj, dict) and isinstance(arr, list):
+                match = next((x for x in arr if isinstance(x, dict) and x.get("code") == top_obj.get("code")), None)
+                if match is not None and _is_suppressed_value(match.get("count"), threshold):
+                    top_obj["count"] = match["count"]
+                    for pk in ("pct", "pct_of_chapter_v"):
+                        if pk in top_obj:
+                            top_obj[pk] = None
+
     _mask_ranking(hl.get("overall_chapter_v_ranking"), known_total=capv_total)
     _mask_ranking(hl.get("top_in_dominant_age_group_chapter_v"), known_total=dominant_age_total)
 
