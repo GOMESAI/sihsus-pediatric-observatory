@@ -141,7 +141,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7438,
-      "sha256": "4c78762be801c9780d191ac5a30f37d5f10c0a5930d8e2764644987136240310"
+      "sha256": "c75418170bea6b95b1371eca31c20bcea8bb98302e7c3fde20d605e9aa712d50"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -305,13 +305,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 286203,
-      "sha256": "e7ee50d51ea6c43529fbbe9ded3c534426ff163d99e2ac0ae61cf35afbc69eb0"
+      "size_bytes": 292816,
+      "sha256": "1813fb9f794c9b264ce1d43bc45279a6dbdcb2b2ac5bbc7cad3418cca22f8cf3"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 17159,
-      "sha256": "8075d199f44aa553bdbe129ac612375b401cb790e940c51ba98fc53e90684c08"
+      "sha256": "1675a5b16e8bf13e79661f0df411e5fa7310b81e34eed7a7a107d4bc15f61c41"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -360,18 +360,18 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 6133141,
-      "sha256": "6c05a49aa9aec9f9223e0da2b6d06c7b095e29c0ca467322d0ea276aabed7eec"
+      "size_bytes": 6237991,
+      "sha256": "62243283ad28e416b4efa5300d35d1d09d790c1d75e53e3b5d9949f1dc1da3d6"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 6061557,
-      "sha256": "b26685a3b1c5a2cc5c9938b195c0838c2f7145dc8d070d6ac315258fb05eab95"
+      "size_bytes": 6158605,
+      "sha256": "5ae8f88b0b10ce3b17037be77f4f0153706cadbf6532d262098ab2f1dfa7d4dd"
     },
     {
       "path": "docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md",
-      "size_bytes": 17257,
-      "sha256": "81a616a21e9aba36349a2e4fe82f4d851af95dae542361dd20ed5be7aba7b242"
+      "size_bytes": 19480,
+      "sha256": "748c4a0b69960492757df656f30ee4a452becf977ec91dbab97a2d525d0bec5c"
     },
     {
       "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_21.md",
@@ -625,8 +625,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 20285,
-      "sha256": "8acb6541c58f7e2b7be197a84831cf86a68b10e1be27da7b1dc60060adcb2d39"
+      "size_bytes": 20922,
+      "sha256": "b8918bc8d11cbeb860145b4013a83a022b3fc2c822aaeab8247136ea6677600d"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -966,7 +966,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "4609c34e999097d5263484782719f0d07f9b0361a3cd9551c1e7de8b0ed5abed"
+      "sha256": "1f7031548cf42a30619e841bb923340ceb9351448adae06edcb46466a1024b7a"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
