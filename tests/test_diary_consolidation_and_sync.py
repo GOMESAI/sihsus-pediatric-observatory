@@ -104,3 +104,17 @@ def test_diary_pdf_links_mirrored_and_btn_primary_anchor_contrast() -> None:
     assert "gmail.com" not in diary.lower() and "gmail.com" not in bj.lower()
     assert "visível só para recrutadores" not in diary.lower()
     assert "Transcricionista médico" not in diary
+
+    # Verify PT-BR certificate dates & External Validation History LGPD redaction
+    shell_js = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
+    assert "'dez/2026'" in shell_js and "'nov–dez/2026'" in shell_js
+    assert "'nov/2026'" in shell_js and "'nov/2017'" in shell_js
+
+    val_hist = Path("docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md")
+    assert val_hist.exists()
+    vh_txt = val_hist.read_text(encoding="utf-8")
+    assert audit_public_artifact_privacy(vh_txt) == []
+    for forbidden in ("gmail.com", "thenrique", "luanaoliveira", "luana oliveira", "thiago"):
+        assert forbidden not in vh_txt.lower(), f"Third-party PII leaked in validation history: {forbidden}"
+        assert forbidden not in diary.lower(), f"Third-party PII leaked in diary: {forbidden}"
+    assert "I am happy with how this started. I will prospect more people" in diary

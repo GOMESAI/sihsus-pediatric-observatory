@@ -2,11 +2,11 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-26T11:52:34+00:00",
+  "release_date": "2026-12-26T12:08:08+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "f4db0784810de6ae0e4e88c26c1115625a80517b",
+  "git_commit": "3658cf584cebb8873be14a384b1ce6f3dae40eba",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 209,
+  "artifact_count": 210,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -141,7 +141,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7438,
-      "sha256": "b0ee67604b25bcf1c9c96cff852dfd029bfbccfcba781cfed44fe5c479d3f875"
+      "sha256": "0d8edc6605aaa454c95fbd295e190be291630ca211a24ac7fc49b7805126ceca"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 266244,
-      "sha256": "fbd8678a79e95ee7de3a335f81d8a32262780cb613b9bcfa2ca91a626f8896db"
+      "size_bytes": 266350,
+      "sha256": "95f151696c60258472a918225850dc01438d62a723807e16384dfa5f7f215a66"
     },
     {
       "path": "AUTHORS.md",
@@ -300,13 +300,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 275427,
-      "sha256": "df1ce8f6908aa3f0f70a7ee3f84aabbb135aa49a009be0ba97665a1d241d4f53"
+      "size_bytes": 281366,
+      "sha256": "e3b6efba2eafd81e72ff18416d9b60b10b2756e1627ac143c6c75299dd9aa8fb"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 17159,
-      "sha256": "2cf2d9af199f6ca23a054b1273c42a79def530fb8167892ee7bf4f52bec2179c"
+      "sha256": "dfd20c884a403c1900ed27a3956e19951782fe727ca7805fdf88efa8a1c80f23"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -355,13 +355,18 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 5936930,
-      "sha256": "0c6cc05063e6cf661d092fbd4ece0fda337efa79a6000fceef0ded2cf98110b5"
+      "size_bytes": 6024614,
+      "sha256": "ab37d741798e339102c1fc608cded4fb78c3d6288801b70c118d5220c6e2e309"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 5880026,
-      "sha256": "b4688e7615a28d6eec4c3bd05eca579bc3e62b1d13851ebf41c8310c95a331fa"
+      "size_bytes": 5960732,
+      "sha256": "51a129df63552a688a76b39bde4ff503c3501a77f7ec3665259f9a181ddf7e8a"
+    },
+    {
+      "path": "docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md",
+      "size_bytes": 16423,
+      "sha256": "d094696357f080a8a5d2944946c1fb80b89669467000d0abced6d92ed57c6745"
     },
     {
       "path": "docs/FINAL_AUDIT_INVENTORY_2026_12_21.md",
@@ -615,8 +620,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 19130,
-      "sha256": "c804e4444d08368c8ce000500b94bf9aae88018bada9de72ce05c7cb4d22c30a"
+      "size_bytes": 19660,
+      "sha256": "8549b249666bc90a65f426cbb7e55b06a2a57205644ca38ae8974a1489e91968"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -840,8 +845,8 @@
     },
     {
       "path": "tests/test_diary_consolidation_and_sync.py",
-      "size_bytes": 4584,
-      "sha256": "8abf05925fcb44b7187d1b0bc0ceb83d5cdd86f7ee3845eaf81523aa5b8485e7"
+      "size_bytes": 5470,
+      "sha256": "6d8e98aeb2c71d632d95071597fbf96ef833891f2aac5daa5aa1bb232a7e1c52"
     },
     {
       "path": "tests/test_epidemiology.py",
@@ -956,7 +961,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "209a8a6a727a4208b7b8786ca6317aa3bfe7c47c47e57da1e95fe4584c439c3f"
+      "sha256": "27c63dcb820e12ce6a0b21b1bddc961b2076c3cf533adfb89f46da1ccc359a5e"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",

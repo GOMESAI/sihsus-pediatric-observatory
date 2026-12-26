@@ -2177,10 +2177,10 @@
                 <div>
                   <strong>${isEn ? 'Certificates (13) & Courses (3)' : 'Certificados (13) & Cursos (3)'}</strong>
                   <ul style="margin:4px 0 0; padding-left:18px;">
-                    <li><strong>Sovrano AI (4, Dec 2026):</strong> AI Agents, Spot AI Writing, Evaluating AI Answers, AI Training &amp; Evaluation</li>
-                    <li><strong>DIO (6, Nov–Dec 2026):</strong> DIO Agent, Prompt Eng., AI &amp; Agents, Studies w/ AI (2h), Modern AI (2h), Itaú Java+IA (1h)</li>
-                    <li><strong>OneForma (1, Nov 2026):</strong> Project Echo – Audio Quality Evaluation</li>
-                    <li><strong>Fiocruz (1, Nov 2017):</strong> ${isEn ? 'Mental Health, Alcohol & Other Drugs' : 'Saúde Mental, Álcool e outras Drogas'} · <strong>+1</strong> ${isEn ? 'Jul 2026 cert (Diary Entry 73)' : 'cert. jul/2026 (Entrada 73)'}</li>
+                    <li><strong>Sovrano AI (4, ${isEn ? 'Dec 2026' : 'dez/2026'}):</strong> AI Agents, Spot AI Writing, Evaluating AI Answers, AI Training &amp; Evaluation</li>
+                    <li><strong>DIO (6, ${isEn ? 'Nov–Dec 2026' : 'nov–dez/2026'}):</strong> DIO Agent, Prompt Eng., AI &amp; Agents, Studies w/ AI (2h), Modern AI (2h), Itaú Java+IA (1h)</li>
+                    <li><strong>OneForma (1, ${isEn ? 'Nov 2026' : 'nov/2026'}):</strong> Project Echo – Audio Quality Evaluation</li>
+                    <li><strong>Fiocruz (1, ${isEn ? 'Nov 2017' : 'nov/2017'}):</strong> ${isEn ? 'Mental Health, Alcohol & Other Drugs' : 'Saúde Mental, Álcool e outras Drogas'} · <strong>+1</strong> ${isEn ? 'Jul 2026 cert (Diary Entry 73)' : 'cert. jul/2026 (Entrada 73)'}</li>
                     <li><strong>${isEn ? 'Courses (3):' : 'Cursos (3):'}</strong> ${isEn ? 'Surgical Instrumentation (Unimontes #707), Intro to Prompt Engineering, Intro to Rubrics' : 'Instrumentação cirúrgica (Unimontes nº 707), Intro to Prompt Engineering, Intro to Rubrics'}</li>
                   </ul>
                 </div>
