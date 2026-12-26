@@ -1182,7 +1182,7 @@ details.readme-section-details:not([open]) > summary::after {
 @media (max-width: 1024px) {
   .ws-body {
     grid-template-columns: 1fr;
-    padding: 12px 14px 36px;
+    padding: 12px max(14px, env(safe-area-inset-right, 0px)) max(36px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
   }
   .ws-sidebar,
   #wsSidebarToggleBtn {
@@ -1268,7 +1268,10 @@ details.readme-section-details:not([open]) > summary::after {
 
 @media (max-width: 540px) {
   .ws-body {
-    padding: 10px 10px 32px;
+    padding: 10px max(10px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  }
+  .ws-page-header {
+    padding: 14px 14px;
   }
   .ws-kpi-grid,
   .ws-status-grid,
@@ -1676,6 +1679,7 @@ details.readme-section-details:not([open]) > summary::after {
 .ws-triad-seal-btn {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   gap: 12px;
   padding: 8px 14px;
   border-radius: 999px;
@@ -1709,6 +1713,24 @@ html[data-theme="light"] .ws-triad-seal-btn {
   border-color: #38bdf8;
   box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(56, 189, 248, 0.14);
   transform: translateY(-1px);
+}
+.ws-triad-seal-btn.is-compact {
+  padding: 6px 12px;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .ws-triad-seal-bar {
+    justify-content: center;
+  }
+  .ws-triad-seal-btn {
+    border-radius: 14px;
+    padding: 7px 10px;
+    gap: 8px;
+  }
+  .ws-triad-seal-svg {
+    width: 44px;
+    height: 44px;
+  }
 }
 .ws-triad-seal-svg {
   flex-shrink: 0;
@@ -1831,6 +1853,7 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
 }
 .ws-wave-svg {
   width: 100%;
+  min-width: 540px;
   height: auto;
   display: block;
   overflow: visible;

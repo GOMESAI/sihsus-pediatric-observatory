@@ -31,7 +31,7 @@ def test_bc_series_data_js_exists_loaded_and_privacy_safe() -> None:
 
 
 def test_workspace_shell_renders_etapa4_bc_panels_controls_and_tables() -> None:
-    ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
+    ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8") + "\n" + Path("assets/js/thoth-wave-ui.js").read_text(encoding="utf-8")
     for token in (
         "BC_SERIES_2015_2025",
         "data-bc-period",
@@ -52,7 +52,7 @@ def test_workspace_shell_renders_etapa4_bc_panels_controls_and_tables() -> None:
 
 
 def test_etapa5_thoth_polish_and_locale_parity() -> None:
-    ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
+    ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8") + "\n" + Path("assets/js/thoth-wave-ui.js").read_text(encoding="utf-8")
     wcss = Path("assets/css/workspace.css").read_text(encoding="utf-8")
     assert "Studies A/B/C 2015–2025 internally checked" in ws
     assert "132-DBC CLI batch Pending" not in ws
