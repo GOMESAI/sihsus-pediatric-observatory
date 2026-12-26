@@ -51,23 +51,29 @@ RACA_LABELS = {
 def _dedup(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         return df.copy()
-    ordered = df.sort_values(by=["_bronze_competency", "DT_INTER", "N_AIH"], kind="mergesort")
+    work = df.copy()
+    if "IDENT" in work.columns:
+        work["_ident_rank"] = (work["IDENT"].astype(str).str.strip() != "1").astype(int)
+        ordered = work.sort_values(by=["N_AIH", "_ident_rank", "_bronze_competency", "DT_INTER"], kind="mergesort")
+        return ordered.drop_duplicates(subset=["N_AIH"], keep="first").drop(columns=["_ident_rank"]).copy()
+    ordered = work.sort_values(by=["_bronze_competency", "DT_INTER", "N_AIH"], kind="mergesort")
     return ordered.drop_duplicates(subset=["N_AIH"], keep="first").copy()
 
 
 def _val_tot_stats(df: pd.DataFrame, total_safe: bool) -> Dict[str, Any]:
     if df.empty or not total_safe or "VAL_TOT" not in df.columns:
-        return {"n_display": "<5" if not df.empty else "0", "total_brl": None, "median_brl": None, "completeness_pct": None}
+        return {"n_display": "<5" if not df.empty else "0", "total_brl": None, "mean_brl": None, "median_brl": None, "completeness_pct": None}
     s = pd.to_numeric(df["VAL_TOT"], errors="coerce").dropna()
     pos = s[s > 0]
     comp_pct = round((len(pos) / len(df)) * 100.0, 2) if len(df) > 0 else 0.0
     if pos.empty:
-        return {"n_display": "0", "total_brl": 0.0, "median_brl": 0.0, "completeness_pct": comp_pct}
+        return {"n_display": "0", "total_brl": 0.0, "mean_brl": 0.0, "median_brl": 0.0, "completeness_pct": comp_pct}
     if 1 <= len(pos) <= 4:
-        return {"n_display": "<5", "total_brl": None, "median_brl": None, "completeness_pct": comp_pct}
+        return {"n_display": "<5", "total_brl": None, "mean_brl": None, "median_brl": None, "completeness_pct": comp_pct}
     return {
         "n_display": str(int(len(pos))),
         "total_brl": round(float(pos.sum()), 2),
+        "mean_brl": round(float(pos.mean()), 2),
         "median_brl": round(float(pos.median()), 2),
         "completeness_pct": comp_pct,
     }
@@ -106,10 +112,10 @@ def _slice_metrics(
     raca_raw = _raca_counts(df) if not df.empty else {k: 0 for k in ["Brown (Parda)", "White", "Black", "Yellow", "Indigenous", "Missing/Unknown"]}
     sup_raca = suppress_count_map(raca_raw)
     raca_filled = sum(v for k, v in raca_raw.items() if k != "Missing/Unknown")
-    if sup_raca["Missing/Unknown"]["suppressed"]:
+    if n == 0 or sup_raca["Missing/Unknown"]["suppressed"]:
         raca_comp_pct = None
     else:
-        raca_comp_pct = round((raca_filled / n) * 100.0, 2) if n > 0 else 0.0
+        raca_comp_pct = round((raca_filled / n) * 100.0, 2)
 
     # Flow
     if not df.empty:
@@ -268,7 +274,8 @@ def _build_niche_wave(
         for s in strata
     }
 
-    # 6. Global P0-4 cross-year + forced-sum anti-differencing across all dimensions
+    # 6. Global P0-4 cross-year + monthly/quarterly + forced-sum anti-differencing across all dimensions
+    _harden_monthly_quarterly_privacy(monthly_series, quarterly_series, struct_yrs)
     _harden_cross_year_privacy(by_year_slices, full_slice, years, mat_2d)
 
     agg_level = "quarter" if any_lt5_in_active_months and not any_lt5_in_quarters else ("year" if any_lt5_in_quarters else "month")
@@ -285,6 +292,60 @@ def _build_niche_wave(
     }
 
 
+def _has_tight_interval_pin(cells: List[Dict[str, Any]], known_total: Optional[int]) -> bool:
+    """Exact interval-feasibility check: '<5' in [1..4], 'supr.' in [5..inf). Rejects width < 3 (<=2 values)."""
+    if known_total is None:
+        return False
+    sup_items = [(i, c) for i, c in enumerate(cells) if c.get("suppressed")]
+    if not sup_items:
+        return False
+    if len(sup_items) == 1:
+        return True
+    known_sum = sum(c["count"] for c in cells if not c.get("suppressed") and c.get("count") is not None)
+    rem = int(known_total) - known_sum
+    prim_idxs = [i for i, c in sup_items if c.get("display") == "<5"]
+    comp_idxs = [i for i, c in sup_items if c.get("display") != "<5"]
+    if len(prim_idxs) * 1 + len(comp_idxs) * 5 > rem:
+        return True
+    prim_set = set(prim_idxs)
+    for i in prim_idxs:
+        min_other = sum(1 if j in prim_set else 5 for j, _ in sup_items if j != i)
+        max_other = sum(4 if j in prim_set else rem for j, _ in sup_items if j != i)
+        lo_i = max(1, rem - max_other)
+        hi_i = min(4, rem - min_other)
+        if hi_i - lo_i < 2:
+            return True
+    return False
+
+
+def _harden_monthly_quarterly_privacy(
+    monthly_series: List[Dict[str, Any]],
+    quarterly_series: List[Dict[str, Any]],
+    struct_yrs: set[str],
+) -> None:
+    """Ensure Q == M1 + M2 + M3 cannot uniquely solve or narrow (<3 width) any suppressed month."""
+    m_map = {m["competency"]: m for m in monthly_series}
+    for q_obj in quarterly_series:
+        qk = q_obj["quarter"]
+        yr, q_num_s = qk.split("-Q")
+        if yr in struct_yrs or q_obj.get("suppressed") or q_obj.get("count") is None:
+            continue
+        q_num = int(q_num_s)
+        ms = [m_map[f"{yr}-{m:02d}"] for m in range((q_num - 1) * 3 + 1, q_num * 3 + 1)]
+        while _has_tight_interval_pin(ms, q_obj["count"]):
+            cands = [(m["count"], m) for m in ms if not m.get("suppressed") and m.get("count") is not None and m["count"] >= 5]
+            if cands:
+                _, target_m = min(cands, key=lambda x: (x[0], x[1]["competency"]))
+                target_m["count"] = None
+                target_m["display"] = "supr."
+                target_m["suppressed"] = True
+            else:
+                q_obj["count"] = None
+                q_obj["display"] = "supr."
+                q_obj["suppressed"] = True
+                break
+
+
 def _harden_cross_year_privacy(
     by_year_slices: Dict[str, Dict[str, Any]],
     full_slice: Dict[str, Any],
@@ -295,7 +356,7 @@ def _harden_cross_year_privacy(
     dims = ["age_strata", "sex", "raca_cor", "flow", "icu", "death"]
 
     def _suppress_cell(cell: Dict[str, Any]) -> bool:
-        if cell.get("suppressed"):
+        if cell.get("suppressed") and cell.get("display") == "supr.":
             return False
         cell["count"] = None
         cell["display"] = "supr."
@@ -310,17 +371,16 @@ def _harden_cross_year_privacy(
             # 1) Column (cross-year) anti-differencing per category
             for cat in cats:
                 fp_cell = full_slice[dim][cat]
+                yr_cells = [by_year_slices[y][dim][cat] for y in years]
+                # If full_period is '<5' and >=2 years are '<5', coarsen fp_cell to 'supr.' so <=4 upper bound doesn't pin years
+                if fp_cell.get("suppressed") and fp_cell.get("display") == "<5":
+                    lt5_yrs = sum(1 for c in yr_cells if c.get("suppressed") and c.get("display") == "<5")
+                    if lt5_yrs >= 2 and _suppress_cell(fp_cell):
+                        changed = True
+                    continue
                 if fp_cell["count"] is None:
                     continue
-                yr_cells = [by_year_slices[y][dim][cat] for y in years]
-                sup_indices = [i for i, c in enumerate(yr_cells) if c["suppressed"]]
-                k = len(sup_indices)
-                if k == 0:
-                    continue
-                known_sum = sum(c["count"] for c in yr_cells if c["count"] is not None)
-                rem = fp_cell["count"] - known_sum
-                if k == 1 or rem == k or rem == 4 * k:
-                    # Try suppressing smallest unsuppressed positive (>=5) year cell in column
+                if _has_tight_interval_pin(yr_cells, fp_cell["count"]):
                     candidates = [
                         (c["count"], i)
                         for i, c in enumerate(yr_cells)
@@ -333,7 +393,6 @@ def _harden_cross_year_privacy(
                             if dim == "age_strata":
                                 _suppress_cell(mat_2d["cells"][years[min_i]][cat])
                     else:
-                        # No >=5 cell left in column (e.g., all positive years are <5): suppress full_period total
                         if _suppress_cell(fp_cell):
                             changed = True
                             if dim == "age_strata" and cat in mat_2d.get("col_totals", {}):
@@ -345,13 +404,8 @@ def _harden_cross_year_privacy(
                 if tot is None:
                     continue
                 row_map = row_slice[dim]
-                sup_cats = [c for c in cats if row_map[c]["suppressed"]]
-                k = len(sup_cats)
-                if k == 0:
-                    continue
-                known_sum = sum(row_map[c]["count"] for c in cats if row_map[c]["count"] is not None)
-                rem = tot - known_sum
-                if k == 1 or rem == k or rem == 4 * k:
+                row_cells = [row_map[c] for c in cats]
+                if _has_tight_interval_pin(row_cells, tot):
                     candidates = [
                         (row_map[c]["count"], c)
                         for c in cats
@@ -362,8 +416,8 @@ def _harden_cross_year_privacy(
                         if _suppress_cell(row_map[min_c]):
                             changed = True
                     else:
-                        # Suppress another category or flag total; for raca_cor, also hide completeness
-                        pass
+                        if _suppress_cell(row_slice["total"]):
+                            changed = True
 
         # 3) Hide raca_completeness_pct whenever Missing/Unknown is suppressed
         for sl in [full_slice] + [by_year_slices[y] for y in years]:
@@ -566,18 +620,20 @@ def run_thoth_wave_engine(
     diag_cols = ", ".join(DIAGSEC_COLS)
     con = duckdb.connect(database=":memory:")
 
-    # Universe 0-17 counts by year for MOC (314330) and MG (all)
+    # Universe 0-17 deduplicated N_AIH counts by year for MOC (314330) and MG (all)
     univ_rows = con.execute(f"""
         SELECT SUBSTR(_bronze_competency, 1, 4) AS yr,
-               COUNT(*) AS mg_cnt,
-               SUM(CASE WHEN TRIM(COALESCE(MUNIC_RES,'')) = '314330' THEN 1 ELSE 0 END) AS moc_cnt
+               COUNT(DISTINCT N_AIH) AS mg_cnt,
+               COUNT(DISTINCT CASE WHEN TRIM(COALESCE(MUNIC_RES,'')) = '314330' THEN N_AIH ELSE NULL END) AS moc_cnt
         FROM read_parquet('{pq_path}')
         GROUP BY yr ORDER BY yr
     """).fetchall()
     mg_univ_yr = {str(r[0]): int(r[1]) for r in univ_rows}
     moc_univ_yr = {str(r[0]): int(r[2]) for r in univ_rows}
 
-    base_cols = f"N_AIH, MUNIC_RES, MUNIC_MOV, FAIXA_ETARIA, SEXO, RACA_COR, DT_INTER, DIAG_PRINC, {diag_cols}, DIAS_PERM, VAL_TOT, MORTE, MARCA_UTI, UTI_MES_TO, _bronze_competency"
+    pq_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{pq_path}')").fetchall()}
+    ident_col = "IDENT, " if "IDENT" in pq_cols else ""
+    base_cols = f"N_AIH, {ident_col}MUNIC_RES, MUNIC_MOV, FAIXA_ETARIA, SEXO, RACA_COR, DT_INTER, DIAG_PRINC, {diag_cols}, DIAS_PERM, VAL_TOT, MORTE, MARCA_UTI, UTI_MES_TO, _bronze_competency"
 
     # Study A: MOC 314330, F00-F99 in DIAG_PRINC (canonical 715 Cap. V principal AIHs)
     a_df = _dedup(con.execute(f"""

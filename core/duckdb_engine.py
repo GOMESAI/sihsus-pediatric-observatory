@@ -38,7 +38,9 @@ def summarize_bronze_parquet(parquet_path: Path | str) -> Dict[str, Any]:
                 COUNT(DISTINCT MUNIC_RES) AS distinct_munic_res,
                 SUM(
                     CASE
-                        WHEN TRY_CAST(COD_IDADE AS INTEGER) IN (2, 3) THEN 1
+                        WHEN TRY_CAST(COD_IDADE AS INTEGER) = 2 THEN 1
+                        WHEN TRY_CAST(COD_IDADE AS INTEGER) = 3
+                             AND TRY_CAST(IDADE AS INTEGER) BETWEEN 0 AND 215 THEN 1
                         WHEN TRY_CAST(COD_IDADE AS INTEGER) = 4
                              AND TRY_CAST(IDADE AS INTEGER) BETWEEN 0 AND 17 THEN 1
                         ELSE 0

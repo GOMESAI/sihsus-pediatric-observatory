@@ -780,7 +780,7 @@
 
         <div class="q-card">
           <h3>${isEn ? 'Forensic F01 Investigation & Organic Anomalies' : 'Investigação Forense F01 & Anomalias Orgânicas'}</h3>
-          <p class="muted">${isEn ? 'All F01 records are coded as F012 (vascular dementia) in ages 14–17 inside 1 anonymized establishment and billed with psychiatric suicide-risk / crisis procedures.' : 'Todos os registros F01 usam F012 (demência vascular) entre 14–17 anos em 1 único estabelecimento anonimizado e faturam procedimentos psiquiátricos de crise.'}</p>
+          <p class="muted">${isEn ? `All F01 records are coded as F012 (vascular dementia) in aggregated ${esc(ageRange)} (${f01.f01_single_establishment_anonymized ? 'anonymized establishment group' : 'multi-unit'}) and billed with psychiatric suicide-risk / crisis procedures.` : `Todos os registros F01 usam F012 (demência vascular) na faixa agregada ${esc(ageRange)} (${f01.f01_single_establishment_anonymized ? 'grupo de estabelecimento anonimizado' : 'múltiplas unidades'}) e faturam procedimentos psiquiátricos de crise.`}</p>
           <div class="grid-2" style="margin:10px 0;">
             <div class="kpi-tile accent-amber"><p class="kpi-lbl">F01 (2015–2025 · ${esc(ageRange)})</p><p class="kpi-num mono">${fmtCell(f01.f01_total_series ?? 0)}</p><p class="muted">2024: ${fmtCell(f01.f01_2024_count ?? 0)} · ${esc(f01.f01_classification || 'INCONSISTENCIA_PROVAVEL')}</p></div>
             <div class="kpi-tile accent-cyan"><p class="kpi-lbl">SIGTAP &amp; Establishment Audit</p><p class="kpi-num mono" style="font-size:16px;">${f01.f01_single_establishment_anonymized ? '100% · 1 Unit' : `${fmtCell(f01.f01_distinct_cnes_count ?? 0)} Units`}</p><p class="muted">0303170131 / 0303170140 · VAL_TOT=0: ${fmtCell(f01.f01_zero_val_tot_count ?? 0)}</p></div>
@@ -1053,7 +1053,7 @@
     const studyId = isA ? 'study_a_pediatric_mh' : (isB ? 'study_b_scorpionism' : 'study_c_covid19');
     const histRec = m.histRec || {};
     const histCapV = Number(((m.histEpidemio || {}).chapter_v_by_age || {}).total_chapter_v_primary_aihs || 0);
-    const histSecCapV = Number(((m.histEpidemio || {}).secondary_chapter_v || {}).total_secondary_chapter_v_aihs || 0);
+    const histSecCapV = Number(((m.histEpidemio || {}).secondary_chapter_v || {}).secondary_chapter_v_aih_count ?? ((m.histEpidemio || {}).secondary_chapter_v || {}).total_secondary_chapter_v_aihs ?? 0);
     const histSelfHarm = Number(((m.histEpidemio || {}).self_harm_x60_x84 || {}).total_self_harm_aihs || 0);
     const aAgeTotals = ((m.histEpidemio || {}).chapter_v_by_age || {}).age_totals || {};
 
@@ -1094,9 +1094,13 @@
           { lbl: isEn ? 'Secondary Cap. V' : 'Cap. V Secundário', val: String(histSecCapV), sub: isEn ? 'Non-primary slots' : 'Outros registros', cls: 'accent-violet' },
           { lbl: isEn ? 'Self-Harm X60–X84' : 'Autolesão X60–X84', val: String(histSelfHarm), sub: isEn ? 'Independent layer' : 'Camada separada', cls: 'accent-rose' }
         ],
-        ageTitle: isEn ? 'Chapter V Primary AIHs by Pediatric Age Stratum (2015–2025)' : 'Internações de Saúde Mental por Faixa Etária (2015–2025)',
+        ageTitle: isEn ? 'Chapter V Primary AIHs by Pediatric Age Stratum (2015–2025 · unequal widths: 1y, 4y, 5y, 5y, 3y)' : 'Internações de Saúde Mental por Faixa Etária (2015–2025 · larguras desiguais: 1a, 4a, 5a, 5a, 3a)',
         ageRows: AGE_ORDER.map(k => {
-          const rawVal = Number(aAgeTotals[k] || 0);
+          const raw = aAgeTotals[k];
+          if (raw === 'suppr.' || raw === 'supr.' || raw === '<5' || raw === null || raw === undefined) {
+            return { lbl: isEn ? k : AGE_PT[k], count: 0, display: raw === '<5' ? '<5' : (isEn ? 'suppr.' : 'supr.'), suppressed: true };
+          }
+          const rawVal = Number(raw || 0);
           const sup = rawVal > 0 && rawVal < 5;
           return { lbl: isEn ? k : AGE_PT[k], count: rawVal, display: sup ? '<5' : rawVal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), suppressed: sup };
         }),
@@ -1160,13 +1164,13 @@
         ] : [
           { lbl: isEn ? 'Pediatric Universe (2015–2025)' : 'Base Pediátrica 0–17 (2015–2025)', val: (bFull ? bFull.bronzePediatricUniverse : b.denominatorAihs).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '132 DBCs · Zero adults 18+' : '132 DBCs · Zero adultos 18+', cls: 'accent-cyan' },
           { lbl: isEn ? 'Scorpionism AIHs (T63.2)' : 'Internações T63.2 (11 anos)', val: activeTotal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '416 in 2024 · Peak 2020 (647)' : '416 em 2024 · Pico 2020 (647)', cls: 'accent-amber' },
-          { lbl: isEn ? 'Mean Annual Hosp. Rate / 100k' : 'Taxa Média Anual / 100 mil', val: isEn ? '11.10/yr' : '11,10/ano', sub: bFull ? `${isEn ? 'CUMULATIVE IN PERIOD (11y):' : 'ACUMULADA NO PERÍODO (11a):'} ${fmtDec(bFull.rate100k.cumulative_rate_per_100k)}/100k (${isEn ? 'NOT an annual rate' : 'NÃO é taxa anual'}) · IBGE 2022 MG 0–17y (4,517,400)` : 'IBGE 2022 MG 0–17 (4.517.400)', cls: 'accent-rose' },
+          { lbl: isEn ? 'Mean Annual Hosp. Rate / 100k' : 'Taxa Média Anual / 100 mil', val: isEn ? '11.10/yr' : '11,10/ano', sub: bFull ? `${isEn ? 'CUMULATIVE IN PERIOD (11y):' : 'ACUMULADA NO PERÍODO (11a):'} ${fmtDec(bFull.rate100k.cumulative_rate_per_100k)}/100k (${isEn ? 'NOT an annual rate; Garwood 95% CI assumes independent events, repeat AIHs may narrow CIs' : 'NÃO é taxa anual; IC Garwood 95% assume eventos independentes, AIHs repetidas podem estreitar ICs'}) · IBGE 2022 MG 0–17y (4,517,400)` : 'IBGE 2022 MG 0–17 (4.517.400)', cls: 'accent-rose' },
           { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: bFull ? `${bFull.icuYesDisplay} · ${bFull.deathYesDisplay} · ${fmtDec(bFull.los.median)}d` : (isEn ? '405 · 70 · 2.0d' : '405 · 70 · 2,0d'), sub: isEn ? 'Median LOS 2.0d (IQR 1–2)' : 'Mediana 2,0d (IIQ 1–2)', cls: 'accent-emerald' }
         ],
         ageTitle: use2024
           ? (isEn ? 'Scorpionism Pediatric Admissions by Age Group (MG, 2024)' : 'Internações Pediátricas por Escorpionismo por Faixa Etária (MG, 2024)')
           : (isEn ? 'Scorpionism Pediatric Admissions by Age Group (MG, 2015–2025)' : 'Internações Pediátricas por Escorpionismo por Faixa Etária (MG, 2015–2025)'),
-        ageRows: activeRows.map(r => ({ lbl: isEn ? r.stratumEn : r.stratumPt, count: r.count, display: r.display, suppressed: r.suppressed, pct: r.pct, rate100k: r.rate100k })),
+        ageRows: activeRows.map(r => ({ lbl: isEn ? r.stratumEn : r.stratumPt, count: r.count, display: r.display, suppressed: r.suppressed, pct: r.pct, rate100k: r.rate100k, ciLow: r.ciLow, ciHigh: r.ciHigh })),
         barCls: 'bar-amber',
         coverageExec: isEn ? 'All 132 months (2015–2025) across Minas Gerais are reconciled (14.43 million admissions scanned, 1,982,744 pediatric records retained).' : 'Todos os 132 meses (2015–2025) em Minas Gerais estão reconciliados (14,43 milhões de internações lidas, 1.982.744 registros pediátricos retidos).',
         coverageTech: isEn ? 'Verified across all 132 MG monthly DBCs (RDMG1501..2512.dbc, 14,430,324 raw rows scanned; 5,515 T63.2 AIHs deduplicated by N_AIH; <=7y = 4,074 [73.87%]; <=10y = 4,869 [88.29%]).' : 'Verificado nos 132 DBCs mensais de MG (RDMG1501..2512.dbc, 14.430.324 registros varridos; 5.515 AIHs T63.2 deduplicadas por N_AIH; <=7a = 4.074 [73,87%]; <=10a = 4.869 [88,29%]).',
@@ -1226,13 +1230,13 @@
         ] : [
           { lbl: isEn ? 'Pediatric Universe (2015–2025)' : 'Base Pediátrica 0–17 (2015–2025)', val: (cFull ? cFull.bronzePediatricUniverse : c.denominatorAihs).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '2015–2019 = 0 pre-pandemic' : '2015–2019 = 0 pré-pandemia', cls: 'accent-cyan' },
           { lbl: isEn ? 'COVID-19 AIHs (2020–2025)' : 'Internações B34.2 (2020–2025)', val: activeTotal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '150 in 2024 · Peak 2021 (1,738)' : '150 em 2024 · Pico 2021 (1.738)', cls: 'accent-emerald' },
-          { lbl: isEn ? 'Mean Annual Hosp. Rate / 100k' : 'Taxa Média Anual / 100 mil', val: isEn ? '14.73/yr' : '14,73/ano', sub: cFull ? `${isEn ? 'CUMULATIVE IN PERIOD (6y):' : 'ACUMULADA NO PERÍODO (6a):'} ${fmtDec(cFull.rate100k.cumulative_rate_per_100k)}/100k (${isEn ? 'NOT an annual rate' : 'NÃO é taxa anual'}) · IBGE 2022 MG 0–17y (4,517,400)` : 'IBGE 2022 MG 0–17 (4.517.400)', cls: 'accent-teal' },
+          { lbl: isEn ? 'Mean Annual Hosp. Rate / 100k' : 'Taxa Média Anual / 100 mil', val: isEn ? '14.73/yr' : '14,73/ano', sub: cFull ? `${isEn ? 'CUMULATIVE IN PERIOD (6y):' : 'ACUMULADA NO PERÍODO (6a):'} ${fmtDec(cFull.rate100k.cumulative_rate_per_100k)}/100k (${isEn ? 'NOT an annual rate; Garwood 95% CI assumes independent events, repeat AIHs may narrow CIs' : 'NÃO é taxa anual; IC Garwood 95% assume eventos independentes, AIHs repetidas podem estreitar ICs'}) · IBGE 2022 MG 0–17y (4,517,400)` : 'IBGE 2022 MG 0–17 (4.517.400)', cls: 'accent-teal' },
           { lbl: isEn ? 'ICU · Hospital Deaths · LOS' : 'UTI · Óbitos Hosp. · Perm.', val: cFull ? `${cFull.icuYesDisplay} · ${cFull.deathYesDisplay} · ${fmtDec(cFull.los.median)}d` : (isEn ? '527 · 97 · 4.0d' : '527 · 97 · 4,0d'), sub: isEn ? 'Median LOS 4.0d (IQR 2–6)' : 'Mediana 4,0d (IIQ 2–6)', cls: 'accent-amber' }
         ],
         ageTitle: use2024
           ? (isEn ? 'Pediatric COVID-19 Admissions (B34.2) by Age Group (MG, 2024)' : 'Internações Pediátricas por COVID-19 (B34.2) por Faixa Etária (MG, 2024)')
           : (isEn ? 'Pediatric COVID-19 Admissions (B34.2) by Age Group (MG, 2020–2025)' : 'Internações Pediátricas por COVID-19 (B34.2) por Faixa Etária (MG, 2020–2025)'),
-        ageRows: activeRows.map(r => ({ lbl: isEn ? r.stratumEn : r.stratumPt, count: r.count, display: r.display, suppressed: r.suppressed, pct: r.pct, rate100k: r.rate100k })),
+        ageRows: activeRows.map(r => ({ lbl: isEn ? r.stratumEn : r.stratumPt, count: r.count, display: r.display, suppressed: r.suppressed, pct: r.pct, rate100k: r.rate100k, ciLow: r.ciLow, ciHigh: r.ciHigh })),
         barCls: 'bar-emerald',
         coverageExec: isEn ? 'All 72 active months (2020–2025, from the first recorded COVID-19 cases) across Minas Gerais are reconciled (3,992 B34.2 AIHs); 2015–2019 on the shared Bronze layer was verified as 0 pre-pandemic negative control.' : 'Todos os 72 meses ativos (2020–2025, a partir dos primeiros casos de COVID-19) em Minas Gerais estão reconciliados (3.992 AIHs B34.2); 2015–2019 na base Bronze compartilhada foi verificado em 0 como controle negativo pré-pandemia.',
         coverageTech: isEn ? 'Active COVID-19 extraction spans 72 MG monthly DBCs (2020–2025: 3,992 deduplicated B34.2 AIHs; U07.1/U07.2 = 0); 2015–2019 (60 DBCs) confirmed 0 false-positive records across the 132-DBC Neutral Bronze.' : 'A extração ativa de COVID-19 cobre 72 DBCs mensais de MG (2020–2025: 3.992 AIHs B34.2 deduplicadas; U07.1/U07.2 = 0); 2015–2019 (60 DBCs) confirmou 0 falsos positivos na camada Bronze Neutra de 132 DBCs.',
@@ -1301,7 +1305,7 @@
             </div>
             ${spec.bcFull ? `
               <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-                <button type="button" class="filter-btn ${spec.periodMode === '2015-2025' ? 'active' : ''}" data-bc-period="2015-2025">${isEn ? '2015–2025 (11y)' : '2015–2025 (11a)'}</button>
+                <button type="button" class="filter-btn ${spec.periodMode === '2015-2025' ? 'active' : ''}" data-bc-period="2015-2025">${studyId === 'study_c_covid19' ? (isEn ? '2020–2025 (6y active)' : '2020–2025 (6a ativos)') : (isEn ? '2015–2025 (11y)' : '2015–2025 (11a)')}</button>
                 <button type="button" class="filter-btn ${spec.periodMode === '2024' ? 'active' : ''}" data-bc-period="2024">2024</button>
                 <button type="button" class="filter-btn" data-bc-reset="1">${isEn ? 'Reset' : 'Resetar'}</button>
                 <button type="button" class="filter-btn" data-bc-export="${esc(studyId)}">${isEn ? 'Export Safe CSV' : 'Exportar CSV Seguro'}</button>
@@ -1320,7 +1324,7 @@
               const pct = r.suppressed ? 14 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
               const supStyle = r.suppressed ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
               const extraMeta = (!r.suppressed && r.pct !== undefined && r.rate100k !== undefined)
-                ? ` · ${fmtDec(r.pct)}% · ${fmtDec(r.rate100k)}${fmtRateUnit} ${isEn ? '(cum. period)' : '(acum. período)'}`
+                ? ` · ${fmtDec(r.pct)}% · ${fmtDec(r.rate100k)}${fmtRateUnit}${r.ciLow !== undefined && r.ciHigh !== undefined ? ` (95% CI ${fmtDec(r.ciLow)}–${fmtDec(r.ciHigh)})` : ''} ${isEn ? '(cum. period) · IBGE 2022' : '(acum. período) · IBGE 2022'}`
                 : '';
               return `
                 <div>
@@ -1577,7 +1581,7 @@
               </div>
               <ul class="pub-list">
                 <li>${isEn ? 'In Montes Claros (MG), <strong>115 public hospital admissions</strong> of children and adolescents had mental or behavioral health as the main reason — concentrated among ages 15 to 17.' : 'Em Montes Claros (MG), <strong>115 internações</strong> de crianças e adolescentes pelo SUS tiveram saúde mental ou comportamento como motivo principal — concentradas entre 15 e 17 anos.'}</li>
-                <li>${isEn ? 'Across Minas Gerais, there were <strong>416 pediatric hospitalizations</strong> from scorpion stings — most frequent in children aged 1 to 4.' : 'Em todo o estado de Minas Gerais, foram <strong>416 internações infantis</strong> por picada de escorpião — mais frequentes entre 1 e 4 anos.'}</li>
+                <li>${isEn ? 'Across Minas Gerais, there were <strong>416 pediatric hospitalizations</strong> from scorpion stings — most frequent in children aged 1 to 4.' : 'Em todo o estado de Minas Gerais, foram <strong>416 internações de crianças e adolescentes</strong> por picada de escorpião — mais frequentes entre 1 e 4 anos.'}</li>
                 <li>${isEn ? 'Also in Minas Gerais, <strong>150 pediatric hospital stays</strong> involved COVID-19 — mostly babies under 1 year old.' : 'Também em Minas Gerais, <strong>150 internações pediátricas</strong> tiveram registro de COVID-19 — principalmente em bebês menores de 1 ano.'}</li>
               </ul>
             </article>
@@ -2959,7 +2963,11 @@
       e.preventDefault();
       openSearchModal();
     } else if (e.key === 'Escape') {
-      if (searchOpen) closeSearchModal();
+      const sealModal = document.getElementById('wsTriadSealModal');
+      if (sealModal && !sealModal.classList.contains('hidden')) {
+        sealModal.classList.add('hidden');
+        document.getElementById('wsTriadSealEvidenceBtn')?.focus();
+      } else if (searchOpen) closeSearchModal();
       else if (drawerOpen) {
         drawerOpen = false;
         if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(false);

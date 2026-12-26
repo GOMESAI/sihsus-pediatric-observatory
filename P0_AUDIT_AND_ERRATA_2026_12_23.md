@@ -10,7 +10,7 @@
 
 ### 1. Archived Official Dictionary Proof
 - **Source:** Official DATASUS SIH/SUS auxiliary package `TAB_SIH.zip` (`ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Auxiliar/TAB_SIH.zip`, accessed `2026-12-23`, `SHA-256: 8a58bc287031f1f29261f79d0d0309974e4fdd497e530353f03849a559a01e7f`).
-- **Extracted Dictionary File:** [`docs/dictionaries/RACACOR.CNV`](docs/dictionaries/RACACOR.CNV) (`SHA-256: 9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a559a01e7f`), plus [`docs/dictionaries/IT_SIHSUS_1603.pdf`](docs/dictionaries/IT_SIHSUS_1603.pdf) (`SHA-256: 1e89d5f2cc41420385d7e30ba5541a387912ab3a0efb167d39def74502076220`).
+- **Extracted Dictionary File:** [`docs/dictionaries/RACACOR.CNV`](docs/dictionaries/RACACOR.CNV) (`SHA-256: 9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a529b131e63f7`), plus [`docs/dictionaries/IT_SIHSUS_1603.pdf`](docs/dictionaries/IT_SIHSUS_1603.pdf) (`SHA-256: 1e89d5f2cc41420385d7e30ba5541a387912ab3a0efb167d39def74502076220`).
 - **Official Code List (`RACACOR.CNV`):**
   - `01` → `Branca` (`White`)
   - `02` → `Preta` (`Black`)

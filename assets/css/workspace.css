@@ -1840,7 +1840,7 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
   outline-offset: 2px;
 }
 :is(button, a, input, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--viz-cyan, #22d3ee);
   outline-offset: 2px;
 }
 .ws-small-multiples {

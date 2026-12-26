@@ -273,7 +273,7 @@ def build_sql_warehouse(
             )
 
         sexo = str(row.get("SEXO") or "").strip() or "0"
-        sex_lbl = "Male" if sexo == "1" else ("Female" if sexo == "3" else "Other")
+        sex_lbl = "Male" if sexo == "1" else ("Female" if sexo in {"2", "3"} else "Other")
         cod_id = str(row.get("COD_IDADE") or "").strip() or None
         idade_num = pd.to_numeric(row.get("IDADE_ANOS"), errors="coerce")
         idade_anos = float(idade_num) if not pd.isna(idade_num) else 0.0

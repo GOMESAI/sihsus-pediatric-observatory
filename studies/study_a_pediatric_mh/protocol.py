@@ -8,7 +8,7 @@ import pandas as pd
 
 from core.contracts import StudyProtocolSpec, enforce_pediatric_envelope
 from src.epidemiological_analytics import compute_epidemiological_expansion
-from src.privacy_filter import apply_complementary_suppression_row, make_cell
+from src.privacy_filter import find_interval_leaks, make_cell, suppress_vector
 
 SPEC_STUDY_A = StudyProtocolSpec(
     study_id="study_a_pediatric_mh",
@@ -38,7 +38,36 @@ def run_study_a(df_input: pd.DataFrame, spec: StudyProtocolSpec, output_dir: Pat
     age_totals = exp.get("chapter_v_by_age", {}).get("age_totals", {})
     age_labels = list(age_totals.keys())
     counts = [int(age_totals[k]) for k in age_labels]
-    suppressed_cells = apply_complementary_suppression_row(counts) if counts else []
+    masked_vals, _ = suppress_vector(counts, known_total=sum(counts)) if counts else ([], False)
+    suppressed_cells = [make_cell(v) for v in masked_vals]
+    # Extra interval-feasibility guard against tight 1..2 value bounds (width < 3)
+    if suppressed_cells:
+        tot_known = sum(counts)
+        def _has_tight_pin(cells_list: list[Dict[str, Any]]) -> bool:
+            vals = [c["display"] if c["suppressed"] else c["count"] for c in cells_list]
+            if find_interval_leaks(vals, tot_known):
+                return True
+            sup_i = [i for i, c in enumerate(cells_list) if c["suppressed"]]
+            if not sup_i:
+                return False
+            known_s = sum(c["count"] for c in cells_list if not c["suppressed"] and c["count"] is not None)
+            rem = tot_known - known_s
+            for i in sup_i:
+                if cells_list[i]["display"] != "<5":
+                    continue
+                min_o = sum(1 if cells_list[j]["display"] == "<5" else 5 for j in sup_i if j != i)
+                max_o = sum(4 if cells_list[j]["display"] == "<5" else rem for j in sup_i if j != i)
+                lo_i, hi_i = max(1, rem - max_o), min(4, rem - min_o)
+                if hi_i - lo_i < 2:
+                    return True
+            return False
+
+        while _has_tight_pin(suppressed_cells):
+            cands = [(c["count"], idx) for idx, c in enumerate(suppressed_cells) if not c["suppressed"] and (c["count"] or 0) >= 5]
+            if not cands:
+                break
+            _, min_i = min(cands)
+            suppressed_cells[min_i] = make_cell(suppressed_cells[min_i]["count"], force_complementary=True)
     for stratum_lbl, cell in zip(age_labels, suppressed_cells):
         age_cells.append(
             {
@@ -49,6 +78,7 @@ def run_study_a(df_input: pd.DataFrame, spec: StudyProtocolSpec, output_dir: Pat
             }
         )
 
+    sh_cell = make_cell(int(rec.get("self_harm_x60_x84_aihs", 0)))
     summary = {
         "study_id": spec.study_id,
         "grain_guardrail": "Unique N_AIH hospitalization records (not unique patients); X60–X84 recorded independently without claiming suicide attempt",
@@ -58,7 +88,8 @@ def run_study_a(df_input: pd.DataFrame, spec: StudyProtocolSpec, output_dir: Pat
         "principal_chapter_v_aihs": int(rec.get("principal_chapter_v_aihs", 0)),
         "secondary_chapter_v_aihs": int(rec.get("secondary_chapter_v_aihs", 0)),
         "any_chapter_v_union_aihs": int(rec.get("any_chapter_v_unique_aihs", rec.get("principal_chapter_v_aihs", 0))),
-        "self_harm_x60_x84_aihs": int(rec.get("self_harm_x60_x84_aihs", 0)),
+        "self_harm_x60_x84_aihs": sh_cell["display"] if sh_cell["suppressed"] else sh_cell["count"],
+        "self_harm_x60_x84_public_cell": sh_cell,
         "principal_cap_v_public_cell": make_cell(int(rec.get("principal_chapter_v_aihs", 0))),
         "chapter_v_age_distribution_public": age_cells,
     }

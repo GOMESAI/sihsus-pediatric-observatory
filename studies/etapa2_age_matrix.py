@@ -19,7 +19,7 @@ DEFAULT_BRONZE_PARQUET = Path("data/bronze/RDMG_2015_2025_pediatric_bronze.parqu
 
 
 def _is_line_pinned(sup_items: List[Tuple[str, int]]) -> bool:
-    """Return True if a row/col's suppressed cells are uniquely pinned by count or mixed bounds."""
+    """Return True if any suppressed cell is uniquely pinned or narrowed to <=2 values."""
     if not sup_items:
         return False
     if len(sup_items) == 1:
@@ -28,10 +28,20 @@ def _is_line_pinned(sup_items: List[Tuple[str, int]]) -> bool:
     n_comp = sum(1 for reason, _ in sup_items if reason == "complementary_suppressed")
     sup_sum = sum(val for _, val in sup_items)
     min_sum = n_lt5 * 1 + n_comp * 5
-    if sup_sum == min_sum:
+    if sup_sum <= min_sum:
         return True
     if n_comp == 0 and sup_sum == 4 * n_lt5:
         return True
+    # Exact interval-feasibility check for every <5 cell: [1..4] vs supr. [5..sup_sum]
+    for idx, (reason, _) in enumerate(sup_items):
+        if reason != "suppressed_lt5":
+            continue
+        min_other = sum(1 if r == "suppressed_lt5" else 5 for j, (r, _) in enumerate(sup_items) if j != idx)
+        max_other = sum(4 if r == "suppressed_lt5" else sup_sum for j, (r, _) in enumerate(sup_items) if j != idx)
+        lo_i = max(1, sup_sum - max_other)
+        hi_i = min(4, sup_sum - min_other)
+        if hi_i - lo_i < 2:
+            return True
     return False
 
 
@@ -238,8 +248,18 @@ def run_derivation_attack(matrix_dict: Dict[str, Any]) -> Dict[str, Any]:
             n_lt5 = sum(1 for c in sup_cols if cells[r][c]["display"] == "<5")
             n_comp = sum(1 for c in sup_cols if cells[r][c]["display"] == "supr.")
             min_sum = n_lt5 * 1 + n_comp * 5
-            if residual == min_sum or (n_comp == 0 and residual == 4 * n_lt5):
+            if residual <= min_sum or (n_comp == 0 and residual == 4 * n_lt5):
                 leaks.append(f"row_bound_pinned:{r}(k={len(sup_cols)},min={min_sum})")
+            else:
+                for idx, c in enumerate(sup_cols):
+                    if cells[r][c]["display"] != "<5":
+                        continue
+                    min_other = sum(1 if cells[r][oc]["display"] == "<5" else 5 for j, oc in enumerate(sup_cols) if j != idx)
+                    max_other = sum(4 if cells[r][oc]["display"] == "<5" else residual for j, oc in enumerate(sup_cols) if j != idx)
+                    lo_i = max(1, residual - max_other)
+                    hi_i = min(4, residual - min_other)
+                    if hi_i - lo_i < 2:
+                        leaks.append(f"row_tight_interval:{r}/{c}(width={hi_i - lo_i + 1})")
 
     # 3. Column subtraction & mixed linear-bound attack
     for c in col_keys:
@@ -256,8 +276,18 @@ def run_derivation_attack(matrix_dict: Dict[str, Any]) -> Dict[str, Any]:
             n_lt5 = sum(1 for r in sup_rows if cells[r][c]["display"] == "<5")
             n_comp = sum(1 for r in sup_rows if cells[r][c]["display"] == "supr.")
             min_sum = n_lt5 * 1 + n_comp * 5
-            if residual == min_sum or (n_comp == 0 and residual == 4 * n_lt5):
+            if residual <= min_sum or (n_comp == 0 and residual == 4 * n_lt5):
                 leaks.append(f"col_bound_pinned:{c}(k={len(sup_rows)},min={min_sum})")
+            else:
+                for idx, r in enumerate(sup_rows):
+                    if cells[r][c]["display"] != "<5":
+                        continue
+                    min_other = sum(1 if cells[orow][c]["display"] == "<5" else 5 for j, orow in enumerate(sup_rows) if j != idx)
+                    max_other = sum(4 if cells[orow][c]["display"] == "<5" else residual for j, orow in enumerate(sup_rows) if j != idx)
+                    lo_i = max(1, residual - max_other)
+                    hi_i = min(4, residual - min_other)
+                    if hi_i - lo_i < 2:
+                        leaks.append(f"col_tight_interval:{r}/{c}(width={hi_i - lo_i + 1})")
 
     return {"passed": len(leaks) == 0, "attacks_tested": attacks_tested, "leaks_found": leaks}
 
@@ -443,14 +473,12 @@ def run_etapa2_age_matrices(
     """
     b_chk = con.execute(boundary_sql).fetchone()
 
-    diag_cols = ", ".join(DIAGSEC_COLS)
-    # Study A: Montes Claros 314330, F00-F99 in DIAG_PRINC or DIAGSEC1..9
-    a_sec = " OR ".join(f"UPPER(TRIM(COALESCE({c}, ''))) LIKE 'F%'" for c in DIAGSEC_COLS)
+    # Study A: Montes Claros 314330, F00-F99 in DIAG_PRINC (aligns with Study A protocol & Thoth Wave)
     a_df = con.execute(f"""
         SELECT N_AIH, MUNIC_RES, MUNIC_MOV, COD_IDADE, IDADE, FAIXA_ETARIA, SEXO, DT_INTER, _bronze_competency
         FROM read_parquet('{pq_path}')
         WHERE TRIM(COALESCE(MUNIC_RES, '')) = '314330'
-          AND (UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'F%' OR {a_sec})
+          AND UPPER(TRIM(COALESCE(DIAG_PRINC, ''))) LIKE 'F%'
     """).df()
 
     # Study B: MG, T63.2 in DIAG_PRINC

@@ -1,0 +1,933 @@
+{
+  "manifest_version": "1.0.0",
+  "uf": "MG",
+  "period": "2015-01..2025-12",
+  "total_dbc_files": 132,
+  "note": "Individual SHA-256 digests of the 132 DATASUS RDMG1501..2512.dbc files verified locally; 2025-10..2025-12 remain subject to DATASUS SIH provisional revision lag.",
+  "dbc_files": [
+    {
+      "competency": "2015-01",
+      "filename": "RDMG1501.dbc",
+      "sha256": "fde0860bc48eb9b982837e816920394541ce768152a99e8744d2da936b5fce3a",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T162921Z-971b73"
+    },
+    {
+      "competency": "2015-02",
+      "filename": "RDMG1502.dbc",
+      "sha256": "025052fdffd2d951fcd7cbd4d33bcb25f276ab2b93112750abccb9cba458db52",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T163118Z-154d2e"
+    },
+    {
+      "competency": "2015-03",
+      "filename": "RDMG1503.dbc",
+      "sha256": "a0b7d70725677d05451396efcb9901a6108ed9eb63539f1c58933de1447cce3d",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T163351Z-3f2f4a"
+    },
+    {
+      "competency": "2015-04",
+      "filename": "RDMG1504.dbc",
+      "sha256": "c6ffef175088fa74b295dc0649822665ef263df5354fa817f025de473635aa99",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T163455Z-948992"
+    },
+    {
+      "competency": "2015-05",
+      "filename": "RDMG1505.dbc",
+      "sha256": "c58052ad45586d34ca85080fb5d63105fa85e70f54356123ebe3bdeddfc95a27",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T163611Z-28bf15"
+    },
+    {
+      "competency": "2015-06",
+      "filename": "RDMG1506.dbc",
+      "sha256": "f4d142377b53a3f6d8140cfef376bb13a3b753736247f6db558185c3e81cd4ad",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T163906Z-7a0ffb"
+    },
+    {
+      "competency": "2015-07",
+      "filename": "RDMG1507.dbc",
+      "sha256": "f301baa81190393e70f8bc82ce59cef4c93fbdd818316f90311dd731cf6192bb",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T164053Z-0b015e"
+    },
+    {
+      "competency": "2015-08",
+      "filename": "RDMG1508.dbc",
+      "sha256": "8d8c421be35d251316e1ba626444541aec189e8b805b3e47af618b4633d6adc0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T164252Z-51cdd2"
+    },
+    {
+      "competency": "2015-09",
+      "filename": "RDMG1509.dbc",
+      "sha256": "eb76ad3007fc4600a528d55ec259ec5878f5209e81d930e0493caedc3eadd248",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T164447Z-a83fb3"
+    },
+    {
+      "competency": "2015-10",
+      "filename": "RDMG1510.dbc",
+      "sha256": "68400265cb48352fd586973e45d61e826be901e74b756f43addd8967569a94b2",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T164757Z-103aff"
+    },
+    {
+      "competency": "2015-11",
+      "filename": "RDMG1511.dbc",
+      "sha256": "8ca78adf1724cf17fb08cdc9a9a8ac8183463c340f4379a9bc0fed06afb53292",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T165021Z-2000f2"
+    },
+    {
+      "competency": "2015-12",
+      "filename": "RDMG1512.dbc",
+      "sha256": "702cc348d54a98238cd4e6bcbf00ed6f52eee5195010de559f8409a479e31b9d",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T165216Z-dc2e52"
+    },
+    {
+      "competency": "2016-01",
+      "filename": "RDMG1601.dbc",
+      "sha256": "e146c2f419fc6394ca21f6ee2864b95cd2fbdaf7592a980c1bb36130f6a34943",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T165429Z-eb56d1"
+    },
+    {
+      "competency": "2016-02",
+      "filename": "RDMG1602.dbc",
+      "sha256": "699b792a456f205fed053dfe44cf04bd2e8e409d9dd1c7f14d82e9a51fa92972",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T165842Z-051b17"
+    },
+    {
+      "competency": "2016-03",
+      "filename": "RDMG1603.dbc",
+      "sha256": "fda964ab38bcabccf0a1bf6420bd8dcfe9bd2c92d68ff9d0cd5ae7bc32afb2f0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T170024Z-8b067a"
+    },
+    {
+      "competency": "2016-04",
+      "filename": "RDMG1604.dbc",
+      "sha256": "bbc8661db00538ef8d8ef35f9d5c8c70c353281561f14eda59481a87e0865fed",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T170145Z-de8fb8"
+    },
+    {
+      "competency": "2016-05",
+      "filename": "RDMG1605.dbc",
+      "sha256": "89270fd2fb29946e4553ee25da88343f9e69be62c5b8222fe322e2d4fa4eef7f",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T170414Z-00f9a2"
+    },
+    {
+      "competency": "2016-06",
+      "filename": "RDMG1606.dbc",
+      "sha256": "f21fb1f8d1fe1f8797170e18a53dc99477f85c63054712cde52771268d1efcdd",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T170810Z-b4259b"
+    },
+    {
+      "competency": "2016-07",
+      "filename": "RDMG1607.dbc",
+      "sha256": "b1219ecc683a21a33a93489815a5ebd5feead6e0d76eaaebdd09191ae70f4538",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T171130Z-68ec6f"
+    },
+    {
+      "competency": "2016-08",
+      "filename": "RDMG1608.dbc",
+      "sha256": "d02781eb0a326dfb4a45cbf1548ae477d1b7ae95e6958b465c9f8627eb68caa0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T171304Z-3e9d0e"
+    },
+    {
+      "competency": "2016-09",
+      "filename": "RDMG1609.dbc",
+      "sha256": "a0c62c475cfb72a677d55953f716306ddd7d477bf932921cc17a550aa7a6799e",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T171446Z-f370f7"
+    },
+    {
+      "competency": "2016-10",
+      "filename": "RDMG1610.dbc",
+      "sha256": "6d2c9ffb823e2536e48000795d492d8d9b12bafff3cc03efcee2eed0b33a1864",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T171719Z-6e0586"
+    },
+    {
+      "competency": "2016-11",
+      "filename": "RDMG1611.dbc",
+      "sha256": "4d947216091c4cfecbf94c52963aa6be543c66f1b1c6975d390832ba1d745e5d",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T172042Z-b46257"
+    },
+    {
+      "competency": "2016-12",
+      "filename": "RDMG1612.dbc",
+      "sha256": "4c4bf31e82a58c8bd957c99dc6a874fb5f59d4d67dd52e008e06bcd30ed03763",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T172351Z-15b4a5"
+    },
+    {
+      "competency": "2017-01",
+      "filename": "RDMG1701.dbc",
+      "sha256": "17faff36ef99ffdffc2b4e14218caa4c803e5107f6d370076817034c80c74a41",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T172545Z-ad7ea9"
+    },
+    {
+      "competency": "2017-02",
+      "filename": "RDMG1702.dbc",
+      "sha256": "3a413e736cd4d5711672343eb9ff5ea7c23e7352312d69f8bf0c63e4a82f50ab",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T172713Z-9b6df3"
+    },
+    {
+      "competency": "2017-03",
+      "filename": "RDMG1703.dbc",
+      "sha256": "32824aa30638e5811d6a3279daa9da7cd262760a36f9917b06185c118364c013",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T172833Z-faa54e"
+    },
+    {
+      "competency": "2017-04",
+      "filename": "RDMG1704.dbc",
+      "sha256": "68869e2908d83864e4bb28b47cedc9ac16d4da210d7aef8dd92b56219bf5c735",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T173031Z-5abfcf"
+    },
+    {
+      "competency": "2017-05",
+      "filename": "RDMG1705.dbc",
+      "sha256": "acc5aa9f9ccfc5789cb6549a2dcf11766dc1aa4b84e60337325e1064fecd6479",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T173242Z-8896de"
+    },
+    {
+      "competency": "2017-06",
+      "filename": "RDMG1706.dbc",
+      "sha256": "068d9df8d621ca69766ebbbc807576efb268ad49f06756a60d9110e73f9f94d5",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T173419Z-50fbfa"
+    },
+    {
+      "competency": "2017-07",
+      "filename": "RDMG1707.dbc",
+      "sha256": "ebec2ac9c7fdee5d0d76a6788e74647290abb0dc56cbc378e31dcddba6691d09",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T173605Z-4c6a1a"
+    },
+    {
+      "competency": "2017-08",
+      "filename": "RDMG1708.dbc",
+      "sha256": "f59055f1d47fb0e2b44517fcac755f575dc7ebae6eb0ddf9fe916e8cb6499b2a",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T173730Z-8d78ab"
+    },
+    {
+      "competency": "2017-09",
+      "filename": "RDMG1709.dbc",
+      "sha256": "923275fe6af6f85ec15e102b90211055ce535aeeccc788a49a1f77319476ab2f",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T173855Z-e310a5"
+    },
+    {
+      "competency": "2017-10",
+      "filename": "RDMG1710.dbc",
+      "sha256": "e2f2114dbb6818721e4451f4e5223913b946ba99ffe5fdb83f19cb8cb2a2f8bd",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T174026Z-f6b594"
+    },
+    {
+      "competency": "2017-11",
+      "filename": "RDMG1711.dbc",
+      "sha256": "6f8593df046123acdf5cafff6ce66b67ed7afb149198137676a875c46d4ef1a2",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T174217Z-5b02ea"
+    },
+    {
+      "competency": "2017-12",
+      "filename": "RDMG1712.dbc",
+      "sha256": "84c18d48a6cb6c6a40b81f6dcb4abd21046fc850a36256de570ca34bde79b934",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T174456Z-5da044"
+    },
+    {
+      "competency": "2018-01",
+      "filename": "RDMG1801.dbc",
+      "sha256": "a53ce5024d634e54cb1421e703172d3cd6aeed1cbfefc140db7b75948a4516e9",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T175008Z-a1cf0e"
+    },
+    {
+      "competency": "2018-02",
+      "filename": "RDMG1802.dbc",
+      "sha256": "85db6b6752420ca2df023888636a9bb72b63737e4b51b0c05c5fa3975e249b2b",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T175207Z-193bce"
+    },
+    {
+      "competency": "2018-03",
+      "filename": "RDMG1803.dbc",
+      "sha256": "56f2effa481f52a1f3c7f76593f14943c0700e677987e0620c912b34246d371e",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T175431Z-fa9279"
+    },
+    {
+      "competency": "2018-04",
+      "filename": "RDMG1804.dbc",
+      "sha256": "daebe867783fd09f7ea055acc9e47e7a163abf5831a5d63b475115756b3bc36f",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T175615Z-3f0c96"
+    },
+    {
+      "competency": "2018-05",
+      "filename": "RDMG1805.dbc",
+      "sha256": "dc591359aca83d2f8dc38deea45c532e07aa92d2bc1bd2d9c4ed2e2ee63793b3",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T175715Z-90358a"
+    },
+    {
+      "competency": "2018-06",
+      "filename": "RDMG1806.dbc",
+      "sha256": "6dfdda38b1f34bd25a4fd817e8613461fe0f76e660e1208fe1eac5f2ad1336b0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T175809Z-5e6e66"
+    },
+    {
+      "competency": "2018-07",
+      "filename": "RDMG1807.dbc",
+      "sha256": "eb81e9830f64b691a98b6a2d993db9aa3a46bc93d6f7fff67d0c9faadda93cbb",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T175908Z-2ba7b4"
+    },
+    {
+      "competency": "2018-08",
+      "filename": "RDMG1808.dbc",
+      "sha256": "e7d85f1aa4238c5ce3e0a1512c1780ba80bd3d4028ff59ce5b9bbc0950bcf6a0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T180157Z-d73e29"
+    },
+    {
+      "competency": "2018-09",
+      "filename": "RDMG1809.dbc",
+      "sha256": "2725831e7b7741bd6fb6dda623c65e3577d8c4e971f4b16981b347fa16811a5c",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T180441Z-c3ed29"
+    },
+    {
+      "competency": "2018-10",
+      "filename": "RDMG1810.dbc",
+      "sha256": "07e2d62a15236223896179c1b34377d16426427a8631045f7a81e482eeae9199",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T180759Z-0747ef"
+    },
+    {
+      "competency": "2018-11",
+      "filename": "RDMG1811.dbc",
+      "sha256": "f9e4a91ddd34343385d9b506eafcb893dfb0ed48fc7b8f078e59c3c2f5ee8559",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T181103Z-ee060a"
+    },
+    {
+      "competency": "2018-12",
+      "filename": "RDMG1812.dbc",
+      "sha256": "327119bfadea32bb5841536a4a40e454a37600fdf78df804bc475f553901a845",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T181401Z-f75965"
+    },
+    {
+      "competency": "2019-01",
+      "filename": "RDMG1901.dbc",
+      "sha256": "e4dbb398c0bba5f52afa9ac008ad3c9308559d097b10c6b4dbe7b77ec6b00e54",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T181637Z-349a69"
+    },
+    {
+      "competency": "2019-02",
+      "filename": "RDMG1902.dbc",
+      "sha256": "086e7b86a6b096e5e8e78b24ba4124354a44ef728243ca11c11d38fb6b4408ed",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T181922Z-1dcddd"
+    },
+    {
+      "competency": "2019-03",
+      "filename": "RDMG1903.dbc",
+      "sha256": "e95c455e645f850758692a560045d2517d9f538140b69537fc6b2ee12d93bff8",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T182211Z-2a73d0"
+    },
+    {
+      "competency": "2019-04",
+      "filename": "RDMG1904.dbc",
+      "sha256": "75596d64c2dfb984e14d4af01c11bf27bd3e067cb0a3e19e65ee5c7eb5f10095",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T182503Z-9c4af2"
+    },
+    {
+      "competency": "2019-05",
+      "filename": "RDMG1905.dbc",
+      "sha256": "1ea1dd5ffced978192319a03ce54aca8f40a915fe0185c2f0da926585f655c22",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T182803Z-2de9b2"
+    },
+    {
+      "competency": "2019-06",
+      "filename": "RDMG1906.dbc",
+      "sha256": "725d5697ccb1087c7424f68ef2e3514ad09f753517c4957bd85c175a30de27f3",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T183211Z-0e2068"
+    },
+    {
+      "competency": "2019-07",
+      "filename": "RDMG1907.dbc",
+      "sha256": "e73defd60137507bacb525ef0b0694856c4b25082b585782c1e938a3713c1e2e",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T183510Z-987072"
+    },
+    {
+      "competency": "2019-08",
+      "filename": "RDMG1908.dbc",
+      "sha256": "c647d2bccdfe6437cc7c1804b564651b2e35b7d3cefae718f6183234f4429483",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T183851Z-578e99"
+    },
+    {
+      "competency": "2019-09",
+      "filename": "RDMG1909.dbc",
+      "sha256": "b9da939ea116205ff60547ecc3e60bfc03f3d5f05074c1a7a4e8ae49754a9f77",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T184218Z-5e90f8"
+    },
+    {
+      "competency": "2019-10",
+      "filename": "RDMG1910.dbc",
+      "sha256": "a990287a036198f1e8fd89e6edfb977af5bb90797eea460eab3c5b8972c6f003",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T184526Z-bea885"
+    },
+    {
+      "competency": "2019-11",
+      "filename": "RDMG1911.dbc",
+      "sha256": "3e9942e389e4e07b8309d2f69bdf793ec67b8bd9ca8f03a99d8c85215020cafa",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T184850Z-6a0b94"
+    },
+    {
+      "competency": "2019-12",
+      "filename": "RDMG1912.dbc",
+      "sha256": "e7e7a3b2e1abd1f4e2bb6f5bd7ba40dc4bdbe2642f2a4004cdb19ff3639c27a6",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T185134Z-db423b"
+    },
+    {
+      "competency": "2020-01",
+      "filename": "RDMG2001.dbc",
+      "sha256": "bdad022b41dbab25f48d068429fb230765e40406b8944eb8e8af8dc2f0be5f0a",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T185542Z-72a01b"
+    },
+    {
+      "competency": "2020-02",
+      "filename": "RDMG2002.dbc",
+      "sha256": "9e4c355b7076a996c6c8e98747f0fc0dedac5c9c5b547dbad8a416d0c6faa7a3",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T185911Z-af14b5"
+    },
+    {
+      "competency": "2020-03",
+      "filename": "RDMG2003.dbc",
+      "sha256": "6f604e21d807ad0c71d1e1a42c0333958e54864b3063dcf358d125b9d1b76b5c",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T203653Z-a08f76"
+    },
+    {
+      "competency": "2020-04",
+      "filename": "RDMG2004.dbc",
+      "sha256": "0429305b1cd1d18cefd61757d0a90f872f85609e46a5d6bf84a3de78144c2eb8",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T203909Z-a32c72"
+    },
+    {
+      "competency": "2020-05",
+      "filename": "RDMG2005.dbc",
+      "sha256": "2e40c412d1939328b4545e6df16cb930d00d0b9626a3a48de4ccfdda6f58a6f0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T204029Z-50eafa"
+    },
+    {
+      "competency": "2020-06",
+      "filename": "RDMG2006.dbc",
+      "sha256": "f0e08a919004568068f63976aba02420de18289b3a7ba51db4cbe381de9c8870",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T204150Z-5ca552"
+    },
+    {
+      "competency": "2020-07",
+      "filename": "RDMG2007.dbc",
+      "sha256": "8f5e94c5b541f3aa426962c4605ec308905af0be311ec6f81561ec1c5a1dec7a",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T204316Z-4396f1"
+    },
+    {
+      "competency": "2020-08",
+      "filename": "RDMG2008.dbc",
+      "sha256": "12acf2a98da65cf6e8f203cca3b729f2d6544f41c90a712d76f28363609df68e",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T204447Z-6c35df"
+    },
+    {
+      "competency": "2020-09",
+      "filename": "RDMG2009.dbc",
+      "sha256": "99bae36942dcc078f8ee131c0f6dfef19e2f01df8d5a42f472becd589295ee0d",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T204617Z-e2aac2"
+    },
+    {
+      "competency": "2020-10",
+      "filename": "RDMG2010.dbc",
+      "sha256": "081ed8d5000a7e41396d15b39db9f4e383baab47494d2d018846f19c774bb2e4",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T204755Z-7a03bc"
+    },
+    {
+      "competency": "2020-11",
+      "filename": "RDMG2011.dbc",
+      "sha256": "8abf06f4e0ca7ae319a3129b11011f8200aec22d763ea5321948c00d07f50fb1",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T204931Z-86c807"
+    },
+    {
+      "competency": "2020-12",
+      "filename": "RDMG2012.dbc",
+      "sha256": "bab62c484023bae22d9b7cad162047f25a6fdde0406e24223719462d8e812abb",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T205113Z-9c1306"
+    },
+    {
+      "competency": "2021-01",
+      "filename": "RDMG2101.dbc",
+      "sha256": "998fdfcfe4f0377a8749aff75273ddceee4d1d62473ab80ee1a1005e17abd161",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T205336Z-a29fcd"
+    },
+    {
+      "competency": "2021-02",
+      "filename": "RDMG2102.dbc",
+      "sha256": "51a110f3418ba8853277b0da6d257224ec5ff44e54731863703c5089be6fefde",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T205602Z-3c152d"
+    },
+    {
+      "competency": "2021-03",
+      "filename": "RDMG2103.dbc",
+      "sha256": "cd60b46685529e6b26ed63cd24c879c0a5cbcca4537ff20a759956b73a861939",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T205749Z-eaa3c2"
+    },
+    {
+      "competency": "2021-04",
+      "filename": "RDMG2104.dbc",
+      "sha256": "b068f1553b541e043e72cbc7fca8f1f0f996d8f5be23799ff9e3908357e054d7",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T205954Z-1e6336"
+    },
+    {
+      "competency": "2021-05",
+      "filename": "RDMG2105.dbc",
+      "sha256": "5d9e89959af6d10da4f464a4e5148ba50657304bae30f22beb08a401e5769d33",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T210201Z-7d22f7"
+    },
+    {
+      "competency": "2021-06",
+      "filename": "RDMG2106.dbc",
+      "sha256": "77caacc8eeea6df1166a2e0294a06e482b292267307f8141db4899a8d15a56d6",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T210317Z-84263d"
+    },
+    {
+      "competency": "2021-07",
+      "filename": "RDMG2107.dbc",
+      "sha256": "68912c614fd3d96dc9aff3e25d8ced425604feb2826e26fb17c5928991128f48",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T210803Z-f0d0bd"
+    },
+    {
+      "competency": "2021-08",
+      "filename": "RDMG2108.dbc",
+      "sha256": "4a7191505bcb487000eddfbb3f44a641942066e0c96587a91d97154a57768de2",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T211128Z-ae6c59"
+    },
+    {
+      "competency": "2021-09",
+      "filename": "RDMG2109.dbc",
+      "sha256": "f864c14ec4d9cc5a05cb0bbeeca81f08b2af7b5f57a481c794d46e7ad5e3c483",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T211305Z-5ea3af"
+    },
+    {
+      "competency": "2021-10",
+      "filename": "RDMG2110.dbc",
+      "sha256": "963d792929eb08ba7aaaab482a6b58dbac31ffd5500eae82915e88b38f4d9307",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T211529Z-223c0e"
+    },
+    {
+      "competency": "2021-11",
+      "filename": "RDMG2111.dbc",
+      "sha256": "7283631e0a83f0753d7e186ada1de49763ef3754a9aaf7a09f6156502f323026",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T211725Z-3ad325"
+    },
+    {
+      "competency": "2021-12",
+      "filename": "RDMG2112.dbc",
+      "sha256": "5533c13e79e84d4452fe7aa9d562c169329e17526e7d2e5fca2f9d686ee16981",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T211852Z-de33a3"
+    },
+    {
+      "competency": "2022-01",
+      "filename": "RDMG2201.dbc",
+      "sha256": "17c97ccb77dfd1b68cb1e1225b86411ea7b2d49d1b860cdc4f67d1fb9d4c892c",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T212051Z-d6489b"
+    },
+    {
+      "competency": "2022-02",
+      "filename": "RDMG2202.dbc",
+      "sha256": "1fc2d95fdc4c1144dae0d7cd6491710df761ec54c110ece9b3492da61e935e20",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T212301Z-ebdf99"
+    },
+    {
+      "competency": "2022-03",
+      "filename": "RDMG2203.dbc",
+      "sha256": "0c71d2871afb6ef09f34f815e89ddf1ec1718a12186669202c1d675557b6f326",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T212443Z-36551d"
+    },
+    {
+      "competency": "2022-04",
+      "filename": "RDMG2204.dbc",
+      "sha256": "ca33073988794d095a008ac5f78aa43fb28319f8f5f5d9fd34c31fba7c45b19e",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T212750Z-778f9b"
+    },
+    {
+      "competency": "2022-05",
+      "filename": "RDMG2205.dbc",
+      "sha256": "dc60702aa404f35c23c0bf706eae9455dbf1e04c06d793ae410d9213fcb4086d",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T213018Z-719558"
+    },
+    {
+      "competency": "2022-06",
+      "filename": "RDMG2206.dbc",
+      "sha256": "03ac67440814aee3857e6ee97809dc40cabc3ea1b6e20021e64e2df7a176b9b9",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T213228Z-6bc6a3"
+    },
+    {
+      "competency": "2022-07",
+      "filename": "RDMG2207.dbc",
+      "sha256": "fa81f80f7b65349db9ea12131661ef05580f074a52cc3b85074b7491889db45e",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T213450Z-333c4e"
+    },
+    {
+      "competency": "2022-08",
+      "filename": "RDMG2208.dbc",
+      "sha256": "12ccefa46e21b6c42308043ffc410bc7195a8fde3989c816ba3f6f0f88491187",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T213857Z-7641d8"
+    },
+    {
+      "competency": "2022-09",
+      "filename": "RDMG2209.dbc",
+      "sha256": "d7aaf92640b20baea1643308dbc9e03c2a101188fede87aef791d37eeca018b4",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T214141Z-d59c00"
+    },
+    {
+      "competency": "2022-10",
+      "filename": "RDMG2210.dbc",
+      "sha256": "8ac471da4aee21a030b8e833c7c427b41354c890b113158ef1d16ba5aa02abb1",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T214340Z-c39a08"
+    },
+    {
+      "competency": "2022-11",
+      "filename": "RDMG2211.dbc",
+      "sha256": "e8a5c3da9124c6c6b3f7cbff0c1873e4a3247c3307ce71f89c2e3c2983046586",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T214527Z-cdb6ec"
+    },
+    {
+      "competency": "2022-12",
+      "filename": "RDMG2212.dbc",
+      "sha256": "5b0d1de5b4ef4724899e0112c99680b5b3d9992bb8fe7eac7ce8a798430bdaf0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T214649Z-01c063"
+    },
+    {
+      "competency": "2023-01",
+      "filename": "RDMG2301.dbc",
+      "sha256": "584a609cd41cba26ae2a4477781216d797f8aa7c3dc15e0c2d6c5110b2ea6f89",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T214940Z-ace817"
+    },
+    {
+      "competency": "2023-02",
+      "filename": "RDMG2302.dbc",
+      "sha256": "995557e802930829fde0d3b8cfbdc60cb07581eee3abe2222f9ef79257d8d40a",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T215232Z-5a4a67"
+    },
+    {
+      "competency": "2023-03",
+      "filename": "RDMG2303.dbc",
+      "sha256": "9e51e902112c7aa1d8d5a844ad7eba4c5c2f6a2d97abc7a27b92866724b6bdac",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T215520Z-844220"
+    },
+    {
+      "competency": "2023-04",
+      "filename": "RDMG2304.dbc",
+      "sha256": "aa96717aeb5d840b7c64373dbfedae35cf69fb14329f46980d58f2bf2bea5e71",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T215920Z-e82311"
+    },
+    {
+      "competency": "2023-05",
+      "filename": "RDMG2305.dbc",
+      "sha256": "aef3a27ef7eadf8138dea44612fda9d4fe2cf51740d0009a545ee97e787771a1",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T220243Z-7ac9a4"
+    },
+    {
+      "competency": "2023-06",
+      "filename": "RDMG2306.dbc",
+      "sha256": "015d38ef492938d2114197b366201df8b9388b814bdc57871d25e029688de0b5",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T220451Z-dc7823"
+    },
+    {
+      "competency": "2023-07",
+      "filename": "RDMG2307.dbc",
+      "sha256": "dc750e61d7d707a49cf59824e911afff4fd2414d81521786a8eb11a62367b9ab",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T220651Z-5c2580"
+    },
+    {
+      "competency": "2023-08",
+      "filename": "RDMG2308.dbc",
+      "sha256": "3aae40b1a384bb43d8b459f168ddf933ea9d1331f0d91c05035421bfbb61cd5b",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T220809Z-b074c6"
+    },
+    {
+      "competency": "2023-09",
+      "filename": "RDMG2309.dbc",
+      "sha256": "7cbaeaa8c3e98a9386bb3dc5608c1c02236e49b751cb549a5b189c869a4ad4cc",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T220938Z-07cd1b"
+    },
+    {
+      "competency": "2023-10",
+      "filename": "RDMG2310.dbc",
+      "sha256": "d3202ab286de7ae666a4adee81436bdccd6e06c8697a721b8157b38cdfae61e3",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T221111Z-ba0e1e"
+    },
+    {
+      "competency": "2023-11",
+      "filename": "RDMG2311.dbc",
+      "sha256": "b96a38f0ebbc7640bfa9f5f2c37360495219f0b735cf391610b7e772d00f983c",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T221248Z-b4bd06"
+    },
+    {
+      "competency": "2023-12",
+      "filename": "RDMG2312.dbc",
+      "sha256": "998f67f357b18c79d2df4092126b078ca50deb2832b4c6c75718afc33c1c7712",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T221433Z-b48810"
+    },
+    {
+      "competency": "2024-01",
+      "filename": "RDMG2401.dbc",
+      "sha256": "aa6b3057f5870bb8e63c19681df20e9b34a3ae05e978466ff92222f8ffc3066c",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261210T081424Z-ede190"
+    },
+    {
+      "competency": "2024-02",
+      "filename": "RDMG2402.dbc",
+      "sha256": "fb3155b7e8195a7f21410799bc20651f745e716cb1ca4d9ab63df21ca059eabd",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T002026Z-bc5417"
+    },
+    {
+      "competency": "2024-03",
+      "filename": "RDMG2403.dbc",
+      "sha256": "1a4d37e413a87d3f34650410fffec43fe5c2ae7665cc4ddadf8c2af4d21bcc5f",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T002142Z-6ee2dd"
+    },
+    {
+      "competency": "2024-04",
+      "filename": "RDMG2404.dbc",
+      "sha256": "56c2cfa3c4f1c7b5ab2bac0b3cb2fcf8f5ebf1007a8b8a0a5e4e9ee1f97291ac",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T002341Z-fd8095"
+    },
+    {
+      "competency": "2024-05",
+      "filename": "RDMG2405.dbc",
+      "sha256": "bb300e3488c0a887c891ceb8d05a660faa595ea36cb7473a72235a0ef6464940",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T003102Z-1a1e04"
+    },
+    {
+      "competency": "2024-06",
+      "filename": "RDMG2406.dbc",
+      "sha256": "d7ca7fae642d427a515e2caae3b29817b2b9e94fe0b53c355e048990206686d4",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T003349Z-3abd42"
+    },
+    {
+      "competency": "2024-07",
+      "filename": "RDMG2407.dbc",
+      "sha256": "a67074a022488ef4c76d0681a43fd1d842d0f19376b3c625e5c79b915189324c",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T003612Z-4fb898"
+    },
+    {
+      "competency": "2024-08",
+      "filename": "RDMG2408.dbc",
+      "sha256": "5bd38dc7e96138b9ae2e40428e96dfcdc8192d0a2e1c6d7d47b2767a46a369dd",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T003836Z-59c64c"
+    },
+    {
+      "competency": "2024-09",
+      "filename": "RDMG2409.dbc",
+      "sha256": "badb4e6d1092883f225e4d325439733186e02ffc0959bdcdceccbf4758cdcf94",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T004143Z-45635f"
+    },
+    {
+      "competency": "2024-10",
+      "filename": "RDMG2410.dbc",
+      "sha256": "2e2170738c93070ec48aa2fcd03e427442e042a4a0030988f4c111a3b9ddfb55",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T004412Z-f1c89d"
+    },
+    {
+      "competency": "2024-11",
+      "filename": "RDMG2411.dbc",
+      "sha256": "2341875237369ab5168e5f0cd806c77a4bcf96f54f8ad9d012338950321cecf4",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T004630Z-03f81d"
+    },
+    {
+      "competency": "2024-12",
+      "filename": "RDMG2412.dbc",
+      "sha256": "fb8f9fd912c1ae6f2e6c4bfe36b89c837b9370632df47f21e8a60a2937b9e30a",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T004848Z-df04e0"
+    },
+    {
+      "competency": "2025-01",
+      "filename": "RDMG2501.dbc",
+      "sha256": "aceea22322803640d106cfe7cdbde8f1fa5cf23b66310d8ab7845f947d4ed7e1",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T221721Z-e52fe7"
+    },
+    {
+      "competency": "2025-02",
+      "filename": "RDMG2502.dbc",
+      "sha256": "298e6a83b2eb89e0835c95bc48fee04272e3cde4b3f56fa893987341c9cda3cf",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T221831Z-f8ea48"
+    },
+    {
+      "competency": "2025-03",
+      "filename": "RDMG2503.dbc",
+      "sha256": "983bc92deb5c3c05ef8c7c8e62100d380a0717fd8f5958af26409b8ae7f48b1d",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T221930Z-fc3045"
+    },
+    {
+      "competency": "2025-04",
+      "filename": "RDMG2504.dbc",
+      "sha256": "84ed43b84dfd1f06548e9a491b66c34e8e8a3ba48d9b5c28b4696f900f2816d9",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T222038Z-ad03f8"
+    },
+    {
+      "competency": "2025-05",
+      "filename": "RDMG2505.dbc",
+      "sha256": "70e4a8219da5c364f58867679020277160a3f36f5710d2be55e6365c159d29e0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T222155Z-6116e6"
+    },
+    {
+      "competency": "2025-06",
+      "filename": "RDMG2506.dbc",
+      "sha256": "ffdcea4846ae1bf86b93c80914ffd1865132261d475cf1f2306da9e43078a3ea",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T222320Z-5aa682"
+    },
+    {
+      "competency": "2025-07",
+      "filename": "RDMG2507.dbc",
+      "sha256": "5e1e7b7a7eec7eae4e885eadf87d8f28db6bc43df8c0c7e685af29d4e97b5ffb",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T222506Z-4c207c"
+    },
+    {
+      "competency": "2025-08",
+      "filename": "RDMG2508.dbc",
+      "sha256": "678955e6c06dab67452c0f98c9987f1f2cc520ebc99de7154ba8096323353e13",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T222724Z-3ffa72"
+    },
+    {
+      "competency": "2025-09",
+      "filename": "RDMG2509.dbc",
+      "sha256": "1f6f06e9232a02816b1557edd7df1cc017b5b4a67ebbbbfd17e9519d0eb8aa68",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T223225Z-f0898b"
+    },
+    {
+      "competency": "2025-10",
+      "filename": "RDMG2510.dbc",
+      "sha256": "b5279960732631eb1a342e65acf2a5e1aee8a96be1c0aa5b33121e819d9cda42",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T225737Z-a22f81"
+    },
+    {
+      "competency": "2025-11",
+      "filename": "RDMG2511.dbc",
+      "sha256": "c57b90de174090761206dc53ff5e34646bc7a1f63fbefccb847371ef9b964df0",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T230028Z-ac021d"
+    },
+    {
+      "competency": "2025-12",
+      "filename": "RDMG2512.dbc",
+      "sha256": "18ffdd2b66a0b937a19c320e05f1a32ccf1d5437ce33e6e0d7a007bd7f062442",
+      "coverage_status": "AVAILABLE_VALIDATED",
+      "execution_id": "exec-20261213T230256Z-dc0d4b"
+    }
+  ]
+}

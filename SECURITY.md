@@ -12,7 +12,7 @@ This repository (**SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015�
 
 ## Explicit Threat Model Boundaries
 - **Public Repository Cloning:** Once published on public GitHub, repository cloning, forking, or downloading cannot be technically prevented or reliably attributed to specific visitors.
-- **Client-Side Copy Lock (`SECURITY_PIN_SHA256`):** Intended solely as casual UX deterrence against accidental clipboard copy in shared previews—never relied upon as server-grade access control or secret protection.
+- **Sanitized Public Aggregates Only:** No client-side copy lock is relied upon; all public outputs are pre-sanitized LGPD/ECA aggregates without row-level quasi-identifiers (`N_AIH`, `CNES`, `NASC`, `CEP`).
 
 ## CodeQL & Dependency Update Governance
 - **CodeQL:** Runs via **GitHub Default CodeQL Setup** (duplicate `.github/workflows/codeql.yml` was intentionally removed in `v5.4.1`).

@@ -265,9 +265,9 @@
         '02. Research & Epidemiology', '02. Pesquisa & Epidemiologia',
         'Study B · Pediatric Scorpionism (T63.2 · X22, 0–17y)',
         'Estudo B · Escorpionismo Pediátrico (T63.2 · X22, 0–17a)',
-        'Minas Gerais statewide 2024 validated pediatric cohort (0–17y): 416 AIHs linked to scorpion envenomation (T63.2). Full 132-month CLI batch pending.',
-        'Coorte pediátrica estadual Minas Gerais 2024 validada (0–17a): 416 AIHs de escorpionismo (T63.2). Lote CLI completo de 132 meses pendente.',
-        'study b escorpionismo scorpionism t63.2 x22 minas gerais 416 248 223 1.88 2024 niche nicho'
+        'Minas Gerais statewide 2015–2025 validated cohort (0–17y, 132/132 DBCs): 5,515 T63.2 AIHs (416 in 2024; 11.10/100k/yr; 122.08/100k 11y cumulative).',
+        'Coorte estadual Minas Gerais 2015–2025 validada (0–17a, 132/132 DBCs): 5.515 AIHs T63.2 (416 em 2024; 11,10/100 mil/ano; 122,08/100 mil acumulada 11a).',
+        'study b escorpionismo scorpionism t63.2 x22 minas gerais 5515 416 248 223 1.88 2015-2025 132/132 niche nicho'
       );
 
       addDoc(
@@ -275,9 +275,9 @@
         '02. Research & Epidemiology', '02. Pesquisa & Epidemiologia',
         'Study C · Pediatric COVID-19 (B34.2 · U07.1/U07.2, 0–17y)',
         'Estudo C · COVID-19 Pediátrica (B34.2 · U07.1/U07.2, 0–17a)',
-        'Minas Gerais statewide 2024 validated pediatric cohort (0–17y): 150 AIHs (union B34.2 across DIAG_PRINC + DIAGSEC1..9; U07.1/U07.2 = 0).',
-        'Coorte pediátrica estadual Minas Gerais 2024 validada (0–17a): 150 AIHs (união B34.2 em DIAG_PRINC + DIAGSEC1..9; U07.1/U07.2 = 0).',
-        'study c covid covid-19 b34.2 u07.1 u07.2 coronavirus 150 123 27 0 minas gerais 2024 niche nicho'
+        'Minas Gerais statewide 2020–2025 active validated cohort (0–17y, 72/72 active DBCs; 2015–2019 = 0 control): 3,992 B34.2 AIHs (150 in 2024; 14.73/100k/yr; 88.37/100k 6y cumulative; U07.1/U07.2 = 0).',
+        'Coorte estadual Minas Gerais ativa 2020–2025 validada (0–17a, 72/72 DBCs ativos; 2015–2019 = 0 controle): 3.992 AIHs B34.2 (150 em 2024; 14,73/100 mil/ano; 88,37/100 mil acumulada 6a; U07.1/U07.2 = 0).',
+        'study c covid covid-19 b34.2 u07.1 u07.2 coronavirus 3992 150 123 27 0 minas gerais 2020-2025 niche nicho'
       );
 
       addDoc(

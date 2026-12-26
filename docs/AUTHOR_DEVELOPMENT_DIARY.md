@@ -1150,3 +1150,25 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   4. **P1-5, P1-6, P1-7, P1-9, P1-10:** Metadados completos no CSV exportado, frase direta da Tríade no modal, governança e congelamento registrados em `P0_AUDIT_AND_ERRATA_2026_12_23.md`, e testes adicionados em `tests/test_p1_closure.py`.
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Parar após a Etapa P1 e aguardar autorização de Gabriel para a **Auditoria Final de Ma'at**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+
+---
+
+### Entrada 70 — Caminho Alternativo: Auditoria Cega com 10 Agentes Especialistas e Endurecimento por Viabilidade de Intervalo (`0695db6` -> pós-auditoria) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+
+* **Origem:** Auditoria externa guiada e revisada pelo desenvolvedor (**Gabriel Gomes da Silva**, `2026-12-23`/`2026-12-26`), executada em passada cega paralela por **10 agentes especialistas** em contextos separados sobre o commit congelado `0695db6` (`v5.7.0`), com veto de **Ma'at** e integração única por **Ptah**.
+* **O que os 10 agentes encontraram (evidência reproduzida):**
+  1. **Privacidade `<5` e Anti-Diferenciação (`P0`):**
+     - `data/studies/study_a_pediatric_mh/study_a_summary.json` expunha inteiro bruto `<5` em `self_harm_x60_x84_aihs` e permitia reconstrução em `principal_cap_v_public_cell` (ignorado porque `scripts/verify_release_gates.py` pulava `data/`).
+     - `index.html` (`DEFAULT_HARNESS_SNAPSHOT`, `Menu Especial`), `workspace-shell.js` (`#research/niche-mental-health`, `#research/age-distribution`) e `AUTHOR_DEVELOPMENT_DIARY.md` (Entrada 19) ainda expunham `< 1 year = 5` e `1 to 4 years = 14`, desfazendo a supressão `supr.` de `thoth-wave-data.js` e permitindo reconstruir os 5 anos `<5` de `<1a`.
+     - `index.html` (`annual_analytics.highlights`) permitia subtração `37 - 34 = 3` para `F33 (15–17a)` e `49 - 47 = 2` para `F320`, além de `depressive_raw = 10` em `2025-12` (`14 - 10 = 4`), `2024-05`/`2024-09` e multiplicidade em `cid10_semantic.blocks_summary`.
+     - `assets/js/niche-icons.js` (2024) cruzado com `thoth-wave-data.js` permitia resolver `2025 10–14a` em COVID-19.
+     - `_harden_cross_year_privacy` e `suppress_2d_matrix` não rejeitavam intervalos estreitos de 2 valores (`hi - lo < 2`) nem acoplamento mês×trimestre (`Q = M1+M2+M3`), permitindo estreitamento em `RACA_COR`, `MORTE` (`study_b` e `study_c`) e meses de `study_a`/`study_c`.
+  2. **Engenharia, Taxas, Filtros, Acessibilidade e Governança (`P1`/`P2`):**
+     - `index.html` Harness Study B/C ainda mostrava taxa acumulada sem aviso e `Dez–Mar = 1.853`; `thoth-wave-ui.js` rotulava Estudo C (`2020–2025`) como `2015–2025`, plotava pontos suprimidos em `y = 0`, ocultava `n_display` em `VAL_TOT` e `IC 95%` em `full_period`; `bi/dax_measures.dax` omitia `(Den - Num) < 5` e `SEXO='2'`; `manifests/datasus_132_dbc_hashes.json` não existia versionado; `workspace-shell.js` mantinha `"416 internações infantis"` e prosa fixa `14–17 anos / 1 estabelecimento` em `F012`.
+* **O que foi corrigido (Ptah):**
+  - Endurecimento matemático com verificação exata de intervalo (`hi - lo >= 2`, nunca estreitando `<5` a 1–2 valores) em `etapa2_age_matrix.py`, `thoth_wave_engine.py` (incluindo mês×trimestre e `IDENT='1'` prioritário), `study_a_pediatric_mh/protocol.py` e `DEFAULT_HARNESS_SNAPSHOT`.
+  - Sincronização entre `niche-icons.js`, `thoth-wave-data.js`, `index.html`, `workspace-shell.js` e `AUTHOR_DEVELOPMENT_DIARY.md` (`supr.` consistente para `<1a` e `1–4a` em `2015–2025`).
+  - Publicação dos 132 hashes SHA-256 em `manifests/datasus_132_dbc_hashes.json`, correção de `RACACOR.CNV` SHA-256 (64 hex) em `P0_AUDIT_AND_ERRATA_2026_12_23.md`, atualização de `PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md`, `data_dictionary.md`, `SCIENTIFIC_REVALIDATION_P1.md` (`n=241/715`), `SECURITY.md`, `bi/dax_measures.dax`, `workspace.css` (`:focus-visible` WCAG AA) e `scripts/verify_release_gates.py` (varredura em `data/studies/*.json` e links em raiz).
+* **Estado do Selo:** Mantido em **`IN DEVELOPMENT`** até autorização expressa de Gabriel e nova rodada de validação cega de **Ma'at**.
+
+*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*

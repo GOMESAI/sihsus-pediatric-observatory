@@ -205,6 +205,26 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
                             errs.append(f"Snapshot {scope_name} column {age_en} has interval leak")
         else:
             errs.append("index.html missing <HARNESS_SNAPSHOT_START/END> markers")
+
+    # Scan data/studies/**/*.json for any raw 1..4 small-cell counts
+    studies_dir = root / "data" / "studies"
+    if studies_dir.exists():
+        def _scan_json_lt5(obj: object, path_str: str) -> None:
+            if isinstance(obj, dict):
+                for k, v in obj.items():
+                    if (k in ("count", "n", "total") or k.endswith("_aihs")) and isinstance(v, int) and 1 <= v <= 4:
+                        errs.append(f"Small-cell 1..4 integer in {path_str}.{k}")
+                    else:
+                        _scan_json_lt5(v, f"{path_str}.{k}")
+            elif isinstance(obj, list):
+                for idx, item in enumerate(obj):
+                    _scan_json_lt5(item, f"{path_str}[{idx}]")
+
+        for jp in sorted(studies_dir.rglob("*.json")):
+            try:
+                _scan_json_lt5(json.loads(jp.read_text(encoding="utf-8")), str(jp.relative_to(root)))
+            except Exception as exc:
+                errs.append(f"Invalid JSON in {jp.relative_to(root)}: {exc}")
     return errs
 
 
@@ -236,14 +256,14 @@ def check_security(root: Path) -> list[str]:
 def check_markdown_links(root: Path) -> list[str]:
     errs: list[str] = []
     md_files: list[Path] = []
-    for name in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md"):
+    for name in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "P0_AUDIT_AND_ERRATA_2026_12_23.md"):
         p = root / name
         if p.exists():
             md_files.append(p)
     docs_dir = root / "docs"
     if docs_dir.exists():
         md_files.extend(_iter_repo_files(docs_dir, (".md",)))
-    rx = re.compile(r"\[[^\]]+\]\((\./[^)#\s]+|\.\./[^)#\s]+)\)")
+    rx = re.compile(r"\[[^\]]+\]\((\./[^)#\s]+|\.\./[^)#\s]+|docs/[^)#\s]+)\)")
     for md in md_files:
         txt = md.read_text(encoding="utf-8")
         for rel_target in rx.findall(txt):
@@ -266,6 +286,8 @@ def check_manifest(root: Path) -> list[str]:
         "CITATION.cff",
         "CHANGELOG.md",
         "PROJECT_METADATA.json",
+        "P0_AUDIT_AND_ERRATA_2026_12_23.md",
+        "manifests/datasus_132_dbc_hashes.json",
     )
     for req_p in required_core:
         if (root / req_p).exists() and req_p not in tracked_paths:

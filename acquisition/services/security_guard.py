@@ -277,6 +277,7 @@ def generate_project_integrity_manifest(
         "SECURITY.md",
         "SECURITY_CHANGELOG.md",
         "PROJECT_METADATA.json",
+        "P0_AUDIT_AND_ERRATA_2026_12_23.md",
     }
 
     artifacts: List[Dict[str, Any]] = []

@@ -19,6 +19,7 @@
 | C1 | `COD_IDADE` *(comp.)* | `char(1)` — Unidade de medida da idade | Required to decode `IDADE` reliably | `'2'`=days (`0..30` → `<1 yr`), `'3'`=months (`1..11` → `<1 yr`), `'4'`=years (`1..99`), `'5'`=`100+` (`100 + IDADE`) | **Verified** (`RDMG2401.dbc` & `IT_SIHSUS_1603.pdf`) |
 | C2 | `DIAGSEC1..9` *(comp.)* | `char(4)` + `TPDISEC1..9` (`DIAG_SECUN` zeroed from `201501`) | Supplementary secondary ICD-10 context (not mixed into primary indicators) | `DIAG_SECUN = '0000'` across all `122,143` rows; secondary codes recorded in `DIAGSEC1..DIAGSEC9` | **Verified** (`RDMG2401.dbc` & `IT_SIHSUS_1603.pdf`) |
 | C3 | `SEQ_AIH5` *(comp.)* | `char(3)` — *"Sequencial de longa permanência (AIH tipo 5)"* | Tracks long-stay AIH sequence paired with `IDENT='5'` | Empirically `'000'` across all `122,143` rows in `RDMG2401.dbc` (including `571` `IDENT='5'` rows) | **Partially verified** (layout confirmed in `IT_SIHSUS_1603.pdf`; domain usage **pending external manual verification**) |
+| C4 | `RACA_COR` *(comp.)* | `char(2)` — *Raça/cor do paciente* (`TAB_SIH.zip` / `CNV/RACACOR.CNV`) | Equity stratification (provenance-audited) | `'01'`=Branca, `'02'`=Preta, `'03'`=Parda, `'04'`=Amarela, `'05'`=Indígena, `'00'`/`'99'`/blank=Sem informação | **Verified** (`docs/dictionaries/RACACOR.CNV`, SHA-256 `9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a529b131e63f7`) |
 
 ## Methodological Audit of `IDENT` & `SEQ_AIH5`
 

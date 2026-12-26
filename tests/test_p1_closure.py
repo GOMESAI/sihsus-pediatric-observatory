@@ -37,7 +37,7 @@ def test_p1_5_p1_6_seal_and_csv_export_metadata() -> None:
     assert "Ptah executes. Ma\\'at audits with veto. Thoth communicates verified evidence." in seal
 
     ui = Path("assets/js/thoth-wave-ui.js").read_text(encoding="utf-8")
-    assert "extraction_date=2026-12-21/22" in ui
+    assert "2026-12-13_to_2026-12-22" in ui
     assert "0=true_zero, <5_or_supr.=privacy_suppressed(never_0), N/A=missing" in ui
 
 

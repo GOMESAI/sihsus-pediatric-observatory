@@ -271,8 +271,8 @@
         "stratumPt": "5 a 9 anos",
         "icuDisplay": "116",
         "icuSuppressed": false,
-        "deathDisplay": "22",
-        "deathSuppressed": false,
+        "deathDisplay": "supr.",
+        "deathSuppressed": true,
         "losMedian": 2.0
       },
       {

@@ -27,7 +27,7 @@
    * Passa obrigatoriamente por `apply_public_privacy_filter()` em `acquisition/services/dashboard_sync.py`.
    * **Remoção total de registros por linha:** Zera `research_explorer_records`, `flagged_records` e `detail_rows` (`Y10–Y34`, `T36–T50`, `X60–X84`, `secondary_chapter_v`).
    * **Remoção de quase-identificadores:** Bloqueia `N_AIH`, `NASC`, `nascYm`, `CEP`, `CPF_AUT`, `CNES`, `cnes`, `PROC_REA` e `procRea` de qualquer payload ou relatório Markdown público.
-   * **Supressão primária e complementar `<5`:** Células de contingência com contagem `1 <= n < 5` são mascaradas como **`<5`** e os valores numéricos originais são substituídos por `None`; quando apenas `1` célula em uma linha/coluna está entre `1` e `4`, a próxima menor célula positiva sofre **supressão complementar** para impedir engenharia reversa por subtração do total marginal.
+   * **Supressão primária, complementar e por viabilidade de intervalo (`v2.0.0`):** Células de contingência com contagem `1 <= n < 5` são mascaradas como **`<5`** (`[1..4]`) e os valores numéricos originais são substituídos por `None`; células complementares (`>=5`) são mascaradas como **`supr.` / `suppr.`** (`[5..+inf)`). O solver (`find_interval_leaks`, `_is_line_pinned`, `_harden_cross_year_privacy` e `_harden_monthly_quarterly_privacy`) modela intervalos inteiros exatos em tabelas 1D/2D, séries ano×mês×trimestre e percentuais/taxas derivados, exigindo largura `>= 3` (`hi - lo >= 2`) e suprimindo células complementares adicionais sempre que houver reconstrução única ou estreitamento `<= 2` valores possíveis.
 
 ---
 

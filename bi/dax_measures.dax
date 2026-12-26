@@ -36,28 +36,33 @@ Depressive F32-F33 AIHs =
 Depressive Share within Cap V % =
     VAR Num = [Depressive F32-F33 AIHs]
     VAR Den = [Chapter V Primary AIHs]
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))
+    VAR Comp = Den - Num
+    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 -- 2. Factorial & Care-Profile Measures
 Chapter V Female Share % =
-    VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[sex_code] = "3")
+    VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[sex_code] IN {"2", "3"})
     VAR Den = [Chapter V Primary AIHs]
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))
+    VAR Comp = Den - Num
+    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 Chapter V Urgency Share % =
     VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[care_urgency_code] = "02")
     VAR Den = [Chapter V Primary AIHs]
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))
+    VAR Comp = Den - Num
+    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 Local Care Retention % =
     VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[in_municipality_care] = 1)
     VAR Den = [Chapter V Primary AIHs]
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))
+    VAR Comp = Den - Num
+    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 Short Stay 1-3d Share % =
     VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[los_bucket] = "1-3d")
     VAR Den = [Chapter V Primary AIHs]
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(Num, Den, 0))
+    VAR Comp = Den - Num
+    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 -- 3. Independent Secondary & External-Cause Surveillance (Never merged into Chapter V)
 Secondary Cap V AIHs =

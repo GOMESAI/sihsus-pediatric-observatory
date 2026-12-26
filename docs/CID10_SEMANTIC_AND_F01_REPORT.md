@@ -11,7 +11,7 @@ Entre as `46.134` AIHs pediátricas validadas (`2015–2025`), **`715` AIHs** t�
 
 | Bloco OMS | Descrição Oficial | Total AIHs (`2015–2025`) | `% Cap. V` | Observação Metodológica / Plausibilidade |
 | :--- | :--- | :---: | :---: | :--- |
-| **`F00–F09`** | Transtornos mentais orgânicos, inclusive os sintomáticos | **107** | `15,0%` | Inclui `17` casos `F012` (`14–17a`), `<5` `F00/F03` (`11–17a`) e `48` `F068` (`2015–2016`) pareados a SIGTAP odontológico (`0414020413`). |
+| **`F00–F09`** | Transtornos mentais orgânicos, inclusive os sintomáticos | **107** | `15,0%` | Inclui `17` casos `F012` (faixa agregada `10–17a`), `<5` `F00/F03` (`11–17a`) e `48` `F068` (`2015–2016`) pareados a SIGTAP odontológico (`0414020413`). |
 | **`F10–F19`** | Transtornos devidos ao uso de substância psicoativa | **61** | `8,5%` | Predomínio em adolescentes (`15–17a`); ocorrências em `0–4a` sinalizadas como `INCONSISTENCIA_PROVAVEL` (`SEM_UNDER5_002`). |
 | **`F20–F29`** | Esquizofrenia, transtornos esquizotípicos e delirantes | **147** | `20,6%` | Concentrado em `10–17a`; casos em `0–4a` sinalizados (`SEM_UNDER5_002`) e `5–9a` marcados para revisão (`SEM_EARLY_MOOD_SH_005`). |
 | **`F30–F39`** | Transtornos do humor [afetivos] | **314** | `43,9%` | Maior bloco da série (liderado por episódios depressivos `F32–F33`). Casos `<5a` sinalizados (`SEM_UNDER5_002`). |
@@ -41,8 +41,8 @@ As regras (`SEMANTIC_PLAUSIBILITY_RULES v1.0.0`) utilizam as 4 faixas etárias p
 
 * **Achado em `2024` (`n = 9`) e na série `2015–2025` (`n = 17` entre `2023–2025`):**
   1. **Subcategoria exclusiva:** `100%` (`17/17`) estão codificados como **`F012`** (*Demência vascular subcortical*).
-  2. **Faixa etária:** Todos pertencem a adolescentes de **`14 a 17 anos`** (`COD_IDADE = 4`, zero erros de conversão de idade).
-  3. **Concentração institucional:** `100%` (`17/17`) ocorrem em **`1` único estabelecimento hospitalar** *(código identificador omitido da camada pública)*, todos com especialidade **`ESPEC = 87`**, caráter de urgência **`CAR_INT = 02`**, **`IDENT = 1`**, **`SEQ_AIH5 = 000`**, **`0` diagnósticos secundários (`DIAGSEC1`)** e **`VAL_TOT = 0,0`** em todas as 17 AIHs.
+  2. **Faixa etária:** Todos pertencem à faixa etária agregada **`10 a 17 anos`** (`COD_IDADE = 4`, zero erros de conversão de idade; subfaixa estreita omitida por mitigação de quase-identificador).
+  3. **Concentração institucional:** `100%` (`17/17`) ocorrem em **grupo de estabelecimento anonimizado** *(contagem exata de CNES e código identificador omitidos da camada pública por mitigação `P1-3`)*, todos com especialidade **`ESPEC = 87`**, caráter de urgência **`CAR_INT = 02`**, **`IDENT = 1`**, **`SEQ_AIH5 = 000`**, **`0` diagnósticos secundários (`DIAGSEC1`)** e **`VAL_TOT = 0,0`** em todas as 17 AIHs.
   4. **Faturamento SIGTAP associado (agregado):** `supr.` AIHs faturaram **`0303170131`** (*Tratamento clínico em saúde mental em situação de risco elevado de suicídio*) e `<5` AIHs faturaram **`0303170140`** (*Contenção de comportamento desorganizado e/ou disruptivo*) *(supressão complementar aplicada para impedir reconstrução `17 − n`)*.
   5. **Conclusão Técnica (`INCONSISTENCIA_PROVAVEL`):** Não há bug de ETL no Python (`0` erros de leitura ou `COD_IDADE`). A evidência aponta para **seleção administrativa recorrente ou inconsistência de codificação CID-10 × procedimento psiquiátrico** na origem hospitalar, justificando sinalização sem remoção silenciosa.
 
