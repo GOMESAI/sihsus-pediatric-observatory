@@ -26,7 +26,7 @@ A partir da consolidação `v4.1.0`, **nenhuma atualização técnica, metodoló
 
 ---
 
-## 2. Procedimento Verificado em 9 Etapas (Pós-Validação)
+## 2. Procedimento Verificado em 10 Etapas (Pós-Validação)
 
 1. Identificar exatamente o que mudou no código/dados.
 2. Verificar os arquivos, módulos, bancos e commits envolvidos *(sem caminhos locais com nome de usuário)*.
@@ -42,5 +42,5 @@ A partir da consolidação `v4.1.0`, **nenhuma atualização técnica, metodoló
 ### Regra Permanente `R-DIARY-01` (Bloqueio de Fechamento & Juízes Gêmeos)
 
 A partir de `2026-12-21` (**Entrada `42`** de `docs/AUTHOR_DEVELOPMENT_DIARY.md`):
-- **Toda alteração verificada** (código, pipeline, UI, testes, CI, privacidade, segurança, governança, merges ou marcos de release) **exige** registro rigoroso em **primeira pessoa (`eu`)** em `docs/AUTHOR_DEVELOPMENT_DIARY.md`, preservando as etiquetas de proveniência, os 13 gatilhos, o procedimento de 9 etapas, zero PII/`1–4`/caminhos locais e a proibição de reescrever o passado para esconder erro.
+- **Toda alteração verificada** (código, pipeline, UI, testes, CI, privacidade, segurança, governança, merges ou marcos de release) **exige** registro rigoroso em **primeira pessoa (`eu`)** em `docs/AUTHOR_DEVELOPMENT_DIARY.md`, preservando as etiquetas de proveniência, os 13 gatilhos, o procedimento de 10 etapas, zero PII/`1–4`/caminhos locais e a proibição de reescrever o passado para esconder erro.
 - **Critério bloqueante:** **`Ma'at (Auditor)`** (*Juiz Auditor*, `.agent/rules/twin-judges-protocol.md`) **bloqueia** o fechamento de qualquer parte, versão ou ciclo sem a entrada correspondente em 1ª pessoa (sob custódia editorial de **`Thoth — Assinatura/Expansão/Evidência Pública`**) e a sincronização de `diaryEntryCount` em `assets/js/project-profile.js` e testes.

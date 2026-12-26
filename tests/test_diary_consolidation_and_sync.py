@@ -64,3 +64,24 @@ def test_workspace_build_journal_integrates_v4_1_without_duplication() -> None:
     assert "<details" in bj_block
     assert "63 pytest" not in bj_block
     assert "AUTHORIZE_FULL_2015_2025" not in shell_js
+    assert "10 Post-Verification Steps" in bj_block
+    assert "10 Etapas Pós-Validação" in bj_block
+
+
+def test_diary_pdf_links_mirrored_and_btn_primary_anchor_contrast() -> None:
+    css = Path("assets/css/index-core.css").read_text(encoding="utf-8")
+    assert "a.btn-primary" in css
+    assert "a.btn-primary:hover" in css
+
+    proto = Path("docs/DIARY_SYNC_PROTOCOL.md").read_text(encoding="utf-8")
+    rule = Path(".agent/rules/diary-sync-protocol.md").read_text(encoding="utf-8")
+    assert "Procedimento Verificado em 10 Etapas" in proto
+    assert "Mandatory 10-Step Post-Verification Execution Protocol" in rule
+
+    idx_html = Path("index.html").read_text(encoding="utf-8")
+    ql_start = idx_html.index("function renderQuickLogs()")
+    ql_block = idx_html[ql_start : idx_html.index("function renderNotebook()")]
+    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" in ql_block
+    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" in ql_block
+    assert "docs/AUTHOR_DEVELOPMENT_DIARY.md" in ql_block
+    assert '#docs/build-journal' in ql_block

@@ -148,12 +148,24 @@
       color: var(--primary-text);
       border-color: var(--primary);
     }
-    button.btn-primary {
+    button.btn-primary,
+    a.btn-primary {
       background: var(--primary);
       color: var(--primary-text);
-      border-color: var(--primary);
+      border: 1px solid var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
-    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-primary:hover,
+    a.btn-primary:hover {
+      background: var(--primary-hover);
+      color: var(--primary-text);
+      border-color: var(--primary-hover);
+    }
     button.danger-confirm {
       border-color: var(--danger);
       color: var(--danger);

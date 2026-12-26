@@ -2135,11 +2135,11 @@
               </div>
             </details>
             <details class="subcard" style="margin-top:8px; padding:9px 12px;">
-              <summary style="cursor:pointer; font-weight:700; font-size:13px;">${isEn ? 'Permanent Continuous Diary Sync Rule (13 Triggers · 9 Post-Verification Steps)' : 'Regra Permanente de Sincronização Contínua do Diário (13 Gatilhos · 9 Etapas Pós-Validação)'}</summary>
+              <summary style="cursor:pointer; font-weight:700; font-size:13px;">${isEn ? 'Permanent Continuous Diary Sync Rule (13 Triggers · 10 Post-Verification Steps)' : 'Regra Permanente de Sincronização Contínua do Diário (13 Gatilhos · 10 Etapas Pós-Validação)'}</summary>
               <p class="muted" style="margin:8px 0 0; font-size:12.5px; line-height:1.55;">
                 ${isEn
-                  ? 'Enforced via .agent/rules/diary-sync-protocol.md and .github/pull_request_template.md: every relevant code, validation, privacy, UI, or scientific update must update docs/AUTHOR_DEVELOPMENT_DIARY.md in first person AFTER tests pass (never marking planned work as complete) and verify zero PII via audit_public_artifact_privacy.'
-                  : 'Instituída em .agent/rules/diary-sync-protocol.md e .github/pull_request_template.md: toda alteração relevante de código, validação, privacidade, interface ou investigação clínica exige atualizar docs/AUTHOR_DEVELOPMENT_DIARY.md em 1ª pessoa APÓS os testes passarem (proibido marcar trabalho planejado como concluído) e confirmar zero PII.'}
+                  ? 'Enforced via .agent/rules/diary-sync-protocol.md and .github/pull_request_template.md: every relevant code, validation, privacy, UI, or scientific update must update docs/AUTHOR_DEVELOPMENT_DIARY.md in first person AFTER tests pass (never marking planned work as complete), verify zero PII via audit_public_artifact_privacy, and regenerate both bilingual PDFs via export-diary-pdf --lang both.'
+                  : 'Instituída em .agent/rules/diary-sync-protocol.md e .github/pull_request_template.md: toda alteração relevante de código, validação, privacidade, interface ou investigação clínica exige atualizar docs/AUTHOR_DEVELOPMENT_DIARY.md em 1ª pessoa APÓS os testes passarem (proibido marcar trabalho planejado como concluído), confirmar zero PII e regenerar os PDFs bilíngues via export-diary-pdf --lang both.'}
               </p>
             </details>
           </div>

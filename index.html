@@ -2140,6 +2140,12 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           </div>
         </div>
         ` : `<p class="muted" style="margin:6px 0 0; font-size:12px;">${isEnQl ? 'Read-only public log snapshot. Enable Local Draft below to add personal notes in this browser.' : 'Registro público em modo somente leitura. Ative o Rascunho Local abaixo para adicionar anotações privadas neste navegador.'}</p>`}
+        <div class="btn-row" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+          <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEnQl ? 'Read docs/AUTHOR_DEVELOPMENT_DIARY.md (Consolidated) ↗' : 'Ler docs/AUTHOR_DEVELOPMENT_DIARY.md (Diário Completo) ↗'}</a>
+          <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--viz-cyan, #22d3ee); color:var(--text); font-size:12px; font-weight:600; display:inline-flex; align-items:center;" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" target="_blank" rel="noopener noreferrer">PDF · Português (PT-BR) ⬇</a>
+          <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--thoth-green, #22c55e); color:var(--text); font-size:12px; font-weight:600; display:inline-flex; align-items:center;" href="docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" download="AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" target="_blank" rel="noopener noreferrer">${isEnQl ? 'PDF · English (EN Companion) ⬇' : 'PDF · English (Guia EN + Original) ⬇'}</a>
+          <a style="text-decoration:none; padding:7px 12px; border-radius:8px; border:1px solid var(--border-strong); color:var(--text); font-size:12px; font-weight:600; display:inline-flex; align-items:center;" href="#docs/build-journal">${isEnQl ? 'Build Journal & Provenance →' : 'Diário de Construção & Proveniência →'}</a>
+        </div>
         ${logsHtml}
       `;
 

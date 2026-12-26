@@ -23,7 +23,7 @@ Evaluate and update the diary whenever any of the following occurs:
 12. Identifying new data limitations, coding anomalies, or operational risks.
 13. Reorganizing repository documentation or governance manifests.
 
-## Mandatory 9-Step Post-Verification Execution Protocol
+## Mandatory 10-Step Post-Verification Execution Protocol
 1. **Identify what actually changed** (compare diffs, do not rely on intent alone).
 2. **Verify files, modules, and commits involved** (use relative paths only; never expose local Windows usernames).
 3. **Record context and motivation** (what problem or gap triggered the work).
@@ -42,7 +42,7 @@ Evaluate and update the diary whenever any of the following occurs:
 ## Permanent Non-Negotiable Rule — `R-DIARY-01` (Mandatory First-Person Diary Gate)
 
 Effective `2026-12-21` (instituted in Diary **Entry `42`**):
-1. **Every verified change** affecting code, pipeline, UI, tests, CI/workflows, privacy, security, merges, governance rules, or release milestones **MUST** be rigorously documented in first person (`eu`) inside `docs/AUTHOR_DEVELOPMENT_DIARY.md`, following all 13 triggers and the 9-step post-verification protocol above.
+1. **Every verified change** affecting code, pipeline, UI, tests, CI/workflows, privacy, security, merges, governance rules, or release milestones **MUST** be rigorously documented in first person (`eu`) inside `docs/AUTHOR_DEVELOPMENT_DIARY.md`, following all 13 triggers and the 10-step post-verification protocol above.
 2. **Release / closure gate:** No task, part, version bump, or merge cycle may be declared complete — nor approved by independent **`Ma'at (Auditor)`** (*Juiz Auditor*) — without the corresponding verified first-person diary entry (editorial custody: **`Thoth (Assinatura/Expansão/Evidência Pública)`**) and synchronized `diaryEntryCount` SSOT in `assets/js/project-profile.js` (plus tests).
 3. **Immutable provenance & privacy:** Never rewrite past entries to hide mistakes (use additive entries/errata referencing earlier entries), preserve explicit provenance tags (`[Registro original do autor]`, `[Registro técnico verificado]`, `[Reconstrução retrospectiva]`, `[Limitação documental]`), and enforce zero PII, zero local usernames/paths, zero secrets/PINs, and zero derivable `1–4` cells.
 4. **Twin Judges integration:** Cross-referenced in `.agent/rules/twin-judges-protocol.md`, `docs/DIARY_SYNC_PROTOCOL.md`, and `docs/TWIN_JUDGES_LEARNING_LOG.md`.

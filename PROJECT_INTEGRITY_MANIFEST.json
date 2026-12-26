@@ -2,16 +2,16 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.0",
-  "release_date": "2026-12-26T10:04:53+00:00",
+  "release_date": "2026-12-26T10:41:03+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "6c11b4b713b6cb7674d10100d237758f634a8aa0",
+  "git_commit": "2fabe5e4b26ef98595c0492d54251ccc5ece7634",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 209,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
-      "size_bytes": 4944,
-      "sha256": "84b7c842cf0d72d0b653bc6508a8ec4f35e05fe3dfccee70b8e48322e700b027"
+      "size_bytes": 4946,
+      "sha256": "b4c0eacea29299282a96369d321360a5923c6aa2e55a7a8ad1eaad0e337f7b6d"
     },
     {
       "path": ".agent/rules/triad-harness-designer-judge.md",
@@ -115,8 +115,8 @@
     },
     {
       "path": "assets/css/index-core.css",
-      "size_bytes": 22834,
-      "sha256": "6f119a09d11b24b224a001da42e61ea18b992cc58fcb732c1ab444a45550a584"
+      "size_bytes": 23120,
+      "sha256": "c0bfaa75b6b24ecf2ab7fb2d85a6040208c7a5ed086d66a7578c56c928aba7ad"
     },
     {
       "path": "assets/css/workspace.css",
@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 259892,
-      "sha256": "b9a15921a94d83623f8e89f904474c14e36f8f8564270152c75e26076e38f1e8"
+      "size_bytes": 260023,
+      "sha256": "ed0077ce56831c69b297bb8b1a17ee4f87e76ae3759c5a8514abb429646e0ead"
     },
     {
       "path": "AUTHORS.md",
@@ -330,8 +330,8 @@
     },
     {
       "path": "docs/DIARY_SYNC_PROTOCOL.md",
-      "size_bytes": 4170,
-      "sha256": "70b06ca03fbeceb625e3154216697ec04cf905e5a3bbae006452b6986e355611"
+      "size_bytes": 4172,
+      "sha256": "d454e309388f94357475792138b3fa619147c904e5f5b8b2fb83b1fb00f3bec1"
     },
     {
       "path": "docs/dictionaries/IT_SIHSUS_1603.pdf",
@@ -555,8 +555,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 680076,
-      "sha256": "be288a5a85da7afec25dfb62f33e88d1e7743a926c3b1279f930bb9d31122752"
+      "size_bytes": 681819,
+      "sha256": "b4a2c6bc6922cca8f1ae65aad28527fae580da3160d992fff97a889670fc753f"
     },
     {
       "path": "INTELLECTUAL_PROPERTY.md",
@@ -840,8 +840,8 @@
     },
     {
       "path": "tests/test_diary_consolidation_and_sync.py",
-      "size_bytes": 2543,
-      "sha256": "639f5494ab22ab4a32583105486077d66968773b2de1cdf71de32b0c13351012"
+      "size_bytes": 3615,
+      "sha256": "8b513f58f922f9a6e639a39a902c13ab6c4088149fa686bfaabe7575aa911ef6"
     },
     {
       "path": "tests/test_epidemiology.py",
