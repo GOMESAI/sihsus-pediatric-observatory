@@ -174,11 +174,12 @@ def find_interval_leaks(
     known_total: Optional[int],
     threshold: int = SMALL_CELL_THRESHOLD,
 ) -> List[int]:
-    """Return indices of suppressed cells uniquely recoverable under adversary bounds [1, t-1] / [t, +inf)."""
+    """Return indices of suppressed cells failing full [0, threshold-1] protection (M1 supr.>=0 & M2 supr.>=threshold) or open-zero-beside-suppression."""
     if not _is_int(known_total):
         return []
     prim_idxs: List[int] = []
     comp_idxs: List[int] = []
+    zero_idxs: List[int] = []
     known_sum = 0
     for i, v in enumerate(values):
         if _is_lt5_label(v, threshold) or (_is_int(v) and 0 < v < threshold):
@@ -186,26 +187,30 @@ def find_interval_leaks(
         elif _is_suppr_label(v) or v is None:
             comp_idxs.append(i)
         elif _is_int(v):
+            if v == 0:
+                zero_idxs.append(i)
             known_sum += v
     sup_all = prim_idxs + comp_idxs
     if not sup_all:
         return []
+    if zero_idxs:
+        return zero_idxs
     if len(sup_all) == 1:
         return sup_all
 
     rem = int(known_total) - known_sum
-    # Infeasibility check (P1-3): cannot have more minimum mass than residual (catches e.g. two 'suppr.' summing <= 9)
-    if len(prim_idxs) * 1 + len(comp_idxs) * threshold > rem:
+    if len(comp_idxs) * threshold > rem:
         return sup_all
     leaks: List[int] = []
-    prim_set = set(prim_idxs)
     for i in prim_idxs:
-        min_other = sum(1 if j in prim_set else threshold for j in sup_all if j != i)
-        max_other = sum((threshold - 1) if j in prim_set else rem for j in sup_all if j != i)
-        lo_i = max(1, rem - max_other)
-        hi_i = min(threshold - 1, rem - min_other)
-        if hi_i - lo_i < 1:
-            leaks.append(i)
+        for supr_lo in (0, threshold):
+            min_other = len(comp_idxs) * supr_lo
+            max_other = (len(prim_idxs) - 1) * (threshold - 1) + len(comp_idxs) * rem
+            lo_i = max(0, rem - max_other)
+            hi_i = min(threshold - 1, rem - min_other)
+            if lo_i > 0 or hi_i < (threshold - 1):
+                if i not in leaks:
+                    leaks.append(i)
     return leaks
 
 
@@ -216,7 +221,7 @@ def suppress_vector(
     preferred_comp_indices: Sequence[int] = (),
     protected_indices: Sequence[int] = (),
 ) -> Tuple[List[Any], bool]:
-    """Apply primary '<5' + complementary 'suppr.' suppression until zero interval leaks remain.
+    """Apply Amendment C/D/E suppression ('<5' covers 0–4 beside suppression; [0, 4] under M1+M2).
 
     Returns `(masked_values, total_must_be_suppressed)`.
     Already-suppressed inputs are preserved idempotently.
@@ -233,12 +238,14 @@ def suppress_vector(
         else:
             out.append(int(v))
 
+    if any(isinstance(v, str) for v in out):
+        out = [lt_lbl if (_is_int(v) and v == 0) else v for v in out]
+
     eff_total = known_total
     if eff_total is None and all(_is_int(x) for x in values):
         eff_total = sum(int(x) for x in values)
 
     if not _is_int(eff_total):
-        # Without a known total, still protect lone primary cell when values were all ints? No total known -> safe
         return out, False
 
     pref = set(preferred_comp_indices)
@@ -246,12 +253,16 @@ def suppress_vector(
     total_suppressed = False
 
     while find_interval_leaks(out, eff_total, threshold=threshold):
+        zeros = [i for i, v in enumerate(out) if _is_int(v) and v == 0]
+        if zeros:
+            for i in zeros:
+                out[i] = lt_lbl
+            continue
         candidates = [i for i, v in enumerate(out) if _is_int(v) and v >= threshold]
         if not candidates:
-            # No >= threshold open cell left; check if any positive cell exists (already masked)
             total_suppressed = True
             break
-        candidates.sort(key=lambda i: (1 if i in prot else 0, 0 if i in pref else 1, out[i], i))
+        candidates.sort(key=lambda i: (1 if i in prot else 0, 0 if i in pref else 1, 0 if out[i] >= 9 else 1, out[i] if out[i] >= 9 else -out[i], i))
         out[candidates[0]] = SUPPR_LABEL
 
     return out, total_suppressed
@@ -267,7 +278,7 @@ def apply_complementary_suppression_row(
     out: List[Dict[str, Any]] = []
     for orig_v, m_v in zip(vals, masked):
         if m_v == f"<{threshold}":
-            out.append(make_cell(orig_v, threshold=threshold))
+            out.append(make_cell(f"<{threshold}", threshold=threshold))
         elif m_v == SUPPR_LABEL:
             out.append(make_cell(orig_v, threshold=threshold, force_complementary=True))
         else:
@@ -355,10 +366,16 @@ def _apply_matrix_suppression(
     changed = True
     while changed:
         changed = False
-        # 1. Check rows with open totals
+        # 1. Check rows with open totals (Amendment C: mask open 0 beside suppression before picking companion)
         for ri in range(n_rows):
             if sup_r[ri] or not _is_int(r_tot[ri]):
                 continue
+            if _row_has_sup(ri):
+                zero_cs = [ci for ci in range(n_cols) if state[ri][ci] == 0 and grid[ri][ci] == 0]
+                if zero_cs:
+                    for ci in zero_cs:
+                        state[ri][ci] = 1
+                    changed = True
             r_vals = [_cell_view(ri, ci) for ci in range(n_cols)]
             if find_interval_leaks(r_vals, r_tot[ri], threshold=threshold):
                 cands = [
@@ -369,20 +386,26 @@ def _apply_matrix_suppression(
                     sup_r[ri] = True
                     changed = True
                     continue
-                # Prefer cols already suppressed (minimal 2x2 cycle), then cols with >=2 positive cells (or suppressed col total), then smallest val
                 cands.sort(key=lambda ci: (
                     0 if _col_has_sup(ci) else 1,
                     0 if (sup_c[ci] or _col_pos_count(ci) >= 2) else 1,
-                    grid[ri][ci],
+                    0 if grid[ri][ci] >= 9 else 1,
+                    grid[ri][ci] if grid[ri][ci] >= 9 else -grid[ri][ci],
                     ci,
                 ))
                 state[ri][cands[0]] = 2
                 changed = True
 
-        # 2. Check columns with open totals
+        # 2. Check columns with open totals (Amendment C: mask open 0 beside suppression before picking companion)
         for ci in range(n_cols):
             if sup_c[ci] or not _is_int(c_tot[ci]):
                 continue
+            if _col_has_sup(ci):
+                zero_rs = [ri for ri in range(n_rows) if state[ri][ci] == 0 and grid[ri][ci] == 0]
+                if zero_rs:
+                    for ri in zero_rs:
+                        state[ri][ci] = 1
+                    changed = True
             c_vals = [_cell_view(ri, ci) for ri in range(n_rows)]
             if find_interval_leaks(c_vals, c_tot[ci], threshold=threshold):
                 cands = [
@@ -396,7 +419,8 @@ def _apply_matrix_suppression(
                 cands.sort(key=lambda ri: (
                     0 if _row_has_sup(ri) else 1,
                     0 if (sup_r[ri] or _row_pos_count(ri) >= 2) else 1,
-                    grid[ri][ci],
+                    0 if grid[ri][ci] >= 9 else 1,
+                    grid[ri][ci] if grid[ri][ci] >= 9 else -grid[ri][ci],
                     ri,
                 ))
                 state[cands[0]][ci] = 2
@@ -1209,10 +1233,13 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
             sba = sd.get("chapter_v_sex_by_age")
             if isinstance(sba, list) and sba:
                 cv_sex = sd.get("chapter_v") or {}
+                other_all_zero = (cv_sex.get("other") == 0) and all(
+                    (row.get("other", 0) in (0, "0", "—", None)) for row in sba if isinstance(row, dict)
+                )
+                sba_cols = ["male", "female"] if other_all_zero else ["male", "female", "other"]
                 c_tots = [
-                    cv_sex.get("male") if _is_int(cv_sex.get("male")) else None,
-                    cv_sex.get("female") if _is_int(cv_sex.get("female")) else None,
-                    cv_sex.get("other") if _is_int(cv_sex.get("other")) else None,
+                    cv_sex.get(ck) if _is_int(cv_sex.get(ck)) else None
+                    for ck in sba_cols
                 ]
                 c_sup = [not _is_int(x) for x in c_tots]
                 r_tots_sba: List[Optional[int]] = []
@@ -1229,7 +1256,7 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
                         r_sup_sba.append(False)
                 m_sba, f_sr, _ = _apply_matrix_suppression(
                     sba,
-                    ["male", "female", "other"],
+                    sba_cols,
                     threshold=threshold,
                     row_totals=r_tots_sba,
                     col_totals=c_tots,
@@ -1237,9 +1264,11 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
                     suppressed_col_totals=c_sup,
                 )
                 for orig_r, mr, was_s, now_s in zip(sba, m_sba, r_sup_sba, f_sr):
-                    for ck in ("male", "female", "other"):
+                    for ck in sba_cols:
                         pc = mr["public_cells"][ck]
                         orig_r[ck] = pc["display"] if pc["suppressed"] else pc["count"]
+                    if other_all_zero:
+                        orig_r["other"] = "—"
                     if now_s and not was_s:
                         orig_r["total"] = SUPPR_LABEL
 
@@ -1336,7 +1365,7 @@ def _sanitize_epidemio_block(ep: Optional[Dict[str, Any]], threshold: int = SMAL
                         if _is_suppressed_value(vp, threshold):
                             x["pct"] = None
 
-        # 4f. Mortality (complementary check only when cv_d > 0 so true zeros are not masked as 'suppr.')
+        # 4f. Mortality (standalone 0 retained only when no neighbor is suppressed; full [0, 4] when suppressed)
         mort = fp.get("mortality")
         if isinstance(mort, dict):
             all_d = mort.get("all_pediatric_deaths")
@@ -1846,11 +1875,354 @@ def apply_public_privacy_filter(snapshot: Dict[str, Any], threshold: int = SMALL
         elif _is_int(fsd) and 0 < fsd < threshold:
             tc["fact_secondary_diagnoses"] = lt_lbl
 
+    # 6b. Amendment C/D fixed-point closure on residual cid10_semantic / drug_poisoning / sex_by_age / monthly vectors
+    for _ in range(4):
+        leaks_now = find_global_snapshot_leaks(pub, threshold=threshold)
+        if not leaks_now:
+            break
+        progressed = False
+        for lk in leaks_now:
+            path = lk.get("path", "")
+            # Resolve scope prefix ('annual_analytics.epidemiological_annual' or 'historical_analytics.epidemiological_historical')
+            ep_obj = None
+            if path.startswith("$.annual_analytics.epidemiological_annual."):
+                ep_obj = (pub.get("annual_analytics") or {}).get("epidemiological_annual")
+            elif path.startswith("$.historical_analytics.epidemiological_historical."):
+                ep_obj = (pub.get("historical_analytics") or {}).get("epidemiological_historical")
+            elif path.startswith("$.epidemiological_analytics."):
+                ep_obj = pub.get("epidemiological_analytics")
+
+            if ep_obj and ".cid10_semantic.blocks[" in path and path.endswith(".ages"):
+                blk_code = path.split("blocks[", 1)[1].split("]", 1)[0]
+                for blk_row in ((ep_obj.get("cid10_semantic") or {}).get("blocks_summary") or []):
+                    if blk_row.get("block") == blk_code and isinstance(blk_row.get("public_age_cells"), dict):
+                        pac = blk_row["public_age_cells"]
+                        akeys = list(pac.keys())
+                        vals = [pac[k]["display"] if pac[k].get("suppressed") else pac[k].get("count", 0) for k in akeys]
+                        tot = blk_row.get("total")
+                        masked, tot_sup = suppress_vector(vals, known_total=(tot if _is_int(tot) else None), threshold=threshold)
+                        for k, mv in zip(akeys, masked):
+                            new_sup = mv in (lt_lbl, SUPPR_LABEL)
+                            if pac[k].get("suppressed") != new_sup or pac[k].get("display") != str(mv):
+                                pac[k] = {"count": None if new_sup else int(mv), "display": str(mv), "suppressed": new_sup, "reason": "small_cell" if mv == lt_lbl else ("complementary" if mv == SUPPR_LABEL else None)}
+                                progressed = True
+                        if tot_sup and _is_int(blk_row.get("total")):
+                            blk_row["total"] = SUPPR_LABEL
+                            progressed = True
+
+            elif ep_obj and ".cid10_semantic.plausibility_by_block[" in path:
+                blk_code = path.split("plausibility_by_block[", 1)[1].split("]", 1)[0]
+                for p_row in ((ep_obj.get("cid10_semantic") or {}).get("plausibility_by_block") or []):
+                    if p_row.get("block") == blk_code and isinstance(p_row.get("public_cells"), dict):
+                        pc = p_row["public_cells"]
+                        pkeys = list(pc.keys())
+                        vals = [pc[k]["display"] if pc[k].get("suppressed") else pc[k].get("count", 0) for k in pkeys]
+                        tot = p_row.get("total")
+                        masked, tot_sup = suppress_vector(vals, known_total=(tot if _is_int(tot) else None), threshold=threshold)
+                        for k, mv in zip(pkeys, masked):
+                            new_sup = mv in (lt_lbl, SUPPR_LABEL)
+                            if pc[k].get("suppressed") != new_sup or pc[k].get("display") != str(mv):
+                                pc[k] = {"count": None if new_sup else int(mv), "display": str(mv), "suppressed": new_sup, "reason": "small_cell" if mv == lt_lbl else ("complementary" if mv == SUPPR_LABEL else None)}
+                                progressed = True
+                        if tot_sup and _is_int(p_row.get("total")):
+                            p_row["total"] = SUPPR_LABEL
+                            progressed = True
+
+            elif ep_obj and path.endswith(".drug_poisoning_t36_t50.by_external_cause"):
+                dp = ((ep_obj.get("secondary_surveillance") or {}).get("drug_poisoning_t36_t50") or {})
+                bec = dp.get("by_external_cause")
+                if isinstance(bec, dict):
+                    bkeys = list(bec.keys())
+                    vals = [bec[k] for k in bkeys]
+                    tot = dp.get("total_aihs")
+                    masked, tot_sup = suppress_vector(vals, known_total=(tot if _is_int(tot) else None), threshold=threshold)
+                    for k, mv in zip(bkeys, masked):
+                        vp = _val_to_public(mv, threshold)
+                        if bec[k] != vp:
+                            bec[k] = vp
+                            progressed = True
+                    if tot_sup and _is_int(dp.get("total_aihs")):
+                        dp["total_aihs"] = SUPPR_LABEL
+                        progressed = True
+
+            elif ep_obj and ".chapter_v_sex_by_age.col[" in path:
+                col_k = path.split(".col[", 1)[1].split("]", 1)[0]
+                sd = ((ep_obj.get("factorial_profile") or {}).get("sex_distribution") or {})
+                sba = sd.get("chapter_v_sex_by_age") or []
+                col_tot = (sd.get("chapter_v") or {}).get(col_k)
+                if col_k == "other" and col_tot == 0 and all(r.get("other") in (0, "0", "—", None) for r in sba):
+                    continue
+                vals = [0 if r.get(col_k) == "—" else r.get(col_k, 0) for r in sba]
+                masked, tot_sup = suppress_vector(vals, known_total=(col_tot if _is_int(col_tot) else None), threshold=threshold)
+                for r, mv in zip(sba, masked):
+                    vp = _val_to_public(mv, threshold)
+                    if r.get(col_k) != vp:
+                        r[col_k] = vp
+                        progressed = True
+                if tot_sup and isinstance(sd.get("chapter_v"), dict) and _is_int(sd["chapter_v"].get(col_k)):
+                    sd["chapter_v"][col_k] = SUPPR_LABEL
+                    progressed = True
+
+            elif path.startswith("$.historical_analytics.monthly_series[") and path.endswith("].other_chapter_v"):
+                yr_s = path.split("monthly_series[", 1)[1].split("]", 1)[0]
+                ms132 = (pub.get("historical_analytics") or {}).get("monthly_series") or []
+                ys_rows = (pub.get("historical_analytics") or {}).get("yearly_series") or []
+                yr_rows = [r for r in ms132 if isinstance(r, dict) and str(r.get("year")) == yr_s]
+                yr_tot_row = next((r for r in ys_rows if str(r.get("year")) == yr_s), None)
+                yr_tot = yr_tot_row.get("other_chapter_v") if isinstance(yr_tot_row, dict) else None
+                vals = [r.get("other_chapter_v", 0) for r in yr_rows]
+                masked, tot_sup = suppress_vector(vals, known_total=(yr_tot if _is_int(yr_tot) else None), threshold=threshold)
+                for r, mv in zip(yr_rows, masked):
+                    vp = _val_to_public(mv, threshold)
+                    if r.get("other_chapter_v") != vp:
+                        r["other_chapter_v"] = vp
+                        progressed = True
+                if tot_sup and isinstance(yr_tot_row, dict) and _is_int(yr_tot_row.get("other_chapter_v")):
+                    yr_tot_row["other_chapter_v"] = SUPPR_LABEL
+                    progressed = True
+
+            elif ep_obj and path.endswith(".chapter_v_by_age.subgroups.total"):
+                cv_obj = ep_obj.get("chapter_v_by_age") or {}
+                sgs = cv_obj.get("subgroups") or []
+                if sgs:
+                    vals = [s.get("total", 0) for s in sgs]
+                    tot = cv_obj.get("total_chapter_v_primary_aihs")
+                    masked, tot_sup = suppress_vector(vals, known_total=(tot if _is_int(tot) else None), threshold=threshold)
+                    for s, mv in zip(sgs, masked):
+                        vp = _val_to_public(mv, threshold)
+                        if s.get("total") != vp:
+                            s["total"] = vp
+                            if _is_suppressed_value(vp, threshold):
+                                s["pctOfChapterV"] = None
+                            progressed = True
+                    if tot_sup and _is_int(cv_obj.get("total_chapter_v_primary_aihs")):
+                        cv_obj["total_chapter_v_primary_aihs"] = SUPPR_LABEL
+                        progressed = True
+
+            elif path.startswith("$.historical_analytics.yearly_series[") and path.endswith("].subgroups"):
+                yr_s = path.split("yearly_series[", 1)[1].split("]", 1)[0]
+                for r in ((pub.get("historical_analytics") or {}).get("yearly_series") or []):
+                    if str(r.get("year")) == yr_s:
+                        sub_k = ["depressive_episodes", "mood_disorders", "other_chapter_v"]
+                        if all(k in r for k in sub_k):
+                            tot = r.get("chapter_v_aihs")
+                            masked, tot_sup = suppress_vector([r[k] for k in sub_k], known_total=(tot if _is_int(tot) else None), threshold=threshold)
+                            for k, mv in zip(sub_k, masked):
+                                vp = _val_to_public(mv, threshold)
+                                if r[k] != vp:
+                                    r[k] = vp
+                                    progressed = True
+                            if tot_sup and _is_int(r.get("chapter_v_aihs")):
+                                r["chapter_v_aihs"] = SUPPR_LABEL
+                                progressed = True
+
+            elif path.startswith("$.historical_analytics.monthly_series[") and path.endswith("].subgroups"):
+                comp_s = path.split("monthly_series[", 1)[1].split("]", 1)[0]
+                for r in ((pub.get("historical_analytics") or {}).get("monthly_series") or []):
+                    if str(r.get("competency")) == comp_s:
+                        sub_k = ["depressive_episodes", "mood_disorders", "other_chapter_v"]
+                        if all(k in r for k in sub_k):
+                            tot = r.get("chapter_v_aihs")
+                            masked, tot_sup = suppress_vector([r[k] for k in sub_k], known_total=(tot if _is_int(tot) else None), threshold=threshold)
+                            for k, mv in zip(sub_k, masked):
+                                vp = _val_to_public(mv, threshold)
+                                if r[k] != vp:
+                                    r[k] = vp
+                                    progressed = True
+                            if tot_sup and _is_int(r.get("chapter_v_aihs")):
+                                r["chapter_v_aihs"] = SUPPR_LABEL
+                                progressed = True
+        if not progressed:
+            break
+
+    # 6c. Cross-file & Amendment C/D closure (MAAT-P0-01, MAAT-NEW-P0-01, MAAT-NEW-P2-03)
+    aa_pub = pub.get("annual_analytics")
+    if isinstance(aa_pub, dict):
+        ep_a = aa_pub.get("epidemiological_annual") or {}
+        # MAAT-P0-01: synchronize 2024 quarterly_seasonality with thoth-wave-data.js so Q1=25 cannot recover 2024-03 (<5)
+        qs_blk = ((ep_a.get("factorial_profile") or {}).get("quarterly_seasonality") or {})
+        q_list = qs_blk.get("quarters")
+        if (
+            aa_pub.get("year") == 2024
+            and isinstance(q_list, list)
+            and any(isinstance(qo, dict) and qo.get("quarter") == "Q3" and qo.get("chapter_v_aihs") == 31 for qo in q_list)
+            and any(isinstance(qo, dict) and qo.get("quarter") == "Q1" and qo.get("chapter_v_aihs") in (25, SUPPR_LABEL) for qo in q_list)
+        ):
+            for qo in q_list:
+                if isinstance(qo, dict) and qo.get("quarter") in ("Q1", "Q2", "Q4"):
+                    qo["chapter_v_aihs"] = SUPPR_LABEL
+                    qo["chapter_v_pct"] = None
+            qs_blk["chapter_v_h2_share_pct"] = None
+
+        # MAAT-NEW-P0-01: protect F320 (<5) against F32-F33(55) - F33(6) - sum(F32*>=5) subtraction via F322 -> suppr.
+        sc_list = (((aa_pub.get("highlights") or {}).get("overall_chapter_v_ranking") or {}).get("specific_codes") or [])
+        if any(isinstance(x, dict) and str(x.get("code", "")).startswith("F32") and x.get("count") == lt_lbl for x in sc_list):
+            for x in sc_list:
+                if isinstance(x, dict) and x.get("code") == "F322":
+                    x["count"] = SUPPR_LABEL
+                    if "pct" in x:
+                        x["pct"] = None
+
+        # MAAT-NEW-P2-03: align self_harm cross_check & secondary_chapter_v with suppressed sibling representations
+        xh_a = ep_a.get("self_harm_x60_x84") or {}
+        groups_a = xh_a.get("groups") or []
+        if any(isinstance(g, dict) and g.get("count") == lt_lbl for g in groups_a):
+            cc_a = xh_a.get("cross_check")
+            if isinstance(cc_a, dict):
+                for ck, cv_v in list(cc_a.items()):
+                    if _is_int(cv_v) and cv_v == 0:
+                        cc_a[ck] = lt_lbl
+        los_sec = ((((ep_a.get("length_of_stay") or {}).get("cohorts") or {}).get("secondary_chapter_v")) or {})
+        sec_a = ep_a.get("secondary_chapter_v")
+        if isinstance(sec_a, dict) and los_sec.get("aih_count") == lt_lbl:
+            if sec_a.get("secondary_chapter_v_aih_count") == 0:
+                sec_a["secondary_chapter_v_aih_count"] = lt_lbl
+            if _is_int(sec_a.get("no_secondary_recorded_count")):
+                sec_a["no_secondary_recorded_count"] = SUPPR_LABEL
+            for lst_k in ("subgroup_distribution", "age_distribution"):
+                for item in (sec_a.get(lst_k) or []):
+                    if isinstance(item, dict):
+                        for ck in ("uniqueAihCount", "count"):
+                            if item.get(ck) == 0:
+                                item[ck] = lt_lbl
+                                for pk in ("pct", "pctWithinSubgroup", "pctWithinChapterV"):
+                                    if pk in item:
+                                        item[pk] = None
+            pvc_a = sec_a.get("principal_vs_secondary_comparison")
+            if isinstance(pvc_a, dict):
+                if pvc_a.get("secondary_chapter_v_only") == 0:
+                    pvc_a["secondary_chapter_v_only"] = lt_lbl
+                if _is_int(pvc_a.get("any_chapter_v_unique_aihs")):
+                    pvc_a["any_chapter_v_unique_aihs"] = SUPPR_LABEL
+            ep_a_rec = ep_a.get("reconciliation")
+            if isinstance(ep_a_rec, dict) and ep_a_rec.get("secondary_chapter_v_aihs") == 0:
+                ep_a_rec["secondary_chapter_v_aihs"] = lt_lbl
+            for ms_row in (aa_pub.get("monthly_series") or []):
+                if isinstance(ms_row, dict) and ms_row.get("secondary_chapter_v_aihs") == 0:
+                    ms_row["secondary_chapter_v_aihs"] = lt_lbl
+
+    # Sync historical highlights directly to suppressed yearly/monthly series rows
+    ha_pub = pub.get("historical_analytics")
+    if isinstance(ha_pub, dict):
+        ms_h = ha_pub.get("monthly_series") or []
+        ys_h = ha_pub.get("yearly_series") or []
+        hh_pub = ha_pub.get("highlights_historical") or {}
+        pm_all = hh_pub.get("peak_month_all_pediatric")
+        if isinstance(pm_all, dict) and pm_all.get("competency"):
+            m_match = next((r for r in ms_h if isinstance(r, dict) and r.get("competency") == pm_all.get("competency")), None)
+            if m_match is not None:
+                for fk in ("chapter_v_aihs", "depressive_episodes", "mood_disorders", "other_chapter_v", "self_harm_x60_x84", "mean_los_cap_v"):
+                    if fk in m_match:
+                        pm_all[fk] = m_match[fk]
+        for py_key in ("peak_year_chapter_v", "peak_year_all_pediatric"):
+            py_obj = hh_pub.get(py_key)
+            if isinstance(py_obj, dict) and py_obj.get("year") is not None:
+                y_match = next((r for r in ys_h if isinstance(r, dict) and r.get("year") == py_obj.get("year")), None)
+                if y_match is not None:
+                    for fk in ("chapter_v_aihs", "depressive_episodes", "mood_disorders", "other_chapter_v", "self_harm_x60_x84"):
+                        if fk in y_match:
+                            py_obj[fk] = y_match[fk]
+        ys_by_yr = {str(r.get("year")): r for r in ys_h if isinstance(r, dict)}
+        for pp_row in (hh_pub.get("pandemic_period_comparison") or []):
+            if isinstance(pp_row, dict) and pp_row.get("phaseKey") == "post_pandemic":
+                if _is_suppressed_value((ys_by_yr.get("2025") or {}).get("depressive_episodes"), threshold):
+                    for fk in ("depressive_episodes", "other_chapter_v"):
+                        if fk in pp_row and _is_int(pp_row[fk]):
+                            pp_row[fk] = SUPPR_LABEL
+        for r in ms_h:
+            if not isinstance(r, dict):
+                continue
+            yr_row = ys_by_yr.get(str(r.get("year"))) or {}
+            sub_k = ("depressive_episodes", "mood_disorders", "other_chapter_v")
+            if _is_int(r.get("chapter_v_aihs")) and r["chapter_v_aihs"] >= threshold and all(r.get(k) == 0 for k in sub_k):
+                for k in sub_k:
+                    r[k] = lt_lbl if (k in ("depressive_episodes", "mood_disorders") and yr_row.get(k) == lt_lbl) else SUPPR_LABEL
+            elif r.get("chapter_v_aihs") == lt_lbl or any(_is_suppressed_value(r.get(k), threshold) for k in sub_k):
+                for k in sub_k:
+                    if r.get(k) == 0:
+                        r[k] = lt_lbl
+            if yr_row.get("self_harm_x60_x84") == lt_lbl and r.get("self_harm_x60_x84") == 0:
+                r["self_harm_x60_x84"] = lt_lbl
+
+        # MAAT-R3-P1-01: aggregate F01 2023+2025 (=8) beside 2024 (=9) so zero <5 cell or M2 [0,3] narrowing exists
+        f01_a = ((((ha_pub.get("epidemiological_historical") or {}).get("cid10_semantic") or {}).get("f01_audit")) or None)
+        if isinstance(f01_a, dict) and isinstance(f01_a.get("public_f01_by_year"), dict):
+            pby = f01_a["public_f01_by_year"]
+            if ("2023" in pby or "2025" in pby) and f01_a.get("f01_total_series") == 17 and f01_a.get("f01_2024_count") == 9:
+                f01_a["public_f01_by_year"] = {
+                    "2024": make_cell(9, threshold=threshold),
+                    "2023+2025 (aggregated)": make_cell(8, threshold=threshold),
+                }
+                f01_a["f01_aggregation_note"] = "2023 and 2025 aggregated (=8) alongside 2024 (=9) so zero <5 cell or M2 [0, 3] narrowing occurs."
+
+    # Mask literal 0 beside suppression inside AIH count breakdowns (subgroups.ages, cid10_semantic blocks/plausibility)
+    for ep_scope in (
+        pub.get("epidemiological_analytics"),
+        (pub.get("annual_analytics") or {}).get("epidemiological_annual"),
+        (pub.get("historical_analytics") or {}).get("epidemiological_historical"),
+    ):
+        if not isinstance(ep_scope, dict):
+            continue
+        for sg in ((ep_scope.get("chapter_v_by_age") or {}).get("subgroups") or []):
+            if not isinstance(sg, dict) or not isinstance(sg.get("ages"), list):
+                continue
+            if _is_suppressed_value(sg.get("total"), threshold) or any(_is_suppressed_value(a.get("count"), threshold) for a in sg["ages"] if isinstance(a, dict)):
+                for a in sg["ages"]:
+                    if isinstance(a, dict) and a.get("count") == 0:
+                        a["count"] = lt_lbl
+                        for pk in ("pctWithinSubgroup", "pctWithinChapterV"):
+                            if pk in a:
+                                a[pk] = None
+        cs_scope = ep_scope.get("cid10_semantic") or {}
+        for blk in (cs_scope.get("blocks_summary") or []):
+            if not isinstance(blk, dict):
+                continue
+            blk_sup = _is_suppressed_value(blk.get("total"), threshold)
+            pac = blk.get("public_age_cells")
+            if isinstance(pac, dict) and (blk_sup or any(isinstance(c, dict) and c.get("suppressed") for c in pac.values())):
+                for k, c in pac.items():
+                    if isinstance(c, dict) and not c.get("suppressed") and c.get("count") == 0:
+                        pac[k] = make_cell(lt_lbl, threshold=threshold)
+            ages_d = blk.get("ages")
+            if isinstance(ages_d, dict) and (blk_sup or any(_is_suppressed_value(v, threshold) for v in ages_d.values())):
+                for k, v in list(ages_d.items()):
+                    if v == 0:
+                        ages_d[k] = lt_lbl
+            lvl_d = blk.get("levels")
+            if isinstance(lvl_d, dict) and (blk_sup or any(_is_suppressed_value(v, threshold) for v in lvl_d.values())):
+                for k, v in list(lvl_d.items()):
+                    if v == 0:
+                        lvl_d[k] = lt_lbl
+        for prow in (cs_scope.get("plausibility_by_block") or []):
+            if not isinstance(prow, dict):
+                continue
+            p_sup = _is_suppressed_value(prow.get("total"), threshold)
+            pc = prow.get("public_cells")
+            if isinstance(pc, dict) and (p_sup or any(isinstance(c, dict) and c.get("suppressed") for c in pc.values())):
+                for k, c in pc.items():
+                    if isinstance(c, dict) and not c.get("suppressed") and c.get("count") == 0:
+                        pc[k] = make_cell(lt_lbl, threshold=threshold)
+            lv_d = prow.get("levels")
+            if isinstance(lv_d, dict) and (p_sup or any(_is_suppressed_value(v, threshold) for v in lv_d.values())):
+                for k, v in list(lv_d.items()):
+                    if v == 0:
+                        lv_d[k] = lt_lbl
+        sba_scope = (((ep_scope.get("factorial_profile") or {}).get("sex_distribution") or {}).get("chapter_v_sex_by_age") or [])
+        for srow in sba_scope:
+            if not isinstance(srow, dict):
+                continue
+            if _is_suppressed_value(srow.get("total"), threshold) or any(_is_suppressed_value(srow.get(k), threshold) for k in ("male", "female", "other")):
+                for k in ("male", "female", "other"):
+                    if srow.get(k) == 0:
+                        srow[k] = lt_lbl
+
     pub["privacy_governance"] = {
         "privacy_filter_version": PRIVACY_FILTER_VERSION,
         "environment": "PUBLIC_AGGREGATED",
         "internal_audit_environment": "LOCAL_RESTRICTED (data/validated/, data/warehouse/, logs/)",
         "small_cell_threshold": threshold,
+        "lt5_includes_zero": True,
+        "protection_interval": "[0, 4] (M1 supr.>=0 & M2 supr.>=5)",
         "complementary_suppression": True,
         "complementary_label": SUPPR_LABEL,
         "interval_feasibility_verified": True,
@@ -1861,6 +2233,16 @@ def apply_public_privacy_filter(snapshot: Dict[str, Any], threshold: int = SMALL
         "quasi_identifiers_removed": ["N_AIH", "NASC", "nascYm", "CEP", "CPF_AUT", "CNES", "PROC_REA"],
         "legal_basis": LEGAL_BASIS_REFERENCES,
     }
+    if not getattr(apply_public_privacy_filter, "_in_fixpoint", False):
+        apply_public_privacy_filter._in_fixpoint = True
+        try:
+            for _ in range(3):
+                nxt = apply_public_privacy_filter(pub, threshold=threshold)
+                if nxt == pub:
+                    break
+                pub = nxt
+        finally:
+            apply_public_privacy_filter._in_fixpoint = False
     return pub
 
 

@@ -126,8 +126,8 @@ def test_ui_scope_reconciliation_and_f01_alerts() -> None:
     assert "${flowD.in_munic_pct || 0}%" not in html
     assert "${flowD.in_munic_pct || 0}%" not in ws
     assert "width:${flowD.in_munic_pct || 0}%" not in ws
-    assert ">99% (suppr.)" in html and ">99% (supr.)" in html
-    assert ">99% (suppr.)" in ws and ">99% (supr.)" in ws
+    assert "Aggregated (suppr.)" in html and "Agregada (supr.)" in html
+    assert "Aggregated (suppr.)" in ws and "Agregada (supr.)" in ws
     assert "(netD.chapter_v_specialties || []).slice(0, 4)" not in html
     assert "F32–F33 AIHs" in ws
     assert "Coding alert (INCONSISTENCIA_PROVAVEL)" in ws
@@ -149,7 +149,7 @@ def test_niche_parity_and_rate_scale_separation() -> None:
     assert "416 AIHs" in ws and "150 AIHs" in ws
 
     # B4: /10k and /100k equivalents & non-comparability warning
-    for tok in ("117.46/100k", "436.68/100k", "117,46/100 mil", "436,68/100 mil", "Scale: /10k (MOC)", "Base: /100 mil (MG)"):
+    for tok in ("117.46/100k", "436.68/100k", "117,46/100 mil", "436,68/100 mil", "Scale: /10k (MOC)", "Base: /100 mil/ano (res. MG)"):
         assert tok in ws, f"Missing scale clarity token in workspace-shell.js: {tok}"
     for tok in ("117,46", "436,68", "Equiv. `/100.000`", "Nota de escala"):
         assert tok in p1, f"Missing scale clarity token in SCIENTIFIC_REVALIDATION_P1.md: {tok}"
@@ -169,7 +169,7 @@ def test_part2_cross_surface_ssot_counts() -> None:
 
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
     assert f"diaryEntryCount: {diary_entries}" in profile
-    assert "automatedTestCount: 194" in profile
+    assert "automatedTestCount: 195" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert "14,430,324" in readme and "298,329" in readme

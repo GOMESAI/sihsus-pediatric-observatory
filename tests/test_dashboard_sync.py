@@ -99,7 +99,7 @@ def test_build_snapshot_and_update_html(tmp_path: Path) -> None:
     assert age_map["< 1 year"] == 6
     assert age_map["15 to 17 years"] == "<5"
     assert age_map["10 to 14 years"] == "<5"
-    assert {g["count"] for g in snap["icd10_groups"]} == {0, "<5", 6}
+    assert {g["count"] for g in snap["icd10_groups"]} == {"<5", 6}
 
     updated_html = html_file.read_text(encoding="utf-8")
     assert '"execution_id": "exec-test-999"' in updated_html

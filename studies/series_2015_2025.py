@@ -31,43 +31,62 @@ DEFAULT_BRONZE_PARQUET = Path("data/bronze/RDMG_2015_2025_pediatric_bronze.parqu
 DEFAULT_IBGE_JSON = Path("config/ibge_censo_2022_pediatric.json")
 
 
+def _has_0_4_interval_leak(out: Dict[str, Dict[str, Any]], total: int) -> bool:
+    """Return True if any '<5' cell fails full [0, 4] feasibility (M1 supr.>=0 or M2 supr.>=5) or if '0' sits beside suppression."""
+    sup_keys = [k for k, c in out.items() if c.get("suppressed")]
+    if not sup_keys:
+        return False
+    if any(not c.get("suppressed") and c.get("count") == 0 for c in out.values()):
+        return True
+    if len(sup_keys) == 1:
+        return True
+    known_sum = sum(int(c["count"]) for c in out.values() if not c.get("suppressed") and c.get("count") is not None)
+    rem = int(total) - known_sum
+    prim_cnt = sum(1 for k in sup_keys if out[k].get("display") == "<5")
+    comp_cnt = len(sup_keys) - prim_cnt
+    if comp_cnt * 5 > rem:
+        return True
+    if prim_cnt > 0:
+        for supr_lo in (0, 5):
+            lo_i = 0 if comp_cnt >= 1 else max(0, rem - (prim_cnt - 1) * 4)
+            hi_i = min(4, rem - comp_cnt * supr_lo)
+            if lo_i > 0 or hi_i < 4:
+                return True
+    return False
+
+
 def suppress_count_map(counts: Dict[str, int]) -> Dict[str, Dict[str, Any]]:
-    """Apply <5 primary suppression + complementary & interval-feasibility suppression across a 1D partition.
+    """Apply Amendment C/D/E suppression across a 1D partition ('<5' covers 0–4 beside suppression; [0, 4] under M1+M2).
 
     Never emits raw integers in 1..4; returns structured cells with `count` (int or None),
     `display` (str), and `suppressed` (bool).
     """
     keys = list(counts.keys())
-    small_keys = [k for k in keys if 1 <= int(counts[k]) <= 4]
-    comp_key: Optional[str] = None
-    suppress_all_nonzero = False
-
-    if len(small_keys) == 1:
-        candidates = [(int(counts[k]), k) for k in keys if k not in small_keys and int(counts[k]) >= 5]
-        if candidates:
-            candidates.sort(key=lambda item: (item[0], item[1]))
-            comp_key = candidates[0][1]
-        else:
-            suppress_all_nonzero = True
-    elif len(small_keys) >= 2:
-        small_sum = sum(int(counts[k]) for k in small_keys)
-        if small_sum in (len(small_keys), 4 * len(small_keys)):
-            candidates = [(int(counts[k]), k) for k in keys if k not in small_keys and int(counts[k]) >= 5]
-            if candidates:
-                candidates.sort(key=lambda item: (item[0], item[1]))
-                comp_key = candidates[0][1]
-            else:
-                suppress_all_nonzero = True
+    total = sum(int(counts[k]) for k in keys)
+    has_1_4 = any(1 <= int(counts[k]) <= 4 for k in keys)
 
     out: Dict[str, Dict[str, Any]] = {}
     for k in keys:
         val = int(counts[k])
-        if 1 <= val <= 4:
+        if (1 <= val <= 4) or (has_1_4 and val == 0):
             out[k] = {"count": None, "display": "<5", "suppressed": True, "reason": "primary_lt5"}
-        elif k == comp_key or (suppress_all_nonzero and k not in small_keys):
-            out[k] = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
         else:
             out[k] = {"count": val, "display": str(val), "suppressed": False, "reason": None}
+
+    while _has_0_4_interval_leak(out, total):
+        zeros = [k for k in keys if not out[k]["suppressed"] and int(counts[k]) == 0]
+        if zeros:
+            for k in zeros:
+                out[k] = {"count": None, "display": "<5", "suppressed": True, "reason": "primary_lt5"}
+            continue
+        candidates = [(int(counts[k]), k) for k in keys if not out[k]["suppressed"] and int(counts[k]) >= 5]
+        if not candidates:
+            for k in keys:
+                if not out[k]["suppressed"]:
+                    out[k] = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
+            break
+        candidates.sort(key=lambda item: (0 if item[0] >= 9 else 1, item[0] if item[0] >= 9 else -item[0], item[1]))
+        out[candidates[0][1]] = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
     return out
 
 

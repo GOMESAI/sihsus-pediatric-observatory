@@ -38,7 +38,7 @@ def test_p1_5_p1_6_seal_and_csv_export_metadata() -> None:
 
     ui = Path("assets/js/thoth-wave-ui.js").read_text(encoding="utf-8")
     assert "2026-12-13_to_2026-12-22" in ui
-    assert "0=true_zero, <5_or_supr.=privacy_suppressed(never_0), N/A=missing" in ui
+    assert "lt5_includes_zero=true (0..4=<5_beside_suppression; supr.=complementary_protection; full_[0,4]_interval_M1_M2; N/A=missing)" in ui
 
 
 def test_p1_8_study_c_410_410_coincidence_in_bundle() -> None:

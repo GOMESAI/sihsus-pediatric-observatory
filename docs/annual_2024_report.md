@@ -18,10 +18,10 @@
 | `2024-08` (Ago) | `VALIDATED` | 134,161 | 2,766 | 395 | 13 | supr. | 5.23 | 4.68 |
 | `2024-09` (Set) | `VALIDATED` | 131,953 | 2,378 | 325 | 9 | <5 | 8.78 | 5.70 |
 | `2024-10` (Out) | `VALIDATED` | 132,844 | 2,873 | 400 | 12 | <5 | 3.50 | 5.94 |
-| `2024-11` (Nov) | `VALIDATED` | 126,661 | 3,150 | 467 | 8 | <5 | 3.38 | 4.59 |
+| `2024-11` (Nov) | `VALIDATED` | 126,661 | 3,150 | 467 | supr. | <5 | — | 4.59 |
 | `2024-12` (Dez) | `VALIDATED` | 123,002 | 2,873 | 434 | 13 | <5 | 5.62 | 4.58 |
 
-> **LGPD / ECA Privacy Note:** Primary small-cell (`<5`), complementary (`supr.` on `2024-04` Cap. V and on `F32–F33` in `2024-01`, `2024-07`, `2024-08` to block `<5` `other_chapter_v` subtraction, matching `DEFAULT_HARNESS_SNAPSHOT`), and suppressed-row Mean LOS masking (`—`) applied to prevent indirect reconstruction of `1–4` cells (including floating-point mean back-calculation).
+> **LGPD / ECA Privacy Note:** Primary small-cell (`<5` = `0–4` incl. zero beside suppressed neighbors), complementary (`supr.` on `2024-04` and `2024-11` Cap. V and on `F32–F33` in `2024-01`, `2024-07`, `2024-08` to block `<5` `other_chapter_v` subtraction, matching `DEFAULT_HARNESS_SNAPSHOT` and `thoth-wave-data.js`), and suppressed-row Mean LOS masking (`—`) applied to prevent indirect reconstruction of protected `0–4` cells (including floating-point mean back-calculation).
 
 ## 2. Annual Reconciliation Totals (`2024`)
 
@@ -71,7 +71,7 @@
   - Self-Harm (`X60–X84`): **`<5` raw accepted** → **`<5` clinically plausible** (`<5` under-5y anomaly; `<5` 5–9y review; individual code, competency, and age tuples omitted from public layer).
 - **Secondary Diagnosis Completeness (`DIAGSEC1..9`) & Bidirectional `X60–X84 × F00–F99` Recheck:**
   - `DIAGSEC1` populated in **`467/5,281` (`8.8%`)** accepted AIHs (`100.0%` of `S/T` trauma/poisoning `DIAG_PRINC`, vs. **`0.0%` (`0/115`)** of Chapter V primary AIHs). `DIAGSEC2..9`, `DIAG_SECUN`, `CID_ASSO`, `CID_MORTE`, and `CID_NOTIF` are `0%` populated in `2024` Montes Claros `0–17`.
-  - Bidirectional `X60–X84 × F00–F99` check (`Via 1: 0`, `Via 2: 0`, `Group B: <5`) reconciled with `recheck_partition_consistent = True`.
+  - Bidirectional `X60–X84 × F00–F99` check (`Via 1: <5`, `Via 2: <5`, `Group B: <5`, `0–4` incl. zero) reconciled with `recheck_partition_consistent = True`.
 - **Independent Surveillance Layers:**
   - **Undetermined Intent (`Y10–Y34`):** **`<5` AIHs** *(individual code pairs omitted from public layer)* monitored strictly separately as under-reporting alert.
   - **Drug & Medication Poisonings (`T36–T50`):** **`14` AIHs** (explicitly excluding `53` animal-venom `T63` encounters; rare co-coded individual age/code pair omitted from public layer).

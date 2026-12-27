@@ -186,4 +186,4 @@ def test_etapa3_global_solver_flags_unknown_annual_and_historical_keys() -> None
 def test_etapa3_dax_diagsec1_completeness_has_small_cell_guard() -> None:
     """Etapa 2 residual fix: DIAGSEC1 Completeness % must guard <5 numerator and denominator."""
     dax = (ROOT / "bi" / "dax_measures.dax").read_text(encoding="utf-8")
-    assert "IF((WithSec1 > 0 && WithSec1 < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(WithSec1, Den, 0))" in dax
+    assert "IF((WithSec1 < 5) || (Den < 5) || (Comp < 5), BLANK(), DIVIDE(WithSec1, Den, 0))" in dax

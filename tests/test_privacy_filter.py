@@ -26,16 +26,16 @@ def test_small_cell_and_complementary_suppression_rules() -> None:
     assert make_cell(3)["display"] == "<5"
     assert make_cell(3)["count"] is None
 
-    # Only 1 cell <5 (val=2) triggers complementary suppression on next smallest positive cell (val=6) using 'suppr.' (never '<5')
+    # Amendment C/D/E: 0 beside suppressed cell becomes '<5' (0–4); prefers >=9 companion (20) so [0, 4] holds under M1+M2 while leaving 6 open
     row = apply_complementary_suppression_row([0, 2, 6, 20])
-    assert row[0]["suppressed"] is False
+    assert row[0]["suppressed"] is True and row[0]["display"] == "<5"
     assert row[1]["suppressed"] is True
     assert row[1]["suppressionReason"] == "small_cell"
     assert row[1]["display"] == "<5"
-    assert row[2]["suppressed"] is True
-    assert row[2]["suppressionReason"] == "complementary"
-    assert row[2]["display"] == "suppr."
-    assert row[3]["suppressed"] is False
+    assert row[2]["suppressed"] is False
+    assert row[3]["suppressed"] is True
+    assert row[3]["suppressionReason"] == "complementary"
+    assert row[3]["display"] == "suppr."
 
 
 def test_apply_public_privacy_filter_strips_all_row_level_and_redacts_small_cells() -> None:
@@ -138,7 +138,8 @@ def test_v2_complementary_label_and_interval_leak_prevention() -> None:
     assert find_interval_leaks(["suppr.", "suppr."], 9) != []
     masked, tot_sup = suppress_vector([1, 1, 5, 34, 74], known_total=115)
     assert tot_sup is False
-    assert masked == ["<5", "<5", "suppr.", "suppr.", 74]
+    # Prefers >=9 companion (34) so a single complementary cell satisfies full [0, 4] under M1+M2 while leaving 5 open
+    assert masked == ["<5", "<5", 5, "suppr.", 74]
     assert find_interval_leaks(masked, 115) == []
 
     # 2D minimal 2x2 cycle preserves large cells (187, 13, 19, 14, 29, 234)
@@ -153,9 +154,11 @@ def test_v2_complementary_label_and_interval_leak_prevention() -> None:
     assert masked_rows[0]["public_cells"]["<1"]["display"] == "<5"
     assert masked_rows[0]["public_cells"]["10-14"]["display"] == "suppr."
     assert masked_rows[2]["public_cells"]["<1"]["display"] == "<5"
-    assert masked_rows[2]["public_cells"]["10-14"]["display"] == "suppr."
+    assert masked_rows[2]["public_cells"]["1-4"]["display"] == "suppr."
+    assert masked_rows[2]["public_cells"]["5-9"]["display"] == "suppr."
+    assert masked_rows[2]["public_cells"]["10-14"]["display"] == "120"
     assert masked_rows[0]["public_cells"]["15-17"]["count"] == 187
-    assert masked_rows[1]["public_cells"]["10-14"]["count"] == 13
+    assert masked_rows[1]["public_cells"]["10-14"]["display"] == "suppr."
     assert masked_rows[2]["public_cells"]["15-17"]["count"] == 234
 
     # P1-2: suppressed column marginal with zero suppressed cells inside must suppress >=1 cell

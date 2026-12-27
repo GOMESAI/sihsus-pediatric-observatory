@@ -6,8 +6,8 @@
 
 | Indicador / Indicator | Bruto Aceito (Raw Accepted) | Clinicamente Plausível (Plausible) | Sinalizados (Anomalia / Revisão) |
 | :--- | ---: | ---: | ---: |
-| Capítulo V Primário (`F00–F99`) | 715 | 709 | 6 anomalia · 0 revisão |
-| Episódios Depressivos (`F32–F33`) | 282 | supr. | `<5` anomalia · `0` revisão |
+| Capítulo V Primário (`F00–F99`) | 715 | 709 | 6 anomalia · `<5` revisão |
+| Episódios Depressivos (`F32–F33`) | 282 | supr. | `<5` anomalia · `<5` revisão |
 | Lesões Autoprovocadas (`X60–X84`) | 28 | 11 (5 sem revisão 5–9a) | 17 anomalia · 6 revisão |
 
 ## 2. Distribuição Agregada por Regra / Rule-Level Aggregated Summary (`<5` Suppressed)

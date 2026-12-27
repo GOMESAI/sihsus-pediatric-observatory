@@ -163,7 +163,7 @@
         { stratumEn: '1 to 4 years', stratumPt: '1 a 4 anos', count: 27, display: '27', suppressed: false },
         { stratumEn: '5 to 9 years', stratumPt: '5 a 9 anos', count: null, display: 'supr.', suppressed: true },
         { stratumEn: '10 to 14 years', stratumPt: '10 a 14 anos', count: null, display: 'supr.', suppressed: true },
-        { stratumEn: '15 to 17 years', stratumPt: '15 a 17 anos', count: null, display: 'supr.', suppressed: true }
+        { stratumEn: '15 to 17 years', stratumPt: '15 a 17 anos', count: 7, display: '7', suppressed: false }
       ],
       cliCmd: 'python -m acquisition.cli bronze-ingest --scope historical --uf MG --start-year 2015 --end-year 2025\npython -m acquisition.cli gate-review --bronze data/bronze/RDMG_2015_2025_pediatric_bronze.parquet --study study_c_covid19 --action REVIEW_AND_PROCEED'
     }

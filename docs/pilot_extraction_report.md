@@ -92,15 +92,15 @@
 
 - **Total Accepted AIHs (`unique N_AIH`):** `407`
 - **Chapter V (`F00–F99`) Principal Diagnosis:** `10`
-- **AIHs with Secondary Chapter V Diagnoses (non-primary):** `0`
-- **Any Chapter V (deduplicated union):** `10`
-- **Self-Inflicted Injury (`X60–X84`) Independent Dimension:** `0` *(overlap with primary Cap. V = `0`)*
+- **AIHs with Secondary Chapter V Diagnoses (non-primary):** `<5` *(masked under `<5 = 0–4`)*
+- **Any Chapter V (deduplicated union):** `supr.` *(complementary suppression blocking subtraction against principal `10`)*
+- **Self-Inflicted Injury (`X60–X84`) Independent Dimension:** `<5` *(0–4, zero included; overlap with primary Cap. V = `<5`)*
 - **Valid `DIAS_PERM` Records:** `407` / `407` (`reconciliation_consistent = True`)
 
 | Chapter V Subgroup | AIHs | Valid LOS (`n`) | Total Days | Mean Days | Median Days | Min–Max |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Depressive episodes (F32–F33) | supr. | supr. | — | — | — | — |
-| Other mood disorders (F30–F31, F34–F39) | 0 | 0 | 0 | N/A | N/A | N/A–N/A |
+| Other mood disorders (F30–F31, F34–F39) | <5 | <5 | — | — | — | — |
 | Other Chapter V disorders (F00–F29, F40–F99) | <5 | <5 | — | — | — | — |
 
-> **LGPD / ECA Privacy Note:** Primary small-cell (`<5`), complementary (`supr.`), and subgroup day/LOS suppression applied to prevent indirect reconstruction of `1–4` cells; aggregate Chapter V total (`10`) remains preserved and exact reconciliation resides in the restricted internal environment (`data/validated/`).
+> **LGPD / ECA Privacy Note:** Primary small-cell (`<5` = `0–4` incl. zero beside suppressed neighbors), complementary (`supr.`), and subgroup day/LOS suppression applied to prevent indirect reconstruction of protected `0–4` cells; aggregate Chapter V total (`10`) remains preserved and exact reconciliation resides in the restricted internal environment (`data/validated/`).

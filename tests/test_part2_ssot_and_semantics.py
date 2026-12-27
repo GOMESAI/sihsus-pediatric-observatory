@@ -22,9 +22,9 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     manifest = json.loads(Path("PROJECT_INTEGRITY_MANIFEST.json").read_text(encoding="utf-8"))
     assert f"officialTitle: '{official_en}'" in profile
     assert f"releaseVersion: 'v{ver}'" in profile
-    assert "automatedTestCount: 194" in profile
+    assert "automatedTestCount: 195" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 82" in profile
+    assert "diaryEntryCount: 83" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme
@@ -62,7 +62,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     # 4. Build Journal & AI Disclosure aligned (no stale 63/96 test claims or v5.3.0 header)
     bj = Path("docs/BUILD_JOURNAL.md").read_text(encoding="utf-8")
     assert "`v1.0` → `v5.7.0`" in bj
-    assert "`82` Diary Entries" in bj
+    assert "`83` Diary Entries" in bj
     assert "`96` automated checks" not in bj
     assert "`96` testes `pytest`" not in bj
 

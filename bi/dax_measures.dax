@@ -1,5 +1,5 @@
 /* ============================================================================
-   Health Data Science & Engineering — SIH/SUS (Montes Claros/MG, 0–17 yrs)
+   SIH/SUS Pediatric Observatory (0–17 yrs) — Power BI DAX Measures Library
    Power BI DAX Semantic Measures Library (Stage 3)
    Guardrail: Every count uses AIH records (aih_hash_id) — NEVER unique patients.
    ============================================================================ */
@@ -25,7 +25,9 @@ Chapter V Plausible AIHs =
 
 Chapter V Share % =
     VAR Num = [Chapter V Primary AIHs]
-    RETURN IF(Num > 0 && Num < 5, BLANK(), DIVIDE(Num, [Accepted AIHs], 0))
+    VAR Den = [Accepted AIHs]
+    VAR Comp = Den - Num
+    RETURN IF(Num < 5 || Den < 5 || Comp < 5, BLANK(), DIVIDE(Num, Den, 0))
 
 Depressive F32-F33 AIHs =
     CALCULATE(
@@ -37,32 +39,32 @@ Depressive Share within Cap V % =
     VAR Num = [Depressive F32-F33 AIHs]
     VAR Den = [Chapter V Primary AIHs]
     VAR Comp = Den - Num
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
+    RETURN IF((Num < 5) || (Den < 5) || (Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 -- 2. Factorial & Care-Profile Measures
 Chapter V Female Share % =
     VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[sex_code] IN {"2", "3"})
     VAR Den = [Chapter V Primary AIHs]
     VAR Comp = Den - Num
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
+    RETURN IF((Num < 5) || (Den < 5) || (Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 Chapter V Urgency Share % =
     VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[care_urgency_code] = "02")
     VAR Den = [Chapter V Primary AIHs]
     VAR Comp = Den - Num
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
+    RETURN IF((Num < 5) || (Den < 5) || (Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 Local Care Retention % =
     VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[in_municipality_care] = 1)
     VAR Den = [Chapter V Primary AIHs]
     VAR Comp = Den - Num
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
+    RETURN IF((Num < 5) || (Den < 5) || (Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 Short Stay 1-3d Share % =
     VAR Num = CALCULATE([Chapter V Primary AIHs], fact_aih_admissions[los_bucket] = "1-3d")
     VAR Den = [Chapter V Primary AIHs]
     VAR Comp = Den - Num
-    RETURN IF((Num > 0 && Num < 5) || (Den > 0 && Den < 5) || (Comp > 0 && Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
+    RETURN IF((Num < 5) || (Den < 5) || (Comp < 5), BLANK(), DIVIDE(Num, Den, 0))
 
 -- 3. Independent Secondary & External-Cause Surveillance (Never merged into Chapter V)
 Secondary Cap V AIHs =
@@ -93,11 +95,11 @@ Drug Poisoning T36-T50 AIHs =
 -- 4. Length of Stay (DIAS_PERM) & Coverage Governance
 Mean LOS Chapter V (Days) =
     VAR Den = [Chapter V Primary AIHs]
-    RETURN IF(Den > 0 && Den < 5, BLANK(), CALCULATE(AVERAGE(fact_aih_admissions[dias_perm]), fact_aih_admissions[is_chapter_v_primary] = 1))
+    RETURN IF(Den < 5, BLANK(), CALCULATE(AVERAGE(fact_aih_admissions[dias_perm]), fact_aih_admissions[is_chapter_v_primary] = 1))
 
 Median LOS Chapter V (Days) =
     VAR Den = [Chapter V Primary AIHs]
-    RETURN IF(Den > 0 && Den < 5, BLANK(), CALCULATE(MEDIAN(fact_aih_admissions[dias_perm]), fact_aih_admissions[is_chapter_v_primary] = 1))
+    RETURN IF(Den < 5, BLANK(), CALCULATE(MEDIAN(fact_aih_admissions[dias_perm]), fact_aih_admissions[is_chapter_v_primary] = 1))
 
 DIAGSEC1 Completeness % =
     VAR WithSec1 =
@@ -106,7 +108,8 @@ DIAGSEC1 Completeness % =
             fact_secondary_diagnoses[diag_position] = "DIAGSEC1"
         )
     VAR Den = [Accepted AIH Records (Rows)]
-    RETURN IF((WithSec1 > 0 && WithSec1 < 5) || (Den > 0 && Den < 5), BLANK(), DIVIDE(WithSec1, Den, 0))
+    VAR Comp = Den - WithSec1
+    RETURN IF((WithSec1 < 5) || (Den < 5) || (Comp < 5), BLANK(), DIVIDE(WithSec1, Den, 0))
 
 Series Coverage 2015-2025 % =
     DIVIDE(
@@ -120,47 +123,47 @@ Dynamic Methodological Guardrail Banner =
     VAR PlausCnt = [Chapter V Plausible AIHs]
     VAR RawCnt = [Chapter V Primary AIHs]
     VAR DiffCnt = RawCnt - PlausCnt
-    VAR RawDisp = IF(RawCnt > 0 && RawCnt < 5, "<5", FORMAT(COALESCE(RawCnt, 0), "#,0"))
-    VAR PlausDisp = IF(PlausCnt > 0 && PlausCnt < 5, "<5", IF(DiffCnt > 0 && DiffCnt < 5, "suppr.", FORMAT(COALESCE(PlausCnt, 0), "#,0")))
+    VAR RawDisp = IF(RawCnt < 5, "<5", FORMAT(COALESCE(RawCnt, 0), "#,0"))
+    VAR PlausDisp = IF(PlausCnt < 5, "<5", IF(DiffCnt < 5, "suppr.", FORMAT(COALESCE(PlausCnt, 0), "#,0")))
     RETURN
         "Scope: Montes Claros/MG (MUNIC_RES 314330, ages 0–17) | Period: " & SelYear &
         " | Units: AIH billing events (NOT unique patients). Cap. V=" & RawDisp &
         " (Clinically plausible=" & PlausDisp & "). X60–X84 never equated automatically to suicide attempts."
 
--- 5. Child Privacy Shield (<5 Suppression · LGPD Art. 14 / ECA Digital) & Semantic Governance
+-- 5. Child Privacy Shield (<5 = 0–4 incl. zero Suppression · LGPD Art. 14 / ECA Digital) & Semantic Governance
 Chapter V AIHs (Public <5 Safe) =
     VAR Cnt = [Chapter V Primary AIHs]
-    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+    RETURN IF(Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
 Self-Harm X60-X84 (Public <5 Safe) =
     VAR Cnt = [Self-Harm X60-X84 AIHs (Separate)]
-    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+    RETURN IF(Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
 Undetermined Intent Y10-Y34 (Public <5 Safe) =
     VAR Cnt = [Undetermined Intent Y10-Y34 AIHs]
-    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+    RETURN IF(Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
 Drug Poisoning T36-T50 (Public <5 Safe) =
     VAR Cnt = [Drug Poisoning T36-T50 AIHs]
-    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+    RETURN IF(Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
 Chapter V Plausible (Public <5 Safe) =
     VAR RawCnt = [Chapter V Primary AIHs]
     VAR PlausCnt = [Chapter V Plausible AIHs]
     VAR DiffCnt = RawCnt - PlausCnt
-    RETURN IF(PlausCnt > 0 && PlausCnt < 5, "<5", IF(DiffCnt > 0 && DiffCnt < 5, "suppr.", FORMAT(COALESCE(PlausCnt, 0), "#,0")))
+    RETURN IF(PlausCnt < 5, "<5", IF(DiffCnt < 5, "suppr.", FORMAT(COALESCE(PlausCnt, 0), "#,0")))
 
 Depressive F32-F33 (Public <5 Safe) =
     VAR Cnt = [Depressive F32-F33 AIHs]
-    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+    RETURN IF(Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
 Secondary Cap V (Public <5 Safe) =
     VAR Cnt = [Secondary Cap V AIHs]
-    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+    RETURN IF(Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
 F01 Vascular Dementia (Public <5 Safe) =
     VAR Cnt = [F01 Vascular Dementia Flagged AIHs]
-    RETURN IF(Cnt > 0 && Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
+    RETURN IF(Cnt < 5, "<5", FORMAT(COALESCE(Cnt, 0), "#,0"))
 
 F01 Vascular Dementia Flagged AIHs =
     CALCULATE(
