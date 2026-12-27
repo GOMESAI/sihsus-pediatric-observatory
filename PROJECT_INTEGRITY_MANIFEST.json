@@ -670,8 +670,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 35194,
-      "sha256": "7e2094796d70dd11756a5c5899b1b128832f932b5879b56aa0a1d61b1796ed0c"
+      "size_bytes": 34672,
+      "sha256": "9441ffceb47a6cb82f80710f3a67b20a21c2eb1ba6ffa384f82dacf48e553fea"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
