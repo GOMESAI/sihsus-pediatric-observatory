@@ -101,7 +101,7 @@
     {
       "path": "README.md",
       "size_bytes": 28322,
-      "sha256": "9cf6a763168f65e714d7e4bb9ae1b83bb30683a21474ad5a8ed12c0f19f7e079"
+      "sha256": "0945e81763f028a354114d116156cc6cfc33e33452d323bb20edd6af392de55d"
     },
     {
       "path": "SECURITY.md",
@@ -185,13 +185,13 @@
     },
     {
       "path": "assets/css/index-core.css",
-      "size_bytes": 23586,
-      "sha256": "44ad898a17001849ff0905d2a4b3902de3f81282f71545db4f70b0edb3b00660"
+      "size_bytes": 23961,
+      "sha256": "b11b85ab1135e6fc6abc92fd99a7417bf13044824f2cce19fbb92367ad8ec0de"
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 49285,
-      "sha256": "7ef1b0ea268deed19c08963c511ac7d2d174990b87dc418962c4a5cac8986cfb"
+      "size_bytes": 49474,
+      "sha256": "598547944fa97c975f6109fc09d9da0e7b9b0c0b0eb24678d06bf0a37a45d752"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -201,7 +201,7 @@
     {
       "path": "assets/js/navigation-schema.js",
       "size_bytes": 30468,
-      "sha256": "cc86532f5b14ab06ac0dbfe990c7ee94e450cb3626d76ec208acbd2f556fb5c1"
+      "sha256": "84859de6c80f691dc4a0b9629c6462639610ec50eac5fa478698cd08ef826e00"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -211,7 +211,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7387,
-      "sha256": "2fe870dd0936ebf7ca4c833dffce0754bd4d90876b17c5752c42bc570211c898"
+      "sha256": "b82f2874c58126df1c2c08e9804dd836499543655a25a0b3f843129a77018e23"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -235,8 +235,8 @@
     },
     {
       "path": "assets/js/thoth-wave-ui.js",
-      "size_bytes": 63796,
-      "sha256": "19c2fb826b0f083e486126cb2a422874a50639182fd98c1e3453902704c9e37b"
+      "size_bytes": 64399,
+      "sha256": "8d212bf8276c826d9305d726d7edfb2d98fcf2ebe2ca81dfdc91c7867262b28d"
     },
     {
       "path": "assets/js/triad-seal.js",
@@ -245,8 +245,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 306846,
-      "sha256": "9e6250f8d8a06e6ce130edde8923519b08c5c9f4c163dc931312d8217cd83816"
+      "size_bytes": 310967,
+      "sha256": "cf02d5641f4c264f2f2d788a41af169fcc1b063403e9b71f8eaa22d9f176f7e3"
     },
     {
       "path": "bi/POWERBI_INTEGRATION_GUIDE.md",
@@ -345,13 +345,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 309859,
-      "sha256": "2e98170ec683eea642996a3e7ca0e34a0c999b76fd4b96b9a2d76bc8ba18c75d"
+      "size_bytes": 312626,
+      "sha256": "4a96f790d5a1d10f781ab949f9bb71fe9ea9dfcdb3a0117656f2262908f54e7b"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 17159,
-      "sha256": "745b4fb150c189ac09742cd8a1772457663f867a110501eb8ef1e06aafd118e2"
+      "sha256": "9b45b7f63cbc2cbd5e94052feb14948ff0b462689faecb476d7e9f38d6c985ee"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -530,13 +530,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 6595992,
-      "sha256": "8e80b227e4e9a8b5cdc0704cb7bc129d8a101edd37d1b0823c9fbc84b491b469"
+      "size_bytes": 6664196,
+      "sha256": "71bf24402ad68f960d7eb20e9f71926adc91a1b4affc24e5fd8be65e77e25a8d"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 6483463,
-      "sha256": "d8f6e51d9161def9f1aaee18656342543e535b14469b43734a9ddece756d5a28"
+      "size_bytes": 6542602,
+      "sha256": "0fb05ba725f30e0e83f015431da28359bc4df34759f602d459995ba3c4715dcd"
     },
     {
       "path": "docs/historical_2015_2025_report.md",
@@ -615,8 +615,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 695149,
-      "sha256": "09dddac67fbcf6833fdf1e209e4a6bd2dcd027e34ee7b3b7d984fb3a61ab2b3b"
+      "size_bytes": 695199,
+      "sha256": "835da2d063b22d1c1deb9f0909cf2fafa685835e61a761e4cc0950558aa291fa"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -645,8 +645,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 23902,
-      "sha256": "3a21f07b6dda7448ebc9c7d6d8f12e20c7d3f34e336e20d5257987b834713e65"
+      "size_bytes": 24669,
+      "sha256": "2cd5ec63b67d7693f8bc75a6e2732a3e5d476a955ed850c2a6f463001f358fd3"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -976,7 +976,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "73ea69c4eaca24bd79ba457892f979d994f0779465c02f9c83d5b04ec471d77f"
+      "sha256": "48af4ed3de46f8a78502c0461ee1d267c566fb50cb93d8efbee8e512e607934e"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -1005,8 +1005,8 @@
     },
     {
       "path": "tests/test_part5_text_science_and_final_audit.py",
-      "size_bytes": 6981,
-      "sha256": "2e9a07525cf1fde2bc5c0655a01dd20bc7caef701de4bf5e80abef52d1982c86"
+      "size_bytes": 7261,
+      "sha256": "f86df1dfdfff0edf97a5c8d74e6ddeb5c32c8f87308ceb466002526b0734b8b5"
     },
     {
       "path": "tests/test_platform_redesign.py",

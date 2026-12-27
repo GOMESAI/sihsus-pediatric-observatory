@@ -1301,13 +1301,21 @@ details.readme-section-details:not([open]) > summary::after {
 .exec-sixq-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 12px;
   margin-top: 12px;
+}
+
+.exec-sixq-grid.is-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .exec-sixq-card,
 .exec-sixq-item {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   border: 1px solid var(--border-strong, var(--border));
   border-top: 3px solid var(--card-accent, var(--viz-cyan));
   border-radius: 12px;
@@ -1389,7 +1397,8 @@ details.readme-section-details:not([open]) > summary::after {
 }
 
 @media (max-width: 900px) {
-  .exec-sixq-grid {
+  .exec-sixq-grid,
+  .exec-sixq-grid.is-cols-2 {
     grid-template-columns: 1fr;
   }
 }

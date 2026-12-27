@@ -117,6 +117,10 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     assert "padding: 2.25px;" in wcss
     assert "padding: 1.875px;" in wcss
     assert "inset: -2px;" in wcss
+    assert ".exec-sixq-grid.is-cols-2" in wcss
+    assert "exec-sixq-grid is-cols-2" in ws
+    assert "align-items: start;" in wcss.split(".exec-sixq-grid", 1)[1].split("}", 1)[0]
+    assert "#pipelineContainer > :last-child:nth-child(3n+1)" in _read("assets/css/index-core.css")
     assert "@property --ws-neon-angle" in wcss
     assert "@keyframes wsNeonOrbit" in wcss
     assert ".ws-neon-panel::after" in wcss

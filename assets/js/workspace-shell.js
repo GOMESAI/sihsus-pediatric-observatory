@@ -1714,7 +1714,7 @@
                 <p class="pub-sec-sub">${isEn ? 'Problem, magnitude, uncertainty, limits, ownership, and audit trail' : 'Problema, magnitude, incerteza, limites, responsável e auditoria'}</p>
               </div>
             </div>
-            <div class="exec-sixq-grid" style="margin-top:6px;">
+            <div class="exec-sixq-grid is-cols-2" style="margin-top:6px;">
               ${q8.map(([q, a], i) => `<article class="exec-sixq-card"><div class="ws-num-head"><span class="ws-num-badge">${String(i + 1).padStart(2, '0')}</span><span class="exec-sixq-label">${esc(q)}</span></div><p class="exec-sixq-body">${esc(a)}</p></article>`).join('')}
             </div>
           </article>
@@ -2177,18 +2177,49 @@
 
     if (key === 'system-architecture') {
       const nodes = [
-        ['01', 'DATASUS FTP', isEn ? 'RD*.dbc state microdata' : 'Arquivos RD*.dbc por UF'],
-        ['02', 'Extraction Harness', isEn ? 'SHA-256 + Mode 1–3 gates' : 'SHA-256 + Travas Modos 1–3'],
-        ['03', 'Python ETL (src/)', isEn ? 'pyreaddbc + COD_IDADE + MOC' : 'pyreaddbc + COD_IDADE + MOC'],
-        ['04', 'Data Validation', isEn ? 'Dates + Reconciliation Funnel' : 'Datas + Funil de Reconciliação'],
-        ['05', 'SQL Modeling (sql/)', isEn ? 'Schema + AIH-unit Queries' : 'Schema + Queries por AIH'],
-        ['06', 'Web Observatory & BI', isEn ? 'Static Web Platform & Planned .pbix' : 'Plataforma Web Estática & BI Futuro']
+        ['01', 'DATASUS FTP', isEn ? 'RD*.dbc state microdata' : 'Arquivos RD*.dbc por UF', {
+          in: isEn ? 'Official public FTP (2015-01..2025-12)' : 'FTP público oficial (2015-01..2025-12)',
+          out: isEn ? '132 raw RDMG*.dbc files (untouched)' : '132 arquivos RDMG*.dbc brutos (intactos)',
+          mods: 'manifests/datasus_132_dbc_hashes.json',
+          gate: isEn ? 'Immutable raw inputs; SHA-256 recorded per competency; late-2025 provisional lag disclosed.' : 'Brutos imutáveis; SHA-256 registrado por competência; defasagem provisória de fim de 2025 declarada.'
+        }],
+        ['02', 'Extraction Harness', isEn ? 'SHA-256 + Mode 1–3 gates' : 'SHA-256 + Travas Modos 1–3', {
+          in: isEn ? 'Local .dbc import or controlled FTP download' : 'Importação local .dbc ou download FTP controlado',
+          out: isEn ? 'Verified .meta.json + JSONL execution logs' : 'Metadados .meta.json + logs JSONL verificados',
+          mods: 'acquisition/cli.py · acquisition/app.py',
+          gate: isEn ? 'Mode 3 requires explicit CLI confirmation token; static browser UI never downloads live data.' : 'Modo 3 exige token explícito no CLI; interface estática no navegador nunca dispara downloads.'
+        }],
+        ['03', 'Python ETL & Bronze', isEn ? 'pyreaddbc + COD_IDADE + Residence' : 'pyreaddbc + COD_IDADE + Residência', {
+          in: isEn ? '14,430,324 raw MG rows (132 competencies)' : '14.430.324 linhas brutas de MG (132 competências)',
+          out: isEn ? '1,982,744 strict 0–17y Neutral Bronze rows' : '1.982.744 linhas estritas 0–17 anos em Bronze Neutro',
+          mods: 'core/bronze.py · core/contracts.py · core/residence.py',
+          gate: isEn ? 'Zero adults 18+; DuckDB 1.5.6 + Pandera 0.37.1 schema check; MUNIC_RES 100.00% valid 6-digit IBGE.' : 'Zero adultos 18+; contrato DuckDB 1.5.6 + Pandera 0.37.1; MUNIC_RES 100,00% válido (6 dígitos IBGE).'
+        }],
+        ['04', 'Data Validation', isEn ? 'Dates + Reconciliation Funnel' : 'Datas + Funil de Reconciliação', {
+          in: isEn ? 'Bronze & study-scoped dataframes (A, B, C)' : 'Camada Bronze e dataframes isolados (A, B e C)',
+          out: isEn ? 'Balanced stage logs + <5 anti-differencing tables' : 'Reconciliação equilibrada + tabelas <5 protegidas',
+          mods: 'src/validate_data.py · tests/test_p0_4_anti_differencing.py',
+          gate: isEn ? 'Rule <5 covers integers 1–4 strictly; 2D + interval feasibility solver blocks subtraction leaks.' : 'Regra <5 cobre inteiros 1–4 estritamente; solver 2D + intervalo bloqueia vazamento por subtração.'
+        }],
+        ['05', 'SQL Modeling (sql/)', isEn ? 'Star Schema + AIH-unit Queries' : 'Star Schema + Queries por AIH', {
+          in: isEn ? 'Validated Study A historical cohort (46,134 AIHs)' : 'Coorte histórica validada Estudo A (46.134 AIHs)',
+          out: isEn ? '5 dims + 2 facts + 7 BI views + 14 Power BI exports' : '5 dimensões + 2 fatos + 7 views BI + 14 exportações',
+          mods: 'src/sql_warehouse.py · sql/schema.sql · bi/',
+          gate: isEn ? 'SQL == Python reconciled across 10/10 queries; unit strictly AIH, never unique patient.' : 'SQL == Python reconciliado em 10/10 consultas; unidade estritamente AIH, nunca paciente único.'
+        }],
+        ['06', 'Web Observatory & BI', isEn ? 'Static Panel + Power BI (.pbip)' : 'Painel Estático + Power BI (.pbip)', {
+          in: isEn ? 'Privacy-safe aggregated JSON/JS payloads' : 'Payloads JSON/JS agregados e protegidos (<5)',
+          out: isEn ? 'Bilingual EN/PT observatory + 7/7 CI release gates' : 'Observatório bilíngue EN/PT + 7/7 release gates',
+          mods: 'index.html · assets/js/ · scripts/verify_release_gates.py',
+          gate: isEn ? 'Seal locked IN DEVELOPMENT while external validation (started 2026-12-23) is ongoing.' : 'Selo travado em desenvolvimento enquanto a validação externa (23/12/2026) está em andamento.'
+        }]
       ];
       const sel = nodes[activePipelineIdx] || nodes[0];
+      const det = sel[3];
       mountEl.innerHTML = `
         <div class="q-card glow">
           <h2>${isEn ? 'Interactive 6-Stage System Architecture' : 'Arquitetura Interativa em 6 Camadas'}</h2>
-          <p class="muted">${isEn ? 'Click any stage to inspect its engineering role and preservation guarantee.' : 'Clique em qualquer etapa para inspecionar seu papel e garantia de rastreabilidade.'}</p>
+          <p class="muted" style="max-width:72ch; line-height:1.55;">${isEn ? 'Click any stage to inspect its input, output, modules, and integrity guarantee.' : 'Clique em qualquer etapa para inspecionar entrada, saída, módulos e garantia de integridade.'}</p>
           <div class="pipeline-flow">
             ${nodes.map((n, idx) => `
               <button type="button" class="pipeline-node ${idx === activePipelineIdx ? 'active' : ''}" data-ws-pipe="${idx}">
@@ -2198,9 +2229,18 @@
               </button>
             `).join('')}
           </div>
-          <div class="kpi-tile accent-cyan">
-            <h3 style="margin-bottom:4px;">${sel[0]} · ${esc(sel[1])}</h3>
-            <p class="muted" style="color:var(--text);">${esc(sel[2])}</p>
+          <div class="kpi-tile accent-cyan" style="margin-top:12px;">
+            <h3 style="margin:0 0 8px;">${sel[0]} · ${esc(sel[1])} — <span class="muted" style="font-weight:500;">${esc(sel[2])}</span></h3>
+            <div class="ws-tech-def-grid" style="margin-top:0;">
+              <div class="ws-tech-def-box">
+                <p style="margin:0 0 4px;"><strong>${isEn ? 'Input:' : 'Entrada:'}</strong> ${esc(det.in)}</p>
+                <p style="margin:0;"><strong>${isEn ? 'Output:' : 'Saída:'}</strong> ${esc(det.out)}</p>
+              </div>
+              <div class="ws-tech-def-box">
+                <p style="margin:0 0 4px;"><strong>${isEn ? 'Modules:' : 'Módulos:'}</strong> <span class="mono">${esc(det.mods)}</span></p>
+                <p style="margin:0;"><strong>${isEn ? 'Guarantee / Gate:' : 'Garantia / Portão:'}</strong> ${esc(det.gate)}</p>
+              </div>
+            </div>
           </div>
           <div class="btn-row" style="margin-top:12px;">
             <button type="button" class="btn-primary" data-ws-route="overview/stack">${isEn ? 'Open Technical Workbench Overview' : 'Abrir Painel Geral de Engenharia'}</button>
