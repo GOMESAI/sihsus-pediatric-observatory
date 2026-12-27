@@ -345,8 +345,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 332083,
-      "sha256": "a62618b1a541c5ca196f407a312f8f88f2fd4decd2a196b5fc9daa8a52ab39d7"
+      "size_bytes": 332326,
+      "sha256": "259b55058103b8ca4acba6b0ebf5b90d2194cd94f15546006ce426a7f25d9d0a"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -530,13 +530,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 8575785,
-      "sha256": "cb149d0f2ef09a32e09d06d3fcff98da6f2f639b467fc9d2dc248e52ae87ff37"
+      "size_bytes": 8763111,
+      "sha256": "01746eea746e00497bbe89f9e71f717a4b468ed1b697938726f401f71d489219"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 8617631,
-      "sha256": "55f89b29268992b24e2d3b20986ba0e959a2303db0e7580f2dea2be098b6321b"
+      "size_bytes": 8716692,
+      "sha256": "745d6899605da32751080e493f05521e454c844d3050e796f9d7e3214dd1823c"
     },
     {
       "path": "docs/historical_2015_2025_report.md",
@@ -645,8 +645,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 33363,
-      "sha256": "7820a28e37774d78588cdda0e668d6ef40c60f86cd4d9fc9eed6612579b457c3"
+      "size_bytes": 33381,
+      "sha256": "a837b76e91e442fc39925e9a4c847d9e32ea1b49fb9abb9858132c08935ba350"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",

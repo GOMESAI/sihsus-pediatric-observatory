@@ -152,13 +152,13 @@ def _render_entry_seal_pill(entry_num: int, entry_total: int, is_en: bool) -> st
             else f"Entrada {entry_num}/{entry_total} · Pendente de revisão do autor (sem selo de aprovação)"
         )
         return f'<div class="triad-pending-bar"><span>{html.escape(label)}</span></div>'
-    svg = _render_triad_seal_svg(f"ts{entry_num}", size_px=46)
+    svg = _render_triad_seal_svg(f"ts{entry_num}", size_px=28)
     if is_en:
         title = f"IN DEVELOPMENT • Entry {entry_num}/{entry_total} Approved"
         sub = f"Reviewed &amp; approved by author ({APPROVED_DATE_EN}) · Internal audit — not peer review"
     else:
         title = f"em desenvolvimento • Entrada {entry_num}/{entry_total} Aprovada"
-        sub = f"Revisada e aprovada por mim ({APPROVED_DATE_PT}) · Auditoria interna — não substitui revisão por pares"
+        sub = f"Revisado e Aprovado pelo autor ({APPROVED_DATE_PT}) · Auditoria interna — não substitui revisão por pares"
     return (
         f'<div class="triad-seal-pill">'
         f'{svg}'
@@ -393,21 +393,21 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
   .triad-seal-pill {{
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin: 6px 0 4px;
-    padding: 5px 13px 5px 7px;
+    gap: 7px;
+    margin: 4px 0 3px;
+    padding: 3px 10px 3px 5px;
     border-radius: 999px;
-    border: 1.2px solid #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.72);
     background: linear-gradient(135deg, #07192f 0%, #0b2442 100%);
     color: #e0f2fe;
     page-break-inside: avoid;
     break-inside: avoid;
-    box-shadow: 0 0 8px rgba(14, 165, 233, 0.22);
+    box-shadow: 0 0 5px rgba(14, 165, 233, 0.16);
   }}
   .triad-seal-svg {{ flex-shrink: 0; display: block; }}
-  .triad-seal-meta {{ display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }}
-  .triad-seal-meta strong {{ font-size: 7.8pt; color: #38bdf8; letter-spacing: 0.02em; }}
-  .triad-seal-meta span {{ font-size: 6.9pt; color: #cbd5e1; }}
+  .triad-seal-meta {{ display: flex; flex-direction: column; gap: 0.5px; line-height: 1.2; }}
+  .triad-seal-meta strong {{ font-size: 6.7pt; color: #38bdf8; letter-spacing: 0.02em; }}
+  .triad-seal-meta span {{ font-size: 5.9pt; color: #cbd5e1; }}
   .triad-pending-bar {{
     display: inline-block;
     margin: 6px 0 4px;

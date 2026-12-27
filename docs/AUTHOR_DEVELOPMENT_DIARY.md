@@ -41,24 +41,24 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **O que eu estava desenvolvendo:** Comecei rascunhando uma planilha de estudos no celular (`2026-11-28`) buscando um problema real ligado à minha rotina na saúde pública para aprender Python, Pandas, SQL e Power BI, em paralelo ao meu ingresso em ADS e ao bootcamp `Itaú + DIO`. Em `2026-12-03`, migrei o planejamento para o computador e estruturei 29 marcos distribuídos em 4 semanas (`docs/study_plan/notes/week-01..04.md`).
 * **Limitação documental explícita:** `[Limitação documental]` Não existem commits Git anteriores a `2026-12-07` (`d41e92a`), e os arquivos `docs/study_plan/notes/week-01..04.md` mantêm o campo de período como modelo em branco (`____/____/______`); logo, não há carimbo automático de hora para rascunhos individuais dessa primeira semana.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `1/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `1/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 02 — `2026-12-07` (`d41e92a`..`b7ac9a7`) · Primeiros Commits, Painel Bilíngue e Dicionário SIH/SUS
 * **Proveniência:** `[Registro técnico verificado]` + `[Reconstrução retrospectiva]`
 * **Contexto e decisão:** Publiquei o repositório inicial (`d41e92a`) e subi o painel interativo bilíngue (`f8a9d7d`..`b7ac9a7`) para acompanhar os marcos e a delimitação (`Montes Claros/MG · 0–17 anos · 2015–2025 · X60–X84 ≠ tentativa de suicídio`).
 * **Aprendizado:** `[Reconstrução retrospectiva]` Percebi rapidamente que o painel web só fazia sentido se deixasse de ser uma vitrine de estudo estática e passasse a refletir processamento real sobre arquivos oficiais do DATASUS.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `2/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `2/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 03 — `2026-12-08` a `2026-12-10` (`879e26c`..`70075a5`) · Extraction Harness, Piloto `RDMG2401` e Reconciliação
 * **Proveniência:** `[Registro original do autor]` + `[Registro técnico verificado]`
 * **O que identifiquei e decidi:** Recusei seguir com extração manual em planilhas isoladas e exigi um **Extraction Harness local** em Python dentro do próprio repositório (`879e26c`, `6dbf915`), mantendo o download em massa (`Modo 3`) travado por padrão enquanto validávamos uma única competência piloto (`RDMG2401.dbc`: `122.143` → `2.803` MOC → `407` AIHs `0–17`). Ao conferir os resultados no celular e no computador, solicitei correção da fórmula de reconciliação (`5f339e6`), conferência de `IDENT` e `SEQ_AIH5` frente ao documento oficial `IT_SIHSUS_1603.pdf` (`067fdba`) e correção de quebra de tabelas no mobile e exportação PDF A4 (`70075a5`).
 * **Evidência:** Logs do piloto, `docs/pilot_extraction_report.md`, `docs/temporal_coverage_report.md`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `3/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `3/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 04 — `2026-12-12` (`fd7eb03`..`2b74d93`) · Expansão Epidemiológica, Coorte 2024 (`12m`) e Governança Apache-2.0
 * **Proveniência:** `[Registro técnico verificado]` + `[Registro original do autor]`
 * **Implementação e resultados:** Estruturamos os cruzamentos CID-10 Cap. V × idade normalizada, varredura de diagnósticos secundários (`DIAGSEC1..9`), separação de `X60–X84` (Grupos A/B/C), permanência (`DIAS_PERM`) e coorte anual completa de `2024` (`5.281` AIHs `0–17`, `115` Cap. V — commit `56af5b7`). Após enfrentar bloqueios de regra da branch `main` no PowerShell, adotei fluxo por branch/PR, licença `Apache-2.0`, scanner defensivo (`security_guard.py`), manifesto `SHA-256` e template de PR (`e091dd0`, `2b74d93`).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `4/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `4/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 05 — `2026-12-13` (`3bcff25`..`e06770c`) · Quantum Workspace, Minha Descoberta Clínica `<1a` e Série `2015–2025`
 * **Proveniência:** `[Registro original do autor]` + `[Registro técnico verificado]`
 * **Descoberta humana decisiva (`1aa50c4`):** Testando o painel `v3.0.0` (`3bcff25`, `d432940`) diretamente na tela ao lado, notei dois problemas concretos: o atalho para abrir a análise epidemiológica falhava e havia **alerta de anomalia etária (`<5` AIHs `<1a`) em episódio depressivo** (*[contagem individual e subcódigo específico redigidos por privacidade `<5` — ver Entrada 37]*), além da necessidade de cruzar melhor diagnósticos secundários de autolesão e intenção indeterminada. A solução adotada preservou integralmente os microdados aceitos sem exclusão silenciosa, criando análise de sensibilidade e vigilância `Y10–Y34` / `T36–T50`.
@@ -68,7 +68,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 
 ## 3. Registros Detalhados da Evolução Auditada (`2026-12-14` → `2026-12-18` · `v4.1.0` → `v5.2.0`)
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `5/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `5/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 06 — `2026-12-14` (`cd2fa3f`) · Auditoria Semântica CID-10 (`F012`), Blindagem de Privacidade Infantojuvenil (`<5`), Refinamento UX & Sandbox Operacional
 * **Etapa do desenvolvimento:** Evolução `v4.0.1` → `v4.1.0` na branch isolada `v4.1.0-audit-privacy-semantic` (`[Registro técnico verificado]`).
 * **Contexto e problemas identificados:**
@@ -88,7 +88,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Aprendizado e limitações:** Aprendi na prática que privacidade em dados públicos exige auditoria automatizada de saída — não basta remover `N_AIH` se um array secundário de estabelecimento ou uma segunda passagem de função apagar a supressão `<5`. Permanecem intencionalmente fora da versão pública a montagem visual do arquivo `.pbix` no Power BI Desktop (camada semântica em `bi/` pronta) e taxas individuais de reinternação (impossíveis nos microdados `RD` públicos).
 * **Próximas ações recomendadas:** Consolidar esta memória histórica com sincronização permanente obrigatória (Entrada 07) antes da minha revisão para eventual PR/merge na `main`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `6/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `6/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 07 — `2026-12-14` · Consolidação Histórica, Protocolo Permanente de Sincronização & Integração no Workspace
 * **Etapa do desenvolvimento:** Etapa Final Obrigatória pós-auditoria `v4.1.0` na branch `v4.1.0-audit-privacy-semantic` (`[Registro técnico verificado]`).
 * **Contexto e motivação:** Embora o `BUILD_JOURNAL.md` resumisse a história e a primeira versão do `AUTHOR_DEVELOPMENT_DIARY.md` existisse após `cd2fa3f`, ainda faltavam: (1) explicitar a **memória de decisões substituídas**, (2) registrar detalhadamente as descobertas e correções técnicas da própria execução `v4.1.0`, (3) instituir uma **regra permanente automatizada** para que nenhuma atualização futura fique sem registro pós-verificação no diário e (4) integrar essa visão cronológica completa e filtrável de proveniência no Quantum Research Workspace sem duplicar painéis.
@@ -99,7 +99,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências e testes vinculados:** Suíte expandida com `tests/test_diary_consolidation_and_sync.py`, verificação integral `pytest -v`, `audit_public_artifact_privacy`, `security-audit`, `build_auditable_inventory()`, `build-manifest` e inspeção no Edge Headless (`1440×900` e `375×812`) após a última edição.
 * **Minha próxima ação:** Revisar a branch `v4.1.0-audit-privacy-semantic` localmente e decidir quando o sistema autônomo / harness pode abrir o Pull Request para `main` e realizar o `git push`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `7/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `7/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 08 — `2026-12-14` (`v4.1.1`) · Publicação em `main`, Projeto Power BI `.pbip` (`DAX <5`) & Encerramento Metodológico de Reinternações
 * **Etapa do desenvolvimento:** Publicação em `main` e resolução rigorosa das duas pendências registradas ao fim da `v4.1.0` (`[Registro técnico verificado]` + `[Registro original do autor]`).
 * **Contexto e decisão:** Após aprovar o merge `--ff-only` para `main` e o `git push origin main` (`5075042`), solicitei resolver de forma definitiva as pendências remanescentes de Power BI e reinternações sem comprometer o rigor científico ou fabricar artefatos falsos.
@@ -112,7 +112,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências e resultado observado:** `pytest -q` validado com **`79 passed in 52.52s`** (`tests/test_bi_pbip_and_readmission_boundary.py`), `audit_public_artifact_privacy == []`, zero caminhos locais expostos, inventário e manifesto SHA-256 atualizados antes do `git push origin main`.
 * **Limitação honesta preservada:** A geração eventual de um arquivo `.pbix` binário continua dependente apenas de abrir `bi/sihsus_analytics.pbip` no Power BI Desktop quando instalado no Windows.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `8/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `8/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 09 — `2026-12-14` (`v4.1.2`) · Correção do Fluxo Executiva ↔ Harness ↔ Auditoria, Reordenação Guiada & QA Completo EN/PT-BR
 * **Etapa do desenvolvimento:** Correção de usabilidade reportada em uso real e validação bilíngue integral (`v4.1.2`, branch `main`).
 * **Contexto e bug identificado (`[Registro original do autor]`):** Ao testar o painel ao vivo pela aba **Análise Executiva** e abrir o **Sandbox Operacional do Harness**, notei que ficava preso sem conseguir retornar ou navegar confortavelmente pela categoria **05. Execução & Auditoria**, além da necessidade de reordenar os 4 botões de atalho da Análise Executiva em sequência lógica de leitura (`1. README Completo` → `2. Sandbox Operacional` → `3. Matriz Semântica CID-10 & F01` → `4. Gráficos 2015–2025`).
@@ -124,7 +124,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   * Removido `ensureParentExpanded()` de `renderWorkspaceShell()` (mantendo expansão automática apenas em `navigateTo`), adicionado rastreamento `lastExecRoute`/`lastTechRoute` nos botões de lente do topo, adicionado `popstate`, corrigido `getBreadcrumbs()` em `assets/js/navigation-schema.js` para apontar para `audit/modes` quando em `audit/harness-demo`, atualizados selos residuais `12/132` → `132/132`, e reordenados os 4 botões de ação da Análise Executiva na ordem exata solicitada.
 * **Evidências e resultado observado:** Suíte ampliada para **`81` testes (`pytest -q`: `81 passed`)** com novos testes em `tests/test_executive_refinement_and_harness_demo.py`; inspeção completa no **Microsoft Edge Headless (CDP)** percorrendo **todas as `43` rotas em `EN` e todas as `43` rotas em `PT-BR`** (`bad_routes: []`, **`0px` overflow** em desktop e `375×812` mobile, `console_or_runtime_errors: []`, alternância de tema, busca `F012` e retorno `Executiva -> Harness -> 05. Execução & Auditoria -> Executivo` 100% operacionais).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `9/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `9/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 10 — `2026-12-17` · Concepção da Missão Evolutiva, Auditoria da Fase 1 & Revisão do Power BI Desktop (`Appx`)
 
 * **Data e identificação da etapa:** `2026-12-17` (`v4.1.2`, commit `ace28e7`) · Bloco F — Início da Missão de Auditoria, Pesquisa Comparativa e Evolução Controlada para Ecossistema Modular de Informática em Saúde (`Fase 1` concluída e `Fase 2` autorizada).
@@ -141,7 +141,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** `Remote FTP Availability Checked` permanece `False` (checagem local via SHA-256 feita, sem nova consulta ao servidor remoto DATASUS); integração visual do `.pbip` no Power BI Desktop ainda não executada. `[Limitação documental]`
 * **Próximos passos:** Executar a **Fase 2** — catálogo comparativo das ferramentas públicas do ecossistema SUS e stack analítica, seguido de testes práticos e benchmark em ambiente virtual isolado sobre uma única competência controlada (`RDMG2401.dbc`). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `10/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `10/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 11 — `2026-12-18` · Fase 2: Pesquisa Comparativa do Ecossistema SUS e Benchmark Empírico em Ambiente Isolado
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 10) · Bloco F — Conclusão da **Fase 2 (Seções 6 e 7)** sem alterações no código-fonte de produção.
@@ -156,7 +156,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Problemas e limitações documentadas:** `Rscript`/`R` (`microdatasus`) e `Docker` (`Metabase`/`Apache Superset`) não estão instalados nesta máquina para benchmark ao vivo; o leitor `MIT` `datasus-dbc` ficou mapeado como candidato a teste isolado futuro na etapa de adaptação do adaptador `.dbc`. `[Limitação documental]`
 * **Próximos passos:** Conduzir a **Fase 3** (`Nível 1 + Nível 2`) especificando as Camadas **A** (Núcleo Compartilhado), **B** (Módulos/Protocolos Epidemiológicos com contratos `Pandera`/JSON) e **C** (Aplicações/Estudos independentes) e comparar a topologia de repositório ideal antes de qualquer refatoração. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `11/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `11/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 12 — `2026-12-18` · Fases 3 & 4: Arquitetura em 3 Camadas, "Menu Especial (Revisar e Prosseguir)", Trava Universal `0–17` & Metodologia de Barreiras
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 11) · Bloco F — Conclusão propositiva das **Fases 3 e 4 (`Nível 1 + Nível 2`)** e definição de diretrizes autorais antes da **Fase 5**.
@@ -170,7 +170,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** A camada Bronze neutra, o Menu Especial executável, as barreiras preventivas em código e os painéis dos Estudos B e C permanecem como especificações planejadas aguardando o ciclo de implementação controlada (`Nível 3`). `[Limitação documental]`
 * **Próximos passos:** Executar a **Fase 5 — Painéis, Experiência Visual, Auditoria do Power BI (`2.161.732.0`) e Metodologia de Barreiras Preventivas (`Nível 1 + Nível 2`)**. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `12/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `12/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 13 — `2026-12-18` · Fase 5: Auditoria Completa do Painel, Power BI `.pbip` (`2.161.732.0`) & Metodologia de Barreiras Preventivas
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 12) · Bloco F — Conclusão da **Fase 5 (`Nível 1 + Nível 2`)** sem alterações no código-fonte de produção.
@@ -184,7 +184,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** `C:\Program Files\WindowsApps` bloqueia leitura direta por scripts Python não elevados (ACL do Windows); a abertura gráfica do `.pbip` no Power BI Desktop não foi executada nesta fase sem implementação prévia das `partitions` e visuais. `[Limitação documental]`
 * **Próximos passos:** Concluir as **Fases 6 e 7** (análise comparativa real de contribuição científica/tecnológica + investigação editorial no *JAMIA Open* e periódicos afins) para em seguida iniciar o **`Nível 3` em branch isolada**. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `13/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `13/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 14 — `2026-12-18` · Fases 6 & 7: Diferenciação Tecnológica Honesta, Contribuições e Plano Editorial (`CSP`/`RESS` vs. `JAMIA Open`)
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 13) · Bloco F — Conclusão das últimas etapas investigativas (**Fases 6 e 7 · `Nível 1 + Nível 2`**) antes da entrada autorizada no **`Nível 3`**.
@@ -196,7 +196,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** Submissão científica real ainda depende das implementações do `Nível 3`, revisão epidemiológica/orientação acadêmica formal e verificação institucional de eventual isenção/financiamento caso se opte por periódico com APC em dólar. `[Limitação documental]`
 * **Próximos passos:** Executar `Nível 3` em branch isolada (`feat/v5.0-barriers-menu-especial`) com checkpoint prévio de segurança e backup, implementando as **7 Barreiras Preventivas**, as correções da Fase 1, a **Camada A Bronze + Menu Especial ("Revisar e Prosseguir")** e as provas `0–17` (Estudos B e C) + `.pbip` completo. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `14/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `14/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 15 — `2026-12-18` · Nível 3 (`feat/v5.0-barriers-menu-especial`): 7 Barreiras Preventivas, Camada Bronze Única `2015–2025`, Menu Especial (`0–17`) & `.pbip` Pré-Conectado
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.0.0`, branch isolada `feat/v5.0-barriers-menu-especial` a partir de `ace28e7`) · Bloco F — Execução controlada do **`Nível 3` (`N3-1..N3-4`)** antes da revisão final para merge (`Nível 4`).
@@ -213,7 +213,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** A geração binária `.pbix` e a validação visual final dentro do aplicativo Windows **Power BI Desktop `2.161.732.0`** aguardam abertura humana de `bi/sihsus_analytics.pbip`; os totais acumulados de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 dependem da execução local completa do comando `bronze-ingest --scope historical` (~1–2 min/arquivo em `dbfread` puro) ou evolução futura para leitor nativo C; a branch `feat/v5.0-barriers-menu-especial` permanece isolada aguardando revisão explícita para merge em `main` (`Nível 4`). `[Limitação documental]`
 * **Próximos passos:** Concluir minha revisão desta entrega completa do `Nível 3`, abrir `bi/sihsus_analytics.pbip` no Power BI Desktop `2.161.732.0` (`pWarehouseFolder` + `Refresh`) e autorizar o sistema autônomo a executar o `Nível 4` (PR/merge para `main` e `git push`). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `15/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `15/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 16 — `2026-12-18` · Publicação `v5.0.0` (PR #6 Merged) & Evolução `v5.1.0` (`feat/v5.1-luminous-niche-hub`): Capa Leve Iluminada, Símbolos SVG Internacionais & Páginas Simétricas (`A / B / C`)
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.1.0`, branch isolada `feat/v5.1-luminous-niche-hub` a partir de `main` `c932bc8`) · Bloco F — Refinamento de UX, semântica e separação de nichos pediátricos (`0–17a`) na Capa e no menu lateral.
@@ -226,7 +226,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** Totais acumulados de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 seguem prontos via comando CLI exibido na Seção 4 de cada nicho; o `.pbix` compilado depende de *Refresh* local no Power BI Desktop `2.161.732.0`. `[Limitação documental]`
 * **Próximos passos:** Realizar minha revisão visual e executivo-técnica na branch isolada `feat/v5.1-luminous-niche-hub` antes de eventual PR/merge para `main` e publicação no GitHub Pages. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `16/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `16/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 17 — `2026-12-18` · Revisão Mobile da `v5.1.0` e Evolução `v5.2.0` (`feat/v5.2-lens-niche-sandbox`): Seletor de Lente Acima dos Nichos, Linguagem Executiva Limpa & Sandbox Menu Especial por Nicho
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.2.0`, branch isolada `feat/v5.2-lens-niche-sandbox` a partir de `main` `ce5865b`) · Bloco F — Ajustes diretos nascidos da minha revisão manual via smartphone sobre o GitHub Pages publicado (`v5.1.0`).
@@ -243,7 +243,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** Os números acumulados de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 dependem da execução local completa de `bronze-ingest --scope historical`; o arquivo binário `.pbix` depende de abertura/atualização local no Power BI Desktop `2.161.732.0`. `[Limitação documental]`
 * **Próximos passos:** Reconstruir e verificar o manifesto SHA-256 (`PROJECT_INTEGRITY_MANIFEST.json`), publicar a branch `feat/v5.2-lens-niche-sandbox` e revisar o PR para merge em `main` e atualização do GitHub Pages. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `17/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `17/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 18 — `2026-12-18` · Auditoria Integral de Coerência (`v5.2.0`), Sincronização de `README.md`, `BUILD_JOURNAL.md`, `Build Journal` (Marco 10) & Inventário
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.2.0`, branch `feat/v5.2-lens-niche-sandbox`, pós-commit `38bd102`) · Bloco F — Revisão fina de coerência documental, visual e de proveniência antes do merge em `main`.
@@ -259,7 +259,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** A visibilidade pública na branch `main` e no GitHub Pages depende da abertura e merge do Pull Request de `feat/v5.2-lens-niche-sandbox`; o arquivo `.pbix` binário depende de *Refresh* local no Power BI Desktop `2.161.732.0`; e os totais históricos de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 aguardam execução local de `bronze-ingest --scope historical`. `[Limitação documental]`
 * **Próximos passos:** Abrir e revisar o PR `feat/v5.2-lens-niche-sandbox -> main` no GitHub para publicar `v5.2.0`, `README.md`, `BUILD_JOURNAL.md` e as `18` entradas do Diário em 1ª pessoa na branch principal e no GitHub Pages. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `18/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `18/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 19 — `2026-12-18` · Auditoria & Paridade Integral nos 3 Nichos (`A / B / C`): Correção `951 → 715`, Idades do Piloto `A` e Transparência de Escopos no Sandbox
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.2.0`, branch `feat/v5.2-lens-niche-sandbox`, pós-commit `b4e9b0f`) · Bloco F — Repetição da auditoria rigorosa nos **3 nichos (`A · Saúde Mental`, `B · Escorpionismo`, `C · COVID-19`)** em `EN`/`PT-BR`, `Executivo`/`Técnico` e nos `3` escopos do Sandbox.
@@ -274,7 +274,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** Totais de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 seguem aguardando execução local de `bronze-ingest --scope historical`; o `.pbix` compilado depende de *Refresh* no Power BI Desktop `2.161.732.0`; a branch `feat/v5.2-lens-niche-sandbox` aguarda PR/merge para aparecer em `main` e no GitHub Pages. `[Limitação documental]`
 * **Próximos passos:** Subir este commit à branch `feat/v5.2-lens-niche-sandbox` e abrir o PR para integrar `v5.2.0` (`19` entradas no diário) em `main`. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `19/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `19/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 20 — `2026-12-19` (`v5.3.0`, branch isolada `feat/v5.3-p0-credibility-privacy`) · Correções P0 de Credibilidade, Privacidade `<5`, Mobile PT-BR, Bancada vs. Publicação, CI & Governança
 
 * **Data e identificação da etapa:** `2026-12-19` (`v5.3.0`, branch isolada `feat/v5.3-p0-credibility-privacy` a partir de `3df6817`) · Execução dos portões **A2 (P0)** e **A3 (CI/governança)** aprovados após auditoria somente leitura.
@@ -290,7 +290,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações e pendências abertas:** Nenhuma mudança foi feita em `main`, GitHub Pages, bio/README do perfil `GOMESAI` ou nome do repositório (**A1/A5/A6** aguardam autorização explícita); denominadores populacionais **IBGE**, `RACA_COR` no Bronze `2024`, validação externa (`SINAN`/`SIVEP-Gripe`/`SIM`), lote `2015–2025` B/C (**A4**), página executiva para governo (`<60s`) e página pública em português simples permanecem para a etapa **P1**. `[Limitação documental]`
 * **Próximos passos:** Submeter a branch `feat/v5.3-p0-credibility-privacy` à minha revisão; mediante aprovação explícita, avançar para **P1** (IBGE, `RACA_COR`, camada executiva e camada pública simples) e/ou autorizar **A1/A5/A6**. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `20/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `20/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 21 — `2026-12-19` (`v5.4.0`, branch isolada `feat/v5.4-p1-ibge-exec-public`) · Etapa P1: Denominadores IBGE Censo 2022, Taxas com IC 95% Poisson, `RACA_COR` no Bronze, Resumo para Governo & Linguagem Simples
 
 * **Data e identificação da etapa:** `2026-12-19` (`v5.4.0`, branch isolada `feat/v5.4-p1-ibge-exec-public` após push de `feat/v5.3-p0-credibility-privacy` @ `fdfe9f9`) · Execução autorizada da **Etapa P1**.
@@ -304,7 +304,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** Taxas utilizam denominador fixo do **Censo 2022** (projeções etárias anuais `0–17a` ainda não disponíveis na Tabela `6579`); validação externa com `SINAN`/`SIVEP-Gripe`/`SIM`, módulo `ICSAP/CSAP` e lote `2015–2025` dos Estudos B/C seguem planejados; nenhuma alteração foi feita em `main`, bio/README do perfil `GOMESAI` ou nome do repositório. `[Limitação documental]`
 * **Próximos passos:** Submeter `feat/v5.4-p1-ibge-exec-public` à revisão; mediante autorização explícita, decidir sobre push/PR para `main`, nome executivo do repositório (**A5**) e aplicação do rascunho pronto do perfil GitHub (**A6**). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `21/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `21/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 22 — `2026-12-19` (`feat/v5.4.1-risk-hardening` pós-PR #8 `6ac1629`) · Tratativas de Redução de Riscos, CI/CodeQL 100% Coerentes, `requirements.lock` & Portão Único Automatizado
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.4.1-risk-hardening` a partir de `origin/main` `6ac1629`).
@@ -318,7 +318,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** Nenhum sistema real zera 100% do risco; permanecem sob acompanhamento o risco interpretativo humano, a dependência do Censo 2022 fixo até projeções anuais/validação externa (`SINAN`/`SIVEP-Gripe`/`SIM`), a decisão sobre `LICENSE` nos 3 repositórios secundários (**R9**) e backup externo `3-2-1` dos DBCs/chave HMAC locais (**R10**). `[Limitação documental]`
 * **Próximos passos:** Submeter `feat/v5.4.1-risk-hardening` para push/PR em `main`, deixando **Actions** totalmente verde em `main` e nos PRs do Dependabot. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `22/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `22/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 23 — `2026-12-19` (`feat/v5.4.1-risk-hardening`) · Refinamento Editorial da Capa/Executivo (Cards Numerados `01–06` / `01–08`), Limpeza de Rótulos Internos no Painel Técnico & Correção `HMAC-SHA256`
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.4.1-risk-hardening`, pós-`59a8773`).
@@ -331,7 +331,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Validação:** `Edge CDP` (`1280×900` e `375×812`), `pytest` (`102` testes), `scripts/verify_release_gates.py` (`6/6 PASS`) e manifesto `SHA-256` reconstruído.
 * **Próximos passos:** Submeter `feat/v5.4.1-risk-hardening` (reunindo CI verde + Lockfile + Risk Register + refinamento editorial) para push/PR em `main`. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `23/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `23/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 24 — `2026-12-19` (`fix/v5.4.2-sync-deps-and-manifest`) · Sincronização Definitiva de Dependências, Dependabot Agrupado & Alinhamento Local ↔ GitHub
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `fix/v5.4.2-sync-deps-and-manifest` a partir de `main` `d4126f5`, após merge do **PR #18** e do **PR #17**).
@@ -343,7 +343,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** `duckdb 2.x` permanece intencionalmente fora do merge automático até validação isolada de compatibilidade; os 6 PRs antigos do Dependabot (`#11–#16`) serão fechados com justificativa após o merge desta correção. `[Limitação documental]`
 * **Próximos passos:** Integrar em `main`, encerrar `#11–#16`, sincronizar `main` local e validar paridade total `local == GitHub == Pages`. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `24/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `24/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 25 — `2026-12-19` (`fix/v5.4.3-pyyaml-cve-and-dependabot`) · Correção `pyyaml>=6.0.5` (`CVE-2026-142207`), Alinhamento `pyreaddbc>=2.0.4` & Fim Definitivo dos Falsos-Vermelhos do Dependabot
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `fix/v5.4.3-pyyaml-cve-and-dependabot` a partir de `main` `7aee785`, pós-merge do **PR #19**).
@@ -356,7 +356,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** `duckdb 2.x` continua travado fora da produção até avaliação isolada; alertas de segurança (CVEs) futuros exigem revisão manual, atualização de `requirements.lock` e execução de `build-manifest` antes do merge. `[Limitação documental]`
 * **Próximos passos:** Integrar em `main`, encerrar o **PR #20**, confirmar `Open 0` em `/pulls`, revalidar paridade `local == GitHub == Pages` e escolher o novo nome científico/executivo do projeto entre as 5 opções apresentadas. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `25/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `25/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 26 — `2026-12-19` (`feat/v5.5.0-sihsus-pediatric-observatory`) · Renomeação Científica para `sihsus-pediatric-observatory` (`v5.5.0`), Hotfix `95eb3ce` e Consolidação Externa
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.5.0-sihsus-pediatric-observatory` a partir de `main` `95eb3ce`, após resolução do incidente PR #20/#21).
@@ -373,7 +373,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** A renomeação altera a URL oficial do GitHub Pages para `https://gomesai.github.io/sihsus-pediatric-observatory/`; referências antigas em documentos congelados históricos (`RELEASE_NOTES_v*.md`, entradas passadas do diário e `manifests/auditable_files_inventory.json`) foram preservadas como proveniência legítima da época. `[Limitação documental]`
 * **Próximos passos:** Renomear o repositório remotamente no GitHub, atualizar `About`/Website, perfil `GOMESAI/GOMESAI`, links do `resume`, adicionar `LICENSE` nos 3 repositórios secundários e validar paridade final `local == GitHub == Pages` para revisão local. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `26/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `26/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 27 — `2026-12-19` (`fix/v5.6.0-audit-remediation`) · Auditoria Adversarial Real, Blindagem `<5` + Complementar no Snapshot Público, Filtros Reais & SSOT `v5.6.0`
 
 * **Data e identificação da etapa:** `2026-12-19` (branch isolada `fix/v5.6.0-audit-remediation` a partir de `main` `22c2f89` — **aguardando autorização explícita antes de merge/publicação**).
@@ -388,7 +388,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas e bloqueios pendentes:** Nenhum arquivo local bruto (`data/`, `logs/`) foi alterado. Permanecem como próximos incrementos **P2**: criar tag/release `v5.6.0`, decidir sobre eventual repo-ponte para o Pages antigo `404`, rodar o lote histórico `132` meses dos Estudos B/C, integrar projeções etárias anuais (além do Censo 2022 fixo), padronização etária, módulo `ICSAP/CSAP` separado e validação externa (`SINAN`/`SIVEP-Gripe`/`SIM`). `[Limitação documental]`
 * **Próximos passos:** Executar dupla checagem independente (testes adversariais + `verify_release_gates.py` + `pytest`), abrir relatório de evidências antes/depois e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para merge em `main`, release/tag e eventual repo-ponte do Pages antigo. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `27/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `27/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 28 — `2026-12-19` (`feat/v5.6.1-families-public-ui`) · Refinamento Editorial e Retroiluminação da Página *Para Famílias e Público*
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.6.1-families-public-ui` a partir de `main` `4be0bef`).
@@ -400,7 +400,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   4. Bump SSOT para `v5.6.1` (cache-busting em `index.html`) e manutenção da extração completa B/C como **pendente**. `[Registro técnico verificado]`
 * **Próximos passos:** Validar `verify_release_gates.py`, `pytest`, Edge headless (`1280×900` e `375×812`); o sistema autônomo / harness aguarda minha confirmação para merge e publicação em `main`. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `28/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `28/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 29 — `2026-12-19` (`feat/v5.7.0-workspace-editorial-polish`) · Padronização Retroiluminada Global nas 47 Rotas, 5 Páginas Técnicas Dedicadas & Correção de Inconsistências (`v5.7.0`)
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.7.0-workspace-editorial-polish` a partir de `main` `d776774`, pós-merge da **PR #24**).
@@ -412,7 +412,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Validação & pendências mantidas:** Regras de negócio, dados, privacidade `<5` e a pendência do lote completo `B/C` (`132` meses) foram preservados integralmente; **Entradas `01–28`** intactas. Nova trava automatizada eleva a suíte para **`104` testes Pytest**. `[Registro técnico verificado]`
 * **Próximos passos:** Submeter a branch `feat/v5.7.0-workspace-editorial-polish` após confirmação dos portões `6/6`, `104/104` testes e capturas visuais em Edge headless. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `29/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `29/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 30 — `2026-12-20` (`fix/part1-doc-privacy-hardening`) · Parte 1: Blindagem P0 de Privacidade Documental e Saídas Públicas (`<5` + Supressão Complementar)
 
 * **Data e identificação da etapa:** `2026-12-20` (branch isolada `fix/part1-doc-privacy-hardening` a partir de `main` `592bc3c` — **aguardando autorização explícita antes de push/merge ou início da Parte 2**).
@@ -424,7 +424,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Errata Aditiva LGPD/ECA (preservação do histórico):** As **Entradas `01–29`** deste diário e os registros históricos congelados de `CHANGELOG.md` foram **preservados literalmente sem reescrita**, em respeito à regra de integridade narrativa. Quaisquer menções históricas a contagens `1–4` ou subcódigos individuais em entradas anteriores ficam formalmente **marcadas como pré-mascaramento (superadas pela regra pública `<5` / `LGPD Art. 14` / `ECA` / `ECA Digital Lei 15.211/2025` / `CD/ANPD 1/2023`)**, prevalecendo os relatórios e saídas públicas mascarados desta etapa. `[Errata aditiva]`
 * **Próximos passos:** Validar `PROJECT_INTEGRITY_MANIFEST.json`, `verify_release_gates.py`, `pytest`, dupla checagem adversarial independente, registrar commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para eventual push/PR no GitHub e/ou início da **Parte 2**. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `30/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `30/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 31 — `2026-12-20` (`fix/part2-ssot-semantics-bridge`) · Parte 2: Fonte Única de Verdade (`v5.7.0` / `106` testes), Títulos Oficiais, Semântica Científica & Kit-Ponte Pages Antigo
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `fix/part2-ssot-semantics-bridge` a partir de `fix/part1-doc-privacy-hardening` `44ffe1e` — **aguardando autorização explícita antes de push/PR/tag/release ou início da Parte 3**).
@@ -439,7 +439,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   4. Criado `tests/test_part2_ssot_and_semantics.py` e reforçado `scripts/verify_release_gates.py`. Entradas **`01–30`** deste diário preservadas integralmente. `[Registro técnico verificado]`
 * **Próximos passos:** Reconstruir `PROJECT_INTEGRITY_MANIFEST.json`, validar `6/6` portões + `106/106` testes, realizar dupla checagem, registrar commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para push/PR/tag/release e/ou início da **Parte 3**. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `31/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `31/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 32 — `2026-12-20` (`fix/part3-live-ui-filters-a11y`) · Parte 3: Auditoria ao Vivo Desktop/Mobile (Edge CDP), Correção de Topbar Móvel, Localização PT/EN, Acessibilidade & Decisão de Bancada Interna
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `fix/part3-live-ui-filters-a11y` a partir de `fix/part2-ssot-semantics-bridge` `05e6a7d` — **tudo mantido local até o fim das 5 partes; Opção A confirmada para o Pages antigo sem repo extra**).
@@ -457,7 +457,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   5. **Testes & Diário:** Criado `tests/test_part3_ui_a11y_and_workbench.py` (**`107`** testes `pytest`, **`151`** artefatos no manifesto, **`32`** entradas do diário; **Entradas `01–31`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Validar `6/6` portões, `107/107` testes, commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para iniciar a **Parte 4**. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `32/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `32/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 33 — `2026-12-20` (`fix/part4-governance-provenance`) · Parte 4: Matriz de Proveniência A/B/C, Governança Executável, CodeQL/Dependabot & Rascunho de Perfil GitHub
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `fix/part4-governance-provenance` a partir de `fix/part3-live-ui-filters-a11y` `525d30a` — **tudo mantido local até o fim da Parte 5; nenhuma alteração no perfil público do GitHub**).
@@ -469,7 +469,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   5. **Testes & Diário:** criado `tests/test_part4_governance_and_provenance.py` (**`108`** testes `pytest`, **`155`** artefatos SHA-256, **`33`** entradas; **Entradas `01–32`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `108/108` testes, registrar commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para iniciar a **Parte 5**. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `33/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `33/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 34 — `2026-12-20` (`feat/part5-scientific-increments-blueprints`) · Parte 5: Protótipos Científicos Isolados, Viabilidade B/C `132` Meses, `ICSAP/CSAP`, Tendência Não Causal & Supressão `RACA_COR`
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `feat/part5-scientific-increments-blueprints` a partir de `fix/part4-governance-provenance` `90049c4` — **todas as 5 partes concluídas e validadas localmente; aguardando autorização final para push/PR**).
@@ -484,7 +484,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   5. **Testes & Diário:** criado `tests/test_part5_scientific_increments.py` (**`109`** testes `pytest`, **`158`** artefatos SHA-256, **`34`** entradas; **Entradas `01–33`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `109/109` testes, registrar commit local e **apresentar resumo consolidado das Partes 1–5 aguardando minha autorização final** (sistema autônomo / Tríade) para `push`/PRs, eventual tag/release `v5.7.0`, eventual polimento do perfil GitHub e eventual execução `B/C 132` meses. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `34/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `34/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 35 — `2026-12-20` (`feat/ui-ux-order-backarrow-orthography`) · Revisão Desktop: Nota Metodológica ao Fim da Visão Geral, Seta `←` de Retorno, Ordem de *Explorar & Auditar*, Rigor Ortográfico PT/EN & Correção de `NaN` nos Gráficos
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `feat/ui-ux-order-backarrow-orthography` a partir de `main` `b8c3ade`, pós-merge da **PR #26**).
@@ -493,7 +493,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** Edge headless CDP desktop (`1280×900`) e mobile (`375×812`) validaram `noteAfterGrid: true`, `4/4` roundtrips reais da seta `←` de volta a `#research/niche-mental-health`, `backVisibleInViewport: true`, ordem exata nos 3 blocos, `VISIBLE NaN: []`, e `12/12 validadas` localizado. Novo teste `tests/test_ux_order_backarrow_and_nan.py` (**`110`** testes `pytest`, **`159`** artefatos SHA-256, **`35`** entradas; **Entradas `01–34`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Validar `6/6` portões, `110/110` testes, commit local e o harness / Tríade aguarda minha autorização para `push`, PR e merge na `main`. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `35/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `35/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 36 — `2026-12-21` (`fix/page-names-acquisition-route`) · Alinhamento de Título *Situação Atual* & Rota `#engineering/acquisition`
 
 * **Data e identificação da etapa:** `2026-12-21` (branch `fix/page-names-acquisition-route` a partir de `main` `2cf6732`, pós-merge da **PR #27**).
@@ -503,7 +503,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Testes & SSOT:** `tests/test_ux_order_backarrow_and_nan.py` ampliado com travas para `data-acquisition` e `Situação Atual, Modos (1–3) & Cobertura 2015–2025`; `PROJECT_INTEGRITY_MANIFEST.json`, `assets/js/project-profile.js` (`diaryEntryCount: 36`), `docs/BUILD_JOURNAL.md` e `tests/test_part2_ssot_and_semantics.py` sincronizados (**Entradas `01–35`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Reconstruir manifesto SHA-256, validar `6/6` portões e `110/110` testes `pytest`, e realizar `push` da branch `fix/page-names-acquisition-route`. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `36/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `36/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 37 — `2026-12-21` (`fix/part1-privacy-p0-complementary`) · Prompt Mestre Parte 1 (`A1–A4`): Agentes Gêmeos Permanentes, Motor de Supressão Complementar `v2.0.0`, Reconstrução de `drilldown_rows` & Redação Auditável de Equações Residuais
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part1-privacy-p0-complementary` a partir de `main` `018b063` / **PR #28** — **sem push, merge ou release antes de autorização explícita**).
@@ -517,7 +517,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** `IDEMPOTENT: True`, `RAW 1-4 LEAKS: 0`, `ms2024 vs ms132 mismatches: 0`, `ms132 implicit residuals 1-4: 0`; novos testes adversariais (`tests/test_privacy_filter.py` e `tests/test_adversarial_privacy_audit.py`) ampliando a suíte para **`113`** testes `pytest` (**`37`** entradas neste diário; **Entradas `01–36`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Concluir verificação visual headless Edge CDP (`desktop` + `mobile`, `PT`/`EN`), submeter ao parecer independente do `Juiz Auditor`, registrar a **Entrada `02`** em `docs/TWIN_JUDGES_LEARNING_LOG.md` e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para a **Parte 2** (ou `push`/PR). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `37/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `37/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 38 — `2026-12-21` (`fix/part2-numbers-scope-ssot`) · Prompt Mestre Parte 2 (`A2, A5, A7, A8, B4` + `P2-1`): Reconciliação `2024-01` (`14.430.324`), Escopo `Montes Claros 314330`, Paridade de Nichos & SSOT Dinâmico
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part2-numbers-scope-ssot` a partir de `fix/part1-privacy-p0-complementary` `746cb8b` já publicada remotamente via Opção A **sem merge**; Parte 2 mantida local aguardando autorização explícita).
@@ -532,7 +532,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** `tests/test_part2_numbers_scope_audit.py` (+5 testes recalculando os 132 meses e validando UI/SSOT), `verify_release_gates.py`, `pytest` e auditoria ao vivo Edge headless CDP (`PT`/`EN`, desktop/mobile). `[Registro técnico verificado]`
 * **Próximos passos:** Concluir parecer independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `03`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part2-numbers-scope-ssot` e **parar aguardando autorização explícita** antes de `push`/merge ou Parte 3. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `38/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `38/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 39 — `2026-12-21` (`fix/part3-real-function-controls`) · Prompt Mestre Parte 3 (`B1, B2, B3, B5, B6`): Controles Vivos, Filtros Coerentes, Exportação Pública Sem PIN, Páginas Distintas & Busca Bilíngue Limpa
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part3-real-function-controls` criada a partir de `fix/part2-numbers-scope-ssot` `36f6083`, já publicada remotamente via Opção A **sem merge**; Parte 3 mantida estritamente local aguardando autorização explícita).
@@ -546,7 +546,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** novo teste `tests/test_part3_real_function_controls.py` (+6 testes, **`124`** `pytest` no total), **`163`** artefatos SHA-256, **`39`** entradas neste diário, `verify_release_gates.py` (`6/6`) e matriz live 3× PT/EN em Edge headless CDP (`part3_func_matrix_report.json`). `[Registro técnico verificado]`
 * **Próximos passos:** Concluir segunda revisão independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `04`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part3-real-function-controls` e **parar — o harness / Tríade aguarda minha autorização explícita** antes de `push`, merge ou Parte 4. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `39/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `39/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 40 — `2026-12-21` (`fix/part4-engineering-gates-a11y`) · Prompt Mestre Parte 4 (`B7–B10`): Gate Real `7/7`, CI com `requirements.lock`, Extração `index-core.css` + `security-sanitize.js`, CSP Endurecida & WCAG AA
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part4-engineering-gates-a11y` criada a partir de `fix/part3-real-function-controls` `3de95b6`, já publicada remotamente via Opção A **sem merge**; Parte 4 mantida estritamente local aguardando autorização explícita).
@@ -559,7 +559,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** novo teste `tests/test_part4_engineering_gates_a11y.py` (+6 testes, **`130`** `pytest` no total), **`40`** entradas neste diário, `verify_release_gates.py` (`7/7 PASS`), auditoria Edge CDP A11y/segurança (`part4_a11y_report.json`) e regressão completa da Parte 3 (`part3_func_matrix_report.json`). `[Registro técnico verificado]`
 * **Próximos passos:** Concluir segunda revisão independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `05`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part4-engineering-gates-a11y` e **parar — o harness / Tríade aguarda minha autorização explícita** antes de `push`, merge ou Parte 5. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `40/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `40/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 41 — `2026-12-21` (`fix/part5-text-science-final-audit`) · Prompt Mestre Parte 5 (`A6, C1–C5`): Herói Legível, Revisão Bilíngue, Decisão Pages, Performance Mobile & Inventário Final (`23/23`)
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part5-text-science-final-audit` criada a partir de `fix/part4-engineering-gates-a11y` `6a1b548`, já publicada remotamente via Opção A **sem merge**; Parte 5 mantida estritamente local aguardando autorização explícita).
@@ -587,7 +587,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 > - **Atualização cronológica — Entrada `43`:** evolução para a **Tríade Permanente** (`+3º Juiz — Harness & Design Científico`), **`38`** regras permanentes (`Learning Log Entrada 09`), **`43`** entradas neste diário e **`170`** artefatos SHA-256.
 > - **Marco local (sem tag/release remota):** registrado nesta branch local `docs/local-release-milestone-2026-12-21` para subir na próxima atualização.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `41/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `41/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 42 — `2026-12-21` (`main` `3e37025` · branch local `docs/local-release-milestone-2026-12-21`) · Fechamento Pós-Merge (PRs #29/#30/#31), Aprendizado dos Juízes Gêmeos, Primeiro Passo para um Agente Real de IA & Regra Permanente `R-DIARY-01`
 
 * **Data e identificação da etapa:** `2026-12-21` (registro estritamente local na branch `docs/local-release-milestone-2026-12-21`, mantendo `main` local e remota intactas em `3e37025`, sem `push`, tag ou GitHub Release). `[Registro técnico verificado]`
@@ -637,7 +637,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** `PR #29` (`b751e23`), `PR #30` (`8092792`), `PR #31` (`3e37025`), runs `50961780060` (`CI`), `50961778808` (`CodeQL`), `50961778723` (`Pages`), `final_local_vs_github_integrity_audit.json`, `docs/TWIN_JUDGES_LEARNING_LOG.md` (`Entradas 01–08`), `docs/FINAL_AUDIT_INVENTORY_2026_12_21.md`, `docs/RELEASE_NOTES_v5.7.0.md`, `PROJECT_INTEGRITY_MANIFEST.json` (`168` SHA-256), `verify_release_gates.py` (`7/7`), `pytest` (`135/135`) e `diaryEntryCount: 42`. `[Registro técnico verificado]`
 * **Próximos passos:** Submeter esta Entrada `42` e a regra `R-DIARY-01` à dupla checagem independente do `Juiz Auditor`, commitar **apenas localmente** na branch `docs/local-release-milestone-2026-12-21` e aguardar minha autorização na próxima janela de atualização para que o sistema autônomo envie o marco e para planejarmos `P2-1` (allowlist do manifesto), `B9` (modularização JS/CSP) e eventuais incrementos científicos/assistivos. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `42/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `42/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 43 — `2026-12-21` (`docs/local-release-milestone-2026-12-21`) · Continuação Cronológica do Grande Marco: Evolução para a Tríade Permanente (`3º Juiz — Harness & Design Científico`), Fundações Científicas Verificadas & `38` Regras Permanentes
 
 * **Data e identificação da etapa:** `2026-12-21` (continuação cronológica imediata do **Marco Histórico** na branch local `docs/local-release-milestone-2026-12-21`, sobre `e6c2c99`, mantendo `main` local e remota intactas em `3e37025`, pronta para `push`/PR quando eu autorizar). `[Registro técnico verificado]`
@@ -683,7 +683,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 | 12 | Limite honesto declarado vale mais que cobertura inflada ("não verificado" é resultado) | parcial | **inserido** |
 | 13 | Problema reincidente exige causa raiz e regressão da classe, não remendo no sintoma | parcial | **inserido** |
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `43/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `43/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 44 — `2026-12-22` (`fix/etapa1-p0-privacy-exact`) · Etapa 0, Identidades Egípcias (`Ptah · Ma'at · Thoth`) & Etapa 1 (`1A + 1B`): Privacidade P0 Exata, Desarme de Oráculos & Teste do Termômetro
 
 *(Promove os registros provisórios da Etapa 0 e da escolha das identidades egípcias abaixo à `Entrada 44` oficial, mantendo as `Entradas 01–43` intactas e `zero` valor protegido `1–4` ou equação-oráculo.)*
@@ -794,7 +794,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável` (sem telemetria exportável de tokens neste ambiente).
 * **Próximo passo:** **PARADA obrigatória** após a passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 2** (`push`, `merge`, `tag`, `release` e selo `VERIFIED EVIDENCE` permanecem bloqueados). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `44/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `44/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 45 — `2026-12-22` (`fix/etapa2-allowlist-global-f01`) · Etapa 2: Allowlist de Publicação, Prova Global Completa, Redução de Quasi-Identificador `F01` & Fila Residual de `Ma'at`
 
 * **Data/etapa:** `2026-12-22` · **Etapa 2 — Prova Global, Allowlist & Quasi-Identificador `F01`** em branch local `fix/etapa2-allowlist-global-f01` sobre `fix/etapa1-p0-privacy-exact` (`4e74b44`), `main` intacta em `adc6fa8`. `[Registro original do autor]`
@@ -815,7 +815,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 3** (`push`, `merge`, `tag`, `release` e selo `VERIFIED EVIDENCE` permanecem bloqueados). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `45/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `45/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -837,7 +837,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 4** (`SSOT, Gate, Manifesto e Verdade Numérica`). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `46/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `46/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -859,7 +859,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 5** (*Função, Filtros, Lentes, Busca e Conteúdo*). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `47/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `47/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -881,7 +881,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 6** (*Acessibilidade, Mobile, Performance, Monólito, Dependências & Fechamento*). `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `48/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `48/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -903,7 +903,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; a Tríade / sistema autônomo aguarda minha decisão explícita sobre `push`, `merge`, `tag`/`release` `v5.7.0`, Pages antigo ou verificação ao vivo em servidor externo. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `49/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `49/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -915,7 +915,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Lição aprendida:** Scripts auxiliares no Windows que gravam arquivos rastreados no manifesto SHA-256 devem sempre gravar em **LF (`\n`)** para manter paridade binária exata entre Windows e o runner Linux do GitHub Actions (`7/7` gates + `153/153` `pytest`).
 * **Tokens:** `não medido/não exportável`. `[Registro original do autor]`
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `50/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `50/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -942,7 +942,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Auditoria de `Ma'at (Auditor)`:** Auditoria cega independente concluída (`fddf1616-3822-45c0-81e6-906b15dd0197`, somente leitura, sem shell/browser) sobre `fix/terminologia-etaria-0-17-eca`: confirmados `workspace-shell.js:1176` (`"crianças e adolescentes"`) e `L2427-2429` (`WS_TRIAD_SEAL.mount`), `triad-seal.js` travado em `SEAL_STATES.IN_DEVELOPMENT` com `TRIAD OF JUDGES • SIH/SUS`, `AIH ≠ PATIENT`, `PTAH • MA'AT • THOTH`, aviso `not peer review` / `não substitui revisão por pares`, zero linguagem promocional e `role="dialog" aria-modal="true" aria-labelledby` (adicionado handler `Escape` para o achado P2 menor), `search-index.js` com `"selo"`/`"seal"` restritos a `keywords`, `workspace.css:1650-1686`, `index.html:220,18610` e `tests/test_terminologia_etaria_eca.py`. Bloco 1 **APROVADO** em estado `IN DEVELOPMENT` (`D1–D6,D8–D11=2/3; D7=1/3; D12=1/3`), mantendo **VETO GERAL** sobre `VERIFIED EVIDENCE` e `WCAG AA` até prova ao vivo.
 * **Tokens:** `não medido/não exportável`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `51/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `51/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -962,7 +962,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Revisar a reconciliação da Etapa 1 + confirmação das 10 revistas-alvo antes de autorizar a Tríade a avançar para a **Etapa 2 (Faixas Etárias Sem Buraco & Ataque de Derivação)**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `52/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `52/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -986,7 +986,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Próximo passo:** Revisar a Etapa 2 antes de autorizar a Tríade a avançar para a **Etapa 3 (Perguntas Públicas/Científicas & Respondibilidade B/C)**.
 * **Revalidação após veto de `Ma'at` (`P0-A`, `P0-B`, `P1-A`, `P2-A`):** Corrigidos na fonte em `studies/etapa2_age_matrix.py` (guarda linear mista `1*n_lt5 + 5*n_comp` + sincronização de `col_totals` entre matrizes do mesmo nicho + `run_niche_cross_matrix_attack`), `studies/series_2015_2025.py` (`_dedup_by_naih` contra `1 <= dup <= 4`) e `README.md:252` (`163` testes), com novos testes sintéticos em `tests/test_etapa2_age_matrix.py`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `53/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `53/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1004,7 +1004,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Revisar a Etapa 3 antes de autorizar a Tríade a avançar para a **Etapa 4 — Painéis B e C com Rigor do A** e **Etapa 5 — Design Thoth & Selo da Tríade**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `54/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `54/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1022,7 +1022,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Revisar a Etapa 4 antes de autorizar a Tríade a avançar para a **Etapa 5 — Design Thoth & Selo da Tríade** e **Etapa 6 — Testes & Auditoria Final em Navegador**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `55/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `55/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1039,7 +1039,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Revisar a Etapa 5 antes de autorizar a Tríade a avançar para a **Etapa 6 — Testes, Auditoria ao Vivo em Navegador & Passada Cega Final de `Ma'at`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `56/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `56/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1059,7 +1059,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Revisar o relatório final da Etapa 6 antes de autorizar (ou não) `merge`, `push`, `PR` ou `release`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `57/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `57/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1076,7 +1076,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Submeter a `Ma'at` + prova ao vivo em navegador e realizar merge local para `main` (sem `push` remoto).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `58/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `58/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1095,7 +1095,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest`, verificação ao vivo (`375×812` + desktop) e submeter à auditoria cega de `Ma'at`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `59/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `59/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1111,7 +1111,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Validar em navegador local; a Tríade (ou sistema autônomo) aguarda minha autorização para executar o `git push`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `60/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `60/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1127,7 +1127,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Concluir verificação ao vivo; a Tríade (ou sistema autônomo) aguarda minha autorização para executar o `git push`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `61/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `61/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1142,7 +1142,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** A Tríade (ou sistema autônomo) aguarda minha autorização para executar o `git push`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `62/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `62/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1158,7 +1158,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Submeter **P0-1** à auditoria em contexto separado de **Ma'at**; a Tríade / harness aguarda minha autorização para avançar à Etapa **P0-2**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `63/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `63/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1171,7 +1171,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest`, prova ao vivo em navegador (`127.0.0.1:8771`) e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-3**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `64/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `64/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1184,7 +1184,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-4**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `65/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `65/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1199,7 +1199,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-5**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `66/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `66/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1212,7 +1212,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-6**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `67/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `67/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1226,7 +1226,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P1 (P1-1..P1-10)**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `68/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `68/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1241,7 +1241,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Parar após a Etapa P1; o harness / Tríade aguarda minha autorização para a **Auditoria Final de Ma'at**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `69/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `69/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1263,7 +1263,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - Publicação dos 132 hashes SHA-256 em `manifests/datasus_132_dbc_hashes.json`, correção de `RACACOR.CNV` SHA-256 (64 hex) em `P0_AUDIT_AND_ERRATA_2026_12_23.md`, atualização de `PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md`, `data_dictionary.md`, `SCIENTIFIC_REVALIDATION_P1.md` (`n=241/715`), `SECURITY.md`, `bi/dax_measures.dax`, `workspace.css` (`:focus-visible` WCAG AA) e `scripts/verify_release_gates.py` (varredura em `data/studies/*.json` e links em raiz).
 * **Estado do Selo:** Mantido em **`IN DEVELOPMENT`** até minha autorização expressa e nova rodada de validação cega de **Ma'at**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `70/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `70/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1281,7 +1281,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - Em `2020–2022`, o buffer `18–19` anos dentro do teto `0–19` absorvia as secundárias; em `2023–2025`, o buffer caiu para `<5` *(valor omitido por anti-oráculo)* enquanto a fração secundária-apenas subiu para `11,6%–18,0%`, rompendo o teto.
 * **Parecer de Ma'at (`publish after correction`):** adicionar decomposição anual `Primário (DIAG_PRINC)` × `Secundário-apenas (DIAGSEC1..9)` × `União` no Estudo C (`study_c_2015_2025_summary.json`, `bc-series-data.js`, `thoth-wave-data.js`, `workspace-shell.js`, `Menu Especial`) e manter o selo em **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `71/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `71/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1294,7 +1294,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   4. **Refinamento visual sóbrio de Thoth (`assets/css/design-system.css`):** adicionadas classes `.thoth-diary-bar`, `.thoth-pill-link`, `.thoth-pdf-pt`, `.thoth-pdf-en` e filete luminoso no rodapé (`.site-footer`), com vidro escuro sutil, varredura contínua lenta desabilitada sob `prefers-reduced-motion`, suporte completo ao tema claro e zero poluição promocional.
 * **Governança e selo:** nenhum número epidemiológico foi alterado, nenhuma célula `<5` foi exposta e o selo da Tríade permanece travado em **`IN DEVELOPMENT`**. Este registro foi revisado e aprovado por mim em `27/12/2026`.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `72/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `72/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1342,7 +1342,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Idiomas:** Português (nativo) · Inglês (`A2`, básico).
 * **Sincronia:** Atualizados o subcabeçalho deste diário, `docs/BUILD_JOURNAL.md`, `assets/js/project-profile.js` (`diaryEntryCount: 73`), `assets/js/workspace-shell.js` (`#docs/build-journal`), e regenerados os PDFs bilíngues (`1–73`). Selo mantido em **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `73/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `73/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1363,7 +1363,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Status do processo (`2026-12-26`):** **Validação externa em progresso desde `23/12/2026`**, com **atualização semanal** das novas validações profissionais recebidas pelo [Google Forms (somente resposta)](https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform) *(planilha bruta privada; apenas síntese anonimizada e autorizada será publicada)*.
 * **Estado do Selo:** Mantido em **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `74/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `74/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1380,7 +1380,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **Privacidade (`<5`):** séries anuais/mensais mantidas como contagens de ocorrência (sem dividir por população residente) para evitar reconstrução `<5` por subtração entre commits antigos e novos; tabela `residência × ocorrência` exibida em períodos agrupados seguros (`B`: `2015–2019`, `2020–2022`, `2023–2025`; `C`: `2020–2021`, `2022–2025`) com todos os campos `0` ou `>=5`.
 * **Limitação permanente e selo:** residentes de MG internados **fora de MG** não constam em `RDMG*.dbc` e não são estimados. Branch local apenas (**sem push**) aguardando minha aprovação explícita após revisar o retorno completo; selo mantido em **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `75/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `75/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1406,7 +1406,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **`2C` (Ciência de dados em saúde):** direciona a crítica para residência × ocorrência, denominador populacional correto, completude/confiabilidade de raça/cor, recorte de `11` anos-calendário (`2015–2025`) e expansão científica de nichos.
 * **Estado do Selo:** mantido em **`IN DEVELOPMENT`** enquanto houver qualquer item P0/P1 aberto ou validação externa em curso.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `76/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `76/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1423,7 +1423,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Varredura somente leitura página por página (nenhuma edição aplicada ainda):** mapeou **28 melhorias priorizadas (`P1–P3`)** fora da capa — incluindo 2 rotas mortas (`docs/methodology` e `audit/validation` em `workspace-shell.js:1482-1483`), rotas agrupadas sem conteúdo prometido, repetição entre `THOTH_WAVE_UI` e cards de `B/C`, bug `Escape` no modal do selo e perda de `env(safe-area-inset-*)` no mobile — **aguardando minha aprovação expressa** antes de alterar qualquer uma dessas páginas.
 * **Estado:** branch local `feat/cover-menu-ux-audit-thoth` apenas (**sem merge e sem push**); selo mantido em **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `77/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `77/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1436,7 +1436,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **`P3` (polimento):** `st.lastIsEn` no timer do Play Wave (`thoth-wave-ui.js`), rodapé PT oficial em `index.html`, nota 2025 e `10+3 Campos` em `research/methodology`, selo histórico no log de piloto `docs/weeks/w1`, tradução EN de 6 links em `docs/sources`, marco `v5.2` rotulado histórico em `docs/build-journal`, `"residentes tratados em MG"` em `chartMetaBarHtml`.
 * **Auditoria final, testes e selo — `Ma'at (Juiz 2 — Auditor)`:** 1ª passada vetou `P0` (`isEn` fora de escopo em `thoth-wave-ui.js:bindEvents`), `P1` (`annual_mean_rate_per_100k` no Sandbox B/C em `index.html`), `P2` (regra duplicada no selo escuro em `workspace.css` e `m.histRec.final_validated` em `data-limitations`) e `P3` (`monthResetNotice` no Reset, `releaseVersion` no CSV, `.pbip pronto` em EN). Corrigidos na branch `feat/cover-menu-ux-audit-thoth` antes do merge e push para `main`; selo permanece travado em **`IN DEVELOPMENT`** enquanto a validação externa (`23/12/2026`) estiver em andamento.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `78/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `78/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1454,7 +1454,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **Efeito neon CSS puro (`assets/css/workspace.css`):** `@property --ws-neon-angle` + `@keyframes wsNeonOrbit` (`9s linear infinite`, anel `1.5px` via `mask-composite: exclude`, `pointer-events: none`, sem texto para leitor de tela, `--neon-delay` escalonado em todos os painéis da capa, fallback `@supports`, `content-visibility: auto` em `<=600px` e borda estática em `prefers-reduced-motion: reduce`), mantendo `.ws-cover-aurora { display: none }`.
 * **Estado:** branch local `feat/cover-summaries-readme-neon-thoth` apenas (**sem merge e sem push**), a Tríade / harness aguarda minha aprovação visual dos prints desktop/mobile (`Executivo` e `Técnico`) e do estado `reduced-motion`. Selo permanece estritamente em **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `79/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `79/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1470,7 +1470,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Limitações mantidas:** validação externa em curso desde `23/12/2026`; `2025-10..2025-12` provisórios; residentes de MG tratados fora de MG ausentes de `RDMG*.dbc`; causa raiz de `TabNetBD C` (`Entrada 71`) e revisão de `F01.2` preservadas sem afirmações causais; `.user_uploaded/` gerenciado fora do Git pelo cliente.
 * **Estado:** branch local `feat/wp2-wp9-seal-neon-align` apenas (**sem merge e sem push**), a Tríade / sistema autônomo aguarda minha revisão final das capturas e minha autorização para executar merge e `git push`. Selo permanece **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `80/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `80/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1487,4 +1487,4 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que NÃO foi alterado:** zero mudanças em datasets, scripts Python, fórmulas, supressão `<5`, `11` painéis neon `1,5×` ou selo mestre oficial (`assets/brand/triad-seal-official-reference.jpg`).
 * **Estado:** branch local `feat/wp2-wp9-seal-neon-align` (**sem merge e sem push**), a Tríade / sistema autônomo aguarda minha aprovação final para merge em `main` e publicação. Selo permanece **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `81/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `81/81` Revisado e Aprovado pelo autor** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
