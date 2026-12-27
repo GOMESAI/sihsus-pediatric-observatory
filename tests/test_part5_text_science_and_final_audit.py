@@ -99,6 +99,25 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     assert "A: Montes Claros 314330 · B/C: Minas Gerais" in nav
 
     # Task 3: framed niche menu container aligned with other panels on desktop & mobile (<=540px)
-    assert 'class="ws-niche-hub-panel" id="coverNicheHub"' in ws
+    assert 'class="ws-niche-hub-panel ws-neon-panel" id="coverNicheHub"' in ws
     assert re.search(r"\.ws-niche-hub-panel\s*\{[^}]*border:\s*1px solid var\(--border\);", wcss, re.S)
     assert re.search(r"\.ws-cover-hero,\s*\.ws-niche-hub-panel,\s*\.ws-niche-card,\s*\.ws-portal-card,\s*\.q-card\s*\{\s*padding:\s*15px 14px;", wcss, re.S)
+
+    # Stage 2 (2026-12-26): A/B/C cover summaries, mode-switch parity, README restructure & CSS-only neon
+    assert "function renderModeSummaryPanel(" in ws
+    assert "idAttr: 'coverModeSummary', useNeon: true" in ws
+    assert "idAttr: 'execSummaryModePanel', useNeon: false" in ws
+    assert "Resumo Executivo Integrado · Três Nichos (0–17 anos)" in ws
+    assert "Resumo Técnico & Auditoria · Pipeline, Definições e Pendências" in ws
+    assert "lt5_includes_zero = false" in ws
+    assert "@property --ws-neon-angle" in wcss
+    assert "@keyframes wsNeonOrbit" in wcss
+    assert ".ws-neon-panel::after" in wcss
+    assert "mask-composite: exclude;" in wcss
+    assert re.search(r"@media \(prefers-reduced-motion: reduce\)\s*\{.*\.ws-neon-panel::after\s*\{\s*animation:\s*none\s*!important;", wcss, re.S)
+    readme = _read("README.md")
+    for sec in ("## Table of Contents", "## 1. Overview of the Three Niches", "## 2. Comparative Scope Table", "### 3.2. Niche B — Pediatric Scorpionism", "### 3.3. Niche C — Pediatric COVID-19", "### 5.2. Niche B — Scorpionism", "### 5.3. Niche C — COVID-19", "## 7. Bibliographic Review & Verified Official Sources", "10.1590/1414-462X202331010324", "10.1590/S1679-49742020000500021"):
+        assert sec in readme, f"Missing restructured README section: {sec}"
+    html = _read("index.html")
+    assert "Escorpionismo Pediátrico" in html and "Pediatric Scorpionism" in html
+    assert "COVID-19 Pediátrica" in html and "Pediatric COVID-19" in html

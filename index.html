@@ -482,13 +482,36 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
             </p>
             <p><em>Institutional scope: strictly an analytical and methodological data infrastructure — not a clinical decision system.</em></p>
 
-            <h2>1. Scientific Context &amp; Research Problem</h2>
+            <h2>1. Overview of the Three Niches (<code>A → B → C</code>) &amp; Historical Origin</h2>
+            <p>The <strong>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</strong> organizes one official <strong>DATASUS/SIH-SUS</strong> repository (<code>RDMG1501..2512.dbc</code>, <code>132/132</code> months collected; <code>14,430,324</code> raw rows → <code>1,982,744</code> strict <code>0–17y</code> rows in Neutral Bronze <code>DuckDB 1.5.6 + Pandera 0.37.1</code>) into <strong>three isolated studies</strong> with zero mixed denominators. Counting unit: <strong>AIH</strong> (hospital admission authorization), <strong>never a unique patient</strong>. Seal state: <strong><code>IN DEVELOPMENT</code></strong> (external validation ongoing since <code>2026-12-23</code>).</p>
             <ul>
-              <li><strong>Scope:</strong> Hospitalizations for mental and behavioral disorders among residents aged <strong>0–17 years</strong> in <strong>Montes Claros (MG)</strong>, using public <strong>SIH/SUS (DATASUS)</strong> microdata across <strong>2015–2025</strong> (verification of 2025 monthly coverage required). Strictly limited to recorded hospital admissions—not total community prevalence.</li>
+              <li><strong>Historical Timeline:</strong> Origin in <strong>Niche A</strong> (<code>2026-11-28</code> smartphone draft · <code>2026-12-03</code> desktop · <code>2026-12-07</code> GitHub). <strong>Niche B (Scorpionism)</strong> and <strong>Niche C (COVID-19)</strong> integrated in Neutral Bronze on <strong><code>2026-12-18</code> (<code>v5.0.0</code>, <code>7e1b7ec</code>)</strong>. Shared <code>core/residence.py</code> added on <strong><code>2026-12-26</code> (<code>01faa3e</code>)</strong> after an external public comment by Hugo Hoffmann (<code>2026-12-23</code>).</li>
+            </ul>
+            <h2>2. Comparative Scope Table (<code>A / B / C</code> — Never Sum or Rank)</h2>
+            <div class="table-wrap">
+              <table class="responsive-cards">
+                <thead><tr><th>Niche</th><th>ICD-10 Definition</th><th>Territory &amp; Period (0–17y)</th><th>Residence × Occurrence</th><th>IBGE 2022 Denom. &amp; Caveats</th></tr></thead>
+                <tbody>
+                  <tr><td data-label="Niche"><strong>A · Mental Health</strong></td><td data-label="ICD-10"><code>F00–F99</code> (<code>X60–X84</code> isolated)</td><td data-label="Territory">Montes Claros (<code>314330</code>) · 2015–2025</td><td data-label="Res. × Occ."><code>715</code> res. in MG · <code>851</code> <code>A_OCC</code></td><td data-label="Denom."><code>97,905</code> → <code>66.39/100k/yr</code> (cum. <code>730.30</code>); <code>F012</code> review</td></tr>
+                  <tr><td data-label="Niche"><strong>B · Pediatric Scorpionism</strong></td><td data-label="ICD-10"><code>T63.2</code> (<code>X22</code> in <code>DIAGSEC1..9</code>)</td><td data-label="Territory">Minas Gerais · 2015–2025</td><td data-label="Res. × Occ."><code>5,515</code> occ. · <code>5,485</code> res. MG · <code>30</code> other UF</td><td data-label="Denom."><code>4,517,400</code> → <code>11.04/100k/yr</code> (cum. <code>121.42</code>); excludes ER (<code>SINAN</code>)</td></tr>
+                  <tr><td data-label="Niche"><strong>C · Pediatric COVID-19</strong></td><td data-label="ICD-10">Union <code>B34.2</code> (<code>U07.1/U07.2=0</code>)</td><td data-label="Territory">Minas Gerais · 2020–2025 (<code>2015–19=0</code>)</td><td data-label="Res. × Occ."><code>3,992</code> union (<code>3,823</code> prim.) · <code>3,967</code> res. MG · <code>25</code> other UF</td><td data-label="Denom."><code>4,517,400</code> → <code>14.64/100k/yr</code> (cum. <code>87.82</code>); <code>+169</code> sec. vs TabNetBD</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h2>3. Per-Niche Objectives, Methods &amp; Key Results</h2>
+            <ul>
+              <li><strong>Niche A — Mental Health (<code>F00–F99</code>):</strong> Reproducible ETL, 11-block WHO inventory, and isolated <code>X60–X84</code> layer (<code>28</code> AIHs; never suicide attempts). <code>46,134</code> 0–17 AIHs → <code>715</code> Cap. V (<code>709</code> plausible; peak <code>2025: 125</code>; <code>F32–F33: 282</code>).</li>
+              <li><strong>Niche B — Pediatric Scorpionism (<code>T63.2 · X22</code>):</strong> Separates paired <code>T63.2+X22</code> (<code>3,209</code>), <code>T63.2</code> alone (<code>2,306</code>), and <code>X22</code> without <code>T63.2</code> (<code>256</code>). <code>5,515</code> occ. MG (<code>416</code> in 2024; <code>73.87%</code> &lt;=7y; <code>Aug–Dec: 2,680</code>; ICU <code>405</code>; deaths <code>70</code>; median LOS <code>2.0d</code>).</li>
+              <li><strong>Niche C — Pediatric COVID-19 (<code>B34.2</code>, <code>2020–2025</code>):</strong> Tracks <code>DIAG_PRINC</code> primary (<code>3,823</code>; 11/11 yrs inside TabNetBD <code>[0–14, 0–19]</code>) vs. union (<code>3,992</code>; <code>+169</code> secondary-only, explaining 2023–2025 exceedance above <code>155/125/86</code> ceilings — Diary Entry 71). Infants <code>&lt;1y</code>: <code>1,479</code> (<code>37.05%</code>); ICU <code>527</code>; deaths <code>97</code>; median LOS <code>4.0d</code>.</li>
+              <li><strong>Common Privacy &amp; Bibliography:</strong> <code>lt5_includes_zero = false</code> (<code>&lt;5</code> = counts <code>1–4</code> strictly; 2D + interval solver). <code>RACA_COR</code> mapped via archived <code>RACACOR.CNV</code> (no pop. denom.). Verified sources: Rodrigues et al. (<em>Cad. Saúde Colet.</em> 2023, DOI <code>10.1590/1414-462X202331010324</code>); Guerra &amp; Carvalho (<em>J. Pediatr.</em> 2008); Horta et al. (<em>Rev. Soc. Bras. Med. Trop.</em> 2007); MS <em>Manual de Controle de Escorpiões</em> (2009) &amp; <em>Guia de Vigilância em Saúde</em> 6th ed. (2023/24); Hillesheim et al. (<em>Epidemiol. Serv. Saúde</em> 2020, DOI <code>10.1590/S1679-49742020000500021</code>).</li>
+            </ul>
+            <h2>3B. Detailed Engineering Context &amp; Research Problem</h2>
+            <ul>
+              <li><strong>Origin Scope (Niche A):</strong> Hospitalizations for mental and behavioral disorders among residents aged <strong>0–17 years</strong> in <strong>Montes Claros (MG)</strong>, using public <strong>SIH/SUS (DATASUS)</strong> microdata across <strong>2015–2025</strong> (late-2025 monthly consolidation provisional). Strictly limited to recorded hospital admissions—not total community prevalence.</li>
               <li><strong>Analytical Gap Addressed:</strong> The operational difficulty of transforming complex, compressed administrative hospitalization databases (<code>.dbc</code>) into organized, mathematically reconciled, traceable, and reproducible datasets suitable for territorial and epidemiological investigation.</li>
             </ul>
 
-            <h2>2. Technological Differentiation &amp; Applied Innovation</h2>
+            <h2>3C. Technological Differentiation &amp; Applied Innovation</h2>
             <p><strong>Core Concept:</strong> <em>Integrated application of Data Engineering, Data Science, and automation technologies to strengthen research workflows and the acquisition, processing, validation, and organization of public healthcare data.</em></p>
             <ul>
               <li><strong>A. Automation of Healthcare Research &amp; Collection:</strong> Controlled single-competency &amp; 12-month reference-year cohort (<code>run-annual</code>) DATASUS acquisition, manual <code>.dbc</code> import, cryptographic SHA-256 duplicate prevention, crash-resilient execution manifests, automated validation reports, and dashboard snapshot sync (full 2015–2025 Mode 3 validated across <code>132/132</code> months via explicit CLI confirmation gate).</li>
@@ -497,7 +520,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
               <li><strong>D. Transformation of Data into Knowledge:</strong> <code>Acquisition → Automation → Processing → Validation → Structured Storage → Analysis → Bilingual Documentation</code>.</li>
             </ul>
 
-            <h2>3. Value Proposition &amp; Project Objectives</h2>
+            <h2>3D. Value Proposition &amp; Project Objectives</h2>
             <ul>
               <li><strong>For Researchers &amp; Students:</strong> Documented workflow, real-pilot dictionary, explicit rejection audit, and reproducible code.</li>
               <li><strong>For Public Health Managers:</strong> Territorially filtered records (<code>314330</code>), 5 standard pediatric strata, and transparent diagnostic distinctions—designed strictly as an <strong>analytical infrastructure</strong>, not a clinical diagnostic or treatment tool.</li>
@@ -823,13 +846,36 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
             </p>
             <p><em>Finalidade institucional: infraestrutura estritamente analítica e metodológica — não substitui avaliação ou decisão clínica.</em></p>
 
-            <h2>1. Contexto Científico &amp; Lacuna Analítica</h2>
+            <h2>1. Visão Geral dos Três Nichos (<code>A → B → C</code>) &amp; Origem Histórica</h2>
+            <p>O <strong>Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025)</strong> organiza um único repositório oficial <strong>DATASUS/SIH-SUS</strong> (<code>RDMG1501..2512.dbc</code>, <code>132/132</code> meses coletados; <code>14.430.324</code> linhas brutas → <code>1.982.744</code> linhas estritas <code>0–17a</code> em Bronze Neutro <code>DuckDB 1.5.6 + Pandera 0.37.1</code>) em <strong>três estudos isolados</strong>, sem misturar denominadores. Unidade contada: <strong>AIH</strong> (autorização de internação hospitalar), <strong>nunca paciente único</strong>. Selo: <strong><code>IN DEVELOPMENT</code></strong> (validação externa em progresso desde <code>23/12/2026</code>).</p>
             <ul>
-              <li><strong>Escopo:</strong> Internações por transtornos mentais e comportamentais de residentes de <strong>0–17 anos</strong> em <strong>Montes Claros (MG)</strong>, com dados públicos do <strong>SIH/SUS (DATASUS)</strong> para <strong>2015–2025</strong> (mediante verificação de cobertura mensal de 2025). Delimitado exclusivamente a internações hospitalares registradas—não reflete toda a morbidade da população.</li>
+              <li><strong>Linha Histórica:</strong> Origem no <strong>Nicho A</strong> (<code>28/11/2026</code> rascunho celular · <code>03/12/2026</code> desktop · <code>07/12/2026</code> GitHub). <strong>Nicho B (Escorpionismo)</strong> e <strong>Nicho C (COVID-19)</strong> integrados no Bronze Neutro em <strong><code>18/12/2026</code> (<code>v5.0.0</code>, <code>7e1b7ec</code>)</strong>. Módulo compartilhado <code>core/residence.py</code> adicionado em <strong><code>26/12/2026</code> (<code>01faa3e</code>)</strong> após comentário público de Hugo Hoffmann (<code>23/12/2026</code>).</li>
+            </ul>
+            <h2>2. Tabela Comparativa de Escopo (<code>A / B / C</code> — Nunca Somar ou Ranquear)</h2>
+            <div class="table-wrap">
+              <table class="responsive-cards">
+                <thead><tr><th>Nicho</th><th>Definição CID-10</th><th>Território e Período (0–17a)</th><th>Residência × Ocorrência</th><th>Denom. IBGE 2022 &amp; Ressalvas</th></tr></thead>
+                <tbody>
+                  <tr><td data-label="Nicho"><strong>A · Saúde Mental</strong></td><td data-label="CID-10"><code>F00–F99</code> (<code>X60–X84</code> isolado)</td><td data-label="Território">Montes Claros (<code>314330</code>) · 2015–2025</td><td data-label="Res. × Ocorr."><code>715</code> res. em MG · <code>851</code> <code>A_OCC</code></td><td data-label="Denom."><code>97.905</code> → <code>66,39/100 mil/ano</code> (acum. <code>730,30</code>); revisão <code>F012</code></td></tr>
+                  <tr><td data-label="Nicho"><strong>B · Escorpionismo Pediátrico</strong></td><td data-label="CID-10"><code>T63.2</code> (<code>X22</code> em <code>DIAGSEC1..9</code>)</td><td data-label="Território">Minas Gerais · 2015–2025</td><td data-label="Res. × Ocorr."><code>5.515</code> ocorr. · <code>5.485</code> res. MG · <code>30</code> outras UFs</td><td data-label="Denom."><code>4.517.400</code> → <code>11,04/100 mil/ano</code> (acum. <code>121,42</code>); sem casos leves (<code>SINAN</code>)</td></tr>
+                  <tr><td data-label="Nicho"><strong>C · COVID-19 Pediátrica</strong></td><td data-label="CID-10">União <code>B34.2</code> (<code>U07.1/U07.2=0</code>)</td><td data-label="Território">Minas Gerais · 2020–2025 (<code>2015–19=0</code>)</td><td data-label="Res. × Ocorr."><code>3.992</code> união (<code>3.823</code> prim.) · <code>3.967</code> res. MG · <code>25</code> outras UFs</td><td data-label="Denom."><code>4.517.400</code> → <code>14,64/100 mil/ano</code> (acum. <code>87,82</code>); <code>+169</code> sec. vs TabNetBD</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h2>3. Objetivos, Métodos &amp; Principais Resultados por Nicho</h2>
+            <ul>
+              <li><strong>Nicho A — Saúde Mental (<code>F00–F99</code>):</strong> ETL reproduzível, 11 blocos OMS e camada <code>X60–X84</code> isolada (<code>28</code> AIHs; nunca tentativa de suicídio). <code>46.134</code> AIHs 0–17 → <code>715</code> Cap. V (<code>709</code> plausíveis; pico <code>2025: 125</code>; <code>F32–F33: 282</code>).</li>
+              <li><strong>Nicho B — Escorpionismo Pediátrico (<code>T63.2 · X22</code>):</strong> Separa <code>T63.2+X22</code> (<code>3.209</code>), <code>T63.2</code> sem <code>X22</code> (<code>2.306</code>) e <code>X22</code> sem <code>T63.2</code> (<code>256</code>). <code>5.515</code> ocorr. MG (<code>416</code> em 2024; <code>73,87%</code> &lt;=7a; <code>Ago–Dez: 2.680</code>; UTI <code>405</code>; óbitos <code>70</code>; mediana perm. <code>2,0d</code>).</li>
+              <li><strong>Nicho C — COVID-19 Pediátrica (<code>B34.2</code>, <code>2020–2025</code>):</strong> Decompõe <code>DIAG_PRINC</code> primário (<code>3.823</code>; 11/11 anos dentro de <code>[0–14, 0–19]</code> no TabNetBD) vs. união (<code>3.992</code>; <code>+169</code> secundárias-apenas explicando a divergência acima dos tetos <code>155/125/86</code> em 2023–2025 — Entrada 71). Menores de <code>1a</code>: <code>1.479</code> (<code>37,05%</code>); UTI <code>527</code>; óbitos <code>97</code>; mediana perm. <code>4,0d</code>.</li>
+              <li><strong>Privacidade Comum &amp; Bibliografia Verificada:</strong> <code>lt5_includes_zero = false</code> (<code>&lt;5</code> = estritamente <code>1–4</code>; solver 2D + intervalo). <code>RACA_COR</code> mapeado por <code>RACACOR.CNV</code> arquivado (sem denom. pop.). Fontes verificadas: Rodrigues et al. (<em>Cad. Saúde Colet.</em> 2023, DOI <code>10.1590/1414-462X202331010324</code>); Guerra &amp; Carvalho (<em>J. Pediatr.</em> 2008); Horta et al. (<em>Rev. Soc. Bras. Med. Trop.</em> 2007); MS <em>Manual de Controle de Escorpiões</em> (2009) e <em>Guia de Vigilância em Saúde</em> 6ª ed. (2023/24); Hillesheim et al. (<em>Epidemiol. Serv. Saúde</em> 2020, DOI <code>10.1590/S1679-49742020000500021</code>).</li>
+            </ul>
+            <h2>3B. Contexto Técnico Detalhado &amp; Lacuna Analítica</h2>
+            <ul>
+              <li><strong>Escopo de Origem (Nicho A):</strong> Internações por transtornos mentais e comportamentais de residentes de <strong>0–17 anos</strong> em <strong>Montes Claros (MG)</strong>, com dados públicos do <strong>SIH/SUS (DATASUS)</strong> para <strong>2015–2025</strong> (competências finais de 2025 provisórias). Delimitado exclusivamente a internações hospitalares registradas—não reflete toda a morbidade da população.</li>
               <li><strong>Lacuna Analítica Endereçada:</strong> A dificuldade de transformar bases públicas hospitalares complexas e compactadas (<code>.dbc</code>) em conjuntos organizados, matematicamente reconciliados, rastreáveis e reproduzíveis para investigação territorial e epidemiológica.</li>
             </ul>
 
-            <h2>2. Diferencial Tecnológico &amp; Inovação Aplicada</h2>
+            <h2>3C. Diferencial Tecnológico &amp; Inovação Aplicada</h2>
             <p><strong>Conceito Central:</strong> <em>Aplicação integrada de Engenharia de Dados, Ciência de Dados e tecnologias de automação para qualificar processos de pesquisa e a aquisição, coleta, tratamento, validação e organização de dados públicos em saúde.</em></p>
             <ul>
               <li><strong>A. Automação da Pesquisa e Coleta em Saúde:</strong> Verificação e download controlado de competência única ou coorte anual controlada de 12 meses (<code>run-annual</code>) no DATASUS, importação manual de <code>.dbc</code>, prevenção de duplicidades via SHA-256, manifestos resilientes a falhas, relatórios automáticos e sincronização do painel (Modo 3 completo 2015–2025 validado nos <code>132/132</code> meses mediante trava explícita de confirmação na CLI).</li>
@@ -838,7 +884,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               <li><strong>D. Transformação de Dados em Conhecimento:</strong> <code>Aquisição → Automação → Processamento → Validação → Organização → Análise → Documentação Bilíngue</code>.</li>
             </ul>
 
-            <h2>3. Proposta de Valor &amp; Objetivos do Projeto</h2>
+            <h2>3D. Proposta de Valor &amp; Objetivos do Projeto</h2>
             <ul>
               <li><strong>Para Pesquisadores e Estudantes:</strong> Fluxo documentado, dicionário validado no piloto, auditoria de exclusões e pipeline reproduzível.</li>
               <li><strong>Para Gestores e Profissionais de Saúde:</strong> Informação delimitada por território (<code>314330</code>), 5 faixas pediátricas e distinções diagnósticas claras—atuando estritamente como <strong>infraestrutura analítica</strong>, não como sistema de decisão clínica.</li>

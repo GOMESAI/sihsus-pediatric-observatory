@@ -96,7 +96,7 @@ def test_b5_distinct_pages_week_sync_readonly_and_section_order() -> None:
     assert 'id="ageDistributionDedicatedPage"' in ws
 
     # Cover Executive lens must not display Technical Architecture card
-    assert "${isTech ? `\n        <div class=\"ws-portal-card tech\">" in ws
+    assert "${isTech ? `\n        <div class=\"ws-portal-card tech ws-neon-panel is-tech-tone\"" in ws
     assert "14.4M MG rows" in nav
     assert "14,4M linhas MG" in nav
 
