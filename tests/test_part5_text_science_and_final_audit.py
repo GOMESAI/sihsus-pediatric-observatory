@@ -89,34 +89,45 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     assert "0–17y Shield" not in ws
     assert "observatório" not in prof.split("subtitlePt:", 1)[1].split(",", 1)[0].lower()
 
-    # Task 2: deduplicated shortcuts, non-ambiguous scroll to niche hub, MG occurrence qualifiers, honest badges
-    assert 'data-scroll-target="coverNicheHub"' in ws
+    # Task 2: deduplicated shortcuts, scroll to unified niche component, MG occurrence qualifiers, honest badges
+    assert 'data-scroll-target="unifiedNicheSection"' in ws
     assert "Explorar Nichos A · B · C ↓" in ws
-    assert "132/132 verif. interna" in ws and "2015–2025 verif. interna" in ws
-    assert "5.515 AIHs de ocorrência em MG" in ws and "5.485 residentes de MG tratados em MG" in ws
-    assert "3.992 AIHs de ocorrência em MG" in ws and "3.967 residentes de MG tratados em MG" in ws
+    assert "132/132 competências conferidas" in ws
+    assert "5.515 AIHs por ocorrência em MG" in ws and "5.485 de residentes mineiros internados em MG" in ws
+    assert "3.992 AIHs por ocorrência" in ws and "3.967" in ws
     assert "base 2024 verificada" not in nav
     assert "A: Montes Claros 314330 · B/C: Minas Gerais" in nav
 
-    # Task 3: framed niche menu container aligned with other panels on desktop & mobile (<=540px)
-    assert 'class="ws-niche-hub-panel ws-neon-panel" id="coverNicheHub"' in ws
-    assert re.search(r"\.ws-niche-hub-panel\s*\{[^}]*border:\s*1px solid var\(--border\);", wcss, re.S)
-    assert re.search(r"\.ws-cover-hero,\s*\.ws-niche-hub-panel,\s*\.ws-niche-card,\s*\.ws-portal-card,\s*\.q-card\s*\{\s*padding:\s*15px 14px;", wcss, re.S)
+    # Stage 1 (2026-12-27): Unified single component replaces duplicate summary + Personalized Niche Menu
+    assert 'coverNicheHub' not in ws
+    assert 'coverModeSummary' not in ws
+    assert 'ws-niche-hub-panel' not in ws
+    assert 'ws-niche-card' not in ws
+    assert 'data-niche-card-route' not in ws
+    assert 'ws-niche-hub-panel' not in wcss
+    assert 'ws-niche-card' not in wcss
+    assert 'ws-summary-abc' not in wcss
+    assert 'manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 219' not in ws
+    assert 'manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 222' in ws
 
-    # Stage 2 (2026-12-26): A/B/C cover summaries, mode-switch parity, README restructure & CSS-only neon
+    # Stage 1: Unified component reused on Cover AND overview/executive-summary (single source of truth)
     assert "function renderModeSummaryPanel(" in ws
-    assert "idAttr: 'coverModeSummary', useNeon: true" in ws
+    assert "idAttr: 'unifiedNicheSection', useNeon: true" in ws
     assert "idAttr: 'execSummaryModePanel', useNeon: true" in ws
-    assert "Resumo executivo integrado: três nichos, de 0 a 17 anos" in ws
-    assert "Resumo Técnico & Auditoria · Pipeline, Definições e Pendências" in ws
+    assert "Explore os três nichos pediátricos (0 a 17 anos)" in ws
+    assert "Resumo Técnico & Auditoria: Nichos A, B e C (0–17 anos)" in ws
     assert "lt5_includes_zero = true" in ws
     assert "MODO TÉCNICO ATIVO EM TODO O PAINEL" in ws
+    assert "F01.2 (DIAG_PRINC: F012)" in ws
+    assert "Infecções por coronavírus (B34.2)" in ws
+    assert "416 AIHs em 2024" in ws and "3.209 pareadas" in ws and "150 AIHs em 2024" in ws
     assert "assets/brand/triad-seal-official-reference.jpg" in _read("assets/js/triad-seal.js")
     assert Path("assets/brand/triad-seal-official-reference.jpg").exists()
     assert "justify-content: center;" in wcss.split(".ws-triad-seal-bar", 1)[1].split("}", 1)[0]
     assert "padding: 2.25px;" in wcss
     assert "padding: 1.875px;" in wcss
     assert "inset: -2px;" in wcss
+    _assert_stage1_unified_niche_card_accessibility_and_wcag_253()
     assert ".exec-sixq-grid.is-cols-2" in wcss
     assert "exec-sixq-grid is-cols-2" in ws
     assert "align-items: start;" in wcss.split(".exec-sixq-grid", 1)[1].split("}", 1)[0]
@@ -132,3 +143,62 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     html = _read("index.html")
     assert "Escorpionismo Pediátrico" in html and "Pediatric Scorpionism" in html
     assert "COVID-19 Pediátrica" in html and "Pediatric COVID-19" in html
+
+
+def _assert_stage1_unified_niche_card_accessibility_and_wcag_253() -> None:
+    """Stage 1 regression gate: single entry point per niche, AT-safe guards, WCAG 2.5.3 & AA contrast."""
+    ws = _read("assets/js/workspace-shell.js")
+    wcss = _read("assets/css/workspace.css")
+
+    # Heading hierarchy: Cover already owns <h1>, so unified section must render <h2> (and cards <h3>)
+    fn_block = ws.split("function renderModeSummaryPanel(", 1)[1].split("function renderCoverSection(", 1)[0]
+    assert "<h1" not in fn_block, "Unified niche component must not inject a second <h1> on the Cover"
+    assert '<h2 class="uc-section-title">' in fn_block
+    assert '<h3 class="uc-title"' in fn_block
+
+    # Exactly one semantic anchor per niche per mode; never tabindex="-1" on CTA or Tech row link
+    assert fn_block.count('class="uc-cta ws-niche-cta-btn"') == 1
+    assert fn_block.count('class="uc-row-link ws-niche-cta-btn"') == 1
+    assert 'tabindex="-1"' not in fn_block
+    assert "AIH ≠" in fn_block
+
+    # Enlarged hit zones only on header/KPI/footer — never on .uc-body
+    assert fn_block.count('data-uc-hit="true"') == 3
+    assert 'class="uc-body" data-uc-hit' not in fn_block
+
+    # AT-safe synthetic click & selection guards
+    bind_block = ws.split("/* Unified Niche Component (Stage 1):", 1)[1].split("document.querySelectorAll('[data-ws-route]')", 1)[0]
+    assert "hasPointerDown" in bind_block
+    assert "e.detail === 0" in bind_block
+    assert "containsNode" in bind_block
+    assert "is-row-focus" in bind_block and "is-focus-visible" in bind_block
+
+    # N-01 baseline alignment lock
+    assert re.search(r"\.uc-unit-group\s*\{[^}]*flex-direction:\s*column;", wcss, re.S)
+
+    # WCAG 2.5.3 Label in Name: every visible CTA label appears contiguously inside its aria-label
+    for cta_var, aria_var in (("ctaExec", "ariaExec"), ("ctaTech", "ariaTech")):
+        pairs = re.findall(
+            rf"{cta_var}:\s*isEn\s*\?\s*'([^']+)'\s*:\s*'([^']+)'", fn_block
+        )
+        arias = re.findall(
+            rf"{aria_var}:\s*isEn\s*\?\s*'([^']+)'\s*:\s*'([^']+)'", fn_block
+        )
+        assert len(pairs) == 3 and len(arias) == 3
+        for (en_c, pt_c), (en_a, pt_a) in zip(pairs, arias):
+            assert en_c in en_a, f"WCAG 2.5.3 EN mismatch: {en_c!r} not in {en_a!r}"
+            assert pt_c in pt_a, f"WCAG 2.5.3 PT mismatch: {pt_c!r} not in {pt_a!r}"
+
+    # Verify zero stale Stage 0 unused-token comments leaked into workspace.css
+    for stale_hex in ("#fffbeb", "#b45309"):
+        assert stale_hex not in wcss.split("STAGE 1 — UNIFIED NICHE COMPONENT", 1)[1]
+
+    # MAAT-S1-01 regression gate: light-mode .uc-cta:hover must keep solid --nc-btn-bg (never pale pastel tint)
+    assert 'html[data-theme="light"] .uc-cta:hover { background: var(--nc-btn-bg);' in wcss
+    assert 'html:not([data-theme="light"]) .uc-cta:hover' in wcss
+    # MAAT-S1-02 regression gate: Niche A never says "out-of-state residents absent"
+    assert "out-of-state residents absent" not in fn_block
+    assert "MOC res. treated outside MG absent." in fn_block
+    assert "res. de MOC internados fora de MG ausentes." in fn_block
+    assert "MG res. treated outside MG absent" in fn_block
+    assert "res. de MG internados fora de MG ausentes" in fn_block
