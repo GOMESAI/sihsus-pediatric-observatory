@@ -68,7 +68,7 @@ The **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** con
 - **`2026-11-28` → `2026-12-03` → `2026-12-07` (Origin in Niche A):** Conceived as a smartphone draft (`2026-11-28`), migrated to desktop (`2026-12-03`), and published on GitHub (`2026-12-07`) strictly for **Niche A — Mental Health (Montes Claros/MG, `MUNIC_RES = 314330`)**.
 - **`2026-12-18` (`v5.0.0`, commit `7e1b7ec` — Multi-Niche Integration):** Added shared **Neutral Bronze (`core/`)**, 7 preventive barriers, and integrated **Niche B (`studies/study_b_scorpionism/`)** and **Niche C (`studies/study_c_covid19/`)** reusing the exact same `132` `RDMG*.dbc` files.
 - **`2026-12-26` (commit `01faa3e` — Residence × Occurrence Alignment):** Added shared `core/residence.py` across A, B, and C after an external public comment by **Hugo Hoffmann** (`2026-12-23`), separating MG occurrence from MG residents treated in MG (`MUNIC_RES LIKE '31%'`) for fixed IBGE 2022 denominators.
-- **Current Real State (`v5.7.1`):** `132/132` monthly MG files (`14,430,324` raw rows → `1,982,744` strict `0–17y` rows), **`196` automated `pytest` checks**, **`7/7` CI release gates**, **`221` SHA-256 artifacts**, SQLite Star Schema (`SQL == Python`), and Power BI `.pbip`. External validation started `2026-12-23` remains ongoing.
+- **Current Real State (`v5.7.1`):** `132/132` monthly MG files (`14,430,324` raw rows → `1,982,744` strict `0–17y` rows), **`196` automated `pytest` checks**, **`7/7` CI release gates**, **`222` SHA-256 artifacts**, SQLite Star Schema (`SQL == Python`), and Power BI `.pbip`. External validation started `2026-12-23` remains ongoing.
 
 ## 2. Comparative Scope Table (`A / B / C`)
 

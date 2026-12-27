@@ -6,7 +6,7 @@
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
   "git_commit": "ef0493d1f2bf54c49104e4944eba4e38b17dd4ca",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 221,
+  "artifact_count": 222,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -101,12 +101,12 @@
     {
       "path": "README.md",
       "size_bytes": 21892,
-      "sha256": "0206de30c968a9df1a160d7c11ed639b9322912f4b7ca8953a5e03daed89f965"
+      "sha256": "18e231dfc5b3e2e84563f1703c7ca704f7e25d6db36660316d6c285926c7353c"
     },
     {
       "path": "README.pt-BR.md",
       "size_bytes": 22890,
-      "sha256": "8f781ed7500c1c81ff6221b7c3718cccb08944efc39f469a6f373f6990ba7d96"
+      "sha256": "2aef3ef226573d1801f1c75f59ce655a7f3d1efd0fe1fd1ef4ec892c6a634ff1"
     },
     {
       "path": "SECURITY.md",
@@ -241,7 +241,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7263,
-      "sha256": "5443a95ef1474fe9154d4bf71a865cb107c517c57cb7d640b17f7c258d8ea412"
+      "sha256": "6878d768934dbdb3269b0c5d56176e711a7524937aac54571b4088485c180d4b"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -497,6 +497,11 @@
       "path": "docs/RELEASE_NOTES_v5.7.0.md",
       "size_bytes": 7176,
       "sha256": "ea6ef75c3ad3943b92dca86e43efcd593e944c2f9e491d0392ecea099af9b2ed"
+    },
+    {
+      "path": "docs/RELEASE_NOTES_v5.7.1.md",
+      "sha256": "be02e9564312361b59ae93a71e7c837a3be9bdb8c4ed9dc59527b4b83852a391",
+      "size_bytes": 4627
     },
     {
       "path": "docs/RISK_REGISTER_AND_MITIGATIONS.md",
