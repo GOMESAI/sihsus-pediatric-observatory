@@ -3,7 +3,7 @@
 Generates two sanitized editions with zero extra Python packages (uses stdlib + local Chromium):
   - docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf (Full Portuguese edition)
   - docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf (English executive & navigation
-    companion + bilingual headers + verbatim original PT-BR record for strict fidelity)
+    companion + bilingual headers + verbatim Entry 71 original English quote + complete record)
 
 Automatically invoked by `python -m acquisition.cli export-diary-pdf --lang both` during every
 first-person diary update under docs/DIARY_SYNC_PROTOCOL.md. Fails closed if any PII, local path,
@@ -26,6 +26,30 @@ DIARY_MD = ROOT / "docs" / "AUTHOR_DEVELOPMENT_DIARY.md"
 OUT_DIR = ROOT / "docs" / "exports"
 OUT_PDF_PT = OUT_DIR / "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf"
 OUT_PDF_EN = OUT_DIR / "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf"
+
+# Entries 1..APPROVED_THROUGH_ENTRY have been reviewed and approved by Gabriel Gomes da Silva.
+# Any future entry (> APPROVED_THROUGH_ENTRY) automatically omits the approval seal until reviewed.
+APPROVED_THROUGH_ENTRY = 81
+APPROVED_DATE_PT = "27/12/2026"
+APPROVED_DATE_EN = "2026-12-27"
+
+# Verbatim Entry 71 English blockquote — rendered exclusively in the EN PDF edition.
+ENTRY_71_PT_QUOTE = (
+    "Hoje conferi meu observatório contra o TabNetBD, a nova plataforma oficial de tabulação do SUS. "
+    "Os nichos A e B coincidiram com a fonte oficial em todos os anos de 2015 a 2025. "
+    "O nicho C coincidiu até 2022 e depois divergiu acima do teto oficial a partir de 2023. "
+    "Ainda não sei se o erro está nos arquivos legados, na minha extração ou no novo repositório do governo, "
+    "e não vou adivinhar. Encontrar essa divergência não é uma falha do projeto; é a auditoria funcionando "
+    "como foi projetada. A verdade nos dados vem antes de defender meus próprios números."
+)
+ENTRY_71_ORIGINAL_EN_QUOTE = (
+    "Today I cross-checked my observatory against TabNetBD, the new official SUS tabulation platform. "
+    "Niches A and B matched the official source in every year from 2015 to 2025. "
+    "Niche C matched through 2022 and then diverged above the official ceiling from 2023 onward. "
+    "I do not yet know whether the error is in legacy files, in my extraction, or in the new government repository, "
+    "and I will not guess. Finding this divergence is not a failure of the project; it is the audit working "
+    "as designed. Truth in the data comes before defending my own numbers."
+)
 
 SAFETY_PATTERNS = {
     "windows_user_path": r"[A-Za-z]:\\Users\\[^\s\"'`]+",
@@ -59,43 +83,135 @@ def _inline_md(s: str) -> str:
     return esc
 
 
+def _render_triad_seal_svg(uid: str, size_px: int = 38) -> str:
+    """Vector emblem mirroring assets/js/triad-seal.js (locked in IN DEVELOPMENT)."""
+    return (
+        f'<svg class="triad-seal-svg" width="{size_px}" height="{size_px}" viewBox="0 0 160 160" role="img" '
+        f'aria-label="Triad of Judges Seal (IN DEVELOPMENT): SIH/SUS, AIH not equal to Patient, Ptah, Ma\'at, Thoth">'
+        f'<defs>'
+        f'<radialGradient id="{uid}bg" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>'
+        f'<stop offset="70%" stop-color="#0284c7" stop-opacity="0.14"/>'
+        f'<stop offset="100%" stop-color="#061224" stop-opacity="0"/>'
+        f'</radialGradient>'
+        f'<linearGradient id="{uid}neo" x1="0%" y1="0%" x2="100%" y2="100%">'
+        f'<stop offset="0%" stop-color="#67e8f9"/>'
+        f'<stop offset="50%" stop-color="#00d4ff"/>'
+        f'<stop offset="100%" stop-color="#0284c7"/>'
+        f'</linearGradient>'
+        f'<path id="{uid}top" d="M 22,80 A 58,58 0 1,1 138,80"/>'
+        f'<path id="{uid}bot" d="M 20,82 A 60,60 0 0,0 140,82"/>'
+        f'</defs>'
+        f'<circle cx="80" cy="80" r="76" fill="url(#{uid}bg)"/>'
+        f'<circle cx="80" cy="80" r="74" fill="none" stroke="url(#{uid}neo)" stroke-width="2.4" stroke-opacity="0.82"/>'
+        f'<circle cx="80" cy="80" r="68" fill="none" stroke="url(#{uid}neo)" stroke-width="1.1" stroke-opacity="0.48"/>'
+        f'<text font-size="7.4" font-weight="700" fill="#e0f2fe" letter-spacing="0.8">'
+        f'<textPath href="#{uid}top" startOffset="50%" text-anchor="middle">TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT</textPath></text>'
+        f'<text font-size="6.8" font-weight="700" fill="#bae6fd" letter-spacing="0.7" opacity="0.95">'
+        f'<textPath href="#{uid}bot" startOffset="50%" text-anchor="middle">IN DEVELOPMENT • PTAH • MA\'AT • THOTH</textPath></text>'
+        f'<g stroke="url(#{uid}neo)" fill="none" stroke-width="1.4" stroke-opacity="0.62">'
+        f'<ellipse cx="80" cy="64" rx="34" ry="20"/>'
+        f'<ellipse cx="66" cy="89" rx="34" ry="20" transform="rotate(60 66 89)"/>'
+        f'<ellipse cx="94" cy="89" rx="34" ry="20" transform="rotate(-60 94 89)"/>'
+        f'</g>'
+        f'<g stroke="#67e8f9" fill="none" stroke-width="1.5" opacity="0.88">'
+        f'<path d="M43 102 Q 62 66 80 36 Q 98 66 117 102 Q 80 112 43 102"/>'
+        f'</g>'
+        f'<g transform="translate(80,36)">'
+        f'<circle r="11.5" fill="#071830" stroke="url(#{uid}neo)" stroke-width="1.4"/>'
+        f'<path d="M-5.5,-2 H5.5 M0,-5.5 V4.5 M-5.5,-2 L-7.5,2.5 H-3.5 Z M5.5,-2 L3.5,2.5 H7.5 Z" fill="none" stroke="#e0f2fe" stroke-width="1.1" stroke-linejoin="round"/>'
+        f'</g>'
+        f'<g transform="translate(43,102)">'
+        f'<circle r="11.5" fill="#071830" stroke="url(#{uid}neo)" stroke-width="1.4"/>'
+        f'<path d="M-2,-5.5 H2 V-2 H5.5 V2 H2 V5.5 H-2 V2 H-5.5 V-2 H-2 Z" fill="none" stroke="#e0f2fe" stroke-width="1.1" stroke-linejoin="round"/>'
+        f'</g>'
+        f'<g transform="translate(117,102)">'
+        f'<circle r="11.5" fill="#071830" stroke="url(#{uid}neo)" stroke-width="1.4"/>'
+        f'<rect x="-4.5" y="-5.5" width="9" height="11" rx="1.2" fill="none" stroke="#e0f2fe" stroke-width="1.1"/>'
+        f'<path d="M-2.5,-2 H2.5 M-2.5,0.5 H2.5 M-2.5,3 H1" stroke="#e0f2fe" stroke-width="1"/>'
+        f'</g>'
+        f'<path d="M80 52 L102 61 V81 C102 95 80 108 80 108 C80 108 58 95 58 81 V61 Z" fill="#061428" stroke="url(#{uid}neo)" stroke-width="1.8"/>'
+        f'<path d="M62 74 H70 L74 65 L79 84 L84 68 L88 74 H98" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<g fill="#e0f2fe" opacity="0.92">'
+        f'<circle cx="72" cy="87" r="3.2"/>'
+        f'<path d="M66.5 96 C66.5 91.5 77.5 91.5 77.5 96 Z"/>'
+        f'<rect x="83" y="90" width="2.4" height="6" rx="0.6"/>'
+        f'<rect x="87" y="87" width="2.4" height="9" rx="0.6"/>'
+        f'<rect x="91" y="84" width="2.4" height="12" rx="0.6"/>'
+        f'</g>'
+        f'</svg>'
+    )
+
+
+def _render_entry_seal_pill(entry_num: int, entry_total: int, is_en: bool) -> str:
+    """Render panel-matching Triad Seal footer for approved entries; plain pending tag for future >81."""
+    if entry_num > APPROVED_THROUGH_ENTRY:
+        label = (
+            f"Entry {entry_num}/{entry_total} · Pending author review (seal withheld)"
+            if is_en
+            else f"Entrada {entry_num}/{entry_total} · Pendente de revisão do autor (sem selo de aprovação)"
+        )
+        return f'<div class="triad-pending-bar"><span>{html.escape(label)}</span></div>'
+    svg = _render_triad_seal_svg(f"ts{entry_num}", size_px=46)
+    if is_en:
+        title = f"IN DEVELOPMENT • Entry {entry_num}/{entry_total} Approved"
+        sub = f"Reviewed &amp; approved by author ({APPROVED_DATE_EN}) · Internal audit — not peer review"
+    else:
+        title = f"em desenvolvimento • Entrada {entry_num}/{entry_total} Aprovada"
+        sub = f"Revisada e aprovada por mim ({APPROVED_DATE_PT}) · Auditoria interna — não substitui revisão por pares"
+    return (
+        f'<div class="triad-seal-pill">'
+        f'{svg}'
+        f'<div class="triad-seal-meta">'
+        f'<strong>{title}</strong>'
+        f'<span>{sub}</span>'
+        f'</div>'
+        f'</div>'
+    )
+
+
 def _en_companion_block(entry_count: int) -> str:
     return f"""
   <div class="en-companion">
     <h2>English Executive Guide &amp; Chronological Milestones (Companion Overview)</h2>
-    <p><strong>Why this edition includes the verbatim Portuguese record:</strong> Per the project's Narrative Integrity Rule (never inventing or paraphrasing author statements as original quotes), this English edition pairs a complete <strong>English executive timeline, governance guide, and bilingual terminology glossary</strong> with the <strong>verbatim original Portuguese diary ({entry_count} entries)</strong> below.</p>
+    <p><strong>Author-reviewed status &amp; fidelity note:</strong> Entries <strong>1–{APPROVED_THROUGH_ENTRY}</strong> were reviewed and approved by Gabriel Gomes da Silva on <code>{APPROVED_DATE_EN}</code>; the <strong>Triad of Judges</strong> seal remains strictly in <strong><code>IN DEVELOPMENT</code></strong> while external validation (started <code>2026-12-23</code>) is ongoing. Per the Narrative Integrity Rule, this English edition pairs an <strong>English executive timeline, governance guide, and glossary</strong> with the <strong>verbatim Entry 71 original English quote</strong> and the complete record below.</p>
     <table>
       <thead><tr><th>Phase / Entries</th><th>Date Range</th><th>Key Engineering, Epidemiological &amp; Audit Milestones</th></tr></thead>
       <tbody>
-        <tr><td><strong>Entries 01–10</strong></td><td>2026-11-28 &rarr; 2026-12-14</td><td>Initial spreadsheet concept replaced by Python/Pandas Extraction Harness (<code>RDMG2401.dbc</code>), stage reconciliation, bilingual EN/PT workspace, SQLite Star Schema, and LGPD/ECA 2-environment <code>&lt;5</code> privacy isolation.</td></tr>
-        <tr><td><strong>Entries 11–20</strong></td><td>2026-12-18 &rarr; 2026-12-19</td><td>Full 2015–2025 MG extraction (132/132 DBCs, 14.43M raw rows &rarr; 1.98M pediatric 0–17y), Neutral Bronze layer (<code>DuckDB</code> + <code>Pandera</code>), symmetric A/B/C Niche Hub (Mental Health, Scorpionism, COVID-19), and IBGE Censo 2022 rates.</td></tr>
-        <tr><td><strong>Entries 21–42</strong></td><td>2026-12-19 &rarr; 2026-12-21</td><td>Security hardening, <code>requirements.lock</code>, CI gates, removal of client-side PIN copy lock, public-privacy anti-differencing (<code>v2.0.0</code>), Twin Judges protocol, and permanent first-person diary rule (<code>R-DIARY-01</code>).</td></tr>
-        <tr><td><strong>Entries 43–62</strong></td><td>2026-12-21 &rarr; 2026-12-23</td><td>Triad of Judges identity (<strong>Ptah</strong> Executor &middot; <strong>Ma'at</strong> Auditor w/ Veto &middot; <strong>Thoth</strong> Signature/Expansion/Public Evidence), <code>0–17</code> ECA terminology harmonization, Neo-Blue <code>IN DEVELOPMENT</code> seal, temporal wave explorer, and Study C <code>2020–2025</code> active window.</td></tr>
-        <tr><td><strong>Entries 63–69</strong> <em>(DRAFT)</em></td><td>2026-12-23</td><td>External Manager Audit (<code>P0-1</code>..<code>P0-6</code>, <code>P1-1</code>..<code>P1-10</code>): official <code>RACACOR.CNV</code> dictionary proof (<code>03=Brown/Parda</code>, <code>04=Yellow</code>), filter contract, annual vs. cumulative rates, cross-year <code>&lt;5</code> protection, universe bridge, and <code>VAL_TOT</code> exploratory label.</td></tr>
-        <tr><td><strong>Entry 70</strong> <em>(DRAFT)</em></td><td>2026-12-23 &rarr; 2026-12-26</td><td>Alternative Path — 10 Simultaneous Blind Specialist Agents on <code>0695db6</code>, exact interval-feasibility hardening (<code>hi - lo &ge; 2</code>), monthly &times; quarterly anti-differencing, 132 DBC SHA-256 manifest, <code>model.bim</code> parity, and <code>F320</code>/<code>top_category</code> closure.</td></tr>
-        <tr><td><strong>Entry 71</strong> <em>(DRAFT)</em></td><td>2026-12-26</td><td>Independent TabNetBD cross-check (<code>12/12/2026</code> database): Niches A &amp; B inside <code>[0–14, 0–19]</code> in 11/11 years; Niche C divergence above ceiling from 2023 onward <strong>proven</strong> to be <code>DIAG_PRINC</code> primary (<code>3,823</code>, 11/11 inside bounds) vs. <code>DIAG_PRINC &cup; DIAGSEC1..9</code> union (<code>3,992</code>, <code>+169</code> secondary-only). Ma'at recommendation: <code>publish after correction</code>.</td></tr>
-        <tr><td><strong>Entries 72–73</strong> <em>(DRAFT)</em></td><td>2026-12-26</td><td>Dark-theme WCAG AAA <code>--link-accent</code> &amp; <code>a.btn-primary</code> fix, Thoth glass action bars, <code>9&rarr;10</code> diary protocol sync, mirrored PDF buttons in <code>#docs/diary</code>, and official author LinkedIn snapshot (<code>13</code> certs, <code>3</code> courses, <code>8</code> roles, <code>2</code> degrees, <code>2</code> projects, <code>25</code> skills; personal email &amp; recruiter-only fields omitted per LGPD).</td></tr>
-        <tr><td><strong>Entry 74</strong> <em>(DRAFT)</em></td><td>2026-12-23 &rarr; 2026-12-26</td><td>External validation history (<code>docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md</code>): 3 PDFs &rarr; single branched Google Form (<code>51</code> questions, <code>0</code> responses), <code>20</code> item-by-item corrections (<code>[FACT]</code> vs. <code>[INFERENCE]</code>), <code>2</code> first sends (redacted pending citation consent &amp; LGPD), ongoing organic prospection rules, and PT-BR cert date fix.</td></tr>
-        <tr><td><strong>Entry 75</strong> <em>(DRAFT)</em></td><td>2026-12-23 &rarr; 2026-12-26</td><td>Residence &times; Occurrence correction for Studies A/B/C (external observation by Hugo Hoffmann — not peer review): shared <code>core/residence.py</code>, Bronze <code>MUNIC_RES</code> audit (<code>100.00%</code> valid 6-digit), aligned resident rates (B: <code>5,485</code> &rarr; <code>11.04/100k/yr</code>; C union: <code>3,967</code> &rarr; <code>14.64/100k/yr</code>; A: <code>715</code> vs. <code>851</code> <code>A_OCC</code>), cross-surface <code>&lt;5</code> protection, and safe multi-year tables.</td></tr>
-        <tr><td><strong>Entry 76</strong> <em>(DRAFT)</em></td><td>2026-12-24 &rarr; 2026-12-26</td><td>External validation Google Form revision (Part 2): track <code>2B</code> expanded <code>5&rarr;10</code> mandatory items (verified live at <code>56</code> questions at that milestone), Student profile split (health/tech/other + optional course), track <code>2C</code> items <code>6–11</code>, track <code>2A</code> dedup &amp; formal PT-BR Q5 rewrite + items <code>6–8</code>, and residence &times; occurrence integration prompt (code later tracked in Entry 75 / <code>01faa3e</code> + UI hotfix <code>8e2027b</code>).</td></tr>
-        <tr><td><strong>Entry 77</strong> <em>(DRAFT)</em></td><td>2026-12-26</td><td>Cover visual audit (desktop <code>1440px</code> &amp; mobile <code>375px</code>, branch <code>feat/cover-menu-ux-audit-thoth</code>, no push): removed hero kicker repetition, integrated single-occurrence blue subtitle (Exec/Tech PT/EN), deduplicated quick actions, fixed scroll shortcut to framed <code>.ws-niche-hub-panel</code>, added MG occurrence/resident qualifiers, synced <code>194</code> tests, cleared Ma'at's round-1 veto, and completed read-only page-by-page audit (28 findings awaiting developer approval).</td></tr>
-        <tr><td><strong>Entry 78</strong> <em>(DRAFT)</em></td><td>2026-12-26</td><td>Complete remediation of all 28 page-by-page audit findings (<code>P1/P2/P3</code>): fixed dead routes (<code>research/methodology</code>, <code>audit/validation-reports</code>), separated grouped routes, consolidated duplicate B/C Q&amp;A, added explicit MG occurrence vs. resident labels &amp; <code>geography</code> A/B/C tables, fixed <code>Escape</code> seal modal &amp; mobile safe-area/horizontal scroll, added CSV <code>basis</code> &amp; wave reset notice, refreshed stale copy/docs, regenerated bilingual PDFs (<code>1–78</code>), and proceeded to merge &amp; push after Ma'at audit.</td></tr>
-        <tr><td><strong>Entry 79</strong> <em>(DRAFT)</em></td><td>2026-12-26</td><td>A/B/C parity &amp; CSS-only neon pass (branch <code>feat/cover-summaries-readme-neon-thoth</code>, no push): added mode-aware Cover Summary (Executive 3 parallel A/B/C cards vs. Technical comparative spec table + audit items), restructured <code>README.md</code> &amp; embedded <code>readmeHtml</code> (EN/PT) with TOC, dated B/C integration note (<code>2026-12-18</code>, <code>7e1b7ec</code>) and verified SciELO/MS references, updated stale premises (<code>core/residence.py</code>, TabNetBD Entry 71, <code>RACACOR.CNV</code>), and added CSS-only travelling neon border across all cover panels (<code>9s</code>, <code>prefers-reduced-motion</code> static fallback).</td></tr>
-        <tr><td><strong>Entry 80</strong> <em>(DRAFT)</em></td><td>2026-12-26</td><td>WP1–WP9 alignment, official Triad seal baseline, neon 1.5&times;, &amp; approved Appendix texts (branch <code>feat/wp2-wp9-seal-neon-align</code>, no push): archived official master seal JPG (<code>assets/brand/triad-seal-official-reference.jpg</code>, <code>331,425</code> B, SHA-256 <code>197943cc...</code>; spec in <code>docs/TRIAD_SEAL_REFERENCE_SPEC.md</code>), centered live seal band (<code>em desenvolvimento</code> in PT, modal Tab focus trap, zero overlap), scaled CSS neon 1.5&times; strictly on the 11 cover panels (<code>2.25px</code>/<code>1.875px</code>, <code>inset -2px</code>, amber balance), solidified topbar, aligned <code>72ch</code> measure &amp; legacy <code>1460px</code> container, applied exact Appendix PT/EN summary texts, and logged WP5 exact reconciliation (zero data changes).</td></tr>
-        <tr><td><strong>Entry 81</strong> <em>(DRAFT)</em></td><td>2026-12-26</td><td>Internal voids &amp; orphan-card refinement pass (local branch <code>feat/wp2-wp9-seal-neon-align</code>, no push): stacked <code>overview/stack</code> hero prose at <code>72ch</code> with aligned buttons below, enriched <code>engineering/architecture</code> 6-stage detail cards (Input/Output/Modules/Gate), switched <code>government-brief</code> 8Q grid to balanced 2&times;4 (<code>is-cols-2</code>), spanned orphaned 7th Journey card across full row, added <code>align-items: start</code> to <code>Sex &amp; Flow</code> / <code>.exec-sixq-grid</code> with factual reading note, and converted <code>.site-footer</code> to responsive wrapping grid (zero data changes).</td></tr>
+        <tr><td><strong>Entries 01–10</strong> <em>(Approved)</em></td><td>2026-11-28 &rarr; 2026-12-14</td><td>Initial spreadsheet concept replaced by Python/Pandas Extraction Harness (<code>RDMG2401.dbc</code>), stage reconciliation, bilingual EN/PT workspace, SQLite Star Schema, and LGPD/ECA 2-environment <code>&lt;5</code> privacy isolation.</td></tr>
+        <tr><td><strong>Entries 11–20</strong> <em>(Approved)</em></td><td>2026-12-18 &rarr; 2026-12-19</td><td>Full 2015–2025 MG extraction (132/132 DBCs, 14.43M raw rows &rarr; 1.98M pediatric 0–17y), Neutral Bronze layer (<code>DuckDB</code> + <code>Pandera</code>), symmetric A/B/C Niche Hub (Mental Health, Scorpionism, COVID-19), and IBGE Censo 2022 rates.</td></tr>
+        <tr><td><strong>Entries 21–42</strong> <em>(Approved)</em></td><td>2026-12-19 &rarr; 2026-12-21</td><td>Security hardening, <code>requirements.lock</code>, CI gates, removal of client-side PIN copy lock, public-privacy anti-differencing (<code>v2.0.0</code>), Twin Judges protocol, and permanent first-person diary rule (<code>R-DIARY-01</code>).</td></tr>
+        <tr><td><strong>Entries 43–62</strong> <em>(Approved)</em></td><td>2026-12-21 &rarr; 2026-12-23</td><td>Triad of Judges identity (<strong>Ptah</strong> Executor &middot; <strong>Ma'at</strong> Auditor w/ Veto &middot; <strong>Thoth</strong> Signature/Expansion/Public Evidence), <code>0–17</code> ECA terminology harmonization, Neo-Blue <code>IN DEVELOPMENT</code> seal, temporal wave explorer, and Study C <code>2020–2025</code> active window.</td></tr>
+        <tr><td><strong>Entries 63–69</strong> <em>(Approved)</em></td><td>2026-12-23</td><td>External Manager Audit (<code>P0-1</code>..<code>P0-6</code>, <code>P1-1</code>..<code>P1-10</code>): official <code>RACACOR.CNV</code> dictionary proof (<code>03=Brown/Parda</code>, <code>04=Yellow</code>), filter contract, annual vs. cumulative rates, cross-year <code>&lt;5</code> protection, universe bridge, and <code>VAL_TOT</code> exploratory label.</td></tr>
+        <tr><td><strong>Entry 70</strong> <em>(Approved)</em></td><td>2026-12-23 &rarr; 2026-12-26</td><td>Alternative Path — 10 Simultaneous Blind Specialist Agents on <code>0695db6</code>, exact interval-feasibility hardening (<code>hi - lo &ge; 2</code>), monthly &times; quarterly anti-differencing, 132 DBC SHA-256 manifest, <code>model.bim</code> parity, and <code>F320</code>/<code>top_category</code> closure.</td></tr>
+        <tr><td><strong>Entry 71</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>Independent TabNetBD cross-check (<code>12/12/2026</code> database): Niches A &amp; B inside <code>[0–14, 0–19]</code> in 11/11 years; Niche C divergence above ceiling from 2023 onward <strong>proven</strong> to be <code>DIAG_PRINC</code> primary (<code>3,823</code>, 11/11 inside bounds) vs. <code>DIAG_PRINC &cup; DIAGSEC1..9</code> union (<code>3,992</code>, <code>+169</code> secondary-only). Verbatim original English quote preserved below in Entry 71 (EN edition only).</td></tr>
+        <tr><td><strong>Entries 72–73</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>Dark-theme WCAG AAA <code>--link-accent</code> &amp; <code>a.btn-primary</code> fix, Thoth glass action bars, <code>9&rarr;10</code> diary protocol sync, mirrored PDF buttons in <code>#docs/diary</code>, and official author LinkedIn snapshot (<code>13</code> certs, <code>3</code> courses, <code>8</code> roles, <code>2</code> degrees, <code>2</code> projects, <code>25</code> skills; personal email &amp; recruiter-only fields omitted per LGPD).</td></tr>
+        <tr><td><strong>Entry 74</strong> <em>(Approved)</em></td><td>2026-12-23 &rarr; 2026-12-26</td><td>External validation history (<code>docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md</code>): 3 PDFs &rarr; single branched Google Form (<code>51</code> questions, <code>0</code> responses), <code>20</code> item-by-item corrections, <code>2</code> first sends (redacted pending citation consent &amp; LGPD), ongoing organic prospection rules, and PT-BR cert date fix.</td></tr>
+        <tr><td><strong>Entry 75</strong> <em>(Approved)</em></td><td>2026-12-23 &rarr; 2026-12-26</td><td>Residence &times; Occurrence correction for Studies A/B/C (external observation by Hugo Hoffmann — not peer review): shared <code>core/residence.py</code>, Bronze <code>MUNIC_RES</code> audit (<code>100.00%</code> valid 6-digit), aligned resident rates (B: <code>5,485</code> &rarr; <code>11.04/100k/yr</code>; C union: <code>3,967</code> &rarr; <code>14.64/100k/yr</code>; A: <code>715</code> vs. <code>851</code> <code>A_OCC</code>), cross-surface <code>&lt;5</code> protection, and safe multi-year tables.</td></tr>
+        <tr><td><strong>Entry 76</strong> <em>(Approved)</em></td><td>2026-12-24 &rarr; 2026-12-26</td><td>External validation Google Form revision (Part 2): track <code>2B</code> expanded <code>5&rarr;10</code> mandatory items (verified live at <code>56</code> questions at that milestone), Student profile split (health/tech/other + optional course), track <code>2C</code> items <code>6–11</code>, track <code>2A</code> dedup &amp; formal PT-BR Q5 rewrite + items <code>6–8</code>, and residence &times; occurrence integration prompt.</td></tr>
+        <tr><td><strong>Entry 77</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>Cover visual audit (desktop <code>1440px</code> &amp; mobile <code>375px</code>): removed hero kicker repetition, integrated single-occurrence blue subtitle (Exec/Tech PT/EN), deduplicated quick actions, fixed scroll shortcut to framed <code>.ws-niche-hub-panel</code>, added MG occurrence/resident qualifiers, synced <code>194</code> tests, cleared Ma'at's round-1 veto, and completed read-only page-by-page audit (28 findings).</td></tr>
+        <tr><td><strong>Entry 78</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>Complete remediation of all 28 page-by-page audit findings (<code>P1/P2/P3</code>): fixed dead routes, separated grouped routes, consolidated duplicate B/C Q&amp;A, added explicit MG occurrence vs. resident labels &amp; <code>geography</code> A/B/C tables, fixed <code>Escape</code> seal modal &amp; mobile safe-area/horizontal scroll, added CSV <code>basis</code> &amp; wave reset notice, refreshed docs, and merged after Ma'at audit.</td></tr>
+        <tr><td><strong>Entry 79</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>A/B/C parity &amp; CSS-only neon pass: mode-aware Cover Summary (Executive 3 parallel A/B/C cards vs. Technical comparative spec table + audit items), restructured <code>README.md</code> &amp; embedded <code>readmeHtml</code> (EN/PT) with TOC, dated B/C integration note (<code>2026-12-18</code>, <code>7e1b7ec</code>), verified SciELO/MS references, and CSS-only travelling neon border across all cover panels.</td></tr>
+        <tr><td><strong>Entry 80</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>WP1–WP9 alignment, official Triad seal baseline, neon 1.5&times;, &amp; approved Appendix texts: archived official master seal JPG (<code>assets/brand/triad-seal-official-reference.jpg</code>, <code>331,425</code> B, SHA-256 <code>197943cc...</code>; spec in <code>docs/TRIAD_SEAL_REFERENCE_SPEC.md</code>), centered live seal band (<code>em desenvolvimento</code> in PT, Tab focus trap), scaled neon 1.5&times; strictly on the 11 cover panels, solidified topbar, and logged WP5 exact reconciliation.</td></tr>
+        <tr><td><strong>Entry 81</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>Internal voids &amp; orphan-card refinement pass: stacked <code>overview/stack</code> hero prose at <code>72ch</code> with aligned buttons below, enriched <code>engineering/architecture</code> 6-stage detail cards, balanced 2&times;4 <code>government-brief</code> grid, full-width 7th Journey card, <code>align-items: start</code> on <code>Sex &amp; Flow</code> / <code>.exec-sixq-grid</code>, and responsive wrapping footer grid (zero data changes).</td></tr>
       </tbody>
     </table>
     <p><strong>Bilingual Glossary:</strong> <em>Entrada</em> = Entry &middot; <em>Registro original do autor</em> = Author's original log &middot; <em>Registro t&eacute;cnico verificado</em> = Verified technical record &middot; <em>Reconstru&ccedil;&atilde;o retrospectiva</em> = Retrospective reconstruction &middot; <em>Limita&ccedil;&atilde;o documental</em> = Documentary limitation &middot; <em>Interna&ccedil;&otilde;es</em> = Hospitalizations (AIH billing records, not unique patients) &middot; <em>Supress&atilde;o complementar (<code>supr.</code>)</em> = Complementary suppression preventing reconstruction of <code>&lt;5</code> cells.</p>
   </div>
   <hr />
-  <h2>Complete Verbatim Original Record (PT-BR · Entries 1–{entry_count})</h2>
+  <h2>Complete Record (Entries 1–{entry_count} · Verbatim Entry 71 EN Quote Restored Below)</h2>
 """
 
 
 def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
     is_en = lang == "en"
+    # In the English edition ONLY, restore the verbatim English Entry 71 blockquote.
+    if is_en and ENTRY_71_PT_QUOTE in md:
+        md = md.replace(ENTRY_71_PT_QUOTE, ENTRY_71_ORIGINAL_EN_QUOTE, 1)
+
     lines = md.splitlines()
     entries = re.findall(r"^### (Entrada \d+.*)$", md, re.M)
+    entry_total = len(entries)
     toc_items = "".join(
         f'<li><a href="#e-{i}">{html.escape(e)}</a></li>'
         for i, e in enumerate(entries, 1)
@@ -133,6 +249,12 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
         stripped = line.strip()
         if not stripped:
             close_lists_and_table()
+            continue
+
+        # Replace Markdown Triad seal stamp line with full panel-matching neo-blue SVG seal pill
+        if stripped.startswith("> **Selo da Tríade (`IN DEVELOPMENT`)**") and entry_idx >= 1:
+            close_lists_and_table()
+            out.append(_render_entry_seal_pill(entry_idx, entry_total, is_en=is_en))
             continue
 
         if stripped == "---":
@@ -190,29 +312,40 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
     body = "\n".join(out)
     html_lang = "en" if is_en else "pt-BR"
     page_title = (
-        "Chronological Engineering & Audit Diary (EN Companion + PT-BR Record) — SIH/SUS Pediatric Observatory (v5.7.0)"
+        "Chronological Engineering & Audit Diary (EN Companion + Record) — SIH/SUS Pediatric Observatory (v5.7.0)"
         if is_en
         else "Diário de Desenvolvimento Cronológico (PT-BR) — SIH/SUS Pediatric Observatory (v5.7.0)"
     )
+    banner_seal = _render_triad_seal_svg("banner", size_px=58)
     banner_html = (
         f"""<div class="cover-banner">
-    <span class="tag">SEAL: IN DEVELOPMENT · INTERNAL AUDIT DIARY — NOT PEER REVIEW · EN COMPANION</span>
-    <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
-    <p><strong>Chronological Development &amp; Audit Diary — English Companion + Verbatim Record (Entries 1–{len(entries)})</strong> · Author: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Version: <code>v5.7.0</code></p>
-    <p><strong>Guardrails:</strong> AIH &ne; patient · Hospitalization &ne; incidence · LGPD Art. 14 / ECA privacy (&lt;5 suppressed; zero PII/CNES/N_AIH/oracle equations) · Entries 63–{len(entries)} marked <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
+    <div class="banner-top">
+      {banner_seal}
+      <div>
+        <span class="tag">SEAL: IN DEVELOPMENT · ENTRIES 1–{APPROVED_THROUGH_ENTRY} APPROVED · INTERNAL AUDIT — NOT PEER REVIEW</span>
+        <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
+      </div>
+    </div>
+    <p><strong>Chronological Development &amp; Audit Diary — English Companion (Entries 1–{entry_total})</strong> · Author: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Version: <code>v5.7.0</code></p>
+    <p><strong>Guardrails:</strong> AIH &ne; patient · Hospitalization &ne; incidence · LGPD Art. 14 / ECA privacy (&lt;5 suppressed; zero PII/CNES/N_AIH/oracle equations) · Entries <strong>1–{APPROVED_THROUGH_ENTRY}</strong> reviewed &amp; approved ({APPROVED_DATE_EN}); future entries (&gt;{APPROVED_THROUGH_ENTRY}) remain unsealed until reviewed.</p>
     <p><strong>Markdown Source SHA-256:</strong> <code>{sha256_src}</code> · <strong>Other Edition:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf</code></p>
   </div>"""
         if is_en
         else f"""<div class="cover-banner">
-    <span class="tag">SEAL: IN DEVELOPMENT · DIÁRIO INTERNO DE AUDITORIA — NÃO É REVISÃO POR PARES · PT-BR</span>
-    <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
-    <p><strong>Diário Cronológico de Desenvolvimento &amp; Auditoria (Entradas 1–{len(entries)})</strong> · Autor: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Versão: <code>v5.7.0</code></p>
-    <p><strong>Guardrails:</strong> AIH &ne; paciente · Hospitalização &ne; incidência · Privacidade LGPD Art. 14 / ECA (&lt;5 suprimido; zero PII/CNES/N_AIH/equações-oráculo) · Entradas 63–{len(entries)} marcadas <code>DRAFT — NOT YET DEVELOPER-APPROVED</code>.</p>
+    <div class="banner-top">
+      {banner_seal}
+      <div>
+        <span class="tag">SELO: IN DEVELOPMENT · ENTRADAS 1–{APPROVED_THROUGH_ENTRY} APROVADAS · AUDITORIA INTERNA — NÃO É REVISÃO POR PARES</span>
+        <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
+      </div>
+    </div>
+    <p><strong>Diário Cronológico de Desenvolvimento &amp; Auditoria — Edição PT-BR (Entradas 1–{entry_total})</strong> · Autor: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Versão: <code>v5.7.0</code></p>
+    <p><strong>Guardrails:</strong> AIH &ne; paciente · Hospitalização &ne; incidência · Privacidade LGPD Art. 14 / ECA (&lt;5 suprimido; zero PII/CNES/N_AIH/equações-oráculo) · Entradas <strong>1–{APPROVED_THROUGH_ENTRY}</strong> revisadas e aprovadas por mim ({APPROVED_DATE_PT}); futuras entradas (&gt;{APPROVED_THROUGH_ENTRY}) ficam sem selo até minha revisão.</p>
     <p><strong>Fonte Markdown SHA-256:</strong> <code>{sha256_src}</code> · <strong>Outra Edição:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf</code></p>
   </div>"""
     )
-    toc_title = f"Chronological Table of Contents ({len(entries)} entries)" if is_en else f"Sumário Cronológico ({len(entries)} entradas)"
-    en_guide = _en_companion_block(len(entries)) if is_en else ""
+    toc_title = f"Chronological Table of Contents ({entry_total} entries)" if is_en else f"Sumário Cronológico ({entry_total} entradas)"
+    en_guide = _en_companion_block(entry_total) if is_en else ""
 
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}">
@@ -220,39 +353,72 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
 <meta charset="utf-8" />
 <title>{page_title}</title>
 <style>
-  @page {{ size: A4; margin: 16mm 14mm 18mm 14mm; }}
-  body {{ font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; font-size: 9.5pt; line-height: 1.45; }}
+  @page {{ size: A4; margin: 15mm 13mm 16mm 13mm; }}
+  * {{ -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }}
+  body {{ font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; font-size: 9.2pt; line-height: 1.45; }}
   .cover-banner {{
-    border: 2px solid #166534;
-    border-left: 8px solid #166534;
-    background: #f0fdf4;
-    padding: 12px 14px;
-    border-radius: 6px;
+    border: 2px solid #0284c7;
+    border-left: 8px solid #061830;
+    background: linear-gradient(135deg, #07192f 0%, #0b2442 60%, #061428 100%);
+    color: #e0f2fe;
+    padding: 13px 15px;
+    border-radius: 8px;
     margin-bottom: 14px;
   }}
-  .cover-banner .tag {{ display:inline-block; background:#fef08a; color:#713f12; font-weight:700; font-size:7.6pt; padding:2px 7px; border-radius:4px; margin-bottom:6px; }}
-  .cover-banner h1 {{ margin: 2px 0 4px; font-size: 13.8pt; color: #14532d; border: none; }}
-  .cover-banner p {{ margin: 2px 0; font-size: 8.2pt; color: #1e293b; }}
+  .banner-top {{ display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }}
+  .cover-banner .tag {{ display:inline-block; background: rgba(14,165,233,0.22); border:1px solid #38bdf8; color:#bae6fd; font-weight:700; font-size:7.3pt; padding:2px 8px; border-radius:999px; margin-bottom:4px; letter-spacing:0.03em; }}
+  .cover-banner h1 {{ margin: 2px 0 2px; font-size: 13.4pt; color: #f0f9ff; border: none; padding: 0; }}
+  .cover-banner p {{ margin: 2px 0; font-size: 8.0pt; color: #cbd5e1; }}
+  .cover-banner code {{ background: rgba(15,23,42,0.72); color: #67e8f9; border: 1px solid rgba(56,189,248,0.28); font-size: 7.4pt; }}
   .en-companion {{ background: #f8fafc; border: 1.5px solid #0284c7; border-left: 6px solid #0284c7; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; page-break-after: always; }}
-  .en-companion h2 {{ margin: 0 0 6px; color: #075985; border-bottom: 1px solid #bae6fd; font-size: 11.5pt; }}
+  .en-companion h2 {{ margin: 0 0 6px; color: #075985; border-bottom: 1px solid #bae6fd; font-size: 11.2pt; }}
   .toc {{ background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; page-break-after: always; }}
   .toc h2 {{ margin: 0 0 6px; font-size: 11pt; color: #0f172a; }}
-  .toc ol {{ margin: 0; padding-left: 18px; font-size: 7.4pt; line-height: 1.38; }}
+  .toc ol {{ margin: 0; padding-left: 18px; font-size: 7.3pt; line-height: 1.38; }}
   .toc a {{ color: #1e3a8a; text-decoration: none; }}
-  h1 {{ font-size: 15pt; border-bottom: 2px solid #166534; padding-bottom: 4px; color: #14532d; }}
-  h2 {{ font-size: 12pt; color: #166534; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-top: 14px; page-break-after: avoid; }}
-  h3.entry-head {{ font-size: 10pt; color: #0f172a; background: #f1f5f9; border-left: 4px solid #166534; padding: 4px 8px; margin-top: 12px; page-break-after: avoid; }}
-  h3 {{ font-size: 10pt; page-break-after: avoid; }}
+  h1 {{ font-size: 14.5pt; border-bottom: 2px solid #0284c7; padding-bottom: 4px; color: #0c4a6e; }}
+  h2 {{ font-size: 11.6pt; color: #075985; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-top: 14px; page-break-after: avoid; }}
+  h3.entry-head {{ font-size: 9.8pt; color: #0f172a; background: #f1f5f9; border-left: 4px solid #0284c7; padding: 4px 8px; margin-top: 11px; page-break-after: avoid; }}
+  h3 {{ font-size: 9.8pt; page-break-after: avoid; }}
   p, ul {{ margin: 4px 0 6px; }}
   ul {{ padding-left: 16px; }}
   li {{ margin-bottom: 2px; }}
-  blockquote {{ margin: 6px 0; padding: 6px 10px; border-left: 3px solid #ca8a04; background: #fefce8; font-size: 8.8pt; color: #1e293b; }}
-  code {{ font-family: Consolas, monospace; font-size: 8.2pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }}
-  pre {{ background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 7.8pt; white-space: pre-wrap; }}
-  table {{ width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 7.8pt; }}
+  blockquote {{ margin: 6px 0; padding: 6px 10px; border-left: 3px solid #ca8a04; background: #fefce8; font-size: 8.6pt; color: #1e293b; }}
+  code {{ font-family: Consolas, monospace; font-size: 8.0pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }}
+  pre {{ background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 7.7pt; white-space: pre-wrap; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 7.6pt; }}
   th, td {{ border: 1px solid #cbd5e1; padding: 4px 5px; text-align: left; vertical-align: top; }}
   th {{ background: #e2e8f0; font-weight: 700; }}
-  hr {{ border: none; border-top: 1px solid #e2e8f0; margin: 10px 0; }}
+  hr {{ border: none; border-top: 1px solid #e2e8f0; margin: 9px 0; }}
+  .triad-seal-pill {{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 4px;
+    padding: 5px 13px 5px 7px;
+    border-radius: 999px;
+    border: 1.2px solid #38bdf8;
+    background: linear-gradient(135deg, #07192f 0%, #0b2442 100%);
+    color: #e0f2fe;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    box-shadow: 0 0 8px rgba(14, 165, 233, 0.22);
+  }}
+  .triad-seal-svg {{ flex-shrink: 0; display: block; }}
+  .triad-seal-meta {{ display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }}
+  .triad-seal-meta strong {{ font-size: 7.8pt; color: #38bdf8; letter-spacing: 0.02em; }}
+  .triad-seal-meta span {{ font-size: 6.9pt; color: #cbd5e1; }}
+  .triad-pending-bar {{
+    display: inline-block;
+    margin: 6px 0 4px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px dashed #94a3b8;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 7.4pt;
+    page-break-inside: avoid;
+  }}
 </style>
 </head>
 <body>

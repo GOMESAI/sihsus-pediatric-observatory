@@ -75,16 +75,27 @@ def test_maat_d01_blockers_closed() -> None:
     diary = Path("docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
     for forbidden in ("37 - 34 = 3", "49 - 47 = 2", "14 - 10 = 4", "depressive_raw = 10"):
         assert forbidden not in diary, f"Anti-oracle equation leaked in diary: {forbidden}"
-    assert "Today I cross-checked my observatory against TabNetBD" in diary
+    assert "Hoje conferi meu observatório contra o TabNetBD" in diary
+    assert "Today I cross-checked my observatory against TabNetBD" not in diary
+    assert "Today I cross-checked my observatory against TabNetBD" in Path("scripts/export_diary_pdf.py").read_text(encoding="utf-8")
 
 
 def test_bilingual_diary_pdfs_and_safety_gate() -> None:
-    from scripts.export_diary_pdf import DIARY_MD, OUT_PDF_EN, OUT_PDF_PT, audit_diary_safety
+    from scripts.export_diary_pdf import DIARY_MD, OUT_PDF_EN, OUT_PDF_PT, audit_diary_safety, md_to_html
 
-    assert audit_diary_safety(DIARY_MD.read_bytes().decode("utf-8")) == []
+    md_text = DIARY_MD.read_bytes().decode("utf-8")
+    assert audit_diary_safety(md_text) == []
     assert OUT_PDF_PT.exists() and OUT_PDF_PT.stat().st_size > 100_000
     assert OUT_PDF_EN.exists() and OUT_PDF_EN.stat().st_size > 100_000
-    diary_txt = DIARY_MD.read_text(encoding="utf-8")
-    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" in diary_txt
-    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" in diary_txt
+    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf" in md_text
+    assert "AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf" in md_text
     assert "python -m acquisition.cli export-diary-pdf --lang both" in Path("docs/DIARY_SYNC_PROTOCOL.md").read_text(encoding="utf-8")
+
+    # Verify Entry 71 language separation directly on rendered HTML editions
+    pt_html = md_to_html(md_text, "test-sha", lang="pt")
+    en_html = md_to_html(md_text, "test-sha", lang="en")
+    assert "Hoje conferi meu observatório contra o TabNetBD" in pt_html
+    assert "Today I cross-checked my observatory against TabNetBD" not in pt_html
+    assert "Today I cross-checked my observatory against TabNetBD" in en_html
+    assert pt_html.count('class="triad-seal-pill"') == 81
+    assert en_html.count('class="triad-seal-pill"') == 81

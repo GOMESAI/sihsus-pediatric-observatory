@@ -100,8 +100,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 28322,
-      "sha256": "0945e81763f028a354114d116156cc6cfc33e33452d323bb20edd6af392de55d"
+      "size_bytes": 28382,
+      "sha256": "335911430bb73ca1082050eb2a12a07b58c845b58abc5263e11041a8e855da46"
     },
     {
       "path": "SECURITY.md",
@@ -345,8 +345,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 312626,
-      "sha256": "4a96f790d5a1d10f781ab949f9bb71fe9ea9dfcdb3a0117656f2262908f54e7b"
+      "size_bytes": 332083,
+      "sha256": "a62618b1a541c5ca196f407a312f8f88f2fd4decd2a196b5fc9daa8a52ab39d7"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -530,13 +530,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 6664196,
-      "sha256": "71bf24402ad68f960d7eb20e9f71926adc91a1b4affc24e5fd8be65e77e25a8d"
+      "size_bytes": 8575785,
+      "sha256": "cb149d0f2ef09a32e09d06d3fcff98da6f2f639b467fc9d2dc248e52ae87ff37"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 6542602,
-      "sha256": "0fb05ba725f30e0e83f015431da28359bc4df34759f602d459995ba3c4715dcd"
+      "size_bytes": 8617631,
+      "sha256": "55f89b29268992b24e2d3b20986ba0e959a2303db0e7580f2dea2be098b6321b"
     },
     {
       "path": "docs/historical_2015_2025_report.md",
@@ -645,8 +645,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 24669,
-      "sha256": "2cd5ec63b67d7693f8bc75a6e2732a3e5d476a955ed850c2a6f463001f358fd3"
+      "size_bytes": 33363,
+      "sha256": "7820a28e37774d78588cdda0e668d6ef40c60f86cd4d9fc9eed6612579b457c3"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -1045,8 +1045,8 @@
     },
     {
       "path": "tests/test_tabnetbd_reconciliation.py",
-      "size_bytes": 4613,
-      "sha256": "77dd40ffff099b603a68b457f937cea895d41a44bb4e3b9b17b6df51e50217e7"
+      "size_bytes": 5340,
+      "sha256": "142db6a96fa982c773be0e42ebf59995953ac50b2e25a90f6fde68e610cb1a44"
     },
     {
       "path": "tests/test_terminologia_etaria_eca.py",

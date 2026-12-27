@@ -1,12 +1,12 @@
 # Diário de Desenvolvimento — Trajetória Cronológica em 1ª Pessoa (`2026-11-28` → `v5.7.0`)
 
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
-**Contexto do Autor (`2026-12-26`):** Técnico em Enfermagem servidor público (`UNIMONTES`, `mar/2020–atual` · atuação em Enfermagem desde `2016`) · Graduando em Análise e Desenvolvimento de Sistemas (`Unigranrio | Afya` EAD, `dez/2026–jul/2029`, aulas `fev/2027`) · Anotador/Avaliador de IA e Tradutor PT-BR (`OneForma`, ativo `out/2026–atual`; `Outlier AI`, concluído `jul–dez/2026`) · `13` certificados · `3` cursos · `8` experiências · `25` competências · Português (nativo) · Inglês (`A2`, básico) · [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) · *(detalhamento completo na Entrada `73`; e-mail pessoal e preferências privadas de recrutador omitidos por minimização LGPD)*.  
+**Sobre mim (`2026-12-26`):** Sou **Gabriel Gomes da Silva** (`GOMESAI`), Técnico em Enfermagem servidor público na `UNIMONTES` (`CTI` e `Bloco Cirúrgico`, `mar/2020–atual`; atuação em Enfermagem desde `2016`), em transição para Engenharia e Ciência de Dados aplicadas à saúde pública. Curso **Análise e Desenvolvimento de Sistemas** (`Unigranrio | Afya` EAD, `dez/2026–jul/2029`, aulas `fev/2027`) e atuo como **Anotador/Avaliador de IA e Tradutor PT-BR** na `OneForma` (`out/2026–atual`, vínculo ativo), após projeto concluído na `Outlier AI` (`jul–dez/2026`). Meu perfil reúne **`13` certificados · `3` cursos · `8` experiências profissionais · `2` projetos GitHub · `25` competências** · Português (nativo) · Inglês (`A2`, básico) — [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) *(detalhamento completo na **Entrada `73`**; e-mail pessoal e preferências privadas de recrutador omitidos por minimização LGPD)*.  
 **Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação) · [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) (*validação externa **em progresso** desde `23/12/2026`, atualização **semanal** via Google Forms*).  
-**Download Bilíngue em PDF (Auditado · Entradas `1–81` · Selo `IN DEVELOPMENT`):**  
+**Download Bilíngue em PDF (Auditado · Entradas `1–81` aprovadas por mim · Selo `IN DEVELOPMENT`):**  
 - **[⬇️ Português (PT-BR) — Diário Cronológico Completo (PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf)**  
-- **[⬇️ English (EN Companion + Verbatim PT-BR Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
-*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–81` marcadas `DRAFT`.)*
+- **[⬇️ English (EN Companion + Complete Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
+*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed. **Status de revisão:** Entradas **`1–81` revisadas e aprovadas por mim em `27/12/2026`**, com selo da Tríade aplicado ao final de cada entrada; futuras entradas (`82+`) permanecem sem selo de aprovação até minha revisão. O selo global da Tríade permanece em **`IN DEVELOPMENT`** enquanto a validação externa iniciada em `23/12/2026` segue em progresso.)*
 
 > **Regra de Integridade Narrativa & Proveniência:** Este diário preserva a perspectiva real de um estudante em transição para Engenharia e Ciência de Dados em Saúde, sem inventar datas, citações ou conhecimentos não documentados. Cada registro distingue explicitamente:
 > - **`[Registro original do autor]`** — decisões, descobertas ou pedidos registrados diretamente por mim ao longo do projeto;
@@ -14,7 +14,7 @@
 > - **`[Reconstrução retrospectiva]`** — contextualização organizada posteriormente com base em histórico técnico verificável;
 > - **`[Limitação documental]`** — ponto em que não existem registros automáticos suficientes para precisar horário ou evidência primária.
 
-> **Errata Aditiva (`2026-12-19` · Atualizada em `2026-12-26`):** Registros históricos anteriores citando `Outlier AI` são preservados intactos por integridade documental. Conforme relatório oficial do perfil LinkedIn do autor lido em **`26/12/2026`** (**Entrada `73`**), **`Outlier AI` (`Aether Generalist`)** é um vínculo freelancer **concluído em `dez/2026`** (`jul/2026–dez/2026`, não mais ativo), enquanto **`OneForma`** segue **ativo** (`out/2026` até o momento). Na UI ativa (`workspace-shell.js`), o nome `Outlier` permanece omitido em conformidade com o teste `test_p0_ssot_and_privacy.py` (`v5.3.0`).
+> **Errata Aditiva (`2026-12-19` · Atualizada em `2026-12-26`):** Registros históricos anteriores citando `Outlier AI` são preservados intactos por integridade documental. Conforme relatório oficial do meu perfil LinkedIn lido em **`26/12/2026`** (**Entrada `73`**), **`Outlier AI` (`Aether Generalist`)** é um vínculo freelancer **concluído em `dez/2026`** (`jul/2026–dez/2026`, não mais ativo), enquanto **`OneForma`** segue **ativo** (`out/2026` até o momento). Na UI ativa (`workspace-shell.js`), o nome `Outlier` permanece omitido em conformidade com o teste `test_p0_ssot_and_privacy.py` (`v5.3.0`).
 
 ---
 
@@ -41,20 +41,24 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **O que eu estava desenvolvendo:** Comecei rascunhando uma planilha de estudos no celular (`2026-11-28`) buscando um problema real ligado à minha rotina na saúde pública para aprender Python, Pandas, SQL e Power BI, em paralelo ao meu ingresso em ADS e ao bootcamp `Itaú + DIO`. Em `2026-12-03`, migrei o planejamento para o computador e estruturei 29 marcos distribuídos em 4 semanas (`docs/study_plan/notes/week-01..04.md`).
 * **Limitação documental explícita:** `[Limitação documental]` Não existem commits Git anteriores a `2026-12-07` (`d41e92a`), e os arquivos `docs/study_plan/notes/week-01..04.md` mantêm o campo de período como modelo em branco (`____/____/______`); logo, não há carimbo automático de hora para rascunhos individuais dessa primeira semana.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `1/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 02 — `2026-12-07` (`d41e92a`..`b7ac9a7`) · Primeiros Commits, Painel Bilíngue e Dicionário SIH/SUS
 * **Proveniência:** `[Registro técnico verificado]` + `[Reconstrução retrospectiva]`
 * **Contexto e decisão:** Publiquei o repositório inicial (`d41e92a`) e subi o painel interativo bilíngue (`f8a9d7d`..`b7ac9a7`) para acompanhar os marcos e a delimitação (`Montes Claros/MG · 0–17 anos · 2015–2025 · X60–X84 ≠ tentativa de suicídio`).
 * **Aprendizado:** `[Reconstrução retrospectiva]` Percebi rapidamente que o painel web só fazia sentido se deixasse de ser uma vitrine de estudo estática e passasse a refletir processamento real sobre arquivos oficiais do DATASUS.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `2/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 03 — `2026-12-08` a `2026-12-10` (`879e26c`..`70075a5`) · Extraction Harness, Piloto `RDMG2401` e Reconciliação
 * **Proveniência:** `[Registro original do autor]` + `[Registro técnico verificado]`
 * **O que identifiquei e decidi:** Recusei seguir com extração manual em planilhas isoladas e exigi um **Extraction Harness local** em Python dentro do próprio repositório (`879e26c`, `6dbf915`), mantendo o download em massa (`Modo 3`) travado por padrão enquanto validávamos uma única competência piloto (`RDMG2401.dbc`: `122.143` → `2.803` MOC → `407` AIHs `0–17`). Ao conferir os resultados no celular e no computador, solicitei correção da fórmula de reconciliação (`5f339e6`), conferência de `IDENT` e `SEQ_AIH5` frente ao documento oficial `IT_SIHSUS_1603.pdf` (`067fdba`) e correção de quebra de tabelas no mobile e exportação PDF A4 (`70075a5`).
 * **Evidência:** Logs do piloto, `docs/pilot_extraction_report.md`, `docs/temporal_coverage_report.md`.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `3/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 04 — `2026-12-12` (`fd7eb03`..`2b74d93`) · Expansão Epidemiológica, Coorte 2024 (`12m`) e Governança Apache-2.0
 * **Proveniência:** `[Registro técnico verificado]` + `[Registro original do autor]`
 * **Implementação e resultados:** Estruturamos os cruzamentos CID-10 Cap. V × idade normalizada, varredura de diagnósticos secundários (`DIAGSEC1..9`), separação de `X60–X84` (Grupos A/B/C), permanência (`DIAS_PERM`) e coorte anual completa de `2024` (`5.281` AIHs `0–17`, `115` Cap. V — commit `56af5b7`). Após enfrentar bloqueios de regra da branch `main` no PowerShell, adotei fluxo por branch/PR, licença `Apache-2.0`, scanner defensivo (`security_guard.py`), manifesto `SHA-256` e template de PR (`e091dd0`, `2b74d93`).
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `4/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 05 — `2026-12-13` (`3bcff25`..`e06770c`) · Quantum Workspace, Minha Descoberta Clínica `<1a` e Série `2015–2025`
 * **Proveniência:** `[Registro original do autor]` + `[Registro técnico verificado]`
 * **Descoberta humana decisiva (`1aa50c4`):** Testando o painel `v3.0.0` (`3bcff25`, `d432940`) diretamente na tela ao lado, notei dois problemas concretos: o atalho para abrir a análise epidemiológica falhava e havia **alerta de anomalia etária (`<5` AIHs `<1a`) em episódio depressivo** (*[contagem individual e subcódigo específico redigidos por privacidade `<5` — ver Entrada 37]*), além da necessidade de cruzar melhor diagnósticos secundários de autolesão e intenção indeterminada. A solução adotada preservou integralmente os microdados aceitos sem exclusão silenciosa, criando análise de sensibilidade e vigilância `Y10–Y34` / `T36–T50`.
@@ -64,6 +68,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 
 ## 3. Registros Detalhados da Evolução Auditada (`2026-12-14` → `2026-12-18` · `v4.1.0` → `v5.2.0`)
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `5/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 06 — `2026-12-14` (`cd2fa3f`) · Auditoria Semântica CID-10 (`F012`), Blindagem de Privacidade Infantojuvenil (`<5`), Refinamento UX & Sandbox Operacional
 * **Etapa do desenvolvimento:** Evolução `v4.0.1` → `v4.1.0` na branch isolada `v4.1.0-audit-privacy-semantic` (`[Registro técnico verificado]`).
 * **Contexto e problemas identificados:**
@@ -81,8 +86,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Implementações e alterações executadas:** Criação de `src/cid10_semantic.py`, `src/privacy_filter.py` e `src/audit_inventory.py`; atualização de `acquisition/services/dashboard_sync.py`, `acquisition/services/security_guard.py`, `assets/js/project-profile.js`, `assets/js/navigation-schema.js`, `assets/js/search-index.js`, `assets/js/workspace-shell.js`, `assets/css/workspace.css` e `index.html` (Seção 1.6 Semântica + Modo Público Protegido + Seção 3 Sandbox 9 Etapas com 4 cenários sintéticos claramente rotulados); 6 documentos em `docs/` e 3 novas suítes em `tests/`.
 * **Resultado observado e evidências:** Commit local `cd2fa3f` em `v4.1.0-audit-privacy-semantic`; `pytest -q` com **`72 passed in 21.26s`** (`0` falhas); `audit_public_artifact_privacy(...) == []` em `index.html` e relatórios públicos; `security-audit` com `0 CRITICAL / 0 HIGH / 0 MEDIUM`; inventário com `104` artefatos versionados + `3` fronteiras restritas; Microsoft Edge CDP QA em `1440×900` e `375×812` com **`0` erros de console** e **`0px` de overflow**.
 * **Aprendizado e limitações:** Aprendi na prática que privacidade em dados públicos exige auditoria automatizada de saída — não basta remover `N_AIH` se um array secundário de estabelecimento ou uma segunda passagem de função apagar a supressão `<5`. Permanecem intencionalmente fora da versão pública a montagem visual do arquivo `.pbix` no Power BI Desktop (camada semântica em `bi/` pronta) e taxas individuais de reinternação (impossíveis nos microdados `RD` públicos).
-* **Próximas ações recomendadas:** Consolidar esta memória histórica com sincronização permanente obrigatória (Entrada 07) antes da revisão humana para eventual PR/merge na `main`.
+* **Próximas ações recomendadas:** Consolidar esta memória histórica com sincronização permanente obrigatória (Entrada 07) antes da minha revisão para eventual PR/merge na `main`.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `6/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 07 — `2026-12-14` · Consolidação Histórica, Protocolo Permanente de Sincronização & Integração no Workspace
 * **Etapa do desenvolvimento:** Etapa Final Obrigatória pós-auditoria `v4.1.0` na branch `v4.1.0-audit-privacy-semantic` (`[Registro técnico verificado]`).
 * **Contexto e motivação:** Embora o `BUILD_JOURNAL.md` resumisse a história e a primeira versão do `AUTHOR_DEVELOPMENT_DIARY.md` existisse após `cd2fa3f`, ainda faltavam: (1) explicitar a **memória de decisões substituídas**, (2) registrar detalhadamente as descobertas e correções técnicas da própria execução `v4.1.0`, (3) instituir uma **regra permanente automatizada** para que nenhuma atualização futura fique sem registro pós-verificação no diário e (4) integrar essa visão cronológica completa e filtrável de proveniência no Quantum Research Workspace sem duplicar painéis.
@@ -91,8 +97,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   2. Consolidado este diário (`docs/AUTHOR_DEVELOPMENT_DIARY.md`) e atualizado [`docs/BUILD_JOURNAL.md`](./BUILD_JOURNAL.md) com o Marco #8 (`v4.1.0`).
   3. Integrado no renderer existente `#docs/build-journal` em `assets/js/workspace-shell.js` (zero painéis duplicados) o Marco #8, selos de proveniência (`Pré-Git / Retrospectiva`, `Git Verificado`, `Execução v4.1.0`), blocos colapsáveis de **Revisões Metodológicas** e **Protocolo Permanente de Sincronização**, além de atalhos diretos para `research/icd10`, `research/epidemiology` e `audit/harness-demo`.
 * **Evidências e testes vinculados:** Suíte expandida com `tests/test_diary_consolidation_and_sync.py`, verificação integral `pytest -v`, `audit_public_artifact_privacy`, `security-audit`, `build_auditable_inventory()`, `build-manifest` e inspeção no Edge Headless (`1440×900` e `375×812`) após a última edição.
-* **Próxima ação do autor:** Revisar a branch `v4.1.0-audit-privacy-semantic` localmente e decidir o momento de abrir o Pull Request para `main` e realizar `git push`.
+* **Minha próxima ação:** Revisar a branch `v4.1.0-audit-privacy-semantic` localmente e decidir quando o sistema autônomo / harness pode abrir o Pull Request para `main` e realizar o `git push`.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `7/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 08 — `2026-12-14` (`v4.1.1`) · Publicação em `main`, Projeto Power BI `.pbip` (`DAX <5`) & Encerramento Metodológico de Reinternações
 * **Etapa do desenvolvimento:** Publicação em `main` e resolução rigorosa das duas pendências registradas ao fim da `v4.1.0` (`[Registro técnico verificado]` + `[Registro original do autor]`).
 * **Contexto e decisão:** Após aprovar o merge `--ff-only` para `main` e o `git push origin main` (`5075042`), solicitei resolver de forma definitiva as pendências remanescentes de Power BI e reinternações sem comprometer o rigor científico ou fabricar artefatos falsos.
@@ -105,6 +112,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências e resultado observado:** `pytest -q` validado com **`79 passed in 52.52s`** (`tests/test_bi_pbip_and_readmission_boundary.py`), `audit_public_artifact_privacy == []`, zero caminhos locais expostos, inventário e manifesto SHA-256 atualizados antes do `git push origin main`.
 * **Limitação honesta preservada:** A geração eventual de um arquivo `.pbix` binário continua dependente apenas de abrir `bi/sihsus_analytics.pbip` no Power BI Desktop quando instalado no Windows.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `8/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 09 — `2026-12-14` (`v4.1.2`) · Correção do Fluxo Executiva ↔ Harness ↔ Auditoria, Reordenação Guiada & QA Completo EN/PT-BR
 * **Etapa do desenvolvimento:** Correção de usabilidade reportada em uso real e validação bilíngue integral (`v4.1.2`, branch `main`).
 * **Contexto e bug identificado (`[Registro original do autor]`):** Ao testar o painel ao vivo pela aba **Análise Executiva** e abrir o **Sandbox Operacional do Harness**, notei que ficava preso sem conseguir retornar ou navegar confortavelmente pela categoria **05. Execução & Auditoria**, além da necessidade de reordenar os 4 botões de atalho da Análise Executiva em sequência lógica de leitura (`1. README Completo` → `2. Sandbox Operacional` → `3. Matriz Semântica CID-10 & F01` → `4. Gráficos 2015–2025`).
@@ -116,6 +124,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   * Removido `ensureParentExpanded()` de `renderWorkspaceShell()` (mantendo expansão automática apenas em `navigateTo`), adicionado rastreamento `lastExecRoute`/`lastTechRoute` nos botões de lente do topo, adicionado `popstate`, corrigido `getBreadcrumbs()` em `assets/js/navigation-schema.js` para apontar para `audit/modes` quando em `audit/harness-demo`, atualizados selos residuais `12/132` → `132/132`, e reordenados os 4 botões de ação da Análise Executiva na ordem exata solicitada.
 * **Evidências e resultado observado:** Suíte ampliada para **`81` testes (`pytest -q`: `81 passed`)** com novos testes em `tests/test_executive_refinement_and_harness_demo.py`; inspeção completa no **Microsoft Edge Headless (CDP)** percorrendo **todas as `43` rotas em `EN` e todas as `43` rotas em `PT-BR`** (`bad_routes: []`, **`0px` overflow** em desktop e `375×812` mobile, `console_or_runtime_errors: []`, alternância de tema, busca `F012` e retorno `Executiva -> Harness -> 05. Execução & Auditoria -> Executivo` 100% operacionais).
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `9/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 10 — `2026-12-17` · Concepção da Missão Evolutiva, Auditoria da Fase 1 & Revisão do Power BI Desktop (`Appx`)
 
 * **Data e identificação da etapa:** `2026-12-17` (`v4.1.2`, commit `ace28e7`) · Bloco F — Início da Missão de Auditoria, Pesquisa Comparativa e Evolução Controlada para Ecossistema Modular de Informática em Saúde (`Fase 1` concluída e `Fase 2` autorizada).
@@ -132,6 +141,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** `Remote FTP Availability Checked` permanece `False` (checagem local via SHA-256 feita, sem nova consulta ao servidor remoto DATASUS); integração visual do `.pbip` no Power BI Desktop ainda não executada. `[Limitação documental]`
 * **Próximos passos:** Executar a **Fase 2** — catálogo comparativo das ferramentas públicas do ecossistema SUS e stack analítica, seguido de testes práticos e benchmark em ambiente virtual isolado sobre uma única competência controlada (`RDMG2401.dbc`). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `10/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 11 — `2026-12-18` · Fase 2: Pesquisa Comparativa do Ecossistema SUS e Benchmark Empírico em Ambiente Isolado
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 10) · Bloco F — Conclusão da **Fase 2 (Seções 6 e 7)** sem alterações no código-fonte de produção.
@@ -146,6 +156,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Problemas e limitações documentadas:** `Rscript`/`R` (`microdatasus`) e `Docker` (`Metabase`/`Apache Superset`) não estão instalados nesta máquina para benchmark ao vivo; o leitor `MIT` `datasus-dbc` ficou mapeado como candidato a teste isolado futuro na etapa de adaptação do adaptador `.dbc`. `[Limitação documental]`
 * **Próximos passos:** Conduzir a **Fase 3** (`Nível 1 + Nível 2`) especificando as Camadas **A** (Núcleo Compartilhado), **B** (Módulos/Protocolos Epidemiológicos com contratos `Pandera`/JSON) e **C** (Aplicações/Estudos independentes) e comparar a topologia de repositório ideal antes de qualquer refatoração. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `11/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 12 — `2026-12-18` · Fases 3 & 4: Arquitetura em 3 Camadas, "Menu Especial (Revisar e Prosseguir)", Trava Universal `0–17` & Metodologia de Barreiras
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 11) · Bloco F — Conclusão propositiva das **Fases 3 e 4 (`Nível 1 + Nível 2`)** e definição de diretrizes autorais antes da **Fase 5**.
@@ -159,6 +170,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** A camada Bronze neutra, o Menu Especial executável, as barreiras preventivas em código e os painéis dos Estudos B e C permanecem como especificações planejadas aguardando o ciclo de implementação controlada (`Nível 3`). `[Limitação documental]`
 * **Próximos passos:** Executar a **Fase 5 — Painéis, Experiência Visual, Auditoria do Power BI (`2.161.732.0`) e Metodologia de Barreiras Preventivas (`Nível 1 + Nível 2`)**. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `12/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 13 — `2026-12-18` · Fase 5: Auditoria Completa do Painel, Power BI `.pbip` (`2.161.732.0`) & Metodologia de Barreiras Preventivas
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 12) · Bloco F — Conclusão da **Fase 5 (`Nível 1 + Nível 2`)** sem alterações no código-fonte de produção.
@@ -172,6 +184,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** `C:\Program Files\WindowsApps` bloqueia leitura direta por scripts Python não elevados (ACL do Windows); a abertura gráfica do `.pbip` no Power BI Desktop não foi executada nesta fase sem implementação prévia das `partitions` e visuais. `[Limitação documental]`
 * **Próximos passos:** Concluir as **Fases 6 e 7** (análise comparativa real de contribuição científica/tecnológica + investigação editorial no *JAMIA Open* e periódicos afins) para em seguida iniciar o **`Nível 3` em branch isolada**. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `13/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 14 — `2026-12-18` · Fases 6 & 7: Diferenciação Tecnológica Honesta, Contribuições e Plano Editorial (`CSP`/`RESS` vs. `JAMIA Open`)
 
 * **Data e identificação da etapa:** `2026-12-18` (`v4.1.2`, pós-Entrada 13) · Bloco F — Conclusão das últimas etapas investigativas (**Fases 6 e 7 · `Nível 1 + Nível 2`**) antes da entrada autorizada no **`Nível 3`**.
@@ -183,6 +196,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações:** Submissão científica real ainda depende das implementações do `Nível 3`, revisão epidemiológica/orientação acadêmica formal e verificação institucional de eventual isenção/financiamento caso se opte por periódico com APC em dólar. `[Limitação documental]`
 * **Próximos passos:** Executar `Nível 3` em branch isolada (`feat/v5.0-barriers-menu-especial`) com checkpoint prévio de segurança e backup, implementando as **7 Barreiras Preventivas**, as correções da Fase 1, a **Camada A Bronze + Menu Especial ("Revisar e Prosseguir")** e as provas `0–17` (Estudos B e C) + `.pbip` completo. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `14/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 15 — `2026-12-18` · Nível 3 (`feat/v5.0-barriers-menu-especial`): 7 Barreiras Preventivas, Camada Bronze Única `2015–2025`, Menu Especial (`0–17`) & `.pbip` Pré-Conectado
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.0.0`, branch isolada `feat/v5.0-barriers-menu-especial` a partir de `ace28e7`) · Bloco F — Execução controlada do **`Nível 3` (`N3-1..N3-4`)** antes da revisão final para merge (`Nível 4`).
@@ -197,8 +211,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   * **Banco SQLite histórico (`build-warehouse --historical --uf MG`):** `46.134` fatos e diagnósticos secundários (`4.792` AIHs únicas com `DIAGSEC1`; total de linhas `fact_secondary_diagnoses` redigido como `supr.` na Etapa 1A para impedir derivação `<5` em `DIAGSEC2..9`) reconstruídos com **`sql_vs_python_reconciled: True`**, `vw_bi_diagsec_completeness = 46.134` e `14` arquivos Power BI exportados.
   * **Testes & Segurança:** `pytest -q` **com e sem `PYTHONIOENCODING`** aprovado em **`91/91` testes (`0` falhas)**; `security-audit` com **`0` achados em `399` arquivos**; importação `streamlit 1.68.0` + `duckdb 1.5.6` + `pandera 0.37.1` OK; `Edge Headless` (`1440x900` & `375x812`) sem `NaN`/`undefined` e com `#harnessMenuEspecialCard` renderizado; fronteira AST bloqueando qualquer importação `core -> studies` ou cruzada entre estudos. `[Registro técnico verificado]`
 * **Limitações mantidas honestamente:** A geração binária `.pbix` e a validação visual final dentro do aplicativo Windows **Power BI Desktop `2.161.732.0`** aguardam abertura humana de `bi/sihsus_analytics.pbip`; os totais acumulados de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 dependem da execução local completa do comando `bronze-ingest --scope historical` (~1–2 min/arquivo em `dbfread` puro) ou evolução futura para leitor nativo C; a branch `feat/v5.0-barriers-menu-especial` permanece isolada aguardando revisão explícita para merge em `main` (`Nível 4`). `[Limitação documental]`
-* **Próximos passos:** Submeter a revisão humana esta entrega completa do `Nível 3`, abrir `bi/sihsus_analytics.pbip` no Power BI Desktop `2.161.732.0` (`pWarehouseFolder` + `Refresh`) e aguardar autorização explícita para o `Nível 4` (PR/merge para `main` e `git push`). `[Registro original do autor]`
+* **Próximos passos:** Concluir minha revisão desta entrega completa do `Nível 3`, abrir `bi/sihsus_analytics.pbip` no Power BI Desktop `2.161.732.0` (`pWarehouseFolder` + `Refresh`) e autorizar o sistema autônomo a executar o `Nível 4` (PR/merge para `main` e `git push`). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `15/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 16 — `2026-12-18` · Publicação `v5.0.0` (PR #6 Merged) & Evolução `v5.1.0` (`feat/v5.1-luminous-niche-hub`): Capa Leve Iluminada, Símbolos SVG Internacionais & Páginas Simétricas (`A / B / C`)
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.1.0`, branch isolada `feat/v5.1-luminous-niche-hub` a partir de `main` `c932bc8`) · Bloco F — Refinamento de UX, semântica e separação de nichos pediátricos (`0–17a`) na Capa e no menu lateral.
@@ -209,8 +224,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   3. **Páginas simétricas `A / B / C` & limpeza semântica:** Adicionadas as rotas `research/niche-mental-health`, `research/niche-scorpionism` e `research/niche-covid19` em `navigation-schema.js` e `search-index.js` — todas com a **mesma estrutura de 6 seções** (*Apresentação 6Q · Indicadores `<5` · Distribuição Etária `0–17` · Repositório Único & CLI · Limitações & Privacidade · Navegação Simétrica*). Removidos fallbacks antigos (`'v4.1.0'`, `62`, `63`, `75+`), adicionado **Marco 9 (`v5.0–v5.1`)** no `Build Journal` e atualizados `PROJECT_METADATA.json`, `project-profile.js`, `security_guard.py` e `audit_inventory.py` para `v5.1.0`. `[Registro técnico verificado]`
 * **Verificações executadas:** `Edge CDP` real em **`46/46` rotas** (`issues=[]`, `0` ocorrências de `NaN`/`undefined`, `0` erros no console, `0` exceções JS, `0` overflows em `375×812`, `coverSvgs=3`, `sectionsCountA=6`, busca `Ctrl+K` por `"Escorpionismo"` retornando `3` hits); `security-audit` (`0` achados em `401` arquivos); manifesto SHA-256 (`136` artefatos, `0` divergências) e suíte `pytest` (`94` testes com `tests/test_niche_hub_and_symbols.py`). `[Registro técnico verificado]`
 * **Limitações mantidas honestamente:** Totais acumulados de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 seguem prontos via comando CLI exibido na Seção 4 de cada nicho; o `.pbix` compilado depende de *Refresh* local no Power BI Desktop `2.161.732.0`. `[Limitação documental]`
-* **Próximos passos:** Submeter à revisão visual/executivo-técnica do autor na branch isolada `feat/v5.1-luminous-niche-hub` antes de eventual PR/merge para `main` e publicação no GitHub Pages. `[Registro original do autor]`
+* **Próximos passos:** Realizar minha revisão visual e executivo-técnica na branch isolada `feat/v5.1-luminous-niche-hub` antes de eventual PR/merge para `main` e publicação no GitHub Pages. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `16/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 17 — `2026-12-18` · Revisão Mobile da `v5.1.0` e Evolução `v5.2.0` (`feat/v5.2-lens-niche-sandbox`): Seletor de Lente Acima dos Nichos, Linguagem Executiva Limpa & Sandbox Menu Especial por Nicho
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.2.0`, branch isolada `feat/v5.2-lens-niche-sandbox` a partir de `main` `ce5865b`) · Bloco F — Ajustes diretos nascidos da minha revisão manual via smartphone sobre o GitHub Pages publicado (`v5.1.0`).
@@ -227,6 +243,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** Os números acumulados de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 dependem da execução local completa de `bronze-ingest --scope historical`; o arquivo binário `.pbix` depende de abertura/atualização local no Power BI Desktop `2.161.732.0`. `[Limitação documental]`
 * **Próximos passos:** Reconstruir e verificar o manifesto SHA-256 (`PROJECT_INTEGRITY_MANIFEST.json`), publicar a branch `feat/v5.2-lens-niche-sandbox` e revisar o PR para merge em `main` e atualização do GitHub Pages. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `17/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 18 — `2026-12-18` · Auditoria Integral de Coerência (`v5.2.0`), Sincronização de `README.md`, `BUILD_JOURNAL.md`, `Build Journal` (Marco 10) & Inventário
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.2.0`, branch `feat/v5.2-lens-niche-sandbox`, pós-commit `38bd102`) · Bloco F — Revisão fina de coerência documental, visual e de proveniência antes do merge em `main`.
@@ -242,6 +259,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** A visibilidade pública na branch `main` e no GitHub Pages depende da abertura e merge do Pull Request de `feat/v5.2-lens-niche-sandbox`; o arquivo `.pbix` binário depende de *Refresh* local no Power BI Desktop `2.161.732.0`; e os totais históricos de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 aguardam execução local de `bronze-ingest --scope historical`. `[Limitação documental]`
 * **Próximos passos:** Abrir e revisar o PR `feat/v5.2-lens-niche-sandbox -> main` no GitHub para publicar `v5.2.0`, `README.md`, `BUILD_JOURNAL.md` e as `18` entradas do Diário em 1ª pessoa na branch principal e no GitHub Pages. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `18/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 19 — `2026-12-18` · Auditoria & Paridade Integral nos 3 Nichos (`A / B / C`): Correção `951 → 715`, Idades do Piloto `A` e Transparência de Escopos no Sandbox
 
 * **Data e identificação da etapa:** `2026-12-18` (`v5.2.0`, branch `feat/v5.2-lens-niche-sandbox`, pós-commit `b4e9b0f`) · Bloco F — Repetição da auditoria rigorosa nos **3 nichos (`A · Saúde Mental`, `B · Escorpionismo`, `C · COVID-19`)** em `EN`/`PT-BR`, `Executivo`/`Técnico` e nos `3` escopos do Sandbox.
@@ -256,6 +274,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** Totais de `11` anos (`2015–2025`, `132` DBCs) para Escorpionismo e COVID-19 seguem aguardando execução local de `bronze-ingest --scope historical`; o `.pbix` compilado depende de *Refresh* no Power BI Desktop `2.161.732.0`; a branch `feat/v5.2-lens-niche-sandbox` aguarda PR/merge para aparecer em `main` e no GitHub Pages. `[Limitação documental]`
 * **Próximos passos:** Subir este commit à branch `feat/v5.2-lens-niche-sandbox` e abrir o PR para integrar `v5.2.0` (`19` entradas no diário) em `main`. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `19/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 20 — `2026-12-19` (`v5.3.0`, branch isolada `feat/v5.3-p0-credibility-privacy`) · Correções P0 de Credibilidade, Privacidade `<5`, Mobile PT-BR, Bancada vs. Publicação, CI & Governança
 
 * **Data e identificação da etapa:** `2026-12-19` (`v5.3.0`, branch isolada `feat/v5.3-p0-credibility-privacy` a partir de `3df6817`) · Execução dos portões **A2 (P0)** e **A3 (CI/governança)** aprovados após auditoria somente leitura.
@@ -269,8 +288,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   5. **CI & governança open source:** Adicionados `.github/workflows/ci.yml`, `.github/workflows/codeql.yml`, `.github/dependabot.yml`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CITATION.cff` e `CHANGELOG.md`. `[Registro técnico verificado]`
 * **Validações executadas:** Verificações pós-edição (`pytest` default/UTF-8, `security-audit`, `audit_public_artifact_privacy`, `PROJECT_INTEGRITY_MANIFEST.json`, `auditable_files_inventory.json` e `Edge CDP` em `375×812` PT/EN e `1280×900`) registradas na entrega final.
 * **Limitações e pendências abertas:** Nenhuma mudança foi feita em `main`, GitHub Pages, bio/README do perfil `GOMESAI` ou nome do repositório (**A1/A5/A6** aguardam autorização explícita); denominadores populacionais **IBGE**, `RACA_COR` no Bronze `2024`, validação externa (`SINAN`/`SIVEP-Gripe`/`SIM`), lote `2015–2025` B/C (**A4**), página executiva para governo (`<60s`) e página pública em português simples permanecem para a etapa **P1**. `[Limitação documental]`
-* **Próximos passos:** Submeter a branch `feat/v5.3-p0-credibility-privacy` à revisão humana; mediante aprovação explícita, avançar para **P1** (IBGE, `RACA_COR`, camada executiva e camada pública simples) e/ou autorizar **A1/A5/A6**. `[Registro original do autor]`
+* **Próximos passos:** Submeter a branch `feat/v5.3-p0-credibility-privacy` à minha revisão; mediante aprovação explícita, avançar para **P1** (IBGE, `RACA_COR`, camada executiva e camada pública simples) e/ou autorizar **A1/A5/A6**. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `20/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 21 — `2026-12-19` (`v5.4.0`, branch isolada `feat/v5.4-p1-ibge-exec-public`) · Etapa P1: Denominadores IBGE Censo 2022, Taxas com IC 95% Poisson, `RACA_COR` no Bronze, Resumo para Governo & Linguagem Simples
 
 * **Data e identificação da etapa:** `2026-12-19` (`v5.4.0`, branch isolada `feat/v5.4-p1-ibge-exec-public` após push de `feat/v5.3-p0-credibility-privacy` @ `fdfe9f9`) · Execução autorizada da **Etapa P1**.
@@ -284,6 +304,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações mantidas honestamente:** Taxas utilizam denominador fixo do **Censo 2022** (projeções etárias anuais `0–17a` ainda não disponíveis na Tabela `6579`); validação externa com `SINAN`/`SIVEP-Gripe`/`SIM`, módulo `ICSAP/CSAP` e lote `2015–2025` dos Estudos B/C seguem planejados; nenhuma alteração foi feita em `main`, bio/README do perfil `GOMESAI` ou nome do repositório. `[Limitação documental]`
 * **Próximos passos:** Submeter `feat/v5.4-p1-ibge-exec-public` à revisão; mediante autorização explícita, decidir sobre push/PR para `main`, nome executivo do repositório (**A5**) e aplicação do rascunho pronto do perfil GitHub (**A6**). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `21/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 22 — `2026-12-19` (`feat/v5.4.1-risk-hardening` pós-PR #8 `6ac1629`) · Tratativas de Redução de Riscos, CI/CodeQL 100% Coerentes, `requirements.lock` & Portão Único Automatizado
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.4.1-risk-hardening` a partir de `origin/main` `6ac1629`).
@@ -297,6 +318,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** Nenhum sistema real zera 100% do risco; permanecem sob acompanhamento o risco interpretativo humano, a dependência do Censo 2022 fixo até projeções anuais/validação externa (`SINAN`/`SIVEP-Gripe`/`SIM`), a decisão sobre `LICENSE` nos 3 repositórios secundários (**R9**) e backup externo `3-2-1` dos DBCs/chave HMAC locais (**R10**). `[Limitação documental]`
 * **Próximos passos:** Submeter `feat/v5.4.1-risk-hardening` para push/PR em `main`, deixando **Actions** totalmente verde em `main` e nos PRs do Dependabot. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `22/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 23 — `2026-12-19` (`feat/v5.4.1-risk-hardening`) · Refinamento Editorial da Capa/Executivo (Cards Numerados `01–06` / `01–08`), Limpeza de Rótulos Internos no Painel Técnico & Correção `HMAC-SHA256`
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.4.1-risk-hardening`, pós-`59a8773`).
@@ -309,6 +331,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Validação:** `Edge CDP` (`1280×900` e `375×812`), `pytest` (`102` testes), `scripts/verify_release_gates.py` (`6/6 PASS`) e manifesto `SHA-256` reconstruído.
 * **Próximos passos:** Submeter `feat/v5.4.1-risk-hardening` (reunindo CI verde + Lockfile + Risk Register + refinamento editorial) para push/PR em `main`. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `23/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 24 — `2026-12-19` (`fix/v5.4.2-sync-deps-and-manifest`) · Sincronização Definitiva de Dependências, Dependabot Agrupado & Alinhamento Local ↔ GitHub
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `fix/v5.4.2-sync-deps-and-manifest` a partir de `main` `d4126f5`, após merge do **PR #18** e do **PR #17**).
@@ -320,6 +343,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** `duckdb 2.x` permanece intencionalmente fora do merge automático até validação isolada de compatibilidade; os 6 PRs antigos do Dependabot (`#11–#16`) serão fechados com justificativa após o merge desta correção. `[Limitação documental]`
 * **Próximos passos:** Integrar em `main`, encerrar `#11–#16`, sincronizar `main` local e validar paridade total `local == GitHub == Pages`. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `24/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 25 — `2026-12-19` (`fix/v5.4.3-pyyaml-cve-and-dependabot`) · Correção `pyyaml>=6.0.5` (`CVE-2026-142207`), Alinhamento `pyreaddbc>=2.0.4` & Fim Definitivo dos Falsos-Vermelhos do Dependabot
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `fix/v5.4.3-pyyaml-cve-and-dependabot` a partir de `main` `7aee785`, pós-merge do **PR #19**).
@@ -332,6 +356,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** `duckdb 2.x` continua travado fora da produção até avaliação isolada; alertas de segurança (CVEs) futuros exigem revisão manual, atualização de `requirements.lock` e execução de `build-manifest` antes do merge. `[Limitação documental]`
 * **Próximos passos:** Integrar em `main`, encerrar o **PR #20**, confirmar `Open 0` em `/pulls`, revalidar paridade `local == GitHub == Pages` e escolher o novo nome científico/executivo do projeto entre as 5 opções apresentadas. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `25/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 26 — `2026-12-19` (`feat/v5.5.0-sihsus-pediatric-observatory`) · Renomeação Científica para `sihsus-pediatric-observatory` (`v5.5.0`), Hotfix `95eb3ce` e Consolidação Externa
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.5.0-sihsus-pediatric-observatory` a partir de `main` `95eb3ce`, após resolução do incidente PR #20/#21).
@@ -348,6 +373,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Limitações honestas mantidas:** A renomeação altera a URL oficial do GitHub Pages para `https://gomesai.github.io/sihsus-pediatric-observatory/`; referências antigas em documentos congelados históricos (`RELEASE_NOTES_v*.md`, entradas passadas do diário e `manifests/auditable_files_inventory.json`) foram preservadas como proveniência legítima da época. `[Limitação documental]`
 * **Próximos passos:** Renomear o repositório remotamente no GitHub, atualizar `About`/Website, perfil `GOMESAI/GOMESAI`, links do `resume`, adicionar `LICENSE` nos 3 repositórios secundários e validar paridade final `local == GitHub == Pages` para revisão local. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `26/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 27 — `2026-12-19` (`fix/v5.6.0-audit-remediation`) · Auditoria Adversarial Real, Blindagem `<5` + Complementar no Snapshot Público, Filtros Reais & SSOT `v5.6.0`
 
 * **Data e identificação da etapa:** `2026-12-19` (branch isolada `fix/v5.6.0-audit-remediation` a partir de `main` `22c2f89` — **aguardando autorização explícita antes de merge/publicação**).
@@ -360,8 +386,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   2. **Filtros e busca reais (P1-1):** `foldText()` Unicode NFD em `search-index.js` e `renderAnalytics()`; `epiFilterDim`, `epiFilterAge`, `epiFilterYear` e `epiFilterQuery` agora filtram/destacam matrizes agregadas e exibem denominador exato do subgrupo (`F32–F33: n=55`, nunca `115`); `epiFilterPlaus` foi desabilitado honestamente no modo público com explicação; `fmtPub()`/`fmtPct()` unificou vírgula decimal e ponto de milhar em `pt-BR`.
   3. **SSOT & semântica científica (`v5.6.0` · `103` testes):** corrigidos rodapé `v4.1.0`, `99 pytest`, `Pre-Git → v5.2.0`, H1 do diário e rótulos *"Prevalência/Incidência"* substituídos por volume de AIHs hospitalares. Entradas `01–26` preservadas integralmente sem reescrita. `[Registro técnico verificado]`
 * **Limitações honestas e bloqueios pendentes:** Nenhum arquivo local bruto (`data/`, `logs/`) foi alterado. Permanecem como próximos incrementos **P2**: criar tag/release `v5.6.0`, decidir sobre eventual repo-ponte para o Pages antigo `404`, rodar o lote histórico `132` meses dos Estudos B/C, integrar projeções etárias anuais (além do Censo 2022 fixo), padronização etária, módulo `ICSAP/CSAP` separado e validação externa (`SINAN`/`SIVEP-Gripe`/`SIM`). `[Limitação documental]`
-* **Próximos passos:** Executar dupla checagem independente (testes adversariais + `verify_release_gates.py` + `pytest`), abrir relatório de evidências antes/depois e **parar aguardando autorização explícita** para merge em `main`, release/tag e eventual repo-ponte do Pages antigo. `[Registro original do autor]`
+* **Próximos passos:** Executar dupla checagem independente (testes adversariais + `verify_release_gates.py` + `pytest`), abrir relatório de evidências antes/depois e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para merge em `main`, release/tag e eventual repo-ponte do Pages antigo. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `27/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 28 — `2026-12-19` (`feat/v5.6.1-families-public-ui`) · Refinamento Editorial e Retroiluminação da Página *Para Famílias e Público*
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.6.1-families-public-ui` a partir de `main` `4be0bef`).
@@ -371,8 +398,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   2. Títulos refinados em `PT-BR` e `EN` com badges numerados luminosos (`01`, `02`, `03`): **`Principais achados de 2024`**, **`Limites e interpretação correta`** (*subtítulo: `"O que estes números não significam"` — corrigido!*) e **`Impacto social e rede de apoio`**.
   3. Criadas classes CSS puras `.pub-shell`, `.pub-hero`, `.pub-card` (`.is-cyan`, `.is-amber`, `.is-emerald` com halo radial e filete superior retroiluminado) e `.pub-help-grid` (`188 · CVV`, `UBS / CAPS`, `192 · SAMU`) em `assets/css/workspace.css`.
   4. Bump SSOT para `v5.6.1` (cache-busting em `index.html`) e manutenção da extração completa B/C como **pendente**. `[Registro técnico verificado]`
-* **Próximos passos:** Validar `verify_release_gates.py`, `pytest`, Edge headless (`1280×900` e `375×812`) e aguardar confirmação do autor para merge/publicação em `main`. `[Registro original do autor]`
+* **Próximos passos:** Validar `verify_release_gates.py`, `pytest`, Edge headless (`1280×900` e `375×812`); o sistema autônomo / harness aguarda minha confirmação para merge e publicação em `main`. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `28/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 29 — `2026-12-19` (`feat/v5.7.0-workspace-editorial-polish`) · Padronização Retroiluminada Global nas 47 Rotas, 5 Páginas Técnicas Dedicadas & Correção de Inconsistências (`v5.7.0`)
 
 * **Data e identificação da etapa:** `2026-12-19` (branch `feat/v5.7.0-workspace-editorial-polish` a partir de `main` `d776774`, pós-merge da **PR #24**).
@@ -384,6 +412,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Validação & pendências mantidas:** Regras de negócio, dados, privacidade `<5` e a pendência do lote completo `B/C` (`132` meses) foram preservados integralmente; **Entradas `01–28`** intactas. Nova trava automatizada eleva a suíte para **`104` testes Pytest**. `[Registro técnico verificado]`
 * **Próximos passos:** Submeter a branch `feat/v5.7.0-workspace-editorial-polish` após confirmação dos portões `6/6`, `104/104` testes e capturas visuais em Edge headless. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `29/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 30 — `2026-12-20` (`fix/part1-doc-privacy-hardening`) · Parte 1: Blindagem P0 de Privacidade Documental e Saídas Públicas (`<5` + Supressão Complementar)
 
 * **Data e identificação da etapa:** `2026-12-20` (branch isolada `fix/part1-doc-privacy-hardening` a partir de `main` `592bc3c` — **aguardando autorização explícita antes de push/merge ou início da Parte 2**).
@@ -393,8 +422,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   2. Mantidos intactos os bancos locais (`data/`, `logs/`), as regras epidemiológicas, os totais agregados validados (`14.308.588 → 295.933 → 46.134 → 715`; piloto `407` / Cap. V `10`; `2024` `5.281` / Cap. V `115`) e a versão `v5.7.0` (SSOT fica reservado à **Parte 2**).
   3. Reforçada a suíte `tests/test_adversarial_privacy_audit.py` com o teste `test_part1_public_docs_and_ui_have_no_small_cell_or_individual_code_leaks` varrendo Markdown público, notas de release, scripts JS e `index.html` fora do snapshot. `[Registro técnico verificado]`
 * **Errata Aditiva LGPD/ECA (preservação do histórico):** As **Entradas `01–29`** deste diário e os registros históricos congelados de `CHANGELOG.md` foram **preservados literalmente sem reescrita**, em respeito à regra de integridade narrativa. Quaisquer menções históricas a contagens `1–4` ou subcódigos individuais em entradas anteriores ficam formalmente **marcadas como pré-mascaramento (superadas pela regra pública `<5` / `LGPD Art. 14` / `ECA` / `ECA Digital Lei 15.211/2025` / `CD/ANPD 1/2023`)**, prevalecendo os relatórios e saídas públicas mascarados desta etapa. `[Errata aditiva]`
-* **Próximos passos:** Validar `PROJECT_INTEGRITY_MANIFEST.json`, `verify_release_gates.py`, `pytest`, dupla checagem adversarial independente, registrar commit local e **parar aguardando autorização explícita** para eventual push/PR no GitHub e/ou início da **Parte 2**. `[Registro original do autor]`
+* **Próximos passos:** Validar `PROJECT_INTEGRITY_MANIFEST.json`, `verify_release_gates.py`, `pytest`, dupla checagem adversarial independente, registrar commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para eventual push/PR no GitHub e/ou início da **Parte 2**. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `30/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 31 — `2026-12-20` (`fix/part2-ssot-semantics-bridge`) · Parte 2: Fonte Única de Verdade (`v5.7.0` / `106` testes), Títulos Oficiais, Semântica Científica & Kit-Ponte Pages Antigo
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `fix/part2-ssot-semantics-bridge` a partir de `fix/part1-doc-privacy-hardening` `44ffe1e` — **aguardando autorização explícita antes de push/PR/tag/release ou início da Parte 3**).
@@ -407,8 +437,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   2. Corrigidos **`Peak Prevalence Months`** → **`Peak AIH Volume Months`** e **`Epidemiological Prevalence Highlights`** → **`Descriptive Hospital Volume Highlights (AIH Counts)`**, reforçando `AIH ≠ unique patient`, `X60–X84 ≠ confirmed suicide attempt`, `MUNIC_RES ≠ MUNIC_MOV` e `contagem hospitalar ≠ incidência/prevalência`; substituído o jargão ativo `Quantum Research Workspace` por **`Observatory Workspace`**.
   3. Confirmadas **`0`** ocorrências do link quebrado `gomesai.github.io/refactored` em arquivos públicos ativos; criado kit-ponte local não publicado em `docs/legacy_pages_bridge/` (documentando explicitamente o trade-off de que criar um stub repo interrompe o redirecionamento nativo do GitHub no link de repositório) e rascunho `docs/RELEASE_NOTES_v5.7.0.md` (sem tag/release criada).
   4. Criado `tests/test_part2_ssot_and_semantics.py` e reforçado `scripts/verify_release_gates.py`. Entradas **`01–30`** deste diário preservadas integralmente. `[Registro técnico verificado]`
-* **Próximos passos:** Reconstruir `PROJECT_INTEGRITY_MANIFEST.json`, validar `6/6` portões + `106/106` testes, realizar dupla checagem, registrar commit local e **parar aguardando autorização explícita** para push/PR/tag/release e/ou início da **Parte 3**. `[Registro original do autor]`
+* **Próximos passos:** Reconstruir `PROJECT_INTEGRITY_MANIFEST.json`, validar `6/6` portões + `106/106` testes, realizar dupla checagem, registrar commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para push/PR/tag/release e/ou início da **Parte 3**. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `31/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 32 — `2026-12-20` (`fix/part3-live-ui-filters-a11y`) · Parte 3: Auditoria ao Vivo Desktop/Mobile (Edge CDP), Correção de Topbar Móvel, Localização PT/EN, Acessibilidade & Decisão de Bancada Interna
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `fix/part3-live-ui-filters-a11y` a partir de `fix/part2-ssot-semantics-bridge` `05e6a7d` — **tudo mantido local até o fim das 5 partes; Opção A confirmada para o Pages antigo sem repo extra**).
@@ -424,8 +455,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   3. **Capa Executiva & Filtros:** Subtítulo executivo sem jargão técnico + 3 atalhos rápidos (`Resumo para Governo (<60s)`, `Para Famílias e Público`, `Explorar Dados & Filtros`); `.epi-filter-grid` em `repeat(auto-fit, minmax(195px, 1fr))`, botão **`↺ Limpar / Reset`**, nota de privacidade para `SEXO`, `epiFilterPlaus` desabilitado com explicação, e validação real `2024 + F32 → n=55` (`2015–2025 + F32 → n=282`).
   4. **Busca & Decisão de Produto:** Adicionados termos `depressão`/`depressao`/`depressivo` em `search-index.js`; documentada decisão de manter `checklists`/`deliverables` isolados como **Bancada Interna (`localStorage`)** em `docs/WORKBENCH_VS_PUBLICATION_DECISION.md`.
   5. **Testes & Diário:** Criado `tests/test_part3_ui_a11y_and_workbench.py` (**`107`** testes `pytest`, **`151`** artefatos no manifesto, **`32`** entradas do diário; **Entradas `01–31`** preservadas). `[Registro técnico verificado]`
-* **Próximos passos:** Validar `6/6` portões, `107/107` testes, commit local e **parar aguardando autorização explícita** para iniciar a **Parte 4**. `[Registro original do autor]`
+* **Próximos passos:** Validar `6/6` portões, `107/107` testes, commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para iniciar a **Parte 4**. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `32/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 33 — `2026-12-20` (`fix/part4-governance-provenance`) · Parte 4: Matriz de Proveniência A/B/C, Governança Executável, CodeQL/Dependabot & Rascunho de Perfil GitHub
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `fix/part4-governance-provenance` a partir de `fix/part3-live-ui-filters-a11y` `525d30a` — **tudo mantido local até o fim da Parte 5; nenhuma alteração no perfil público do GitHub**).
@@ -435,13 +467,14 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   3. **CI, CONTRIBUTING, SECURITY & CHANGELOG:** `.github/workflows/ci.yml` ampliado para `push` em **`fix/**`** (`permissions: contents: read`); `CONTRIBUTING.md` e `SECURITY.md` atualizados com `verify_release_gates.py`, `build-manifest` e links de proveniência/governança; `CHANGELOG.md` atualizado com seção **`[Unreleased — Local Branches, Pending Push/PR]`** preservando todo o histórico anterior.
   4. **Plano de polimento do perfil (`docs/GITHUB_PROFILE_POLISH_PLAN.md`):** rascunho local (LinkedIn clicável, bio sem `Outlier`, ordem de fixados e metadados dos repositórios secundários) **sem qualquer alteração remota no GitHub**.
   5. **Testes & Diário:** criado `tests/test_part4_governance_and_provenance.py` (**`108`** testes `pytest`, **`155`** artefatos SHA-256, **`33`** entradas; **Entradas `01–32`** preservadas). `[Registro técnico verificado]`
-* **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `108/108` testes, registrar commit local e **parar aguardando autorização explícita** para iniciar a **Parte 5**. `[Registro original do autor]`
+* **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `108/108` testes, registrar commit local e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para iniciar a **Parte 5**. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `33/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 34 — `2026-12-20` (`feat/part5-scientific-increments-blueprints`) · Parte 5: Protótipos Científicos Isolados, Viabilidade B/C `132` Meses, `ICSAP/CSAP`, Tendência Não Causal & Supressão `RACA_COR`
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `feat/part5-scientific-increments-blueprints` a partir de `fix/part4-governance-provenance` `90049c4` — **todas as 5 partes concluídas e validadas localmente; aguardando autorização final para push/PR**).
 * **Diagnóstico factual de disco e ambiente:**
-  1. Confirmados **`132/132` arquivos `RDMG1501..2512.dbc` (`1.070,0 MB`)** já presentes em `data/raw/sihsus/` — **zero downloads necessários** para expandir os Estudos **B** e **C** para `132` meses (`data/bronze/` contém apenas `2024` `4,57 MB` e piloto `2024-01` `5,57 MB`). A execução completa (`bronze-ingest --scope historical --uf MG`, ~`50 MB` Parquet estimados) **não foi disparada**, aguardando autorização explícita do autor.
+  1. Confirmados **`132/132` arquivos `RDMG1501..2512.dbc` (`1.070,0 MB`)** já presentes em `data/raw/sihsus/` — **zero downloads necessários** para expandir os Estudos **B** e **C** para `132` meses (`data/bronze/` contém apenas `2024` `4,57 MB` e piloto `2024-01` `5,57 MB`). A execução completa (`bronze-ingest --scope historical --uf MG`, ~`50 MB` Parquet estimados) **não foi disparada**, aguardando minha autorização explícita para o sistema autônomo executar.
   2. Ambiente Python possui `numpy 2.5.5`, `pandas 3.1.2` e `duckdb 1.5.6` (sem `scipy`/`statsmodels`). `[Registro técnico verificado]`
 * **Incrementos executados sem alterar a base validada dos Estudos A/B/C:**
   1. **Módulo isolado `src/scientific_increments.py` (Python puro stdlib):** denominadores anuais exploratórios `2015–2025` escalando `IBGE t/6579` pela fração `0–17a` do Censo 2022 (`2022 = 97.905` exato, `2023 = None` ausente na `t/6579`), padronização direta por idade (pesos MG Censo 2022 + IC 95% Wald), **Mann-Kendall + Theil-Sen** e **Qui-quadrado de sazonalidade `Q1–Q4`**.
@@ -449,16 +482,18 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   3. **Documentação completa (`docs/PART5_SCIENTIFIC_INCREMENTS_AND_BLOCKERS.md`):** viabilidade B/C `132` meses, protocolo de validação externa (`TABNET`/`SINAN`/`SIVEP-Gripe`/`SIM`, sem números externos inventados por ausência de rede no sandbox) e desenho isolado do módulo futuro **`ICSAP/CSAP`** (`Portaria MS nº 221/2008`).
   4. **Privacidade `RACA_COR` (achado da Parte 4):** aplicada supressão complementar em **`02 Preta` (`supr.`)** em `docs/SCIENTIFIC_REVALIDATION_P1.md` para impedir dedução residual de `04 Amarela (<5)` (*[valor bruto e equação redigidos por privacidade `<5` — ver Entrada 37]*).
   5. **Testes & Diário:** criado `tests/test_part5_scientific_increments.py` (**`109`** testes `pytest`, **`158`** artefatos SHA-256, **`34`** entradas; **Entradas `01–33`** preservadas). `[Registro técnico verificado]`
-* **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `109/109` testes, registrar commit local e **apresentar resumo consolidado das Partes 1–5 aguardando autorização final** para `push`/PRs, eventual tag/release `v5.7.0`, eventual polimento do perfil GitHub e eventual execução `B/C 132` meses. `[Registro original do autor]`
+* **Próximos passos:** Reconstruir manifesto, validar `6/6` portões + `109/109` testes, registrar commit local e **apresentar resumo consolidado das Partes 1–5 aguardando minha autorização final** (sistema autônomo / Tríade) para `push`/PRs, eventual tag/release `v5.7.0`, eventual polimento do perfil GitHub e eventual execução `B/C 132` meses. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `34/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 35 — `2026-12-20` (`feat/ui-ux-order-backarrow-orthography`) · Revisão Desktop: Nota Metodológica ao Fim da Visão Geral, Seta `←` de Retorno, Ordem de *Explorar & Auditar*, Rigor Ortográfico PT/EN & Correção de `NaN` nos Gráficos
 
 * **Data e identificação da etapa:** `2026-12-20` (branch `feat/ui-ux-order-backarrow-orthography` a partir de `main` `b8c3ade`, pós-merge da **PR #26**).
 * **Contexto e pedidos da revisão desktop:** Após navegar pelo painel ao vivo, solicitei: (1) mover a *Nota Metodológica Essencial · Unidade de Análise* para o fim da *Visão Geral*; (2) incluir uma seta clicável minimalista (`←`) ao lado do selo de modo (`EXECUTIVO`/`TÉCNICO`) para retornar à página anterior sem precisar usar a barra de URL; (3) padronizar a ordem de **Explorar & Auditar** (`Simular Harness` → `Gráficos 2015–2025` → `Matriz Semântica` → `README Completo` → `Voltar à Capa`); e (4) revisar concordância e ortografia bilíngue das perguntas (`O que é?`, `Por que importa?`, `Qual é a população-alvo?`, `Qual é a fonte dos dados?`, `Qual é o método utilizado?`, `Qual é a situação atual?`). `[Registro original do autor]`
 * **Bug adicional detectado e corrigido durante a validação visual:** Em `Gráficos e Indicadores`, células mascaradas (`"<5"` e `"suppr."`) geravam **`NaN`** em `Number(...)` nos gráficos 1, 2, 4 e 6 (e envenenavam `Math.max()`). Corrigido com os helpers `safeNum()` e `dispMaskedCount()`, exibindo barras tracejadas neutras (`14%`) e rótulos `<5`/`supr.` com **`0`** ocorrências de `NaN`. Também removemos `focusAnchor: 'harnessMenuEspecialCard'` ao abrir o Sandbox para que a seta `←` permaneça imediatamente visível no topo da tela. `[Registro técnico verificado]`
 * **Evidências:** Edge headless CDP desktop (`1280×900`) e mobile (`375×812`) validaram `noteAfterGrid: true`, `4/4` roundtrips reais da seta `←` de volta a `#research/niche-mental-health`, `backVisibleInViewport: true`, ordem exata nos 3 blocos, `VISIBLE NaN: []`, e `12/12 validadas` localizado. Novo teste `tests/test_ux_order_backarrow_and_nan.py` (**`110`** testes `pytest`, **`159`** artefatos SHA-256, **`35`** entradas; **Entradas `01–34`** preservadas). `[Registro técnico verificado]`
-* **Próximos passos:** Validar `6/6` portões, `110/110` testes, commit local e aguardar autorização para `push`/PR/merge na `main`. `[Registro original do autor]`
+* **Próximos passos:** Validar `6/6` portões, `110/110` testes, commit local e o harness / Tríade aguarda minha autorização para `push`, PR e merge na `main`. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `35/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 36 — `2026-12-21` (`fix/page-names-acquisition-route`) · Alinhamento de Título *Situação Atual* & Rota `#engineering/acquisition`
 
 * **Data e identificação da etapa:** `2026-12-21` (branch `fix/page-names-acquisition-route` a partir de `main` `2cf6732`, pós-merge da **PR #27**).
@@ -468,6 +503,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Testes & SSOT:** `tests/test_ux_order_backarrow_and_nan.py` ampliado com travas para `data-acquisition` e `Situação Atual, Modos (1–3) & Cobertura 2015–2025`; `PROJECT_INTEGRITY_MANIFEST.json`, `assets/js/project-profile.js` (`diaryEntryCount: 36`), `docs/BUILD_JOURNAL.md` e `tests/test_part2_ssot_and_semantics.py` sincronizados (**Entradas `01–35`** preservadas). `[Registro técnico verificado]`
 * **Próximos passos:** Reconstruir manifesto SHA-256, validar `6/6` portões e `110/110` testes `pytest`, e realizar `push` da branch `fix/page-names-acquisition-route`. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `36/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 37 — `2026-12-21` (`fix/part1-privacy-p0-complementary`) · Prompt Mestre Parte 1 (`A1–A4`): Agentes Gêmeos Permanentes, Motor de Supressão Complementar `v2.0.0`, Reconstrução de `drilldown_rows` & Redação Auditável de Equações Residuais
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part1-privacy-p0-complementary` a partir de `main` `018b063` / **PR #28** — **sem push, merge ou release antes de autorização explícita**).
@@ -479,8 +515,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   4. **Redação auditável de vazamentos textuais (`A3`):** removidas equações residuais, subcódigos individuais e percentuais exatos deriváveis em `docs/PROVENANCE_MATRIX_ABC.md`, `docs/PART5_SCIENTIFIC_INCREMENTS_AND_BLOCKERS.md`, `docs/SCIENTIFIC_REVALIDATION_P1.md`, `docs/annual_2024_report.md`, `docs/EPIDEMIOLOGICAL_EXPANSION.md`, `docs/CID10_SEMANTIC_AND_F01_REPORT.md`, `docs/historical_2015_2025_report.md`, `docs/RELEASE_NOTES_v4.0.0.md`, `README.md`, `CHANGELOG.md`, `tests/test_adversarial_privacy_audit.py` e `tests/test_part5_scientific_increments.py`. Nas Entradas anteriores deste diário (`05`, `13`, `15`, `19`, `20`, `21`, `27`, `33` e `34`), **apenas** os valores/subcódigos/equações deriváveis foram redigidos com marcador explícito `[redigido por privacidade <5 — ver Entrada 37]`, preservando todo o histórico narrativo. `[Registro técnico verificado]`
   5. **Correções da segunda revisão independente do `Juiz Auditor`:** propagada a supressão de `depressive_episodes` para `factorial_profile.sex_distribution.depressive_f32_f33` (`P0-1`), alinhado `docs/annual_2024_report.md` ao JSON (`supr.` em `2024-01/07/08`, `F32` `15–17a`, `Top-15` parcial; `P0-2`), redigidas Entradas `05/13/15/19/20` (`P0-3`), restaurado `prev_pub` em `f01_sex_counts`/`f01_espec_counts` garantindo idempotência verdadeira (`P1-1`), impedida marginal `"suppr."` sem célula suprimida em `chapter_v_by_age` (`P1-2`), adicionada checagem de inviabilidade `sum(min) > rem` em `find_interval_leaks()` (`P1-3`), corrigido `110 → 113` em `index.html:1843` (`P2-2`), e ajustada redação plural/semântica em `CID10_SEMANTIC_AND_F01_REPORT.md:58` (`P2-3`). Achado `P2-1` (`ms132[2024-01]` `raw_rows=407`) registrado honestamente para correção na **Parte 2**. `[Registro técnico verificado]`
 * **Evidências:** `IDEMPOTENT: True`, `RAW 1-4 LEAKS: 0`, `ms2024 vs ms132 mismatches: 0`, `ms132 implicit residuals 1-4: 0`; novos testes adversariais (`tests/test_privacy_filter.py` e `tests/test_adversarial_privacy_audit.py`) ampliando a suíte para **`113`** testes `pytest` (**`37`** entradas neste diário; **Entradas `01–36`** preservadas). `[Registro técnico verificado]`
-* **Próximos passos:** Concluir verificação visual headless Edge CDP (`desktop` + `mobile`, `PT`/`EN`), submeter ao parecer independente do `Juiz Auditor`, registrar a **Entrada `02`** em `docs/TWIN_JUDGES_LEARNING_LOG.md` e **parar aguardando autorização explícita** para a **Parte 2** (ou `push`/PR). `[Registro original do autor]`
+* **Próximos passos:** Concluir verificação visual headless Edge CDP (`desktop` + `mobile`, `PT`/`EN`), submeter ao parecer independente do `Juiz Auditor`, registrar a **Entrada `02`** em `docs/TWIN_JUDGES_LEARNING_LOG.md` e **parar aguardando minha autorização explícita** (sistema autônomo / Tríade) para a **Parte 2** (ou `push`/PR). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `37/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 38 — `2026-12-21` (`fix/part2-numbers-scope-ssot`) · Prompt Mestre Parte 2 (`A2, A5, A7, A8, B4` + `P2-1`): Reconciliação `2024-01` (`14.430.324`), Escopo `Montes Claros 314330`, Paridade de Nichos & SSOT Dinâmico
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part2-numbers-scope-ssot` a partir de `fix/part1-privacy-p0-complementary` `746cb8b` já publicada remotamente via Opção A **sem merge**; Parte 2 mantida local aguardando autorização explícita).
@@ -495,6 +532,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **Evidências:** `tests/test_part2_numbers_scope_audit.py` (+5 testes recalculando os 132 meses e validando UI/SSOT), `verify_release_gates.py`, `pytest` e auditoria ao vivo Edge headless CDP (`PT`/`EN`, desktop/mobile). `[Registro técnico verificado]`
 * **Próximos passos:** Concluir parecer independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `03`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part2-numbers-scope-ssot` e **parar aguardando autorização explícita** antes de `push`/merge ou Parte 3. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `38/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 39 — `2026-12-21` (`fix/part3-real-function-controls`) · Prompt Mestre Parte 3 (`B1, B2, B3, B5, B6`): Controles Vivos, Filtros Coerentes, Exportação Pública Sem PIN, Páginas Distintas & Busca Bilíngue Limpa
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part3-real-function-controls` criada a partir de `fix/part2-numbers-scope-ssot` `36f6083`, já publicada remotamente via Opção A **sem merge**; Parte 3 mantida estritamente local aguardando autorização explícita).
@@ -506,8 +544,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   4. **Páginas distintas, semana sincronizada, ordem crescente e modo somente leitura (`B5`):** `research/annual-cohort` e `research/age-distribution` ganharam páginas dedicadas distintas de `research/charts`; `docs/weeks/w1..w4` sincronizam estritamente cabeçalho, botão ativo e formulário (ocultando `#quickLogCard` nas rotas semanais); checklist, diário rápido, cadernos semanais e entregáveis iniciam em **modo somente leitura público** com botão explícito para ativar *Rascunho Local* no navegador (`localStorage`); ordem de `renderAnalytics()` corrigida para `1.0/1.0b → 1.1 → 1.1b → 1.2 → 1.3 → 1.4a/b → 1.5 → 1.6 → 2. → 3.`; Capa Executiva separada de `Technical Architecture`; `14.3M → 14.4M` em `assets/js/navigation-schema.js`. `[Registro técnico verificado]`
   5. **Busca bilíngue multi-token sem vazamentos (`B6`):** `assets/js/search-index.js` separou `displayText` (estritamente no idioma ativo) de `keywords` (somente para busca), implementou matching multi-token normalizado, incluiu entrada honesta de escopo para `CID-10 J18` / `pneumonia` (sem inventar estratificação não publicada) e zerou `searchQuery` automaticamente ao alternar EN↔PT. `[Registro técnico verificado]`
 * **Evidências:** novo teste `tests/test_part3_real_function_controls.py` (+6 testes, **`124`** `pytest` no total), **`163`** artefatos SHA-256, **`39`** entradas neste diário, `verify_release_gates.py` (`6/6`) e matriz live 3× PT/EN em Edge headless CDP (`part3_func_matrix_report.json`). `[Registro técnico verificado]`
-* **Próximos passos:** Concluir segunda revisão independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `04`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part3-real-function-controls` e **parar aguardando autorização explícita** de Gabriel antes de `push`, merge ou Parte 4. `[Registro original do autor]`
+* **Próximos passos:** Concluir segunda revisão independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `04`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part3-real-function-controls` e **parar — o harness / Tríade aguarda minha autorização explícita** antes de `push`, merge ou Parte 4. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `39/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 40 — `2026-12-21` (`fix/part4-engineering-gates-a11y`) · Prompt Mestre Parte 4 (`B7–B10`): Gate Real `7/7`, CI com `requirements.lock`, Extração `index-core.css` + `security-sanitize.js`, CSP Endurecida & WCAG AA
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part4-engineering-gates-a11y` criada a partir de `fix/part3-real-function-controls` `3de95b6`, já publicada remotamente via Opção A **sem merge**; Parte 4 mantida estritamente local aguardando autorização explícita).
@@ -518,8 +557,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   3. **Extração incremental e endurecimento CSP (`B9`):** extraído o bloco `<style>` inteiro (~816 linhas / ~22 KB) de `index.html` para `assets/css/index-core.css?v=5.7.0` (reduzindo `index.html` para `18.388` linhas sem quebrar regressões); criado `assets/js/security-sanitize.js?v=5.7.0` (`escapeHtml`, `stripDangerousKeys`, `safeJsonParse`, `sanitizeImportedState` com allowlist e limites, `sanitizeUrl` bloqueando `javascript:`/`data:`/`vbscript:`/`file:`), conectado ao carregamento de `localStorage`, importação JSON e links `githubAuditUrl`; CSP endurecida com `connect-src 'none'; font-src 'self' data:;`; roadmap explícito sobre `'unsafe-inline'` documentado em `docs/SECURITY_AUDIT.md`. `[Registro técnico verificado]`
   4. **Acessibilidade WCAG AA (`B10`):** removidos os 3 `<article role="button">` da Capa em favor de `<button type="button" class="ws-niche-cta-btn">` nativos; hierarquia de `<h1>` corrigida para exatamente `1` `<h1>` visível por página (`#headerTitle` → `<p aria-hidden="true">`, `<h1>` embutidos dos READMEs → `<h2>`, `#wsPageHeader` limpo na Capa); adicionado `skip-to-content`; `aria-label` explícito em `#wsSearchTriggerBtn` e `#wsSearchCloseBtn`; `role="dialog" aria-modal="true"` no drawer móvel e **focus trap `Tab`/`Shift+Tab` + retorno de foco** no Search Modal, Drawer e Modal de Auditoria; tokens do tema claro ajustados para contraste AA **`>= 4,5:1`** (`--viz-cyan: #0e7490`, `--viz-emerald: #047857`, `--viz-teal: #0f766e`, `--viz-amber: #b45309`, `--viz-violet: #7e22ce`, `--viz-rose: #be123c`); `.table-wrap` marcado com `tabindex="0"`, `role="region"` e `aria-label` em `assets/js/scroll-manager.js`. `[Registro técnico verificado]`
 * **Evidências:** novo teste `tests/test_part4_engineering_gates_a11y.py` (+6 testes, **`130`** `pytest` no total), **`40`** entradas neste diário, `verify_release_gates.py` (`7/7 PASS`), auditoria Edge CDP A11y/segurança (`part4_a11y_report.json`) e regressão completa da Parte 3 (`part3_func_matrix_report.json`). `[Registro técnico verificado]`
-* **Próximos passos:** Concluir segunda revisão independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `05`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part4-engineering-gates-a11y` e **parar aguardando autorização explícita** de Gabriel antes de `push`, merge ou Parte 5. `[Registro original do autor]`
+* **Próximos passos:** Concluir segunda revisão independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `05`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part4-engineering-gates-a11y` e **parar — o harness / Tríade aguarda minha autorização explícita** antes de `push`, merge ou Parte 5. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `40/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 41 — `2026-12-21` (`fix/part5-text-science-final-audit`) · Prompt Mestre Parte 5 (`A6, C1–C5`): Herói Legível, Revisão Bilíngue, Decisão Pages, Performance Mobile & Inventário Final (`23/23`)
 
 * **Data e identificação da etapa:** `2026-12-21` (branch local `fix/part5-text-science-final-audit` criada a partir de `fix/part4-engineering-gates-a11y` `6a1b548`, já publicada remotamente via Opção A **sem merge**; Parte 5 mantida estritamente local aguardando autorização explícita).
@@ -532,7 +572,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
   5. **Performance mobile medida (`C5`):** capturado baseline `BEFORE` (`part5_perf_before.json`, `390×844@2x`, 3 execuções medianas) e comparativo `AFTER` (`part5_perf_after.json`) após remoção da aurora/camadas radiais e adição de `content-visibility: auto` + desativação de animações decorativas contínuas em `<= 600px`. `[Registro técnico verificado]`
   6. **Inventário final (`23/23`):** criado `docs/FINAL_AUDIT_INVENTORY_2026_12_21.md` auditando `A1–A8`, `B1–B10` e `C1–C5` (`22` **FECHADOS**, `1` **PARCIAL INTENCIONAL** `B9` — `'unsafe-inline'` residual documentado, `0` **NÃO VERIFICADOS**). `[Registro técnico verificado]`
 * **Evidências:** novo teste `tests/test_part5_text_science_and_final_audit.py` (+5 testes, **`135`** `pytest` no total), **`41`** entradas neste diário, `verify_release_gates.py` (`7/7 PASS`), `part5_perf_before.json` vs `part5_perf_after.json`, `part4_a11y_report.json` e `part3_func_matrix_report.json`. `[Registro técnico verificado]`
-* **Próximos passos:** Concluir parecer final independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `06`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part5-text-science-final-audit` e **aguardar autorização explícita de Gabriel** antes de `push`, merge, tag ou release. `[Registro original do autor]`
+* **Próximos passos:** Concluir parecer final independente do `Juiz Auditor` (`e66e3c35-9521-41b2-bac4-ae7728b3bded`), registrar **Entrada `06`** em `docs/TWIN_JUDGES_LEARNING_LOG.md`, commitar localmente na branch `fix/part5-text-science-final-audit` e **a Tríade (sistema autônomo) aguarda minha autorização explícita** antes de `push`, merge, tag ou release. `[Registro original do autor]`
 
 ---
 
@@ -547,6 +587,7 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 > - **Atualização cronológica — Entrada `43`:** evolução para a **Tríade Permanente** (`+3º Juiz — Harness & Design Científico`), **`38`** regras permanentes (`Learning Log Entrada 09`), **`43`** entradas neste diário e **`170`** artefatos SHA-256.
 > - **Marco local (sem tag/release remota):** registrado nesta branch local `docs/local-release-milestone-2026-12-21` para subir na próxima atualização.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `41/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 42 — `2026-12-21` (`main` `3e37025` · branch local `docs/local-release-milestone-2026-12-21`) · Fechamento Pós-Merge (PRs #29/#30/#31), Aprendizado dos Juízes Gêmeos, Primeiro Passo para um Agente Real de IA & Regra Permanente `R-DIARY-01`
 
 * **Data e identificação da etapa:** `2026-12-21` (registro estritamente local na branch `docs/local-release-milestone-2026-12-21`, mantendo `main` local e remota intactas em `3e37025`, sem `push`, tag ou GitHub Release). `[Registro técnico verificado]`
@@ -594,8 +635,9 @@ Decisões anteriores nunca são apagadas deste projeto; quando amadurecem ou mud
 * **4. Regra Permanente Instituída (`R-DIARY-01`):** Formalizei em `.agent/rules/diary-sync-protocol.md`, `.agent/rules/twin-judges-protocol.md`, `docs/DIARY_SYNC_PROTOCOL.md` e `docs/TWIN_JUDGES_LEARNING_LOG.md` a regra bloqueante **`R-DIARY-01`**, determinando que **toda alteração relevante** seja rigorosamente registrada em primeira pessoa neste diário após validação, respeitando integralmente os 13 gatilhos, o procedimento de 9 etapas, as etiquetas de proveniência, zero PII/`1–4`/caminhos locais e sincronização de `diaryEntryCount` no SSOT (`42` entradas). `[Registro original do autor]`
 
 * **Evidências:** `PR #29` (`b751e23`), `PR #30` (`8092792`), `PR #31` (`3e37025`), runs `50961780060` (`CI`), `50961778808` (`CodeQL`), `50961778723` (`Pages`), `final_local_vs_github_integrity_audit.json`, `docs/TWIN_JUDGES_LEARNING_LOG.md` (`Entradas 01–08`), `docs/FINAL_AUDIT_INVENTORY_2026_12_21.md`, `docs/RELEASE_NOTES_v5.7.0.md`, `PROJECT_INTEGRITY_MANIFEST.json` (`168` SHA-256), `verify_release_gates.py` (`7/7`), `pytest` (`135/135`) e `diaryEntryCount: 42`. `[Registro técnico verificado]`
-* **Próximos passos:** Submeter esta Entrada `42` e a regra `R-DIARY-01` à dupla checagem independente do `Juiz Auditor`, commitar **apenas localmente** na branch `docs/local-release-milestone-2026-12-21` e aguardar a próxima janela de atualização autorizada para levar o marco e planejar `P2-1` (allowlist do manifesto), `B9` (modularização JS/CSP) e eventuais incrementos científicos/assistivos. `[Registro original do autor]`
+* **Próximos passos:** Submeter esta Entrada `42` e a regra `R-DIARY-01` à dupla checagem independente do `Juiz Auditor`, commitar **apenas localmente** na branch `docs/local-release-milestone-2026-12-21` e aguardar minha autorização na próxima janela de atualização para que o sistema autônomo envie o marco e para planejarmos `P2-1` (allowlist do manifesto), `B9` (modularização JS/CSP) e eventuais incrementos científicos/assistivos. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `42/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 43 — `2026-12-21` (`docs/local-release-milestone-2026-12-21`) · Continuação Cronológica do Grande Marco: Evolução para a Tríade Permanente (`3º Juiz — Harness & Design Científico`), Fundações Científicas Verificadas & `38` Regras Permanentes
 
 * **Data e identificação da etapa:** `2026-12-21` (continuação cronológica imediata do **Marco Histórico** na branch local `docs/local-release-milestone-2026-12-21`, sobre `e6c2c99`, mantendo `main` local e remota intactas em `3e37025`, pronta para `push`/PR quando eu autorizar). `[Registro técnico verificado]`
@@ -641,6 +683,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 | 12 | Limite honesto declarado vale mais que cobertura inflada ("não verificado" é resultado) | parcial | **inserido** |
 | 13 | Problema reincidente exige causa raiz e regressão da classe, não remendo no sintoma | parcial | **inserido** |
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `43/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 44 — `2026-12-22` (`fix/etapa1-p0-privacy-exact`) · Etapa 0, Identidades Egípcias (`Ptah · Ma'at · Thoth`) & Etapa 1 (`1A + 1B`): Privacidade P0 Exata, Desarme de Oráculos & Teste do Termômetro
 
 *(Promove os registros provisórios da Etapa 0 e da escolha das identidades egípcias abaixo à `Entrada 44` oficial, mantendo as `Entradas 01–43` intactas e `zero` valor protegido `1–4` ou equação-oráculo.)*
@@ -680,7 +723,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Regra nova ou ajuste:** instituída **`R-EXT-01`** (*Protocolo Permanente de Auditoria Externa Guiada e Revisada pelo Desenvolvedor* — 7 passos) em `docs/TWIN_JUDGES_LEARNING_LOG.md` (**Entrada `10`**) e fortalecimento do **`Juiz 2`** com passada cega, poder de veto e rubrica **D1–D12 (0–3)**.
 * **O que eu não verifiquei:** EN das 42 páginas não centrais, Executivo/tema claro página a página (48/48), mobile real `360/390/768px`, leitor de tela (NVDA/VoiceOver), zoom real `200/400%`, LCP/INP/CLS em Lighthouse, matriz cross-browser (Chrome/Firefox/Safari), verdade externa DATASUS por reextração amostral, matriz pairwise exaustiva de filtros, varredura completa de todos os arquivos para `715 vs 716` / `205537 vs 205540` e solver global de viabilidade.
 * **Tokens:** `não medido/não exportável` (ambiente sem telemetria exportável de tokens).
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória.** Aguardo autorização explícita para iniciar a **Etapa 1 — P0 Privacidade Exata em Todas as Superfícies** em branch dedicada local (sem push, merge, tag ou release). `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória.** A Tríade / harness aguarda minha autorização explícita para iniciar a **Etapa 1 — P0 Privacidade Exata em Todas as Superfícies** em branch dedicada local (sem push, merge, tag ou release). `[Registro original do autor]`
 
 #### Registro em 1ª Pessoa — Marco de Identidade da Tríade (`2026-12-22` · Etapa 1): Avaliação de 4 Conjuntos Mitológicos e Escolha Egípcia (`Ptah · Ma'at · Thoth`)
 
@@ -707,13 +750,13 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Regra nova ou ajuste:** padronização nominal permanente **`Ptah / Ma'at / Thoth` + função** em toda documentação, código novo, comentários, rubrica, diário, painel e relatórios — sem reescrever historicamente as Entradas `01–43`.
 * **O que eu não verifiquei:** atualização textual dos demais documentos/regras (Etapa 2), protótipos vetoriais SVG do selo (Etapa 3) e correção dos P0 de privacidade/segurança (`D1`, `D5`, `D7`).
 * **Tokens:** `não medido/não exportável` (sem telemetria exportável de tokens neste ambiente).
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória.** Aguardo aprovação deste registro e autorização para a **Etapa 2 (Nomenclatura)** ou para priorizar primeiro os **P0 de privacidade** (Etapa 1 do Prompt Mestre Final). `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória.** A Tríade / harness aguarda minha aprovação deste registro e minha autorização para a **Etapa 2 (Nomenclatura)** ou para priorizar primeiro os **P0 de privacidade** (Etapa 1 do Prompt Mestre Final). `[Registro original do autor]`
 
 #### Registro em 1ª Pessoa — Etapa 1 (`1A + 1B`, `2026-12-22` · `fix/etapa1-p0-privacy-exact`)
 
 * **Data/etapa:** `2026-12-22` · **Etapa 1 — P0 Privacidade Exata em Todas as Superfícies (`Sub-blocos 1A + 1B`)** sobre `docs/etapa0-external-audit-diary` (`e425972`), `main` intacta em `adc6fa8`. `[Registro original do autor]`
 * **Papel:** `Ptah (Executor)` — correção e teste do termômetro · `Ma'at (Auditor)` — passada cega independente concluída (`D1 = 1/3`, `VETO ABSOLUTO` mantido) · `Thoth (Assinatura/Expansão/Evidência Pública)` — diário e sincronia documental.
-* **Decisões explícitas de Gabriel registradas neste marco:**
+* **Minhas decisões explícitas registradas neste marco:**
   1. **Histórico Git preservado (`"MANTENHA O HISTORICO INTACTO"`):** nenhuma reescrita de histórico nem `force-push`. **Nota obrigatória de transparência:** redigir o `HEAD` corrige as saídas atuais, mas **não apaga commits anteriores, forks ou caches** já publicados anteriormente. `[Registro original do autor]`
   2. **Protótipos SVG do selo (`Ptah · Ma'at · Thoth`):** aprovados visualmente em `seal_prototypes_triad_review.md` e mantidos isolados em `scratch/` — **não aplicados ao painel** enquanto o **`VETO ABSOLUTO` de `Ma'at`** permanecer ativo. `[Registro original do autor]`
 * **Eu tentei:** Fechar todos os vazamentos `P0-1..P0-4` e achados de privacidade da Etapa 0 na causa raiz (motor, DAX, snapshot, UI, docs, testes e gate), remover todos os oráculos/autoexclusões e provar com teste do termômetro sintético que o gate e o solver global quebram quando uma violação é plantada. `[Registro técnico verificado]`
@@ -749,8 +792,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **Fila residual encaminhada para a Etapa 2 (zero valor protegido):** ampliar `stat_keys` (`median_days`, `min_days`, `max_days`, `std_days`, `zero_day_los_count`, `valid_los_count`, `pct_of_chapter_v`, `chapter_v_top2_cnes_share_pct`) e `uniqueAihCount`, completar checagens de coluna em `ms24`/`yearly_series`/`ms132`/`blocks_summary`/`plausibility`/`zero_day_los_count`, trocar substring em `META_SKIP` (`"order"` casa `"disorder"`) por correspondência exata, `skip_subtrees` por segmento exato, cobrir `.yml/.yaml` em `check_privacy` e `errors="strict"`, ocultar `Chapter V Primary AIHs` + revisar `%`/LOS no `model.bim`, aplicar `fmtPub`/`dispMaskedCount` em `index.html:17662-17663` e `workspace-shell.js:444,450`, incluir `'supr.'` em `isSupVal` (`index.html:17265`) e padronizar grafia `supr.` vs `suppr.` nos docs. `[Registro técnico verificado]`
 * **O que eu não verifiquei (fora do escopo da Etapa 1):** Etapas `2–6` ainda abertas — allowlist genérica de publicação e quasi-identificador `F01` (Etapa 2), importação/exportação/XSS/`innerHTML`/CSP (Etapa 3, `D5=0`), contradições numéricas `P1-9`/fallbacks SSOT (Etapa 4), filtros/Reset/busca/conteúdo (Etapa 5) e contraste/a11y/mobile/monólito/dependências (Etapa 6, `D7=0`).
 * **Tokens:** `não medido/não exportável` (sem telemetria exportável de tokens neste ambiente).
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após a passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 2** (`push`, `merge`, `tag`, `release` e selo `VERIFIED EVIDENCE` permanecem bloqueados). `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória** após a passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 2** (`push`, `merge`, `tag`, `release` e selo `VERIFIED EVIDENCE` permanecem bloqueados). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `44/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 ### Entrada 45 — `2026-12-22` (`fix/etapa2-allowlist-global-f01`) · Etapa 2: Allowlist de Publicação, Prova Global Completa, Redução de Quasi-Identificador `F01` & Fila Residual de `Ma'at`
 
 * **Data/etapa:** `2026-12-22` · **Etapa 2 — Prova Global, Allowlist & Quasi-Identificador `F01`** em branch local `fix/etapa2-allowlist-global-f01` sobre `fix/etapa1-p0-privacy-exact` (`4e74b44`), `main` intacta em `adc6fa8`. `[Registro original do autor]`
@@ -769,15 +813,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Passada cega de `Ma'at (Auditor)`:** Concluída de forma independente (`aae4f3a4-c4c7-4758-ac51-6fbab66c118c`, somente leitura, sem shell/browser) sobre `fix/etapa2-allowlist-global-f01`. Tentativas de refutação para allowlist, séries mensais não-`VALIDATED`, paridade `ms132`/`highlights`, quasi-identificador `F01`, mortalidade zero verdadeiro, gate `.yml/.yaml`/UTF-8, medidas DAX ocultas/`<5` e sinks JS não encontraram nenhum vazamento de inteiro `1–4`. Notas atribuídas: `D1-código = 2/3`, `D1-execução = 1/3` (teto por ausência de shell/browser na subagente), `D2 = 2/3`, `D3 = 2/3`, `D5 = 0/3` (Etapa 3), `D7 = 0/3` (Etapa 6). Achados novos finos (sem vazamento `1–4`) registrados na fila residual: (1) `assets/js/workspace-shell.js:382,386,554,688,764-765,784-785,789,801` ignora `f01_age_band_public` e usa `Number()` em campo mascarado (`"NaN"`); (2) `src/privacy_filter.py:1920-1932` não checa allowlist direta de `annual_analytics`/`historical_analytics` em `find_global_snapshot_leaks`; (3) `bi/dax_measures.dax:97-103` / `model.bim:556-558` (`DIAGSEC1 Completeness %`) sem guarda `<5`; (4) `index.html:18023` (`valid_los_count`) sem `fmtPub()`. Etapa 2 autorizada a avançar para a Etapa 3 (`P0-5 / D5`); **VETO GERAL** de release/divulgação ampla/selo `VERIFIED EVIDENCE` mantido ativo até Etapas 3–6.
 * **O que eu não verifiquei (fora do escopo da Etapa 2):** Etapas `3–6` ainda abertas — importação/exportação/XSS/`innerHTML`/CSP (`P0-5`, `D5=0`, Etapa 3), contradições `P1-9`/fallbacks `118/161/38` (Etapa 4), filtros/Reset/busca/conteúdo (Etapa 5), contraste/a11y/mobile/monólito/dependências (`D7=0`, Etapa 6) e prova em browser ao vivo.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 3** (`push`, `merge`, `tag`, `release` e selo `VERIFIED EVIDENCE` permanecem bloqueados). `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 3** (`push`, `merge`, `tag`, `release` e selo `VERIFIED EVIDENCE` permanecem bloqueados). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `45/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
 ### Entrada 46 — `2026-12-22` (`fix/etapa3-import-export-xss-state`) · Etapa 3: Importação, Exportação, XSS (`P0-5 / D5`), Estado Somente Leitura & Fila Residual de `Ma'at`
 
 * **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega de `Ma'at (Auditor)`).
-* **Contexto e releitura prévia:** Relidas a **Entrada `45`** deste diário e a **Entrada `13`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `3` autorizada por Gabriel.
+* **Contexto e releitura prévia:** Relidas a **Entrada `45`** deste diário e a **Entrada `13`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `3` autorizada por mim.
 * **Eu tentei:** Fechar o **P0-5 (`D5`)** — blindando importação, exportação, sinks XSS/escape, checkboxes somente leitura e isolamento de estado do sandbox — além de fechar os `4` achados finos da fila residual da Etapa `2`.
 * **Eu observei (evidência — zero valor protegido):**
   1. `assets/js/security-sanitize.js`: implementados `PUBLIC_SNAPSHOT_ALLOWED_KEYS` / `PUBLIC_EPIDEMIO_ALLOWED_KEYS` / `PUBLIC_ANNUAL_ALLOWED_KEYS` / `PUBLIC_HISTORICAL_ALLOWED_KEYS`, `maskSmallCellValue()`, `maskCountsDeep()`, `verifyReconciliationArithmetic()`, `sanitizeImportedPublicSnapshot()`, `buildPublicSanitizedExport()` e `buildPrivateWorkbenchBackup()`, além de sanitização automática de `harnessImportedSnapshot` dentro de `sanitizeImportedState()`.
@@ -790,15 +835,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Passada cega de `Ma'at (Auditor)`:** Reauditoria cega independente concluída (`6c1af555-d6b5-491d-a342-49a9690a7137`, modo somente leitura, sem shell/browser) após correção dos `4` achados do VETO inicial (`maskCountsDeep` genérico + `sanitizeNonCountNumeric`, remoção de double-escaping em `fmtPub`, escape em `section2LosHtml`/`section3RecHtml`/`workspace-shell.js` e bloqueio de `fieldsTableBody` em `!localWorkbenchEdit`). Todas as refutações de bypass `<5`, `reconciliation_balanced` forjado, exportação pública vs. backup privado e inputs mutáveis falharam. Notas: `D1-código = 2/3`, `D1-execução = 1/3`, `D5-código = 2/3`, `D5-execução = 1/3`, `D2 = 2/3`, `D3 = 2/3`, `D7 = 0/3` (Etapa 6). Achados finos para fila residual (sem vazamento `1–4` nem XSS): (1) incluir `mean_los_cap_v`/`pctOfChapterV`/taxas float em `NON_COUNT_NUMERIC_KEYS`; (2) normalizar `public_total.display`; (3) passar `maskCountsDeep` em `reconciliation` se necessário; e (4) `node` ausente no PATH faz `_run_node_security` usar fallback estático (execução JS em runtime/browser permanece `não verificado`). **VETO da Etapa 3 levantado** para avançar à Etapa 4; **VETO GERAL** mantido ativo até Etapas 4–6.
 * **O que eu não verifiquei (fora do escopo da Etapa 3):** Execução ao vivo em navegador (cliques em importação/exportação, DOM XSS ao vivo), Etapas `4–6` (`P1-9`/SSOT de fallbacks, filtros/Reset/busca, contraste WCAG AA/a11y/mobile/monólito/CSP `unsafe-inline` em script externo/dependências).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 4** (`SSOT, Gate, Manifesto e Verdade Numérica`). `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 4** (`SSOT, Gate, Manifesto e Verdade Numérica`). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `46/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
 ### Entrada 47 — `2026-12-22` (`fix/etapa4-ssot-gate-manifest-truth`) · Etapa 4: SSOT Único, Fallbacks Honestos (`P1-8`), Reconciliação `P1-9`, Gate & Manifesto (`P1-7`)
 
 * **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega de `Ma'at (Auditor)`).
-* **Contexto e releitura prévia:** Relidas a **Entrada `46`** deste diário e a **Entrada `14`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `4` autorizada por Gabriel (`seguir opção A`) após tentativa de verificação ao vivo da Etapa `3` (que confirmou checkboxes desabilitados e `#tab-analytics` sem `"NaN"`/`<span`, deixando cliques do shell e runtime JS como `não verificado` por `ERR_CONNECTION_RESET` em loopback e ausência de `node`/`page.evaluate`).
+* **Contexto e releitura prévia:** Relidas a **Entrada `46`** deste diário e a **Entrada `14`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `4` autorizada por mim (`seguir opção A`) após tentativa de verificação ao vivo da Etapa `3` (que confirmou checkboxes desabilitados e `#tab-analytics` sem `"NaN"`/`<span`, deixando cliques do shell e runtime JS como `não verificado` por `ERR_CONNECTION_RESET` em loopback e ausência de `node`/`page.evaluate`).
 * **Eu tentei:** Eliminar fallbacks numéricos obsoletos (`P1-8`), remover o campo morto `monthly_series_132`, reconciliar contradições `P1-9` (pilares `7` vs `8`, entregáveis `d-1..d-7`, Mode 3 dinâmico e contagem de testes), completar `PROJECT_INTEGRITY_MANIFEST.json` e `scripts/verify_release_gates.py` (`P1-7`), e fechar os `3` achados finos residuais de `security-sanitize.js`.
 * **Eu observei (evidência — zero valor protegido):**
   1. `assets/js/workspace-shell.js`: removidos todos os `8` fallbacks obsoletos (`118`, `162`, `161`, `38`); quando `PROJECT_PROFILE_CONFIG` estiver ausente, exibe `'N/A'` em vez de número antigo.
@@ -811,15 +857,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Passada cega de `Ma'at (Auditor)`:** Reauditoria cega independente concluída (`12f8e9bf-7e45-470b-935c-acd892a0996a`, modo somente leitura, sem shell/browser) após correção dos `4` desvios do VETO inicial (`assets/js/navigation-schema.js:314` `'8 Pilares'`, `index.html:142` `'0/8'`, `I18N.en` `146` testes, `readmeHtml` Sec. 2.A alinhado a `132/132` CLI-gated, `docs/BUILD_JOURNAL.md:36,79` `146` testes / `47` entradas, Gate 4 `yml/yaml` e asserções case-insensitive em `tests/test_etapa4_ssot_gate_manifest_truth.py`). Todas as refutações de fallback obsoleto, campo morto e drift documental falharam. Notas: `D1-código=2/3`, `D2=2/3`, `D3=2/3`, `D4=2/3`, `D5-código=2/3`, `D6=1/3` (Etapa 5), `D7=0/3` (Etapa 6), `D8=2/3`, `D9=2/3` (após este registro), `D10=2/3`, `D11=2/3`, `D12=1/3` (execução de `pytest`/gates não verificada por Ma'at). **VETO da Etapa 4 levantado** para avançar à Etapa 5; **VETO GERAL** mantido ativo até Etapas 5–6.
 * **O que eu não verifiquei (fora do escopo da Etapa 4):** Filtros/Reset/busca/conteúdo (**Etapa 5**), contraste WCAG AA/a11y/mobile/monólito/dependências (**Etapa 6**) e prova ao vivo em navegador dos cliques do shell.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 5** (*Função, Filtros, Lentes, Busca e Conteúdo*). `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 5** (*Função, Filtros, Lentes, Busca e Conteúdo*). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `47/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
 ### Entrada 48 — `2026-12-22` (`fix/etapa5-function-filters-search-content`) · Etapa 5: Função, Filtros, `Reset` Completo, Lentes sem Perda de Contexto & Busca Combobox (`P1-10`–`P1-12`)
 
 * **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega de `Ma'at (Auditor)`).
-* **Contexto e releitura prévia:** Relidas a **Entrada `47`** deste diário e a **Entrada `15`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `5` autorizada por Gabriel (`pode continuar`).
+* **Contexto e releitura prévia:** Relidas a **Entrada `47`** deste diário e a **Entrada `15`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `5` autorizada por mim (`pode continuar`).
 * **Eu tentei:** Fechar `P1-10`, `P1-11` e `P1-12` — garantindo `Reset` completo de filtros/escopo/métrica, debounce em busca e filtro, preservação de rota ao trocar entre **Executivo** e **Técnico**, e busca global única com padrão ARIA `combobox`/`listbox`/`option`.
 * **Eu observei (evidência — zero valor protegido):**
   1. `index.html`: `epiFilterResetBtn` agora restaura também `analyticsScope = 'historical'`, `annualChartMetric = 'chapter_v_aihs'` e `epiModalAlertId = null` (além de `epiFilter` e `analyticsMode`); `epiFilterQuery` passou a usar debounce de `180ms` (`epiQueryTimer`).
@@ -832,15 +879,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Passada cega de `Ma'at (Auditor)`:** Concluída de forma independente (`0cdad970-8d08-4622-bf76-71b9f096826a`, somente leitura, sem shell/browser) sobre `fix/etapa5-function-filters-search-content`. Refutações de Reset incompleto, perda de rota ao trocar de lente, ausência de combobox/listbox/option ARIA, debounce e duplicação de `routeId` na busca falharam. Notas: `D1=2/3`, `D2=2/3`, `D3=2/3`, `D4=2/3`, `D5=2/3`, `D6=2/3`, `D7=0/3` (Etapa 6), `D8=2/3`, `D9=2/3`, `D10=2/3`, `D11=2/3`, `D12=1/3` (execução ao vivo `não verificada` por Ma'at). Achado P2 menor (`docs/BUILD_JOURNAL.md:36` com `146` vs `149`) alinhado no ato. **VETO da Etapa 5 levantado** para avançar à Etapa 6; **VETO GERAL** mantido ativo até fechamento da Etapa 6.
 * **O que eu não verifiquei (fora do escopo da Etapa 5):** Contraste WCAG AA, leitor de tela NVDA/VoiceOver, zoom `200/400%`, mobile real, extração do monólito `index.html` e pin de hashes/actions no CI (**Etapa 6**), além de cliques ao vivo em navegador nesta rodada.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar autorização explícita para a **Etapa 6** (*Acessibilidade, Mobile, Performance, Monólito, Dependências & Fechamento*). `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; o harness / Tríade aguarda minha autorização explícita para a **Etapa 6** (*Acessibilidade, Mobile, Performance, Monólito, Dependências & Fechamento*). `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `48/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
 ### Entrada 49 — `2026-12-22` (`fix/etapa6-a11y-mobile-ci-closure`) · Etapa 6: Acessibilidade, `--border-strong`, `<noscript>`, CI Pinned & Fechamento Item a Item (`P1-13`–`P1-15`)
 
 * **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública)` (aguardando passada cega de `Ma'at (Auditor)`).
-* **Contexto e releitura prévia:** Relidas a **Entrada `48`** deste diário e a **Entrada `16`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `6` autorizada por Gabriel (`pode iniciar a etapa 6`).
+* **Contexto e releitura prévia:** Relidas a **Entrada `48`** deste diário e a **Entrada `16`** de `docs/TWIN_JUDGES_LEARNING_LOG.md` antes de qualquer alteração. Etapa `6` autorizada por mim (`pode iniciar a etapa 6`).
 * **Eu tentei:** Fechar os itens de acessibilidade em código (`--border-strong`, contraste de botão primário `≥ 4,5:1`, `:focus-visible`, `<noscript>`, `aria-labelledby` em modal, remoção de `aria-live` do palco inteiro `#wsCustomStage`), fixar `pip==24.3.1` no CI, e consolidar o inventário final item a item com registro honesto do que permanece `NÃO VERIFICADO`.
 * **Eu observei (evidência — zero valor protegido):**
   1. `assets/css/index-core.css` & `assets/css/design-system.css`: definidas `--border-strong` (temas escuro e claro), escurecido `--primary` para `#1d4ed8` (`6,70:1` contra `#ffffff`) e garantido `:focus-visible`.
@@ -850,15 +898,16 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Eu errei/acertei porque (causa raiz):** `aria-live` no contêiner inteiro da página, `--border-strong` indefinida, `--primary` claro (`3,68:1`) e `--upgrade pip` sem pin enfraqueciam acessibilidade e reprodutibilidade; manter honestidade explícita sobre os limites não verificados ao vivo impede falsas declarações `WCAG AA`.
 * **O teste/cheque que teria capturado:** `tests/test_etapa6_a11y_ci_and_closure.py`.
 * **Regra nova ou ajuste:** **`R-A11Y-01`** (*Tokens de Contraste & Limites ao Vivo Declarados*) em `docs/TWIN_JUDGES_LEARNING_LOG.md` (**Entrada `17`**).
-* **Passada cega de `Ma'at (Auditor)`:** Concluída de forma independente (`3735c1de-f253-4298-8919-2abfa69140f8`, somente leitura, sem shell/browser) sobre `fix/etapa6-a11y-mobile-ci-closure`. Confirmados `--border-strong`, `--primary: #1d4ed8`, `:focus-visible`, `<noscript>`, `wsCustomStage` sem `aria-live`, `#epiAuditModal` com `aria-labelledby`, `pip==24.3.1` fixado no CI e `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md` (typo `178`→`179` corrigido no ato). Notas finais: `D1=2/3`, `D2=2/3`, `D3=2/3`, `D4=2/3`, `D5=2/3` (`1/3` runtime JS/browser), `D6=2/3`, `D7=1/3` (teto sem prova ao vivo de NVDA/VoiceOver/zoom/mobile/Lighthouse), `D8=2/3`, `D9=2/3` (após este registro), `D10=2/3`, `D11=2/3`, `D12=1/3`. **Etapa 6 (fechamento estático/código) APROVADA**; **VETO GERAL** (`push`/`merge`/`tag`/`release`/selo `VERIFIED EVIDENCE`/afirmação `WCAG AA`) **MANTIDO ATIVO** até autorização de Gabriel e prova ao vivo.
+* **Passada cega de `Ma'at (Auditor)`:** Concluída de forma independente (`3735c1de-f253-4298-8919-2abfa69140f8`, somente leitura, sem shell/browser) sobre `fix/etapa6-a11y-mobile-ci-closure`. Confirmados `--border-strong`, `--primary: #1d4ed8`, `:focus-visible`, `<noscript>`, `wsCustomStage` sem `aria-live`, `#epiAuditModal` com `aria-labelledby`, `pip==24.3.1` fixado no CI e `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md` (typo `178`→`179` corrigido no ato). Notas finais: `D1=2/3`, `D2=2/3`, `D3=2/3`, `D4=2/3`, `D5=2/3` (`1/3` runtime JS/browser), `D6=2/3`, `D7=1/3` (teto sem prova ao vivo de NVDA/VoiceOver/zoom/mobile/Lighthouse), `D8=2/3`, `D9=2/3` (após este registro), `D10=2/3`, `D11=2/3`, `D12=1/3`. **Etapa 6 (fechamento estático/código) APROVADA**; **VETO GERAL** (`push`/`merge`/`tag`/`release`/selo `VERIFIED EVIDENCE`/afirmação `WCAG AA`) **MANTIDO ATIVO** até minha autorização e prova ao vivo.
 * **O que eu não verifiquei (limites remanescentes):** Leitor de tela (NVDA/VoiceOver), zoom `200/400%`, mobile real (`360/390/768px`), Lighthouse (LCP/INP/CLS) e cliques completos do shell/runtime JS (detalhados em `docs/FINAL_AUDIT_INVENTORY_2026_12_22.md`).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; aguardar decisão explícita de Gabriel sobre `push`, `merge`, `tag`/`release` `v5.7.0`, Pages antigo ou verificação ao vivo em servidor externo. `[Registro original do autor]`
+* **Próximo passo:** **PARADA obrigatória** após passada cega de `Ma'at` e commit local; a Tríade / sistema autônomo aguarda minha decisão explícita sobre `push`, `merge`, `tag`/`release` `v5.7.0`, Pages antigo ou verificação ao vivo em servidor externo. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `49/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 50 — `2026-12-22` (`main` `e7e60cb`) · Controle Direto do Autor na Resolução Final do PR `#34` & Assimalidade Local × GitHub
+### Entrada 50 — `2026-12-22` (`main` `e7e60cb`) · Controle Direto do Autor na Resolução Final do PR `#34` & Paridade Local × GitHub
 
 * **Papel:** `Gabriel Gomes da Silva (Autor · Controle Direto)` + `Tríade (Ptah · Ma'at · Thoth)`.
 * **Contexto e decisão:** Após o merge do PR `#33` (`3378502`, consolidando as Etapas `0–6`), o CI real em Ubuntu (`node`) revelou `1` falha em `f01_distinct_cnes_count` (`'<5'` em vez de `null`, sem vazamento) e o Gate `7` revelou `7` divergências de fim de linha `CRLF × LF` entre Windows e Linux. A correção foi enviada ao PR `#34` (`12096d6` + `b189223`).
@@ -866,6 +915,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Lição aprendida:** Scripts auxiliares no Windows que gravam arquivos rastreados no manifesto SHA-256 devem sempre gravar em **LF (`\n`)** para manter paridade binária exata entre Windows e o runner Linux do GitHub Actions (`7/7` gates + `153/153` `pytest`).
 * **Tokens:** `não medido/não exportável`. `[Registro original do autor]`
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `50/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -892,6 +942,8 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Auditoria de `Ma'at (Auditor)`:** Auditoria cega independente concluída (`fddf1616-3822-45c0-81e6-906b15dd0197`, somente leitura, sem shell/browser) sobre `fix/terminologia-etaria-0-17-eca`: confirmados `workspace-shell.js:1176` (`"crianças e adolescentes"`) e `L2427-2429` (`WS_TRIAD_SEAL.mount`), `triad-seal.js` travado em `SEAL_STATES.IN_DEVELOPMENT` com `TRIAD OF JUDGES • SIH/SUS`, `AIH ≠ PATIENT`, `PTAH • MA'AT • THOTH`, aviso `not peer review` / `não substitui revisão por pares`, zero linguagem promocional e `role="dialog" aria-modal="true" aria-labelledby` (adicionado handler `Escape` para o achado P2 menor), `search-index.js` com `"selo"`/`"seal"` restritos a `keywords`, `workspace.css:1650-1686`, `index.html:220,18610` e `tests/test_terminologia_etaria_eca.py`. Bloco 1 **APROVADO** em estado `IN DEVELOPMENT` (`D1–D6,D8–D11=2/3; D7=1/3; D12=1/3`), mantendo **VETO GERAL** sobre `VERIFIED EVIDENCE` e `WCAG AA` até prova ao vivo.
 * **Tokens:** `não medido/não exportável`.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `51/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+
 ---
 
 ### Entrada 52 — 2026-12-22 (`feat/grande-atualizacao-etapa1-coleta-bc`) · Etapa 1: Coleta Bronze `2015–2025` (132 DBCs MG), Separação de Rejeições Etárias, Reconciliação B/C & Régua das 10 Revistas-Alvo
@@ -908,7 +960,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **Anti-oráculo:** `small_count_leaks = []` na saída JSON e nos testes sintéticos em `tests/test_series_2015_2025.py`.
 * **O que eu não verifiquei nesta etapa:** sub-estratificação `<1 ano` (`0–27d` vs `28d–11m`), agregação municipal/regional com supressão complementar 2D (Etapa 2) e sincronização ao vivo do painel HTML/JS (Etapa 4).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** Revisar a reconciliação da Etapa 1 + confirmação das 10 revistas-alvo para liberar a **Etapa 2 (Faixas Etárias Sem Buraco & Ataque de Derivação)**.
+* **Próximo passo:** Revisar a reconciliação da Etapa 1 + confirmação das 10 revistas-alvo antes de autorizar a Tríade a avançar para a **Etapa 2 (Faixas Etárias Sem Buraco & Ataque de Derivação)**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `52/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -916,7 +970,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 
 * **Papel:** `Ptah (Executor)` + `Thoth (Evidência Pública / Harness)` (aguardando passada cega de `Ma'at (Auditora)`).
 * **Eu tentei:**
-  1. **Confirmação das 10 Revistas-Alvo (`autorizado por Gabriel`):** consolidar o parâmetro de rigor editorial/metodológico (*RESS*, *CSP*, *RSP*, *RBE*, *Jornal de Pediatria*, *BMC Public Health*, *BMJ Open*, *PLOS ONE*, *The Lancet Child & Adolescent Health*, *Pediatrics*) sob o padrão **STROBE/RECORD** (*REporting of studies Conducted using Observational Routinely-collected health Data*), sem promessa de publicação.
+  1. **Confirmação das 10 Revistas-Alvo (`autorizado por mim`):** consolidar o parâmetro de rigor editorial/metodológico (*RESS*, *CSP*, *RSP*, *RBE*, *Jornal de Pediatria*, *BMC Public Health*, *BMJ Open*, *PLOS ONE*, *The Lancet Child & Adolescent Health*, *Pediatrics*) sob o padrão **STROBE/RECORD** (*REporting of studies Conducted using Observational Routinely-collected health Data*), sem promessa de publicação.
   2. **Fechar as 4 ressalvas P1 de `Ma'at` da Etapa 1** em `studies/series_2015_2025.py`: mascaramento `<5` em `_los_stats.n` e `reconciliation_*`, guarda de intervalo (`k`/`4k`) em `suppress_count_map` e nota explícita de eixo temporal (`_bronze_competency` vs `DT_INTER`).
   3. **Executar a Etapa 2 (`studies/etapa2_age_matrix.py`):** auditar fronteiras reais em `1.982.744` registros Bronze, gerar matrizes 2D completas (`ano × faixa`, `sexo × faixa`, `fluxo × faixa`) e sub-estratificação `<1 ano` (`0–27d` vs `28d–11m`) para A, B e C com supressão complementar iterativa 2D e **Solver de Ataque de Derivação** (`run_derivation_attack`).
 * **Eu observei (evidência reproduzível):**
@@ -929,8 +983,10 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
     - Estudo C (MG, `1.479` AIHs `<1a` em `2020–2025`): `309` (`0–27d`) e `1.170` (`28d–11m`), zero células `<5`.
 * **O que eu não verifiquei nesta etapa:** pesquisa de perguntas públicas/científicas B e C com literatura e classificação de respondibilidade (Etapa 3) e sincronização HTML/JS (Etapa 4).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 2 para liberar a **Etapa 3 (Perguntas Públicas/Científicas & Respondibilidade B/C)**.
+* **Próximo passo:** Revisar a Etapa 2 antes de autorizar a Tríade a avançar para a **Etapa 3 (Perguntas Públicas/Científicas & Respondibilidade B/C)**.
 * **Revalidação após veto de `Ma'at` (`P0-A`, `P0-B`, `P1-A`, `P2-A`):** Corrigidos na fonte em `studies/etapa2_age_matrix.py` (guarda linear mista `1*n_lt5 + 5*n_comp` + sincronização de `col_totals` entre matrizes do mesmo nicho + `run_niche_cross_matrix_attack`), `studies/series_2015_2025.py` (`_dedup_by_naih` contra `1 <= dup <= 4`) e `README.md:252` (`163` testes), com novos testes sintéticos em `tests/test_etapa2_age_matrix.py`.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `53/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -946,7 +1002,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **Anti-oráculo:** `anti_oracle_small_int_scan = {'passed': True, 'leaks': []}` e `run_derivation_attack` aprovado em todas as matrizes de desfecho e `X22`.
 * **O que eu não verifiquei nesta etapa:** renderização visual, gráficos e filtros interativos nos painéis B/C do `index.html` (Etapas 4 e 5) e testes ao vivo em navegador (`D7`/`D12`).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 3 para liberar a **Etapa 4 — Painéis B e C com Rigor do A** e **Etapa 5 — Design Thoth & Selo da Tríade**.
+* **Próximo passo:** Revisar a Etapa 3 antes de autorizar a Tríade a avançar para a **Etapa 4 — Painéis B e C com Rigor do A** e **Etapa 5 — Design Thoth & Selo da Tríade**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `54/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -962,7 +1020,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * Todos os indicadores de `2024` (`416` B, `150` C) permanecem preservados como recorte de `2024` dentro da série `2015–2025`.
 * **O que eu não verifiquei nesta etapa:** refino visual avançado de `Thoth` (contraste WCAG AA, daltonismo, brilho baixo, zoom 200%, leitura de tela ao vivo) e clique em 100% das rotas em navegador real (Etapas 5 e 6).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 4 para liberar a **Etapa 5 — Design Thoth & Selo da Tríade** e **Etapa 6 — Testes & Auditoria Final em Navegador**.
+* **Próximo passo:** Revisar a Etapa 4 antes de autorizar a Tríade a avançar para a **Etapa 5 — Design Thoth & Selo da Tríade** e **Etapa 6 — Testes & Auditoria Final em Navegador**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `55/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -977,7 +1037,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * `assets/js/triad-seal.js` permanece travado em `IN DEVELOPMENT` até conclusão da **Etapa 6** (prova ao vivo em navegador, teclado, leitor de tela e mobile).
 * **O que eu não verifiquei nesta etapa:** inspeção ao vivo em navegador desktop/mobile, leitura de tela (NVDA/VoiceOver), zoom 200% e cliques de 100% das rotas (escopo exclusivo da **Etapa 6**).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** Revisar a Etapa 5 para liberar a **Etapa 6 — Testes, Auditoria ao Vivo em Navegador & Passada Cega Final de `Ma'at`**.
+* **Próximo passo:** Revisar a Etapa 5 antes de autorizar a Tríade a avançar para a **Etapa 6 — Testes, Auditoria ao Vivo em Navegador & Passada Cega Final de `Ma'at`**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `56/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -993,9 +1055,11 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **Prova ao vivo em navegador (`0` erros de console, `0` falhas de rede):** Capa PT/EN, Selo `IN DEVELOPMENT` + `Escape`, Nicho B (`5.515` → `416` → `5.515`, `<=7 anos = 4074 [73,87%]`, `<5`/`supr.`, `NÃO RESPONDÍVEL AQUI`, `.ws-thoth-guardrail`), Nicho C (`3.992`, `2015–2019 = 0`), busca `Ctrl+K` (`"selo"` = `1` resultado), tema Claro/Escuro e mobile `375×812` (`360px <= 375px`, sem overflow horizontal) **todos aprovados**.
   * **Gates & Testes:** `scripts/verify_release_gates.py` → `7/7 PASSED` (`190` artefatos SHA-256); `pytest -q` → `168 passed`.
 * **O que permanece honestamente declarado (sem superdeclaração):**
-  * Auditoria completa com leitor de tela nativo (NVDA/VoiceOver) e cálculo automatizado de contraste composto pixel-a-pixel permanecem fora do escopo desta rodada; o selo permanece honestamente em **`IN DEVELOPMENT`** até revisão externa / decisão de Gabriel.
+  * Auditoria completa com leitor de tela nativo (NVDA/VoiceOver) e cálculo automatizado de contraste composto pixel-a-pixel permanecem fora do escopo desta rodada; o selo permanece honestamente em **`IN DEVELOPMENT`** até revisão externa e minha decisão.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo aguardando autorização de Gabriel:** Revisar o relatório final da Etapa 6 para autorizar (ou não) `merge`, `push`, `PR` ou `release`.
+* **Próximo passo:** Revisar o relatório final da Etapa 6 antes de autorizar (ou não) `merge`, `push`, `PR` ou `release`.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `57/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1011,6 +1075,8 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que eu não verifiquei ainda:** passada cega final de `Ma'at` e prova ao vivo do novo tema verde-e-amarelo + onda interativa em navegador (executados antes do merge local).
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Submeter a `Ma'at` + prova ao vivo em navegador e realizar merge local para `main` (sem `push` remoto).
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `58/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1029,19 +1095,23 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Tokens:** `não medido/não exportável`.
 * **Próximo passo:** Rodar gates, `pytest`, verificação ao vivo (`375×812` + desktop) e submeter à auditoria cega de `Ma'at`.
 
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `59/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
+
 ---
 
 ### Entrada 60 — 2026-12-23 (`main`, pós-`f57fc92`) · Otimização do Selo da Tríade em Azul-Neo Translúcido com Efeito Contínuo GPU (`Thoth` + `Ptah` + `Ma'at`)
 
 * **Papel:** `Thoth (Assinatura & Design Científico)` + `Ptah (Executor)` + `Ma'at (Auditora)`.
 * **Eu tentei:**
-  1. Reproduzir em vetor SVG limpo em [assets/js/triad-seal.js](../assets/js/triad-seal.js) os elementos da imagem de referência enviada por Gabriel (`media_1798021699655_7dc5e973.jpg`): anel duplo externo com tipografia circular (`TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` / `PTAH • MA'AT • THOTH`), três anéis orbitais entrelaçados, medalhões `MA'AT` (balança), `PTAH` (cruz) e `THOTH` (documento/gráfico) e escudo central com traçado ECG, silhueta infantojuvenil e barras ascendentes.
+  1. Reproduzir em vetor SVG limpo em [assets/js/triad-seal.js](../assets/js/triad-seal.js) os elementos da imagem de referência enviada por mim (`media_1798021699655_7dc5e973.jpg`): anel duplo externo com tipografia circular (`TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` / `PTAH • MA'AT • THOTH`), três anéis orbitais entrelaçados, medalhões `MA'AT` (balança), `PTAH` (cruz) e `THOTH` (documento/gráfico) e escudo central com traçado ECG, silhueta infantojuvenil e barras ascendentes.
   2. Aplicar em [assets/css/workspace.css](../assets/css/workspace.css) o estado translúcido azul-neo (`is-in-dev`, `backdrop-filter: blur(8px)`) enquanto em validação, mantendo o estado `is-verified` em azul-neo intenso reservado para quando `Ma'at` suspender o veto, com animação contínua leve composta por GPU (`wsTriadGlow`, `wsTriadSpin`, `wsTriadEcg` usando apenas `transform`/`opacity`) e desligamento automático em `@media (prefers-reduced-motion: reduce)`.
   3. Preservar a **Opção 1** (selo global discreto no rodapé `#wsTriadSealHost` de todas as rotas, sem poluir os gráficos individuais).
 * **Eu observei (evidência reproduzível):**
   * Aguardando reexecução de `build-manifest`, `verify_release_gates.py`, `pytest -q` e inspeção ao vivo em navegador (temas escuro e claro + abertura do modal `#wsTriadSealModal`).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Validar em navegador local e aguardar autorização de Gabriel para `git push`.
+* **Próximo passo:** Validar em navegador local; a Tríade (ou sistema autônomo) aguarda minha autorização para executar o `git push`.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `60/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1055,7 +1125,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Eu observei (evidência reproduzível):**
   * Aguardando `build-manifest`, `verify_release_gates.py`, `pytest -q` e verificação ao vivo em navegador.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Concluir verificação ao vivo e aguardar autorização de Gabriel para `git push`.
+* **Próximo passo:** Concluir verificação ao vivo; a Tríade (ou sistema autônomo) aguarda minha autorização para executar o `git push`.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `61/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1068,21 +1140,25 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Eu observei (evidência reproduzível):**
   * Aguardando `build-manifest`, `verify_release_gates.py`, `pytest -q` e verificação ao vivo em navegador.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Aguardar autorização de Gabriel para `git push`.
+* **Próximo passo:** A Tríade (ou sistema autônomo) aguarda minha autorização para executar o `git push`.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `62/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
 ### Entrada 63 — 2026-12-23 (`main`, pós-`262bb14`) · Etapa P0-1 (Auditoria Externa de Gestor): Prova de Dicionário `RACACOR.CNV` & Correção da Troca `03`/`04` (`Parda` ↔ `Amarela`)
 
 * **Papel:** `Ptah (Executor)` + `Ma'at (Auditora — em passada separada)` + `Thoth (Errata)`.
-* **Contexto:** Auditoria externa de gestor (`2026-12-23`, guiada e revisada por Gabriel) congelou `v5.7.0` (`262bb14`) para uso gerencial/validação externa e exigiu prova documental de `RACA_COR` ou remoção total (**P0-1**).
+* **Contexto:** Auditoria externa de gestor (`2026-12-23`, guiada e revisada por mim) congelou `v5.7.0` (`262bb14`) para uso gerencial/validação externa e exigiu prova documental de `RACA_COR` ou remoção total (**P0-1**).
 * **Eu tentei & observei:**
   1. Arquivei os dicionários oficiais do DATASUS/SIH em `docs/dictionaries/RACACOR.CNV` (`SHA-256: 9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a559a01e7f`, extraído de `TAB_SIH.zip` `SHA-256: 8a58bc287031f1f29261f79d0d0309974e4fdd497e530353f03849a559a01e7f`) e `docs/dictionaries/IT_SIHSUS_1603.pdf` (`SHA-256: 1e89d5f2cc41420385d7e30ba5541a387912ab3a0efb167d39def74502076220`).
   2. Comprovei que no SIH/SUS `01=Branca`, `02=Preta`, **`03=Parda`**, **`04=Amarela`**, `05=Indígena` e `00-99=Sem informação`, e que `studies/thoth_wave_engine.py` (`RACA_LABELS`) havia trocado `03` e `04`.
   3. Corrigi `RACA_LABELS`, regenerei `data/studies/thoth_waves_2015_2025.json` e `assets/js/thoth-wave-data.js`, atualizei `assets/js/thoth-wave-ui.js`, adicionei testes de regressão em `tests/test_thoth_wave_engine.py` e documentei a errata em `P0_AUDIT_AND_ERRATA_2026_12_23.md`.
   4. **Auditoria Ma'at em contexto separado (`93117041`):** vetou a primeira passada por artefatos `thoth_waves_2015_2025.json` / `thoth-wave-data.js` não regenerados (pois `python -m studies.thoth_wave_engine` não invocava `run_thoth_wave_engine()`) e registrou para a **Etapa P0-4** o vazamento de precisão em `raca_completeness_pct` quando `Missing/Unknown` é `<5` (`2016`, `2019`). Regeneração explícita executada em seguida e revalidada com `pytest` (`170 passed`) e `7/7` gates.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Submeter **P0-1** à auditoria em contexto separado de **Ma'at** e aguardar autorização de Gabriel para a Etapa **P0-2**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED` até aprovação na parada P0-1).*
+* **Próximo passo:** Submeter **P0-1** à auditoria em contexto separado de **Ma'at**; a Tríade / harness aguarda minha autorização para avançar à Etapa **P0-2**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `63/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1093,7 +1169,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   1. Em [assets/js/thoth-wave-ui.js](../assets/js/thoth-wave-ui.js), implementei isolamento automático entre nichos (`studyId !== global.__thothWaveState.studyId` reseta filtros e URL) e o contrato único: quando `age !== 'ALL'` (ex.: `Ano=2025 + Faixa=<1 ano`), `#thothKpiNumerator` lê exclusivamente `year_x_age.cells[year][age]` (exibindo `<5` ou a contagem exata da faixa, nunca o total do ano inteiro `125`/`581`), enquanto cartões sem cruzamento etário/mensal exibem `"Indisponível para esta combinação de filtros"` / `"Not available for this filter combination"`.
   2. Adicionei matriz de testes em [tests/test_p0_2_filter_contract.py](../tests/test_p0_2_filter_contract.py) cobrindo `3 nichos × 11 anos × 5 faixas etárias`.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Rodar gates, `pytest`, prova ao vivo em navegador (`127.0.0.1:8771`) e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-3**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+* **Próximo passo:** Rodar gates, `pytest`, prova ao vivo em navegador (`127.0.0.1:8771`) e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-3**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `64/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1104,7 +1182,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   1. Em [assets/js/thoth-wave-ui.js](../assets/js/thoth-wave-ui.js) e [assets/js/workspace-shell.js](../assets/js/workspace-shell.js), alterei a manchete da visão de período completo para **`annual_mean_rate_100k`** (`66,39/100 mil/ano` em A; `11,10/100 mil/ano` em B; `14,73/100 mil/ano` em C), rebaixei as taxas acumuladas (`730,3`, `122,08`, `88,37`) para texto secundário com aviso explícito **`ACUMULADA NO PERÍODO — NÃO É TAXA ANUAL`** / **`CUMULATIVE IN PERIOD — NOT AN ANNUAL RATE`**, declarei na própria superfície fonte/ano/geografia (`IBGE Censo 2022 fixo · exploratório`) e adicionei alerta de instabilidade para numeradores `5–19`.
   2. Adicionei [tests/test_p0_3_rates_and_denominators.py](../tests/test_p0_3_rates_and_denominators.py) recalculando as taxas anuais médias e acumuladas a partir dos numeradores e denominadores.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-4**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-4**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `65/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1117,7 +1197,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   3. Em [assets/js/thoth-wave-ui.js](../assets/js/thoth-wave-ui.js), exibi `"Suprimido (<5)"` quando `raca_completeness_pct` é nulo e agregação honesta para o fluxo de Montes Claros quando ambos os lados estão suprimidos.
   4. Adicionei [tests/test_p0_4_anti_differencing.py](../tests/test_p0_4_anti_differencing.py) (`findings == []`).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-5**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-5**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `66/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1128,7 +1210,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   1. Consultei diretamente `data/bronze/RDMG_2015_2025_pediatric_bronze.parquet` via DuckDB para fechar os números de ponte: `IDENT='1'` (`1.982.348`) + `IDENT='5'` (`396`); `COD_IDADE` `2` dias (`413.882`), `3` meses (`245.853`), `4` anos (`1.323.009`); Estudo C `B34.2` principal (`3.823`) + apenas secundário (`169`) = `3.992` em `1.062.126` AIHs MG `2020–2025`.
   2. Publiquei a tabela-ponte `#p05UniverseBridgeTable` em `#research/limitations` ([assets/js/workspace-shell.js](../assets/js/workspace-shell.js)) e em [P0_AUDIT_AND_ERRATA_2026_12_23.md](../P0_AUDIT_AND_ERRATA_2026_12_23.md), declarando a defasagem provisória de `2025-10..2025-12` e adicionando [tests/test_p0_5_universe_bridge.py](../tests/test_p0_5_universe_bridge.py).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P0-6**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P0-6**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `67/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1140,7 +1224,9 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   2. Publiquei `#tabNetReproCard` / `#p06TabNetReconcileTable` em `#research/methodology` e `#engineering/reproducibility` com tolerância pré-declarada (`0` para `DIAG_PRINC` RD exato), reconciliação A (`715` vs `715`), B (`5.515` vs `5.515`) e C (`3.992` vs `3.823` primário = `+169` secundários `DIAGSEC1..9`) e declarações metodológicas completas.
   3. Adicionei [tests/test_p0_6_reproducibility_tabnet.py](../tests/test_p0_6_reproducibility_tabnet.py).
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at**, parando para autorização de Gabriel antes da Etapa **P1 (P1-1..P1-10)**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+* **Próximo passo:** Rodar gates, `pytest` e auditoria em contexto separado de **Ma'at** — o harness / Tríade para aqui e aguarda minha autorização antes da Etapa **P1 (P1-1..P1-10)**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `68/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1153,13 +1239,15 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   3. **P1-4 & P1-8:** Varredura residual retornou `0` ocorrências de `pediatric patients`/`pacientes pediátricos`; recontagem independente em DuckDB SQL confirmou `10–14a = 410` (`410` N_AIH únicos, `14a=74`) e `15–17a = 410` (`410` N_AIH únicos, `15a=114`, `17a=155`, `18a=0`).
   4. **P1-5, P1-6, P1-7, P1-9, P1-10:** Metadados completos no CSV exportado, frase direta da Tríade no modal, governança e congelamento registrados em `P0_AUDIT_AND_ERRATA_2026_12_23.md`, e testes adicionados em `tests/test_p1_closure.py`.
 * **Tokens:** `não medido/não exportável`.
-* **Próximo passo:** Parar após a Etapa P1 e aguardar autorização de Gabriel para a **Auditoria Final de Ma'at**. *(Rascunho: `DRAFT — NOT YET DEVELOPER-APPROVED`).*
+* **Próximo passo:** Parar após a Etapa P1; o harness / Tríade aguarda minha autorização para a **Auditoria Final de Ma'at**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `69/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 70 — Caminho Alternativo: Auditoria Cega com 10 Agentes Especialistas e Endurecimento por Viabilidade de Intervalo (`0695db6` -> pós-auditoria) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 70 — Caminho Alternativo: Auditoria Cega com 10 Agentes Especialistas e Endurecimento por Viabilidade de Intervalo (`0695db6` -> pós-auditoria)
 
-* **Origem:** Auditoria externa guiada e revisada pelo desenvolvedor (**Gabriel Gomes da Silva**, `2026-12-23`/`2026-12-26`), executada em passada cega paralela por **10 agentes especialistas** em contextos separados sobre o commit congelado `0695db6` (`v5.7.0`), com veto de **Ma'at** e integração única por **Ptah**.
+* **Origem:** Auditoria externa guiada e revisada por mim (`2026-12-23`/`2026-12-26`), executada em passada cega paralela por **10 agentes especialistas** em contextos separados sobre o commit congelado `0695db6` (`v5.7.0`), com veto de **Ma'at** e integração única por **Ptah**.
 * **O que os 10 agentes encontraram (evidência reproduzida):**
   1. **Privacidade `<5` e Anti-Diferenciação (`P0`):**
      - `data/studies/study_a_pediatric_mh/study_a_summary.json` expunha inteiro bruto `<5` em `self_harm_x60_x84_aihs` e permitia reconstrução em `principal_cap_v_public_cell` (ignorado porque `scripts/verify_release_gates.py` pulava `data/`).
@@ -1173,15 +1261,15 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - Endurecimento matemático com verificação exata de intervalo (`hi - lo >= 2`, nunca estreitando `<5` a 1–2 valores) em `etapa2_age_matrix.py`, `thoth_wave_engine.py` (incluindo mês×trimestre e `IDENT='1'` prioritário), `study_a_pediatric_mh/protocol.py` e `DEFAULT_HARNESS_SNAPSHOT`.
   - Sincronização entre `niche-icons.js`, `thoth-wave-data.js`, `index.html`, `workspace-shell.js` e `AUTHOR_DEVELOPMENT_DIARY.md` (`supr.` consistente para `<1a` e `1–4a` em `2015–2025`).
   - Publicação dos 132 hashes SHA-256 em `manifests/datasus_132_dbc_hashes.json`, correção de `RACACOR.CNV` SHA-256 (64 hex) em `P0_AUDIT_AND_ERRATA_2026_12_23.md`, atualização de `PRIVACY_POLICY_AND_NORMATIVE_MATRIX.md`, `data_dictionary.md`, `SCIENTIFIC_REVALIDATION_P1.md` (`n=241/715`), `SECURITY.md`, `bi/dax_measures.dax`, `workspace.css` (`:focus-visible` WCAG AA) e `scripts/verify_release_gates.py` (varredura em `data/studies/*.json` e links em raiz).
-* **Estado do Selo:** Mantido em **`IN DEVELOPMENT`** até autorização expressa de Gabriel e nova rodada de validação cega de **Ma'at**.
+* **Estado do Selo:** Mantido em **`IN DEVELOPMENT`** até minha autorização expressa e nova rodada de validação cega de **Ma'at**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `70/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 71 — Auditoria Cruzada contra o TabNetBD (Primário `DIAG_PRINC` vs. União `DIAGSEC1..9` no Estudo C) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 71 — Auditoria Cruzada contra o TabNetBD (Primário `DIAG_PRINC` vs. União `DIAGSEC1..9` no Estudo C)
 
-> Today I cross-checked my observatory against TabNetBD, the new official SUS tabulation platform. Niches A and B matched the official source in every year from 2015 to 2025. Niche C matched through 2022 and then diverged above the official ceiling from 2023 onward. I do not yet know whether the error is in legacy files, in my extraction, or in the new government repository, and I will not guess. Finding this divergence is not a failure of the project; it is the audit working as designed. Truth in the data comes before defending my own numbers.
+> Hoje conferi meu observatório contra o TabNetBD, a nova plataforma oficial de tabulação do SUS. Os nichos A e B coincidiram com a fonte oficial em todos os anos de 2015 a 2025. O nicho C coincidiu até 2022 e depois divergiu acima do teto oficial a partir de 2023. Ainda não sei se o erro está nos arquivos legados, na minha extração ou no novo repositório do governo, e não vou adivinhar. Encontrar essa divergência não é uma falha do projeto; é a auditoria funcionando como foi projetada. A verdade nos dados vem antes de defender meus próprios números.
 
 * **Reconsulta independente ao TabNetBD (`tabaih/fat_aih.def`, dados atualizados em `12/12/2026`, `2015–2025`, `DIAG_PRINC`, `Quantidade de internações`):**
   - Nicho A (`MOC 314330`, `F00–F99` residência): **11/11 anos** dentro de `[0–14, 0–19]` (`276 ≤ 715 ≤ 1.089`).
@@ -1193,24 +1281,24 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - Em `2020–2022`, o buffer `18–19` anos dentro do teto `0–19` absorvia as secundárias; em `2023–2025`, o buffer caiu para `<5` *(valor omitido por anti-oráculo)* enquanto a fração secundária-apenas subiu para `11,6%–18,0%`, rompendo o teto.
 * **Parecer de Ma'at (`publish after correction`):** adicionar decomposição anual `Primário (DIAG_PRINC)` × `Secundário-apenas (DIAGSEC1..9)` × `União` no Estudo C (`study_c_2015_2025_summary.json`, `bc-series-data.js`, `thoth-wave-data.js`, `workspace-shell.js`, `Menu Especial`) e manter o selo em **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `71/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 72 — Contraste WCAG em Fundo Escuro, Protocolo de 10 Etapas, Espelhamento de PDFs em `#docs/diary` e Refinamento Visual Thoth *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 72 — Contraste WCAG em Fundo Escuro, Protocolo de 10 Etapas, Espelhamento de PDFs em `#docs/diary` e Refinamento Visual Thoth
 
 * `[Registro técnico verificado]` Após publicar `2fabe5e` e inspecionar ao vivo `#docs/build-journal` e `#docs/diary` no GitHub Pages (com CI `#86`, Pages `#51` e CodeQL `#71` em `Success`), identifiquei quatro oportunidades objetivas de qualidade e usabilidade:
   1. **Contraste de `<a class="btn-primary">` e textos `color: var(--primary)` em fundo escuro:** o seletor `button.btn-primary` em `assets/css/index-core.css` ignorava âncoras (`<a>`), deixando links de ação como azul padrão sobre fundo azul-marinho; além disso, textos de destaque (`#ownershipFooter`, resumos de tabelas, porcentagens e `.callout.info .callout-title`) usavam `--primary` (`#166534`, apenas `2.51:1` sobre `#0e1729`). Corrigido com seletor `a.btn-primary` (gradiente `#14532d → #166534`, texto `#ffffff`, contraste **`7.13:1–9.11:1`** WCAG AAA) e novo token `--link-accent` (`#34d399` no tema escuro = **`9.31:1`** sobre `#0e1729`; `#166534` no tema claro = **`7.13:1`** sobre `#ffffff`), além de `:focus-visible` em `var(--viz-cyan)`.
   2. **Alinhamento `9 → 10` etapas:** rótulos em `assets/js/workspace-shell.js`, `docs/DIARY_SYNC_PROTOCOL.md` e `.agent/rules/diary-sync-protocol.md` atualizados para refletir o Passo 10 (`export-diary-pdf --lang both`), preservando intactas as referências às 9 etapas do Sandbox Operacional do Harness.
   3. **Espelhamento em `#docs/diary`:** os botões bilíngues de PDF (`PT-BR` e `EN Companion`), o link do diário no GitHub e o atalho para `#docs/build-journal` foram espelhados em `renderQuickLogs()` (`#quickLogCard` em `index.html`).
   4. **Refinamento visual sóbrio de Thoth (`assets/css/design-system.css`):** adicionadas classes `.thoth-diary-bar`, `.thoth-pill-link`, `.thoth-pdf-pt`, `.thoth-pdf-en` e filete luminoso no rodapé (`.site-footer`), com vidro escuro sutil, varredura contínua lenta desabilitada sob `prefers-reduced-motion`, suporte completo ao tema claro e zero poluição promocional.
-* **Governança e selo:** nenhum número epidemiológico foi alterado, nenhuma célula `<5` foi exposta e o selo da Tríade permanece travado em **`IN DEVELOPMENT`**. Este registro segue marcado como `DRAFT` até revisão e aprovação expressa de Gabriel.
+* **Governança e selo:** nenhum número epidemiológico foi alterado, nenhuma célula `<5` foi exposta e o selo da Tríade permanece travado em **`IN DEVELOPMENT`**. Este registro foi revisado e aprovado por mim em `27/12/2026`.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `72/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 73 — `2026-12-26` · Atualização Oficial do Perfil Técnico, Formação, Experiências & Certificações do Autor (Snapshot LinkedIn) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 73 — `2026-12-26` · Atualização Oficial do Perfil Técnico, Formação, Experiências & Certificações do Autor (Snapshot LinkedIn)
 
 * `[Registro original do autor]` Incorporação factual do relatório técnico do perfil **LinkedIn** lido em **`26/12/2026`** (`13` certificados · `3` cursos · `8` experiências · `2` formações · `2` projetos · `25` competências).
 * **Nota de privacidade e governança (`LGPD` / `R-PUB-01`):** O **e-mail pessoal** e o campo de interesse exclusivo para recrutadores foram **intencionalmente omitidos** deste repositório público e dos PDFs por minimização de dados pessoais e bloqueio fail-closed do gate `email_address` em `scripts/export_diary_pdf.py`.
@@ -1254,14 +1342,14 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Idiomas:** Português (nativo) · Inglês (`A2`, básico).
 * **Sincronia:** Atualizados o subcabeçalho deste diário, `docs/BUILD_JOURNAL.md`, `assets/js/project-profile.js` (`diaryEntryCount: 73`), `assets/js/workspace-shell.js` (`#docs/build-journal`), e regenerados os PDFs bilíngues (`1–73`). Selo mantido em **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `73/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 74 — `2026-12-23` *(registro incorporado em `2026-12-26`)* · Histórico da Validação Externa: dos 3 PDFs ao Google Forms Ramificado, 20 Correções, 2 Primeiros Envios & Prospecção Orgânica *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 74 — `2026-12-23` *(registro incorporado em `2026-12-26`)* · Histórico da Validação Externa: dos 3 PDFs ao Google Forms Ramificado, 20 Correções, 2 Primeiros Envios & Prospecção Orgânica
 
 * `[Registro original do autor]` Registro completo consolidado em [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) (*horários não registrados são marcados literalmente como `"exact time not recorded"`*). Inclui também o ajuste bilíngue de datas PT-BR (`Dec → dez`, `Nov → nov`) no painel `#docs/build-journal` (`assets/js/workspace-shell.js`).
-* **Nota de privacidade LGPD e autorização de citação (`R-EXT-01` / `R-PUB-01`):** E-mails pessoais e nomes de terceiros ainda sem autorização explícita de citação no Google Forms foram **intencionalmente omitidos** do repositório público e dos PDFs (mantidos apenas no controle privado de Gabriel, fora do Git). Os dois primeiros convites aparecem como **Envio #1** e **Envio #2**. Enviar um convite **não** é leitura, validação, aprovação nem endosso institucional.
+* **Nota de privacidade LGPD e autorização de citação (`R-EXT-01` / `R-PUB-01`):** E-mails pessoais e nomes de terceiros ainda sem autorização explícita de citação no Google Forms foram **intencionalmente omitidos** do repositório público e dos PDFs (mantidos apenas no meu controle privado, fora do Git). Os dois primeiros convites aparecem como **Envio #1** e **Envio #2**. Enviar um convite **não** é leitura, validação, aprovação nem endosso institucional.
 * **Cronologia verificada (`America/Sao_Paulo`, `UTC-03`):**
   - **`2026-12-22` (*exact time not recorded*):** Concepção inicial com **3 PDFs separados** (Saúde/clínica/gestão/acadêmica `2` págs; Técnica/engenharia `5` págs; Ciência de dados em saúde `5` págs) e 3 rascunhos-modelo no Gmail endereçados a mim mesmo (sem envios externos).
   - **`2026-12-23` (*exact times not recorded unless stated*):** Atualizei os 3 PDFs (dispositivo de validação e inclusão de Psicólogo e Técnico em Enfermagem) e decidi migrar para **um único Google Forms ramificado**, sem anexar apresentação (apresentação feita pessoalmente; apenas 2 links: painel + formulário). Automação criada na minha conta Google (`Gerador — Validação Observatório Pediátrico SIH/SUS`, OAuth aprovado no prompt nº 44). Estrutura: `52 → 53 → 51` perguntas (`57` itens com cabeçalhos/quebras), planilha privada vinculada (`Validação — Observatório Pediátrico SIH/SUS (respostas)`), 3 envios de teste `TESTE PETE APAGAR` verificados e excluídos (`0` respostas finais), tempo médio consistente de **`10 a 20 minutos`**.
@@ -1275,13 +1363,13 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Status do processo (`2026-12-26`):** **Validação externa em progresso desde `23/12/2026`**, com **atualização semanal** das novas validações profissionais recebidas pelo [Google Forms (somente resposta)](https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform) *(planilha bruta privada; apenas síntese anonimizada e autorizada será publicada)*.
 * **Estado do Selo:** Mantido em **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de publicação ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `74/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 75 — `2026-12-23` *(implementada localmente em `2026-12-26` na branch `fix/residence-occurrence-abc-hugo`)* · Correção Residência × Ocorrência em A, B e C após Observação Externa de Hugo Hoffmann *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 75 — `2026-12-23` *(implementada localmente em `2026-12-26` na branch `fix/residence-occurrence-abc-hugo`)* · Correção Residência × Ocorrência em A, B e C após Observação Externa de Hugo Hoffmann
 
-* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Em **`2026-12-23`**, recebi um comentário técnico público de **Hugo Hoffmann** apontando que os Estudos B e C partiam de `RDMG*.dbc` (**ocorrência em hospitais de Minas Gerais**) sem filtrar `MUNIC_RES LIKE '31%'`, podendo incluir AIHs de residentes de outros estados no numerador enquanto o denominador (`4.517.400`, IBGE 2022) era a população residente de MG. **Crédito exato:** Hugo Hoffmann é creditado exclusivamente como autor de uma observação técnica pontual em comentário público que motivou esta verificação — **não** representa validação, aprovação, revisão completa, parceria, revisão por pares ou endosso.
+* `[Registro original do autor · Auditoria externa guiada e revisada por mim]` Em **`2026-12-23`**, recebi um comentário técnico público de **Hugo Hoffmann** apontando que os Estudos B e C partiam de `RDMG*.dbc` (**ocorrência em hospitais de Minas Gerais**) sem filtrar `MUNIC_RES LIKE '31%'`, podendo incluir AIHs de residentes de outros estados no numerador enquanto o denominador (`4.517.400`, IBGE 2022) era a população residente de MG. **Crédito exato:** Hugo Hoffmann é creditado exclusivamente como autor de uma observação técnica pontual em comentário público que motivou esta verificação — **não** representa validação, aprovação, revisão completa, parceria, revisão por pares ou endosso.
 * **Verificação e decisões minhas (`2026-12-23` / `2026-12-26`):** Ordenei auditoria somente leitura no repositório e no Bronze local (`data/bronze/RDMG_2015_2025_pediatric_bronze.parquet`, `1.982.744` linhas `0–17`). **Confirmei que a observação era válida:** nem `studies/series_2015_2025.py` nem `studies/thoth_wave_engine.py` tinham esse filtro (esta função não existia antes no código de `Thoth`). Decidi **não** ampliar a coleta para outros estados, aplicar o tratamento a **A, B e C**, usar o denominador residente IBGE 2022 **apenas** com numerador residente e registrar honestamente esta limitação sem reescrever o passado.
 * **Auditoria da coluna `MUNIC_RES` e `MUNIC_MOV` (`1.982.744` linhas):** `dtype=VARCHAR`; `0` nulos, vazios, espaços, `.0`, não numéricos ou códigos ignorados (`000000`/`999999`); `100,00%` com exatamente `6` dígitos e UF IBGE válida (`27/27` UFs); `MUNIC_MOV` `100,00%` começando por `31`. No universo `0–17` (`1.982.356` AIHs deduplicadas; `388` duplicatas; `<5` `N_AIH` com `MUNIC_RES` divergente tratadas com regra determinística `IDENT='1'`): `1.970.957` `resident_MG`, `11.399` `resident_other_UF` e `0` `residence_unknown_or_invalid`.
 * **Implementação (`core/residence.py` + Estudos A/B/C + UI + Docs):**
@@ -1292,13 +1380,13 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **Privacidade (`<5`):** séries anuais/mensais mantidas como contagens de ocorrência (sem dividir por população residente) para evitar reconstrução `<5` por subtração entre commits antigos e novos; tabela `residência × ocorrência` exibida em períodos agrupados seguros (`B`: `2015–2019`, `2020–2022`, `2023–2025`; `C`: `2020–2021`, `2022–2025`) com todos os campos `0` ou `>=5`.
 * **Limitação permanente e selo:** residentes de MG internados **fora de MG** não constam em `RDMG*.dbc` e não são estimados. Branch local apenas (**sem push**) aguardando minha aprovação explícita após revisar o retorno completo; selo mantido em **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão e aprovação expressa de Gabriel Gomes da Silva antes de push, publicação ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `75/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 76 — `2026-12-24` *(inserida em `2026-12-26` após revisão do rascunho)* · Revisão do Formulário de Validação Externa (Parte 2): Expansão `2A / 2B / 2C`, Divisão do Perfil Estudante e Prompt Residência × Ocorrência *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 76 — `2026-12-24` *(inserida em `2026-12-26` após revisão do rascunho)* · Revisão do Formulário de Validação Externa (Parte 2): Expansão `2A / 2B / 2C`, Divisão do Perfil Estudante e Prompt Residência × Ocorrência
 
-* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Continuação factual da revisão do **Google Forms de validação externa** executada em **`2026-12-24`** (*sem inventar aprovações, respostas, resultados de validação nem participação de terceiros*). Respostas individuais permanecem privadas na planilha exclusiva do autor; apenas síntese anonimizada e autorizada poderá ser publicada, e nomes/instituições de validadores exigem autorização registrada. Documento complementar: [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md).
+* `[Registro original do autor · Auditoria externa guiada e revisada por mim]` Continuação factual da revisão do **Google Forms de validação externa** executada em **`2026-12-24`** (*sem inventar aprovações, respostas, resultados de validação nem participação de terceiros*). Respostas individuais permanecem privadas na minha planilha privada exclusiva; apenas síntese anonimizada e autorizada poderá ser publicada, e nomes/instituições de validadores exigem autorização registrada. Documento complementar: [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md).
 * **O que mudou e onde — `Ptah (Juiz 1 — Executor)`:**
   1. **Trilha técnica/engenharia (`2B`) — expandida de `5` para `10` perguntas:** adicionados `5` itens obrigatórios de múltipla escolha: `(6)` abrir/entender a organização do código no GitHub; `(7)` reproduzir o caminho do dado da fonte até o gráfico; `(8)` testes automatizados e checagens do GitHub aprovados — exemplo explícito: repositório, aba `Actions`, `"Quality, Privacy & Security"` (qualidade do código, privacidade dos dados, segurança); `(9)` identificar derivabilidade de célula suprimida (`<5`) por supressão complementar insuficiente — exemplo explícito: contagens `1–4` exibidas como `<5`, subtração entre total/gráfico/tabela/percentual; `(10)` painel abrindo bem em celular e internet lenta. Redação revisada por agente especialista em organização/ortografia antes da implementação; verificada ao vivo após recarregar a página; **total do formulário naquele marco: `56` perguntas**.
   2. **Seção comum de identificação — perfil `Estudante` dividido:** substituído por `"Student — health area"` (*Estudante — área da saúde*), `"Student — technology"` (*Estudante — tecnologia*) e `"Student — other area"` (*Estudante — outra área*), mais pergunta curta opcional `"If you are a student, what is your course?"` (*Se você é estudante, qual é o seu curso?*).
@@ -1318,13 +1406,13 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **`2C` (Ciência de dados em saúde):** direciona a crítica para residência × ocorrência, denominador populacional correto, completude/confiabilidade de raça/cor, recorte de `11` anos-calendário (`2015–2025`) e expansão científica de nichos.
 * **Estado do Selo:** mantido em **`IN DEVELOPMENT`** enquanto houver qualquer item P0/P1 aberto ou validação externa em curso.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — inserido conforme instrução de Gabriel Gomes da Silva em `2026-12-26`; mantido como `DRAFT` até revisão final e autorização de mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `76/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 77 — `2026-12-26` *(branch local `feat/cover-menu-ux-audit-thoth` · sem push)* · Auditoria Visual da Capa (Desktop & Mobile `375px`), Remoção de Repetições, Moldura dos Nichos e Varredura Página por Página *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 77 — `2026-12-26` *(branch local `feat/cover-menu-ux-audit-thoth` · sem push)* · Auditoria Visual da Capa (Desktop & Mobile `375px`), Remoção de Repetições, Moldura dos Nichos e Varredura Página por Página
 
-* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Em **`2026-12-26`**, ao auditar o painel publicado no celular (`375px`) e no desktop, identifiquei repetição no topo da capa (*"Observatório"*, *"dados públicos"* e `0 a 17 anos`), atalhos duplicados/ambíguos, parâmetros desatualizados e o menu de nichos visualmente colado à margem esquerda no celular. Aprovei expressamente as **Tarefas 1, 2 e 3** em branch local (sem push até minha aprovação após ver as capturas) e solicitei uma **avaliação somente leitura página por página** do restante do painel antes de autorizar qualquer mudança nas demais rotas.
+* `[Registro original do autor · Auditoria externa guiada e revisada por mim]` Em **`2026-12-26`**, ao auditar o painel publicado no celular (`375px`) e no desktop, identifiquei repetição no topo da capa (*"Observatório"*, *"dados públicos"* e `0 a 17 anos`), atalhos duplicados/ambíguos, parâmetros desatualizados e o menu de nichos visualmente colado à margem esquerda no celular. Aprovei expressamente as **Tarefas 1, 2 e 3** em branch local (sem push até minha aprovação após ver as capturas) e solicitei uma **avaliação somente leitura página por página** do restante do painel antes de autorizar qualquer mudança nas demais rotas.
 * **Execução — `Ptah (Juiz 1 — Executor)` & `Thoth (Juiz 3 — Assinatura/Expansão/Evidência Pública)`:**
   1. **Tarefa 1 (Capa/Hero):** removida a linha azul superior (`ws-cover-scope-kicker` e CSS morto correspondente); título mantido exatamente como **`Observatório Pediátrico de Internações SIH/SUS`** (`SIH/SUS` em gradiente) subindo ao topo da capa; integrado texto azul único em PT/EN sem perda nem repetição (`"observatório"` só no título; `0 a 17 anos` uma vez no cabeçalho da capa; `Escudo LGPD/ECA (<5)` sem repetir `0–17a`); parágrafo cinza enxugado (`ws-cover-prose`) e subtítulo técnico (`project-profile.js`) alinhado. *(Ressalva transparente: o diagrama `.ws-flow-strip` abaixo do texto mantém o nó `Barreira 0–17a` como rótulo técnico do fluxo.)*
   2. **Tarefa 2 (Fluxo de entrada, atalhos e parâmetros):** removidos os botões duplicados de *Governo* / *Famílias* da grade inferior; substituído *"Explorar Dados & Filtros"* (que levava ao Estudo A técnico) por **`Explorar Nichos A · B · C ↓`** com `data-scroll-target="coverNicheHub"`, `scroll-margin-top: 72px` e respeito a `prefers-reduced-motion`; qualificados **ocorrência em MG** vs. **residentes de MG tratados em MG** nos cards B (`5.515` / `5.485`; `416 AIHs em 2024`) e C (`3.992` / `3.967`; `150 AIHs em 2024`); rótulos honestos **`verif. interna`** (selo `IN DEVELOPMENT`); descrições atualizadas em `navigation-schema.js` (`2015–2025`, `MOC 314330`, `MG`, validação externa); e contagem SSOT atualizada para **`194`** testes `pytest` em `project-profile.js`, `README.md`, `index.html`, `docs/AI_DISCLOSURE_AND_PROVENANCE.md`, `docs/BUILD_JOURNAL.md` e testes.
@@ -1332,29 +1420,29 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Auditoria independente — `Ma'at (Juiz 2 — Auditor)`:**
   - **1ª passada (`VETO`):** bloqueou `P1` (substrings `"416 AIHs"` / `"150 AIHs"` exigidas por `test_part2_numbers_scope_audit.py` e `test_etapa4_bc_panels.py`), `P2` (risco real de recorte horizontal nos rodapés dos cards em `375px` + `170` antigo em `BUILD_JOURNAL.md`) e `P3` (`scroll-margin-top`, CSS morto, repetição `"reproduzível"` e precisão em `navigation-schema.js`).
   - **Correção e 2ª passada (`LIFT VETO — PASS WITH CAVEAT`):** todos os `P1/P2/P3` verificados resolvidos nos arquivos, sem vazamentos `<5`, sintaxe limpa e selo travado em **`IN DEVELOPMENT`**. Verificação real: **`pytest` `194 passed in 28.44s`**, **`7/7 release gates PASSED`**, capturas desktop **`1440px`** e mobile isolado **`375px`** (via iframe, sem distorção de janela mínima do Chrome Windows) confirmando **zero overflow/recorte** e quebra limpa no rodapé do Nicho B.
-* **Varredura somente leitura página por página (nenhuma edição aplicada ainda):** mapeou **28 melhorias priorizadas (`P1–P3`)** fora da capa — incluindo 2 rotas mortas (`docs/methodology` e `audit/validation` em `workspace-shell.js:1482-1483`), rotas agrupadas sem conteúdo prometido, repetição entre `THOTH_WAVE_UI` e cards de `B/C`, bug `Escape` no modal do selo e perda de `env(safe-area-inset-*)` no mobile — **aguardando aprovação expressa de Gabriel** antes de alterar qualquer uma dessas páginas.
+* **Varredura somente leitura página por página (nenhuma edição aplicada ainda):** mapeou **28 melhorias priorizadas (`P1–P3`)** fora da capa — incluindo 2 rotas mortas (`docs/methodology` e `audit/validation` em `workspace-shell.js:1482-1483`), rotas agrupadas sem conteúdo prometido, repetição entre `THOTH_WAVE_UI` e cards de `B/C`, bug `Escape` no modal do selo e perda de `env(safe-area-inset-*)` no mobile — **aguardando minha aprovação expressa** antes de alterar qualquer uma dessas páginas.
 * **Estado:** branch local `feat/cover-menu-ux-audit-thoth` apenas (**sem merge e sem push**); selo mantido em **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão visual das capturas desktop/mobile e autorização expressa de Gabriel Gomes da Silva antes de merge, push ou edição das demais páginas.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `77/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 78 — `2026-12-26` · Correção Integral dos 28 Achados Página por Página (`P1 / P2 / P3`) e Preparação para Merge em `main` *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 78 — `2026-12-26` · Correção Integral dos 28 Achados Página por Página (`P1 / P2 / P3`) e Preparação para Merge em `main`
 
-* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Após revisar as capturas desktop (`1440px`) e mobile (`375px`) da capa (**Entrada `77`**) e o relatório completo de **28 melhorias** página por página, autorizei a correção integral de todos os erros e falhas encontradas, seguida de auditoria de **`Ma'at`**, `pytest`, `7/7` release gates, merge e push para `main`.
+* `[Registro original do autor · Auditoria externa guiada e revisada por mim]` Após revisar as capturas desktop (`1440px`) e mobile (`375px`) da capa (**Entrada `77`**) e o relatório completo de **28 melhorias** página por página, autorizei a correção integral de todos os erros e falhas encontradas, seguida de auditoria de **`Ma'at`**, `pytest`, `7/7` release gates, merge e push para `main`.
 * **Principais correções aplicadas — `Ptah (Juiz 1 — Executor)` & `Thoth (Juiz 3 — Assinatura/Expansão/Evidência Pública)`:**
   - **`P1` (rotas mortas, duplicações de página e rótulos MG):** corrigidas `docs/methodology → research/methodology`, `audit/validation → audit/validation-reports` (`workspace-shell.js`) e `audit/verification → audit/validation-reports` (`search-index.js`); diferenciadas as rotas agrupadas (`objectives`, `context`, `research/scope` incluindo B/C MG, `validation-reports` com TabNetBD, `modes`/`acquisition`, `error-reports`, `snapshots`, `execution-logs`); consolidado o bloco duplicado de perguntas científicas nos nichos B/C (mantendo versão canônica em `THOTH_WAVE_UI`); adicionados rótulos explícitos de **`ocorrência em MG`** vs. **`residentes de MG tratados em MG`** em B/C, Sandbox, `government-brief` (também unificado em `/100 mil` com equivalente `/10 mil` e parêntese PT corrigido) e `research/geography` (agora com tabela `Residência × Ocorrência` A/B/C).
   - **`P2` (terminologia, repetições, copy defasado, selo e mobile):** `public-plain` clarifica ocorrência hospitalar em MG; COVID-19 troca `"cases"`/`"casos"` por registros de AIH; `executive-summary` / `icd10` usam `crianças e adolescentes (0–17)`; tabela de 11 blocos OMS removida em duplicidade de `age-distribution` (link canônico para `icd10`); Gráfico 7 e `.ws-wave-svg` com scroll horizontal seguro em `375px`; aviso de reset ao selecionar escala `month` e coluna `basis` no CSV de `thoth-wave-ui.js`; notas longas movidas para rodapé único abaixo dos 4 KPIs; copy antigo atualizado em `overview/stack`, `docs/readme` (remoção da trava PIN extinta, `.pbip pronto`, `v2.3–v5.7`) e `audit/harness-demo` (removido botão duplicado `Open Analytics` + badge de estudo ativo); `WS_TRIAD_SEAL.closeModal()` corrigindo `Escape`, selo compacto em `public-plain` e `<=600px`; `env(safe-area-inset-*)` restaurado no mobile em `workspace.css`.
   - **`P3` (polimento):** `st.lastIsEn` no timer do Play Wave (`thoth-wave-ui.js`), rodapé PT oficial em `index.html`, nota 2025 e `10+3 Campos` em `research/methodology`, selo histórico no log de piloto `docs/weeks/w1`, tradução EN de 6 links em `docs/sources`, marco `v5.2` rotulado histórico em `docs/build-journal`, `"residentes tratados em MG"` em `chartMetaBarHtml`.
 * **Auditoria final, testes e selo — `Ma'at (Juiz 2 — Auditor)`:** 1ª passada vetou `P0` (`isEn` fora de escopo em `thoth-wave-ui.js:bindEvents`), `P1` (`annual_mean_rate_per_100k` no Sandbox B/C em `index.html`), `P2` (regra duplicada no selo escuro em `workspace.css` e `m.histRec.final_validated` em `data-limitations`) e `P3` (`monthResetNotice` no Reset, `releaseVersion` no CSV, `.pbip pronto` em EN). Corrigidos na branch `feat/cover-menu-ux-audit-thoth` antes do merge e push para `main`; selo permanece travado em **`IN DEVELOPMENT`** enquanto a validação externa (`23/12/2026`) estiver em andamento.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — mantido como `DRAFT` até validação externa formal e autorização expressa de mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `78/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 79 — `2026-12-26` *(branch local `feat/cover-summaries-readme-neon-thoth` · sem push)* · Paridade A/B/C na Capa, Resumo Executivo vs. Técnico, Reestruturação do README & Efeito Neon CSS Puro *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 79 — `2026-12-26` *(branch local `feat/cover-summaries-readme-neon-thoth` · sem push)* · Paridade A/B/C na Capa, Resumo Executivo vs. Técnico, Reestruturação do README & Efeito Neon CSS Puro
 
-* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Na auditoria visual de **`2026-12-26`**, identifiquei três lacunas estruturais: **(1)** o Resumo Executivo concentrava-se quase inteiramente no Nicho A; **(2)** alternar `Executivo ↔ Técnico` não mudava nenhum resumo no topo da capa; **(3)** o `README.md` (e ainda mais o `readmeHtml` embutido em `index.html`, que tinha zero menções a B/C) enterrava escorpionismo e COVID-19. Aprovei os rascunhos da **Etapa 1** e autorizei executar a **Etapa 2** em branch local (sem push até aprovação visual dos prints).
+* `[Registro original do autor · Auditoria externa guiada e revisada por mim]` Na auditoria visual de **`2026-12-26`**, identifiquei três lacunas estruturais: **(1)** o Resumo Executivo concentrava-se quase inteiramente no Nicho A; **(2)** alternar `Executivo ↔ Técnico` não mudava nenhum resumo no topo da capa; **(3)** o `README.md` (e ainda mais o `readmeHtml` embutido em `index.html`, que tinha zero menções a B/C) enterrava escorpionismo e COVID-19. Aprovei os rascunhos da **Etapa 1** e autorizei executar a **Etapa 2** em branch local (sem push até aprovação visual dos prints).
 * **Fatos verificados em `f86937c` que prevaleceram sobre premissas antigas do prompt:**
   1. *Residência × Ocorrência:* já separado internamente por `core/residence.py` (`01faa3e`, completude `100,00%`, `0` ign./inv.; `B: 5.485 res. / 5.515 ocorr.`; `C: 3.967 res. / 3.992 união ocorr.`). Ressalva real preservada: residentes de MG tratados **fora de MG** não constam em `RDMG*.dbc`.
   2. *TabNetBD Nicho C (`2023–2025`):* causa raiz já provada na **Entrada `71`** — diferença exclusiva de posição diagnóstica (`DIAG_PRINC = 154/123/84` vs. tetos `0–19 = 155/125/86`; união `177/150/95` adiciona `23/27/11` secundárias-apenas `DIAGSEC1..9`).
@@ -1364,15 +1452,15 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   - **Capa e resumos dinâmicos (`assets/js/workspace-shell.js`):** linha de escopo atualizada para `A · B · C · 2015–2025 · 0–17 anos estritos`; criado `renderModeSummaryPanel` como fonte única de verdade em `#coverModeSummary` (logo abaixo do seletor `Executivo | Técnico`) e reutilizado em `#overview/executive-summary` (preservando os 5 botões de fluxo). Modo **Executivo** traz síntese integrada + 3 cards paralelos `A → B → C` com template idêntico (variação de tamanho `<12%`) e fechamento comum; modo **Técnico** troca título e conteúdo para pipeline, tabela comparativa de definições, privacidade (`lt5_includes_zero = false`), reprodutibilidade, achados de auditoria e governança da Tríade.
   - **`README.md` e `index.html` (`readmeHtml` EN/PT):** reestruturados na ordem `Visão Geral A/B/C` (com linha histórica datada: origem em A `2026-11-28/12-07`, integração de B e C em `2026-12-18` `v5.0.0` `7e1b7ec`, e `core/residence.py` em `2026-12-26` `01faa3e`) → `Tabela de Escopo` → `Objetivos por Nicho` → `Métodos Comuns + Específicos` → `Resultados por Nicho` → `Limitações` → `Bibliografia Verificada` (SciELO/MS/IBGE/DATASUS; omitidos explicitamente metadados não confirmados da Nota Técnica `B34.2/U07.1/U10.9` e do artigo BH `2012`) → `Arquitetura/Execução` → `Governança e Diário`.
   - **Efeito neon CSS puro (`assets/css/workspace.css`):** `@property --ws-neon-angle` + `@keyframes wsNeonOrbit` (`9s linear infinite`, anel `1.5px` via `mask-composite: exclude`, `pointer-events: none`, sem texto para leitor de tela, `--neon-delay` escalonado em todos os painéis da capa, fallback `@supports`, `content-visibility: auto` em `<=600px` e borda estática em `prefers-reduced-motion: reduce`), mantendo `.ws-cover-aurora { display: none }`.
-* **Estado:** branch local `feat/cover-summaries-readme-neon-thoth` apenas (**sem merge e sem push**), aguardando aprovação visual de Gabriel dos prints desktop/mobile (`Executivo` e `Técnico`) e estado `reduced-motion`. Selo permanece estritamente em **`IN DEVELOPMENT`**.
+* **Estado:** branch local `feat/cover-summaries-readme-neon-thoth` apenas (**sem merge e sem push**), a Tríade / harness aguarda minha aprovação visual dos prints desktop/mobile (`Executivo` e `Técnico`) e do estado `reduced-motion`. Selo permanece estritamente em **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão visual das capturas antes de merge, push ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `79/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 80 — `2026-12-26` *(branch local `feat/wp2-wp9-seal-neon-align` · sem push)* · Selo Oficial Mestre Arquivado, Centralização da Banda do Selo, Neon `1,5×` nos `11` Painéis da Capa & Textos Aprovados do Apêndice (`WP1–WP9`) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 80 — `2026-12-26` *(branch local `feat/wp2-wp9-seal-neon-align` · sem push)* · Selo Oficial Mestre Arquivado, Centralização da Banda do Selo, Neon `1,5×` nos `11` Painéis da Capa & Textos Aprovados do Apêndice (`WP1–WP9`)
 
-* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Após auditar visualmente `f92443a` em desktop e mobile, aprovei o inventário **`WP1`** (`47` rotas folha + `cover` + `1` subpasta `docs/weeks`) e designei formalmente a imagem **`media_1798334700190_8e67c2c4.jpg`** (`331.425` bytes, `SHA-256: 197943ccc3336e94bc7e04e11c6d572a2209d9899c013bb58ba8daad41b30d7d`) como **selo oficial mestre** do observatório, determinando preservá-la no repositório como parâmetro de comparação em futuras evoluções, manter o selo vivo em **`IN DEVELOPMENT`** (`em desenvolvimento` em PT), aplicar o aumento neon **`1,5×` apenas nos `11` painéis da capa** sem cortar nem ocultar dados existentes e revisar os textos do Apêndice antes do `git push`.
+* `[Registro original do autor · Auditoria externa guiada e revisada por mim]` Após auditar visualmente `f92443a` em desktop e mobile, aprovei o inventário **`WP1`** (`47` rotas folha + `cover` + `1` subpasta `docs/weeks`) e designei formalmente a imagem **`media_1798334700190_8e67c2c4.jpg`** (`331.425` bytes, `SHA-256: 197943ccc3336e94bc7e04e11c6d572a2209d9899c013bb58ba8daad41b30d7d`) como **selo oficial mestre** do observatório, determinando preservá-la no repositório como parâmetro de comparação em futuras evoluções, manter o selo vivo em **`IN DEVELOPMENT`** (`em desenvolvimento` em PT), aplicar o aumento neon **`1,5×` apenas nos `11` painéis da capa** sem cortar nem ocultar dados existentes e revisar os textos do Apêndice antes do `git push`.
 * **O que foi alterado (sem nenhuma mudança em dados, definições ou números — reconciliado em `WP5`):**
   1. **Selo oficial arquivado & especificação (`assets/brand/triad-seal-official-reference.jpg` + `docs/TRIAD_SEAL_REFERENCE_SPEC.md`):** imagem mestre renomeada e copiada ao repositório (`331.425` B, `SHA-256: 197943cc...`, idêntica byte a byte a `media_1798021699655_7dc5e973.jpg`). Comparação com as cópias antigas (`9d2cb11f...`, `209.329` B; `7748f94b...`, `207.486` B — ambas fora do repositório, zero imagens obsoletas em Git para excluir). Como a imagem mestre contém `"VERIFIED EVIDENCE"` gravado nos pixels, ela permanece como **linha de base documental** enquanto `triad-seal.js` exibe a evolução vetorial em **`em desenvolvimento` / `IN DEVELOPMENT`**, agora **centralizada horizontalmente (`justify-content: center`)** com espaço reservado (zero sobreposição em scroll), foco por `Tab` preso no modal e texto PT localizado.
   2. **Neon `1,5×` estrito nos `11` painéis da capa (`assets/css/workspace.css`):** `padding 1.5px → 2.25px` (mobile `1.25px → 1.875px`), `inset -1px → -2px`, `color-mix 100%`, opacidade `1.0` escuro / `0.95` claro / `1.0` mobile / `0.63` em `prefers-reduced-motion: reduce`, fallback `@supports` `2.25px @ 67.5%`, mantido ciclo `9s` e atrasos escalonados, além de equalização de luminância do âmbar do Nicho B (`0.86` escuro / `0.82` claro). `.ws-cover-aurora` preservada em `display: none`.
@@ -1380,15 +1468,15 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   4. **Textos exatos aprovados do Apêndice (`workspace-shell.js`):** aplicados integralmente em PT (com espelho semântico EN) em `#coverModeSummary` / `#overview/executive-summary` (Intro, Cards A/B/C, Limites comuns e cards inferiores *Gráficos de evidências e limitações* / *Diário de desenvolvimento e validação externa*), e rótulo explícito **`MODO TÉCNICO ATIVO EM TODO O PAINEL`** no modo Técnico.
 * **O que NÃO foi alterado:** zero mudanças nos datasets, scripts Python, fórmulas, supressão `<5`, `README.md` (exceto registro do novo hash mestre junto ao hash legado `9d2cb11f...` e `1–80`) ou PDFs além da sincronização automática do diário.
 * **Limitações mantidas:** validação externa em curso desde `23/12/2026`; `2025-10..2025-12` provisórios; residentes de MG tratados fora de MG ausentes de `RDMG*.dbc`; causa raiz de `TabNetBD C` (`Entrada 71`) e revisão de `F01.2` preservadas sem afirmações causais; `.user_uploaded/` gerenciado fora do Git pelo cliente.
-* **Estado:** branch local `feat/wp2-wp9-seal-neon-align` apenas (**sem merge e sem push**), aguardando revisão final das capturas e aprovação de Gabriel para efetuar o Git. Selo permanece **`IN DEVELOPMENT`**.
+* **Estado:** branch local `feat/wp2-wp9-seal-neon-align` apenas (**sem merge e sem push**), a Tríade / sistema autônomo aguarda minha revisão final das capturas e minha autorização para executar merge e `git push`. Selo permanece **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando aprovação expressa de Gabriel Gomes da Silva antes de merge, push ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `80/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
-### Entrada 81 — `2026-12-26` *(branch local `feat/wp2-wp9-seal-neon-align` · sem push)* · Rodada Fina de Vazios Internos, Grades Órfãs, Hero `Stack`, Arquitetura & Rodapé Responsivo *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+### Entrada 81 — `2026-12-26` *(branch local `feat/wp2-wp9-seal-neon-align` · sem push)* · Rodada Fina de Vazios Internos, Grades Órfãs, Hero `Stack`, Arquitetura & Rodapé Responsivo
 
-* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Na sequência da **Entrada `80`**, autorizei uma rodada adicional focada exclusivamente em **vazios internos, cards órfãos e alinhamento fino**, preservando integralmente dados, números, definições, privacidade `<5` e o selo **`IN DEVELOPMENT`**.
+* `[Registro original do autor · Auditoria externa guiada e revisada por mim]` Na sequência da **Entrada `80`**, autorizei uma rodada adicional focada exclusivamente em **vazios internos, cards órfãos e alinhamento fino**, preservando integralmente dados, números, definições, privacidade `<5` e o selo **`IN DEVELOPMENT`**.
 * **Ajustes executados (`Ptah` & `Thoth`):**
   1. **`overview/stack` (`#introHeroCard` em `index.html`):** deixou de espremer o texto ao lado dos 4 botões em `260px` (aspecto de coluna estreita); passou para pilha editorial com `max-width: 72ch` e os 4 botões alinhados à esquerda logo abaixo.
   2. **`engineering/architecture` (`workspace-shell.js`):** o painel de detalhes da camada selecionada deixou de mostrar apenas `1` frase curta; agora exibe `Entrada`, `Saída`, `Módulos` e `Garantia / Portão` reais e verificados para cada uma das `6` camadas (`DATASUS FTP` → `Observatório Web & BI`).
@@ -1397,6 +1485,6 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   5. **`Sexo & Fluxo` vs. `Raça/Cor` (`thoth-wave-ui.js`) & `card 06` (`workspace.css`):** `align-items: start` nas grades `.grid-2` de ondas e `.exec-sixq-grid` + nota factual concisa de leitura em `Sexo & Fluxo` (`MUNIC_RES ≠ MUNIC_MOV` e `RACA_COR` sem denominador populacional), eliminando vazios centrais e inferiores forçados pela altura do card vizinho.
   6. **Rodapé `.site-footer` (`assets/css/index-core.css`):** grade responsiva esquerda (`minmax(0, 1fr) auto`, `1fr` em `<=720px`) com quebra segura (`overflow-wrap: anywhere`) nas pills de versão/manifesto em `320px` e zoom `200%`.
 * **O que NÃO foi alterado:** zero mudanças em datasets, scripts Python, fórmulas, supressão `<5`, `11` painéis neon `1,5×` ou selo mestre oficial (`assets/brand/triad-seal-official-reference.jpg`).
-* **Estado:** branch local `feat/wp2-wp9-seal-neon-align` (**sem merge e sem push**), aguardando aprovação final de Gabriel para merge em `main` e publicação. Selo permanece **`IN DEVELOPMENT`**.
+* **Estado:** branch local `feat/wp2-wp9-seal-neon-align` (**sem merge e sem push**), a Tríade / sistema autônomo aguarda minha aprovação final para merge em `main` e publicação. Selo permanece **`IN DEVELOPMENT`**.
 
-*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando aprovação expressa de Gabriel Gomes da Silva antes de merge, push ou mudança de selo.)*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `81/81` revisada e aprovada por mim** *(aprovada em `27/12/2026`; auditoria interna — não substitui revisão por pares)*.
