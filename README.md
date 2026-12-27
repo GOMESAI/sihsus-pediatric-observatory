@@ -7,10 +7,10 @@
 # SIH/SUS Pediatric Hospitalization Observatory
 
 *Descriptive, exploratory, privacy-preserving data engineering & epidemiological observatory — children and adolescents aged 0–17 (`2015–2025`, `132/132` DATASUS/SIH-SUS files).*  
-**Author:** Gabriel Gomes da Silva (`GOMESAI`) · **Release:** `v5.7.0`
+**Author:** Gabriel Gomes da Silva (`GOMESAI`) · **Release:** `v5.7.1`
 
 [![Live Interactive Panel](https://img.shields.io/badge/Live_Panel-GitHub_Pages-0ea5e9?style=for-the-badge&logo=github)](https://gomesai.github.io/sihsus-pediatric-observatory/)
-[![Version](https://img.shields.io/badge/Version-v5.7.0-0891b2?style=for-the-badge)](#8-architecture-reproducibility--execution)
+[![Version](https://img.shields.io/badge/Version-v5.7.1-0891b2?style=for-the-badge)](#8-architecture-reproducibility--execution)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-2563eb?style=for-the-badge)](./LICENSE)
 [![DATASUS](https://img.shields.io/badge/DATASUS-2015--2025_(132%2F132)-16a34a?style=for-the-badge)](#7-bibliographic-review--verified-official-sources)
 [![Seal](https://img.shields.io/badge/Seal-IN_DEVELOPMENT-d97706?style=for-the-badge)](#9-governance-security-attribution--history)
@@ -23,7 +23,7 @@
 
 </div>
 
-> **Seal & Claim Freeze Status (`IN DEVELOPMENT`):** The **Triad of Judges** seal (`Ptah · Ma'at · Thoth`) stays strictly locked in **`IN DEVELOPMENT`** while external validation (started `2026-12-23`) is in progress. Diary Entries `1–81` are reviewed and approved by the author (`2026-12-27`); Entries `82–83` await review (no approval seal yet). See [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nothing here constitutes peer review, external validation, or institutional endorsement.
+> **Seal & Claim Freeze Status (`IN DEVELOPMENT`):** The **Triad of Judges** seal (`Ptah · Ma'at · Thoth`) stays strictly locked in **`IN DEVELOPMENT`** while external validation (started `2026-12-23`) is in progress. Diary Entries `1–81` are reviewed and approved by the author (`2026-12-27`); Entries `82–84` await review (no approval seal yet). See [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nothing here constitutes peer review, external validation, or institutional endorsement.
 
 ---
 
@@ -68,7 +68,7 @@ The **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** con
 - **`2026-11-28` → `2026-12-03` → `2026-12-07` (Origin in Niche A):** Conceived as a smartphone draft (`2026-11-28`), migrated to desktop (`2026-12-03`), and published on GitHub (`2026-12-07`) strictly for **Niche A — Mental Health (Montes Claros/MG, `MUNIC_RES = 314330`)**.
 - **`2026-12-18` (`v5.0.0`, commit `7e1b7ec` — Multi-Niche Integration):** Added shared **Neutral Bronze (`core/`)**, 7 preventive barriers, and integrated **Niche B (`studies/study_b_scorpionism/`)** and **Niche C (`studies/study_c_covid19/`)** reusing the exact same `132` `RDMG*.dbc` files.
 - **`2026-12-26` (commit `01faa3e` — Residence × Occurrence Alignment):** Added shared `core/residence.py` across A, B, and C after an external public comment by **Hugo Hoffmann** (`2026-12-23`), separating MG occurrence from MG residents treated in MG (`MUNIC_RES LIKE '31%'`) for fixed IBGE 2022 denominators.
-- **Current Real State (`v5.7.0`):** `132/132` monthly MG files (`14,430,324` raw rows → `1,982,744` strict `0–17y` rows), **`194` automated `pytest` checks**, **`7/7` CI release gates**, **`218` SHA-256 artifacts**, SQLite Star Schema (`SQL == Python`), and Power BI `.pbip`. External validation started `2026-12-23` remains ongoing.
+- **Current Real State (`v5.7.1`):** `132/132` monthly MG files (`14,430,324` raw rows → `1,982,744` strict `0–17y` rows), **`196` automated `pytest` checks**, **`7/7` CI release gates**, **`219` SHA-256 artifacts**, SQLite Star Schema (`SQL == Python`), and Power BI `.pbip`. External validation started `2026-12-23` remains ongoing.
 
 ## 2. Comparative Scope Table (`A / B / C`)
 
@@ -189,7 +189,7 @@ Track `B34.2` AIHs (`72/72m`, `2015–2019 = 0` control, `U07.1/U07.2 = 0`); pub
       ↓
 [4] Isolated Studies (studies/: A Mental Health · B Scorpionism · C COVID-19) + SQLite Star Schema (sql/)
       ↓
-[5] BI, QA & Static Observatory (bi/ .pbip · tests/ 194 pytest · 7/7 gates · index.html EN/PT-BR)
+[5] BI, QA & Static Observatory (bi/ .pbip · tests/ 196 pytest · 7/7 gates · index.html EN/PT-BR)
 ```
 
 - **Data Dictionary (`10 Core + 3 Structural`, [`docs/data_dictionary.md`](./docs/data_dictionary.md)):** `MUNIC_RES`, `MUNIC_MOV`, `DIAG_PRINC`, `SEXO`, `IDADE`, `DT_INTER`, `DT_SAIDA`, `DIAS_PERM`, `VAL_TOT`, `IDENT`, `COD_IDADE`, `DIAGSEC1..9`, `SEQ_AIH5`.
@@ -219,4 +219,4 @@ python -m acquisition.cli serve-dashboard --port 8080
   - **Legacy Provenance Reference:** `media_1797967364202_2fc2e0ad.jpg` (`209,329` B, SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c`).
 - **Scientific Rigor Benchmark Journals** *(reference bar only — not a publication promise):* *Epidemiologia e Serviços de Saúde*; *Cadernos de Saúde Pública*; *Revista de Saúde Pública*; *Jornal de Pediatria*; *Revista Brasileira de Epidemiologia*; *BMC Public Health*; *PLOS ONE*; *BMJ Open*; *The Lancet Child & Adolescent Health*; *Pediatrics*.
 - **License, Security & Authorship:** **Apache-2.0** ([`LICENSE`](./LICENSE)) · [`SECURITY.md`](./SECURITY.md) · [`AUTHORS.md`](./AUTHORS.md) · [`COPYRIGHT.md`](./COPYRIGHT.md) · [`PROJECT_ORIGIN.md`](./PROJECT_ORIGIN.md) · [`INTELLECTUAL_PROPERTY.md`](./INTELLECTUAL_PROPERTY.md) · [`CREATOR_GLOSSARY.md`](./CREATOR_GLOSSARY.md).
-- **First-Person Development Diary & Build History:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entries `1–81` approved by author; Entries `82–83` pending review · [PT PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [EN PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).
+- **First-Person Development Diary & Build History:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entries `1–81` approved by author; Entries `82–84` pending review · [PT PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [EN PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).

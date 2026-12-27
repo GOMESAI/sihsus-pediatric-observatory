@@ -7,10 +7,10 @@
 # Observatório Pediátrico de Internações SIH/SUS
 
 *Observatório epidemiológico e pipeline de engenharia de dados descritivo, exploratório e com proteção de privacidade — crianças e adolescentes de 0 a 17 anos (`2015–2025`, `132/132` arquivos DATASUS/SIH-SUS).*  
-**Autor:** Gabriel Gomes da Silva (`GOMESAI`) · **Versão:** `v5.7.0`
+**Autor:** Gabriel Gomes da Silva (`GOMESAI`) · **Versão:** `v5.7.1`
 
 [![Painel ao Vivo](https://img.shields.io/badge/Painel_ao_Vivo-GitHub_Pages-0ea5e9?style=for-the-badge&logo=github)](https://gomesai.github.io/sihsus-pediatric-observatory/)
-[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v5.7.0-0891b2?style=for-the-badge)](#8-arquitetura-reprodutibilidade-e-execução)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v5.7.1-0891b2?style=for-the-badge)](#8-arquitetura-reprodutibilidade-e-execução)
 [![Licença: Apache-2.0](https://img.shields.io/badge/Licen%C3%A7a-Apache_2.0-2563eb?style=for-the-badge)](./LICENSE)
 [![DATASUS](https://img.shields.io/badge/DATASUS-2015--2025_(132%2F132)-16a34a?style=for-the-badge)](#7-revisão-bibliográfica-e-fontes-oficiais-verificadas)
 [![Selo](https://img.shields.io/badge/Selo-em_desenvolvimento-d97706?style=for-the-badge)](#9-governança-segurança-autoria-e-histórico)
@@ -23,7 +23,7 @@
 
 </div>
 
-> **Estado do Selo e Congelamento (`em desenvolvimento` / `IN DEVELOPMENT`):** O selo da **Tríade de Juízes** (`Ptah · Ma'at · Thoth`) permanece travado em **`IN DEVELOPMENT`** (`em desenvolvimento`) enquanto a validação externa (iniciada em `23/12/2026`) segue em progresso. As Entradas `1–81` do diário foram revisadas e aprovadas pelo autor (`27/12/2026`); as Entradas `82–83` aguardam revisão (sem selo de aprovação). Ver [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nada aqui constitui revisão por pares, validação externa concluída ou endosso institucional.
+> **Estado do Selo e Congelamento (`em desenvolvimento` / `IN DEVELOPMENT`):** O selo da **Tríade de Juízes** (`Ptah · Ma'at · Thoth`) permanece travado em **`IN DEVELOPMENT`** (`em desenvolvimento`) enquanto a validação externa (iniciada em `23/12/2026`) segue em progresso. As Entradas `1–81` do diário foram revisadas e aprovadas pelo autor (`27/12/2026`); as Entradas `82–84` aguardam revisão (sem selo de aprovação). Ver [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nada aqui constitui revisão por pares, validação externa concluída ou endosso institucional.
 
 ---
 
@@ -68,7 +68,7 @@ O **Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025
 - **`2026-11-28` → `2026-12-03` → `2026-12-07` (Origem no Nicho A):** Iniciado como rascunho no celular (`28/11/2026`), migrado para desktop (`03/12/2026`) e publicado no GitHub (`07/12/2026`) exclusivamente para o **Nicho A — Saúde Mental (Montes Claros/MG, `MUNIC_RES = 314330`)**.
 - **`2026-12-18` (`v5.0.0`, commit `7e1b7ec` — Integração Multinicho):** Adicionada camada **Bronze Neutro (`core/`)**, 7 barreiras preventivas e integrados **Nicho B (`studies/study_b_scorpionism/`)** e **Nicho C (`studies/study_c_covid19/`)**, reaproveitando os mesmos `132` arquivos `RDMG*.dbc`.
 - **`2026-12-26` (commit `01faa3e` — Alinhamento Residência × Ocorrência):** Adicionado módulo compartilhado `core/residence.py` em A, B e C após observação pública externa de **Hugo Hoffmann** (`23/12/2026`), separando ocorrência em MG de residentes de MG internados em MG (`MUNIC_RES LIKE '31%'`) para denominadores fixos IBGE 2022.
-- **Estado Real Atual (`v5.7.0`):** `132/132` competências mensais MG (`14.430.324` linhas brutas → `1.982.744` linhas estritas `0–17a`), **`194` testes automatizados `pytest`**, **`7/7` release gates CI**, **`218` artefatos SHA-256**, Star Schema SQLite (`SQL == Python`) e Power BI `.pbip`. Validação externa iniciada em `23/12/2026` segue em andamento.
+- **Estado Real Atual (`v5.7.1`):** `132/132` competências mensais MG (`14.430.324` linhas brutas → `1.982.744` linhas estritas `0–17a`), **`196` testes automatizados `pytest`**, **`7/7` release gates CI**, **`219` artefatos SHA-256**, Star Schema SQLite (`SQL == Python`) e Power BI `.pbip`. Validação externa iniciada em `23/12/2026` segue em andamento.
 
 ## 2. Matriz Comparativa de Escopo (`A / B / C`)
 
@@ -189,7 +189,7 @@ Acompanhar AIHs `B34.2` (`72/72m`, controle `2015–2019 = 0`, `U07.1/U07.2 = 0`
       ↓
 [4] Estudos Isolados (studies/: A Saúde Mental · B Escorpionismo · C COVID-19) + Star Schema SQLite (sql/)
       ↓
-[5] BI, QA & Observatório Estático (bi/ .pbip · tests/ 194 pytest · 7/7 gates · index.html EN/PT-BR)
+[5] BI, QA & Observatório Estático (bi/ .pbip · tests/ 196 pytest · 7/7 gates · index.html EN/PT-BR)
 ```
 
 - **Dicionário (`10 Core + 3 Estruturais`, [`docs/data_dictionary.md`](./docs/data_dictionary.md)):** `MUNIC_RES`, `MUNIC_MOV`, `DIAG_PRINC`, `SEXO`, `IDADE`, `DT_INTER`, `DT_SAIDA`, `DIAS_PERM`, `VAL_TOT`, `IDENT`, `COD_IDADE`, `DIAGSEC1..9`, `SEQ_AIH5`.
@@ -219,4 +219,4 @@ python -m acquisition.cli serve-dashboard --port 8080
   - **Referência Legada (proveniência):** `media_1797967364202_2fc2e0ad.jpg` (`209.329` B, SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c`).
 - **Revistas-Alvo como Régua de Rigor** *(parâmetro de qualidade, não promessa de publicação):* *Epidemiologia e Serviços de Saúde*; *Cadernos de Saúde Pública*; *Revista de Saúde Pública*; *Jornal de Pediatria*; *Revista Brasileira de Epidemiologia*; *BMC Public Health*; *PLOS ONE*; *BMJ Open*; *The Lancet Child & Adolescent Health*; *Pediatrics*.
 - **Licença, Segurança e Autoria:** **Apache-2.0** ([`LICENSE`](./LICENSE)) · [`SECURITY.md`](./SECURITY.md) · [`AUTHORS.md`](./AUTHORS.md) · [`COPYRIGHT.md`](./COPYRIGHT.md) · [`PROJECT_ORIGIN.md`](./PROJECT_ORIGIN.md) · [`INTELLECTUAL_PROPERTY.md`](./INTELLECTUAL_PROPERTY.md) · [`CREATOR_GLOSSARY.md`](./CREATOR_GLOSSARY.md).
-- **Diário em 1ª Pessoa e Histórico:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entradas `1–81` revisadas e aprovadas pelo autor; Entradas `82–83` pendentes de revisão · [PDF PT](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [PDF EN](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).
+- **Diário em 1ª Pessoa e Histórico:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entradas `1–81` revisadas e aprovadas pelo autor; Entradas `82–84` pendentes de revisão · [PDF PT](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [PDF EN](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).

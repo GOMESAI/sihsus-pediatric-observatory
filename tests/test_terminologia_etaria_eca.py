@@ -59,5 +59,5 @@ def test_permanent_journal_benchmark_and_seal_provenance_documented() -> None:
     assert seal_sha in seal_js
     assert "const CURRENT_SEAL_STATE = SEAL_STATES.IN_DEVELOPMENT;" in seal_js
     assert "not peer review" in seal_js
-    assert "triad-seal.js?v=5.7.0" in html
+    assert "triad-seal.js?v=5.7.1" in html
     assert "selo seal" in search_js

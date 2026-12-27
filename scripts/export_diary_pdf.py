@@ -197,7 +197,8 @@ def _en_companion_block(entry_count: int) -> str:
         <tr><td><strong>Entry 80</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>WP1–WP9 alignment, official Triad seal baseline, neon 1.5&times;, &amp; approved Appendix texts: archived official master seal JPG (<code>assets/brand/triad-seal-official-reference.jpg</code>, <code>331,425</code> B, SHA-256 <code>197943cc...</code>; spec in <code>docs/TRIAD_SEAL_REFERENCE_SPEC.md</code>), centered live seal band (<code>em desenvolvimento</code> in PT, Tab focus trap), scaled neon 1.5&times; strictly on the 11 cover panels, solidified topbar, and logged WP5 exact reconciliation.</td></tr>
         <tr><td><strong>Entry 81</strong> <em>(Approved)</em></td><td>2026-12-26</td><td>Internal voids &amp; orphan-card refinement pass: stacked <code>overview/stack</code> hero prose at <code>72ch</code> with aligned buttons below, enriched <code>engineering/architecture</code> 6-stage detail cards, balanced 2&times;4 <code>government-brief</code> grid, full-width 7th Journey card, <code>align-items: start</code> on <code>Sex &amp; Flow</code> / <code>.exec-sixq-grid</code>, and responsive wrapping footer grid (zero data changes).</td></tr>
         <tr><td><strong>Entry 82</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>Luminous framing, centered headers across 47 routes, continuous 360&deg; CSS-only neon borders + soft outer halo, shining A/B/C KPI anchors (<code>715</code>/<code>5,515</code>/<code>3,992</code>), derived official <code>IN DEVELOPMENT</code> seal PNG (Option A), mobile <code>320px/375px</code> topbar fix, and structurally parallel <code>README.md</code> + <code>README.pt-BR.md</code> with real neon captures (local branch, unsealed until author review).</td></tr>
-        <tr><td><strong>Entry 83</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>P0 privacy blocker closure (<code>lt5_includes_zero = true</code>, full <code>[0, 4]</code> protection under <code>M1</code> + <code>M2</code>), disjoint <code>RACA_COR</code> blocks, <code>H1</code> historical exposure scope doc, cross-file closure (<code>MAAT-P0-01</code>, <code>MAAT-NEW-P0-01</code>, <code>MAAT-R3-P1-01</code>), <code>DAX</code>/<code>model.bim</code> parity, and multi-round blind audits by <strong>Ma'at</strong> (zero raw <code>1–4</code> values; seal remains <code>IN DEVELOPMENT</code> until author review).</td></tr>
+        <tr><td><strong>Entry 83</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>P0 privacy blocker closure (<code>lt5_includes_zero = true</code>, full <code>[0, 4]</code> protection under <code>M1</code> + <code>M2</code>), disjoint <code>RACA_COR</code> blocks, <code>H1</code> historical exposure scope doc, cross-file closure (<code>MAAT-P0-01</code>, <code>MAAT-NEW-P0-01</code>, <code>MAAT-R3-P1-01</code>, <code>MAAT-R5-P1-01</code>), <code>DAX</code>/<code>model.bim</code> parity, and 6 blind audit rounds by <strong>Ma'at</strong> (zero raw <code>1–4</code> values; seal remains <code>IN DEVELOPMENT</code>).</td></tr>
+        <tr><td><strong>Entry 84</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>Patch release <code>v5.7.1</code>: <code>?v=5.7.1</code> cache busting across all 14 CSS/JS assets + HTML revalidation meta tags, SSOT sync (<code>196</code> <code>pytest</code> checks, <code>#docs/build-journal</code> subtitle <code>1–84</code>), <code>CHANGELOG.md</code> <code>[5.7.1]</code>, and post-<code>b0706f2</code> green CI record (<code>CI #98</code>, <code>CodeQL #83</code>, <code>Pages #63</code>). Seal stays <code>IN DEVELOPMENT</code>.</td></tr>
       </tbody>
     </table>
     <p><strong>Bilingual Glossary:</strong> <em>Entrada</em> = Entry &middot; <em>Registro original do autor</em> = Author's original log &middot; <em>Registro t&eacute;cnico verificado</em> = Verified technical record &middot; <em>Reconstru&ccedil;&atilde;o retrospectiva</em> = Retrospective reconstruction &middot; <em>Limita&ccedil;&atilde;o documental</em> = Documentary limitation &middot; <em>Interna&ccedil;&otilde;es</em> = Hospitalizations (AIH billing records, not unique patients) &middot; <em>Supress&atilde;o complementar (<code>supr.</code>)</em> = Complementary suppression preventing reconstruction of <code>&lt;5</code> cells.</p>
@@ -316,9 +317,9 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
     body = "\n".join(out)
     html_lang = "en" if is_en else "pt-BR"
     page_title = (
-        "Chronological Engineering & Audit Diary (EN Companion + Record) — SIH/SUS Pediatric Observatory (v5.7.0)"
+        "Chronological Engineering & Audit Diary (EN Companion + Record) — SIH/SUS Pediatric Observatory (v5.7.1)"
         if is_en
-        else "Diário de Desenvolvimento Cronológico (PT-BR) — SIH/SUS Pediatric Observatory (v5.7.0)"
+        else "Diário de Desenvolvimento Cronológico (PT-BR) — SIH/SUS Pediatric Observatory (v5.7.1)"
     )
     banner_seal = _render_triad_seal_svg("banner", size_px=58)
     banner_html = (
@@ -330,7 +331,7 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
         <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
       </div>
     </div>
-    <p><strong>Chronological Development &amp; Audit Diary — English Companion (Entries 1–{entry_total})</strong> · Author: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Version: <code>v5.7.0</code></p>
+    <p><strong>Chronological Development &amp; Audit Diary — English Companion (Entries 1–{entry_total})</strong> · Author: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Version: <code>v5.7.1</code></p>
     <p><strong>Guardrails:</strong> AIH &ne; patient · Hospitalization &ne; incidence · LGPD Art. 14 / ECA privacy (&lt;5 suppressed; zero PII/CNES/N_AIH/oracle equations) · Entries <strong>1–{APPROVED_THROUGH_ENTRY}</strong> reviewed &amp; approved ({APPROVED_DATE_EN}); future entries (&gt;{APPROVED_THROUGH_ENTRY}) remain unsealed until reviewed.</p>
     <p><strong>Markdown Source SHA-256:</strong> <code>{sha256_src}</code> · <strong>Other Edition:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf</code></p>
   </div>"""
@@ -343,7 +344,7 @@ def md_to_html(md: str, sha256_src: str, lang: str = "pt") -> str:
         <h1>SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)</h1>
       </div>
     </div>
-    <p><strong>Diário Cronológico de Desenvolvimento &amp; Auditoria — Edição PT-BR (Entradas 1–{entry_total})</strong> · Autor: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Versão: <code>v5.7.0</code></p>
+    <p><strong>Diário Cronológico de Desenvolvimento &amp; Auditoria — Edição PT-BR (Entradas 1–{entry_total})</strong> · Autor: Gabriel Gomes da Silva (<code>GOMESAI</code>) · Versão: <code>v5.7.1</code></p>
     <p><strong>Guardrails:</strong> AIH &ne; paciente · Hospitalização &ne; incidência · Privacidade LGPD Art. 14 / ECA (&lt;5 suprimido; zero PII/CNES/N_AIH/equações-oráculo) · Entradas <strong>1–{APPROVED_THROUGH_ENTRY}</strong> revisadas e aprovadas por mim ({APPROVED_DATE_PT}); futuras entradas (&gt;{APPROVED_THROUGH_ENTRY}) ficam sem selo até minha revisão.</p>
     <p><strong>Fonte Markdown SHA-256:</strong> <code>{sha256_src}</code> · <strong>Outra Edição:</strong> <code>AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf</code></p>
   </div>"""

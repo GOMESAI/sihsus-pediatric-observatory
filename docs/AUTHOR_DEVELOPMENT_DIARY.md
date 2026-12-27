@@ -1504,7 +1504,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que NÃO foi alterado:** zero mudanças em datasets, cálculos Python, taxas, denominadores, privacidade `<5`, selo dos PDFs do diário (`28px` aprovado) ou `APPROVED_THROUGH_ENTRY = 81`.
 * **Estado:** branch local `feat/frame-centered-header-neon-readme-v2` (**sem merge e sem push**), aguardando minha revisão do pacote de evidências da Etapa 2 (gravação curta da órbita neon, zoom `200%`, `320px`, `reduced-motion`, testes e auditoria de `Ma'at`) antes de autorizar publicação.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `82/83` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `82/84` pendente de revisão do autor (sem selo de aprovação).*
 
 ---
 
@@ -1529,4 +1529,17 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Modelo de ameaças e garantia não absoluta (Amendment G):** a supressão protege as superfícies públicas **atuais** contra derivação interna; **não** apaga microdados abertos do DATASUS/TabNetBD, **não** remove os `26` commits históricos pré-`2026-12-20` nem cópias/forks de terceiros, e **não** promete risco matemático zero contra cruzamento com bases auxiliares externas.
 * **Estado:** branch local `fix/p0-privacy-max-suppression` (**sem commit, sem merge e sem push**), aguardando minha revisão e autorização explícita para commit, merge em `main` e publicação no GitHub.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `83/83` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `83/84` pendente de revisão do autor (sem selo de aprovação).*
+
+---
+
+### Entrada 84 — `2026-12-27` *(release patch `v5.7.1` · sem selo de aprovação)* · Atualização de Versão (`v5.7.1`), Quebra de Cache dos Navegadores (`?v=5.7.1` + Revalidação HTML) e Sincronização SSOT (`196` Testes · Subtítulo `1–84`)
+
+* `[Registro original do autor · Registro técnico verificado]` Após o push verde de `b0706f2` (`CI #98` `1m 28s`, `CodeQL #83` `1m 12s`, `Pages #63` `39s`), solicitei a atualização da versão para **`v5.7.1`**, a atualização do subtítulo de `#docs/build-journal` e da contagem de testes em `docs/BUILD_JOURNAL.md` e a invalidação de cache dos navegadores que visitarem o link publicado.
+* **O que mudou nesta atualização:**
+  1. **Versão SSOT (`5.7.0 → 5.7.1`):** atualizados `PROJECT_METADATA.json`, `CITATION.cff`, `PROJECT_INTEGRITY_MANIFEST.json`, `acquisition/services/security_guard.py`, `src/audit_inventory.py`, `assets/js/project-profile.js`, `assets/js/workspace-shell.js`, `assets/js/thoth-wave-ui.js`, `assets/js/triad-seal.js`, `scripts/export_diary_pdf.py`, `docs/AI_DISCLOSURE_AND_PROVENANCE.md`, `docs/BUILD_JOURNAL.md`, `README.md`, `README.pt-BR.md`, `index.html` e `CHANGELOG.md` (adicionada seção `[5.7.1]`, preservando o histórico `[5.7.0]`).
+  2. **Atualização forçada de cache nos navegadores:** todos os **`14`** imports CSS/JS em `index.html` passaram de `?v=5.7.0` para **`?v=5.7.1`**, além das meta tags de revalidação HTTP no `<head>` (`Cache-Control: no-cache, no-store, must-revalidate`, `Pragma: no-cache`, `Expires: 0`).
+  3. **Subtítulo e contagem SSOT:** `assets/js/navigation-schema.js` atualizado para `1–84`; referências ativas de testes atualizadas de `194`/`195` para **`196`** (`pytest`), incluindo `docs/BUILD_JOURNAL.md:78`, `README*.md`, `docs/AI_DISCLOSURE_AND_PROVENANCE.md`, `workspace-shell.js`, `index.html` e testes correspondentes.
+* **O que NÃO mudou:** zero alterações em dados epidemiológicos, regras de privacidade `<5 = 0–4`, números seguros, visual/neon ou histórico Git anterior. `APPROVED_THROUGH_ENTRY = 81` permanece intacto (Entradas `82`, `83` e `84` sem selo até minha auditoria) e o selo global segue em **`IN DEVELOPMENT`**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `84/84` pendente de revisão do autor (sem selo de aprovação).*

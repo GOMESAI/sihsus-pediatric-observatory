@@ -1043,7 +1043,7 @@
         ];
         const denomStr = studyId === 'study_a_pediatric_mh' ? 'IBGE_2022_MOC_97905' : 'IBGE_2022_MG_4517400';
         const basisStr = studyId === 'study_a_pediatric_mh' ? 'resident_MOC_treated_in_MG' : (st.indicator === 'rate' && st.scale === 'full' ? 'resident_MG_treated_in_MG' : 'occurrence_in_MG');
-        const relVer = (global.PROJECT_PROFILE_CONFIG && global.PROJECT_PROFILE_CONFIG.releaseVersion) || 'v5.7.0';
+        const relVer = (global.PROJECT_PROFILE_CONFIG && global.PROJECT_PROFILE_CONFIG.releaseVersion) || 'v5.7.1';
         pts.forEach(p => {
           const numVal = (!p.suppressed && p.count !== null && p.count !== undefined) ? String(p.count) : '';
           const ciL = (p.ciLow !== null && p.ciLow !== undefined) ? String(p.ciLow) : '';
