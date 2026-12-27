@@ -17,9 +17,9 @@
 
 <br />
 
-<img src="./assets/brand/panel-cover-v2-neon.png" width="100%" alt="Captura real da capa do Observatório com enquadramento centralizado, fundo escuro em camadas e linha neon contínua em 360 graus nos painéis e cards A, B e C" />
+<img src="./assets/brand/panel-cover-v2-neon.png" width="100%" alt="Captura real da capa do Observatório com enquadramento centralizado, fundo escuro em camadas e linha neon contínua em 360 graus nos painéis e cards unificados A, B e C" />
 
-<sub>*Captura real do Observatório (`feat/frame-centered-header-neon-readme-v2`): moldura neon contínua em 360° (CSS puro), cabeçalhos centralizados e âncoras numéricas luminosas A / B / C — `AIH ≠ paciente único`.*</sub>
+<sub>*Captura real do Observatório (`v5.7.1`, prévia Etapa 1 na branch `design/stage0-unified-niche-card`): layout unificado com 1 componente por nicho (cards clicáveis no modo Executivo ↔ tabela de auditoria de 5 colunas com links explícitos na 1ª célula no modo Técnico; Menu Personalizado duplicado removido), moldura neon contínua em 360° (CSS puro) e `AIH ≠ paciente único`.*</sub>
 
 </div>
 
@@ -68,6 +68,7 @@ O **Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025
 - **`2026-11-28` → `2026-12-03` → `2026-12-07` (Origem no Nicho A):** Iniciado como rascunho no celular (`28/11/2026`), migrado para desktop (`03/12/2026`) e publicado no GitHub (`07/12/2026`) exclusivamente para o **Nicho A — Saúde Mental (Montes Claros/MG, `MUNIC_RES = 314330`)**.
 - **`2026-12-18` (`v5.0.0`, commit `7e1b7ec` — Integração Multinicho):** Adicionada camada **Bronze Neutro (`core/`)**, 7 barreiras preventivas e integrados **Nicho B (`studies/study_b_scorpionism/`)** e **Nicho C (`studies/study_c_covid19/`)**, reaproveitando os mesmos `132` arquivos `RDMG*.dbc`.
 - **`2026-12-26` (commit `01faa3e` — Alinhamento Residência × Ocorrência):** Adicionado módulo compartilhado `core/residence.py` em A, B e C após observação pública externa de **Hugo Hoffmann** (`23/12/2026`), separando ocorrência em MG de residentes de MG internados em MG (`MUNIC_RES LIKE '31%'`) para denominadores fixos IBGE 2022.
+- **`2026-12-27` (Etapa 1 — Card Unificado por Nicho, branch `design/stage0-unified-niche-card`):** Consolidado o painel de Resumo Executivo/Técnico com o antigo Menu Personalizado de Nichos em **1 único componente por nicho** (`#unifiedNicheSection`, reutilizado também em `overview/executive-summary`): modo Executivo com 3 cards clicáveis e corpo selecionável (1 único `<a>` semântico por nicho, WCAG 2.5.3 Label in Name, guardas AT-safe); modo Técnico com tabela de auditoria de 5 colunas e links explícitos na 1ª célula (`Abrir auditoria do Nicho A/B/C →`, sem `<tr>` clicável, blocos empilhados em `≤900px`); remoção de `379` linhas de CSS/handlers duplicados.
 - **Estado Real Atual (`v5.7.1`):** `132/132` competências mensais MG (`14.430.324` linhas brutas → `1.982.744` linhas estritas `0–17a`), **`196` testes automatizados `pytest`**, **`7/7` release gates CI**, **`222` artefatos SHA-256**, Star Schema SQLite (`SQL == Python`) e Power BI `.pbip`. Validação externa iniciada em `23/12/2026` segue em andamento.
 
 ## 2. Matriz Comparativa de Escopo (`A / B / C`)

@@ -17,9 +17,9 @@
 
 <br />
 
-<img src="./assets/brand/panel-cover-v2-neon.png" width="100%" alt="Live Observatory cover showing centered framing, layered dark background, continuous 360-degree neon borders across hero, lens cards, and A/B/C summary cards" />
+<img src="./assets/brand/panel-cover-v2-neon.png" width="100%" alt="Live Observatory cover showing centered framing, layered dark background, continuous 360-degree neon borders across hero, lens cards, and unified A/B/C niche cards" />
 
-<sub>*Real Observatory capture (`feat/frame-centered-header-neon-readme-v2`): continuous 360° CSS-only neon framing, centered editorial headers, and luminous A / B / C anchors — `AIH ≠ unique patient`.*</sub>
+<sub>*Real Observatory capture (`v5.7.1`, `design/stage0-unified-niche-card` Stage 1 preview): unified single-card-per-niche layout (Executive clickable cards ↔ Technical 5-column audit table with explicit first-cell links; duplicate Personalized Niche Menu removed), continuous 360° CSS-only neon framing, and `AIH ≠ unique patient`.*</sub>
 
 </div>
 
@@ -68,6 +68,7 @@ The **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** con
 - **`2026-11-28` → `2026-12-03` → `2026-12-07` (Origin in Niche A):** Conceived as a smartphone draft (`2026-11-28`), migrated to desktop (`2026-12-03`), and published on GitHub (`2026-12-07`) strictly for **Niche A — Mental Health (Montes Claros/MG, `MUNIC_RES = 314330`)**.
 - **`2026-12-18` (`v5.0.0`, commit `7e1b7ec` — Multi-Niche Integration):** Added shared **Neutral Bronze (`core/`)**, 7 preventive barriers, and integrated **Niche B (`studies/study_b_scorpionism/`)** and **Niche C (`studies/study_c_covid19/`)** reusing the exact same `132` `RDMG*.dbc` files.
 - **`2026-12-26` (commit `01faa3e` — Residence × Occurrence Alignment):** Added shared `core/residence.py` across A, B, and C after an external public comment by **Hugo Hoffmann** (`2026-12-23`), separating MG occurrence from MG residents treated in MG (`MUNIC_RES LIKE '31%'`) for fixed IBGE 2022 denominators.
+- **`2026-12-27` (Stage 1 Unified Niche Card — branch `design/stage0-unified-niche-card`):** Consolidated the duplicate Executive/Technical summary panel and Personalized Niche Menu into **one unified component per niche** (`#unifiedNicheSection`, reused on `overview/executive-summary`): Executive mode shows 3 copy-safe clickable cards (single semantic `<a>` CTA per niche, WCAG 2.5.3 Label in Name, AT-safe guards), and Technical mode shows a 5-column audit table with explicit first-cell `Open Niche A/B/C audit →` links (zero clickable `<tr>`, stacked blocks on `≤900px`), plus dead CSS/handler cleanup (`379` duplicate lines removed).
 - **Current Real State (`v5.7.1`):** `132/132` monthly MG files (`14,430,324` raw rows → `1,982,744` strict `0–17y` rows), **`196` automated `pytest` checks**, **`7/7` CI release gates**, **`222` SHA-256 artifacts**, SQLite Star Schema (`SQL == Python`), and Power BI `.pbip`. External validation started `2026-12-23` remains ongoing.
 
 ## 2. Comparative Scope Table (`A / B / C`)

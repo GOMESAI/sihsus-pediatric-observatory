@@ -141,11 +141,11 @@ def test_niche_parity_and_rate_scale_separation() -> None:
     ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
     p1 = Path("docs/SCIENTIFIC_REVALIDATION_P1.md").read_text(encoding="utf-8")
 
-    # A8: identical counts & labels across Executive/Technical and EN/PT
-    assert "exact same 3 isolated niches" in ws
-    assert "exatamente os mesmos 3 nichos isolados" in ws
-    assert "Scorpionism · T63.2" in ws and "Escorpionismo · T63.2" in ws
-    assert "COVID-19 · B34.2" in ws
+    # A8: identical counts & labels across Executive/Technical and EN/PT (Stage 1 unified component)
+    assert "Mode switching alters prose depth only" in ws
+    assert "A troca de modo altera só a profundidade textual" in ws
+    assert "Niche B · T63.2 · X22" in ws and "Nicho B · T63.2 · X22" in ws
+    assert "Niche C · B34.2" in ws and "Nicho C · B34.2" in ws
     assert "416 AIHs" in ws and "150 AIHs" in ws
 
     # B4: /10k and /100k equivalents & non-comparability warning

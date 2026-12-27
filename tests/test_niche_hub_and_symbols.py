@@ -92,7 +92,8 @@ def test_all_three_niches_authoritative_numbers_and_scope_honesty() -> None:
     assert "histCapV || 951" not in shell_js
     assert "46134 951 132/132" not in search_js
     assert "principal_chapter_v_aihs: 715" in html
-    assert "715 Cap. V" in shell_js
+    assert "715 resident AIHs" in shell_js
+    assert "715 AIHs de residentes" in shell_js
     assert "histCapV || 715" in shell_js
     assert "46134 715 132/132" in search_js
 

@@ -162,7 +162,16 @@ The **exact verbatim strings** for both languages and both modes live in `COPY.p
 2. Fix latent `shaTotal` fallback (`219 → 222` / read strictly from `PROJECT_PROFILE_CONFIG`).
 3. Update `data-scroll-target` hero quick pill to `#unifiedNicheSection`.
 4. Update `tests/test_part5_text_science_and_final_audit.py` (`93–112`) + add new negative/interaction regression tests (zero duplicate menu, copy-safe body, explicit Tech row `<a>`, `0` numeric drift).
-5. Run all **`196+` `pytest`** checks + **`7/7` release gates**, capture before/after at `390×844`, `1280×800`, `1920×1080`, PT/EN, dark/light, test scroll/long-press/selection/zoom/keyboard/screen-reader, obtain **Ma'at** Stage 1 audit, and **STOP** for Gabriel's approval before merge/push.
+5. Run all **`196+` `pytest`** checks + **`7/7` release gates**, capture before/after at `390×844`, `1280×800`, `1920×1080`, PT/EN, dark/light, test scroll/long-press/selection/zoom/keyboard/screen-reader, obtain **Ma'at** Stage 1 audit.
+6. **End-of-check README & Obsolete-Cache Cleanup (added per Gabriel, `2026-12-27`):**
+   - Update **`README.md`** and **`README.pt-BR.md`** (including recaptured `assets/brand/panel-cover-v2-neon.png` and accurate layout descriptions/alt texts) ONLY after Stage 1 passes verification, so README stays 100% faithful to the live layout.
+   - Bump browser cache-busting query strings (`?v=...` on CSS/JS assets) if version changes, and prune **obsolete caches / superseded Stage 1 artifacts** after explicit reference audit:
+     - **Untracked local caches (`2,195,895` bytes across `12` dirs found read-only on `2026-12-27`):** `.pytest_cache` (`5` files) and `11` `__pycache__` folders (`104` files; safe to remove after tests finish; ignored by Git).
+     - **Dead CSS/JS selectors & event bindings freed once `coverNicheHub` is removed:** `ws-niche-hub-panel`, `ws-niche-card`, `data-niche-card-route` handler (`workspace-shell.js:3079`), `ws-summary-abc-*`, and superseded `ws-mode-summary` duplicate blocks (verify zero remaining callers across all 47 routes first!).
+     - **Temporary/Stage 0 prototype:** remove or archive `prototypes/stage0-unified-niche-card/index.html` once superseded by live production code (only after Gabriel confirms).
+     - **Browser `localStorage` keys:** audit the `11` `localStorage` references in `index.html` + `1` in `assets/js/security-sanitize.js` for any orphaned keys from retired UI states (migrate/clear stale keys cleanly without breaking user theme/lang/saved views). *(Zero service workers or `CacheStorage` APIs exist in the repo.)*
+     - **Verified clean:** `assets/brand/` (`6/6` files actively referenced — do NOT delete any!), zero tracked `.pyc`/`.bak`/`.tmp`/`.log` files (`COPYRIGHT.md` matched regex only on `"copy"` — false positive, keep!).
+7. **STOP** for Gabriel's explicit approval before merge to `main` or push.
 
 ---
 

@@ -51,7 +51,7 @@ def test_search_index_covers_readme_notebooks_checklists_and_fields() -> None:
 
 def test_cover_and_tools_menu_expose_honest_status_without_mode3_unlock() -> None:
     sh_js = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
-    for status_label in ("IN DEVELOPMENT", "internal check", "Pending", "In Preparation"):
+    for status_label in ("IN DEVELOPMENT", "checked competencies", "Pending", "In Preparation"):
         assert status_label in sh_js
     assert "wsToolsMenu" in sh_js
     assert "AUTHORIZE_FULL_2015_2025" not in sh_js

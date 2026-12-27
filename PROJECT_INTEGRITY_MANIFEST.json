@@ -100,13 +100,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 21892,
-      "sha256": "18e231dfc5b3e2e84563f1703c7ca704f7e25d6db36660316d6c285926c7353c"
+      "size_bytes": 22678,
+      "sha256": "e5c8ae61c06eabdc457201cf7e1ea42157343d5b3b8d424a68c164dee3815656"
     },
     {
       "path": "README.pt-BR.md",
-      "size_bytes": 22890,
-      "sha256": "2aef3ef226573d1801f1c75f59ce655a7f3d1efd0fe1fd1ef4ec892c6a634ff1"
+      "size_bytes": 23756,
+      "sha256": "f47545f4ede1c914ddeb2bd284d41a6aea8d6aae819a4269378d586593c14d3a"
     },
     {
       "path": "SECURITY.md",
@@ -190,8 +190,8 @@
     },
     {
       "path": "assets/brand/panel-cover-v2-neon.png",
-      "size_bytes": 428778,
-      "sha256": "93f1a6f242c807e8d6bf159d10d4396ce83ab12fa68286f6431c663aa02faf2e"
+      "size_bytes": 674110,
+      "sha256": "ec2068e4ee5a495ed970d998adfa1b283ebe21fe12f08bf276fd146590bd9eb5"
     },
     {
       "path": "assets/brand/panel-niche-b-v2-neon.png",
@@ -220,8 +220,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 65340,
-      "sha256": "b19fd0e85bde01799004fec2eeedac275d58411bc69b77c672c6d8a55382ba75"
+      "size_bytes": 75449,
+      "sha256": "8dd5d07dd71cbb8b8de28b8846475f097c1c1df3c96265c0b524d2f228b11def"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -275,8 +275,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 317275,
-      "sha256": "230dcede53107e270885fc324428139d9f8c438daf97b1b5ffc662a701f62604"
+      "size_bytes": 317962,
+      "sha256": "635a6908e71612cb4172bfdc0a5ea7f31dcc5cd4848e2cb246ba9dd1f5140d31"
     },
     {
       "path": "bi/POWERBI_INTEGRATION_GUIDE.md",
@@ -925,8 +925,8 @@
     },
     {
       "path": "tests/test_etapa4_bc_panels.py",
-      "size_bytes": 2854,
-      "sha256": "7887aa60abae2ef0b69d986a51dd4aed324736821b942b849fc29095b66914b7"
+      "size_bytes": 2856,
+      "sha256": "8c11c8481d429a33aaad87517bf7569cbe352c5e0d46295fc22f3fbddfcf722d"
     },
     {
       "path": "tests/test_etapa4_ssot_gate_manifest_truth.py",
@@ -960,8 +960,8 @@
     },
     {
       "path": "tests/test_niche_hub_and_symbols.py",
-      "size_bytes": 5695,
-      "sha256": "b53956b520cc3dc28547ab12822094c05ae7caf51bad010199593cf99d9fbfb8"
+      "size_bytes": 5750,
+      "sha256": "3fd648c594c525a6e1b9fddb2444896ddebda125790f18353536e0c98c7b6c96"
     },
     {
       "path": "tests/test_operational_truth_sync.py",
@@ -1010,8 +1010,8 @@
     },
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
-      "size_bytes": 9171,
-      "sha256": "468cdc835f943b6de0d27103a2162d63478b165675207ee3a4d8a6c7cc400c73"
+      "size_bytes": 9252,
+      "sha256": "e97817cbfe08d2a1b9e6057d7dc762ad95a321588289b9d2824b25e6525490a5"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
@@ -1045,8 +1045,8 @@
     },
     {
       "path": "tests/test_part5_text_science_and_final_audit.py",
-      "size_bytes": 7259,
-      "sha256": "8ea84b3a46f3e6d01612ddab15d92c2eef9dbf3830cae1fd18e2425d7161df10"
+      "size_bytes": 10910,
+      "sha256": "5870f6c416fd1df8ad4a1171f156e31d2e577b02f5d40594812bf378e1f4d194"
     },
     {
       "path": "tests/test_platform_redesign.py",
@@ -1115,8 +1115,8 @@
     },
     {
       "path": "tests/test_workspace_architecture.py",
-      "size_bytes": 2795,
-      "sha256": "53d021f394dab0c89b0ec78366d0cdb69a1bc4d88d2a302fb8959f52f73fbe79"
+      "size_bytes": 2801,
+      "sha256": "6681c03e8e98fe420f6fbb79a082eb20885480d9e2a286efb82dc910df4f4c4f"
     }
   ]
 }
