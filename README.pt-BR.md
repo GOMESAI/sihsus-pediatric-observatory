@@ -23,7 +23,7 @@
 
 </div>
 
-> **Estado do Selo e Congelamento (`em desenvolvimento` / `IN DEVELOPMENT`):** O selo da **Tríade de Juízes** (`Ptah · Ma'at · Thoth`) permanece travado em **`IN DEVELOPMENT`** (`em desenvolvimento`) enquanto a validação externa (iniciada em `23/12/2026`) segue em progresso. As Entradas `1–81` do diário foram revisadas e aprovadas pelo autor (`27/12/2026`); a Entrada `82` aguarda revisão (sem selo de aprovação). Ver [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nada aqui constitui revisão por pares, validação externa concluída ou endosso institucional.
+> **Estado do Selo e Congelamento (`em desenvolvimento` / `IN DEVELOPMENT`):** O selo da **Tríade de Juízes** (`Ptah · Ma'at · Thoth`) permanece travado em **`IN DEVELOPMENT`** (`em desenvolvimento`) enquanto a validação externa (iniciada em `23/12/2026`) segue em progresso. As Entradas `1–81` do diário foram revisadas e aprovadas pelo autor (`27/12/2026`); as Entradas `82–83` aguardam revisão (sem selo de aprovação). Ver [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nada aqui constitui revisão por pares, validação externa concluída ou endosso institucional.
 
 ---
 
@@ -106,9 +106,9 @@ Acompanhar AIHs `B34.2` (`72/72m`, controle `2015–2019 = 0`, `U07.1/U07.2 = 0`
 ## 4. Métodos, Definições e Privacidade (`<5`)
 
 - **Bronze Neutro Compartilhado:** `data/raw/sihsus/RDMG1501..2512.dbc` (`14.430.324` linhas brutas; manifesto SHA-256 em `manifests/datasus_132_dbc_hashes.json`), normalizado via `core/bronze.py`, `core/contracts.py` (`PEDIATRIC_ENVELOPE_0_17`) e `DuckDB 1.5.6 + Pandera 0.37.1` (`1.982.744` linhas estritas `0–17a`; `COD_IDADE` `2`=dias, `3`=meses, `4`=anos, `5`=100+ excluído).
-- **Residência × Ocorrência (`core/residence.py`):** `100,00%` de completude em `MUNIC_RES` (`0` desconhecidos em `1.982.744` registros). **`MUNIC_RES ≠ MUNIC_MOV`** — taxas populacionais usam exclusivamente numeradores de residentes internados em MG sobre o Censo IBGE 2022 fixo (`t/9514`).
+- **Residência × Ocorrência (`core/residence.py`):** `100,00%` de completude em `MUNIC_RES` no Bronze MG (`0` desconhecidos em `1.982.744` linhas pré-dedup / `1.982.381` `N_AIH` únicos ocorr. MG; mascarado como `<5` junto a células suprimidas em `A_OCC` do Estudo A). **`MUNIC_RES ≠ MUNIC_MOV`** — taxas populacionais usam exclusivamente numeradores de residentes internados em MG sobre o Censo IBGE 2022 fixo (`t/9514`).
 - **Taxas e Incerteza:** Taxas por `100.000` (com referência `/10.000` municipal para MOC) usam `IC 95%` de Poisson exato de Garwood sob premissa de eventos independentes (ressalva: AIHs repetidas podem estreitar os intervalos).
-- **Privacidade e Anti-Diferenciação (`<5`):** **`lt5_includes_zero = false`** — `<5` protege estritamente contagens inteiras `1–4`; zero verdadeiro só é exibido quando não expõe complemento protegido. Um solver 2D + viabilidade de intervalo (`hi − lo ≥ 2`, `tests/test_p0_4_anti_differencing.py`) protege tabelas, gráficos, tooltips, percentuais, taxas e exportações (`LGPD Art. 14` / `ECA`).
+- **Privacidade e Anti-Diferenciação (`<5`):** **`lt5_includes_zero = true`** — `<5` indica contagens inteiras **`0–4` (zero incluído)** sempre que houver qualquer célula suprimida no recorte; `supr.` indica supressão complementar garantindo o intervalo viável completo `[0, 4]` sob `M1` (`supr. ≥ 0`) e `M2` (`supr. ≥ 5`) em tabelas, gráficos, tooltips, percentuais, taxas e exportações (`LGPD Art. 14` / `ECA`). O valor `0` isolado aparece apenas em limites estruturais pré-pandêmicos (`2015–2019` em C), métricas técnicas de QA ou recortes sem nenhum vizinho suprimido.
 
 ---
 
@@ -120,9 +120,9 @@ Acompanhar AIHs `B34.2` (`72/72m`, controle `2015–2019 = 0`, `U07.1/U07.2 = 0`
 <summary><strong>🟣 5.1. Nicho A — Saúde Mental (<code>F00–F99</code>, Montes Claros/MG)</strong></summary>
 
 - **Série `2015–2025` (`132/132m`):** `14.430.324` brutas MG → `298.329` MOC → **`46.134`** AIHs aceitas `0–17a` (`0` duplicatas entre meses) → **`715`** Cap. V principal (`709` plausíveis após sinalizar `6` anomalias `<5` anos). **Taxa (IBGE `97.905`):** média `66,39/100 mil/ano`; acum. 11a `730,30/100 mil` (`IC 95%: 677,74–785,85`).
-- **Anual:** `2015: 42` · `2016: 25` · `2017: 14` · `2018: 44` · `2019: 42` · `2020: 44` · `2021: 75` · `2022: 95` · `2023: 94` · `2024: 115` · **`2025: 125`**. Episódios depressivos (`F32–F33`): `282` (`supr.` plausível); sexo feminino `63,1%` (`80,9%` em `F32–F33`); urgência `93,8%`; retenção local `>99%`; óbitos hospitalares `0`; `X60–X84: 28` (`11` plausíveis, camada isolada); `F012: 17` registros em auditoria forense.
+- **Anual:** `2015: 42` · `2016: 25` · `2017: 14` · `2018: 44` · `2019: 42` · `2020: 44` · `2021: 75` · `2022: 95` · `2023: 94` · `2024: 115` · **`2025: 125`**. Episódios depressivos (`F32–F33`): `282` (`supr.` plausível); sexo feminino `63,1%` (`80,9%` em `F32–F33`); urgência `93,8%`; retenção local suprimida (agregada); óbitos hospitalares `0`; `X60–X84: 28` (`11` plausíveis, camada isolada); `F012: 17` registros em auditoria forense.
 - **Coorte 2024:** `5.281` AIHs aceitas `0–17a` → `115` Cap. V (`15–17a: 74`, `64,3%`; categoria líder `F32` suprimida protegendo quebras `<5`; `F329: 20`).
-- **Piloto (`RDMG2401.dbc`):** `122.143` brutas → `2.803` MOC → `407` `0–17a` (`Cap. V = 10`, `X60–X84 = 0`, permanência média `4,20d`).
+- **Piloto (`RDMG2401.dbc`):** `122.143` brutas → `2.803` MOC → `407` `0–17a` (`Cap. V = 10`, `X60–X84 = <5`, permanência média `4,20d`).
 - **Relatórios:** [`docs/historical_2015_2025_report.md`](./docs/historical_2015_2025_report.md) · [`docs/annual_2024_report.md`](./docs/annual_2024_report.md) · [`docs/CID10_SEMANTIC_AND_F01_REPORT.md`](./docs/CID10_SEMANTIC_AND_F01_REPORT.md).
 
 </details>
@@ -158,7 +158,7 @@ Acompanhar AIHs `B34.2` (`72/72m`, controle `2015–2019 = 0`, `U07.1/U07.2 = 0`
 - **Sem incidência, prevalência, risco ou causalidade:** apenas produção hospitalar do SUS; **`X60–X84 ≠ tentativa confirmada de suicídio`**; **`B34.2`** não equivale a confirmação laboratorial de COVID-19 (`SIVEP-Gripe`).
 - **Fronteira residência × ocorrência:** residentes mineiros internados em outros estados não constam em `RDMG*.dbc` e não são estimados.
 - **Raça/cor (`RACA_COR`):** `RACACOR.CNV` oficial arquivado (`SHA-256: 9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a529b131e63f7`); troca `03`/`04` corrigida. Completude: `A = 89,51%`, `B = 81,58%`, `C = 81,94%`. Nenhum denominador IBGE por raça/cor é aplicado.
-- **Defasagem 2025, privacidade e custo:** `2025-10..12` provisório; `<5` protege `1–4` (`lt5_includes_zero = false`); `VAL_TOT` é valor nominal faturado (`33,71%` preenchido em A).
+- **Defasagem 2025, privacidade e custo:** `2025-10..12` provisório; `<5` protege **`0–4`** (`lt5_includes_zero = true`, zero incluído junto a vizinho suprimido; intervalo completo `[0, 4]`); `VAL_TOT` é valor nominal faturado (`33,71%` preenchido em A). Ver [Escopo de Exposição Histórica](./docs/HISTORICAL_EXPOSURE_SCOPE.md).
 - **Terminologia ECA (`Lei 8.069/1990`):** o recorte `0–17` é chamado estritamente de **`crianças e adolescentes de 0 a 17 anos`** (`infantojuvenil`).
 
 ---
@@ -219,4 +219,4 @@ python -m acquisition.cli serve-dashboard --port 8080
   - **Referência Legada (proveniência):** `media_1797967364202_2fc2e0ad.jpg` (`209.329` B, SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c`).
 - **Revistas-Alvo como Régua de Rigor** *(parâmetro de qualidade, não promessa de publicação):* *Epidemiologia e Serviços de Saúde*; *Cadernos de Saúde Pública*; *Revista de Saúde Pública*; *Jornal de Pediatria*; *Revista Brasileira de Epidemiologia*; *BMC Public Health*; *PLOS ONE*; *BMJ Open*; *The Lancet Child & Adolescent Health*; *Pediatrics*.
 - **Licença, Segurança e Autoria:** **Apache-2.0** ([`LICENSE`](./LICENSE)) · [`SECURITY.md`](./SECURITY.md) · [`AUTHORS.md`](./AUTHORS.md) · [`COPYRIGHT.md`](./COPYRIGHT.md) · [`PROJECT_ORIGIN.md`](./PROJECT_ORIGIN.md) · [`INTELLECTUAL_PROPERTY.md`](./INTELLECTUAL_PROPERTY.md) · [`CREATOR_GLOSSARY.md`](./CREATOR_GLOSSARY.md).
-- **Diário em 1ª Pessoa e Histórico:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entradas `1–81` revisadas e aprovadas pelo autor; Entrada `82` pendente de revisão · [PDF PT](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [PDF EN](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).
+- **Diário em 1ª Pessoa e Histórico:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entradas `1–81` revisadas e aprovadas pelo autor; Entradas `82–83` pendentes de revisão · [PDF PT](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [PDF EN](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).

@@ -109,7 +109,7 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     assert "idAttr: 'execSummaryModePanel', useNeon: true" in ws
     assert "Resumo executivo integrado: três nichos, de 0 a 17 anos" in ws
     assert "Resumo Técnico & Auditoria · Pipeline, Definições e Pendências" in ws
-    assert "lt5_includes_zero = false" in ws
+    assert "lt5_includes_zero = true" in ws
     assert "MODO TÉCNICO ATIVO EM TODO O PAINEL" in ws
     assert "assets/brand/triad-seal-official-reference.jpg" in _read("assets/js/triad-seal.js")
     assert Path("assets/brand/triad-seal-official-reference.jpg").exists()

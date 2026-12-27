@@ -221,40 +221,63 @@ def dedup_with_residence_audit(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str
     }
 
 
-def _safe_cell(val: int) -> Dict[str, Any]:
-    if 1 <= val <= 4:
+def _safe_cell(val: int, has_suppressed_neighbor: bool = False) -> Dict[str, Any]:
+    if (1 <= val <= 4) or (has_suppressed_neighbor and val == 0):
         return {"count": None, "display": "<5", "suppressed": True, "reason": "primary_lt5"}
     return {"count": int(val), "display": str(int(val)), "suppressed": False, "reason": None}
 
 
+def _partition_has_interval_leak_0_4(out: Dict[str, Dict[str, Any]], total: int) -> bool:
+    """Verify full [0, 4] feasible interval for every '<5' cell under BOTH M1 (supr.>=0) and M2 (supr.>=5)."""
+    sup_keys = [k for k, c in out.items() if c.get("suppressed")]
+    if not sup_keys:
+        return False
+    # Amendment C: zero is never shown separately in a breakdown with a suppressed neighbor
+    if any(not c.get("suppressed") and c.get("count") == 0 for c in out.values()):
+        return True
+    if len(sup_keys) == 1:
+        return True
+    known_sum = sum(int(c["count"]) for c in out.values() if not c.get("suppressed") and c.get("count") is not None)
+    rem = int(total) - known_sum
+    prim_cnt = sum(1 for k in sup_keys if out[k].get("display") == "<5")
+    comp_cnt = len(sup_keys) - prim_cnt
+    if comp_cnt * 5 > rem:
+        return True
+    if prim_cnt > 0:
+        for supr_lo in (0, 5):
+            lo_i = 0 if comp_cnt >= 1 else max(0, rem - (prim_cnt - 1) * 4)
+            hi_i = min(4, rem - comp_cnt * supr_lo)
+            if lo_i > 0 or hi_i < 4:
+                return True
+    return False
+
+
 def _suppress_partition(raw: Dict[str, int]) -> Dict[str, Dict[str, Any]]:
+    """Apply Amendment C/D/E suppression: '<5' covers 0-4 whenever any cell is suppressed, guaranteeing [0, 4] under M1+M2."""
     keys = list(raw.keys())
-    small = [k for k in keys if 1 <= int(raw[k]) <= 4]
-    comp_key: Optional[str] = None
-    suppress_all = False
-    if len(small) == 1:
-        cands = sorted(((int(raw[k]), k) for k in keys if k not in small and int(raw[k]) >= 5))
-        if cands:
-            comp_key = cands[0][1]
-        else:
-            suppress_all = True
-    elif len(small) >= 2:
-        ssum = sum(int(raw[k]) for k in small)
-        if ssum in (len(small), 4 * len(small)):
-            cands = sorted(((int(raw[k]), k) for k in keys if k not in small and int(raw[k]) >= 5))
-            if cands:
-                comp_key = cands[0][1]
-            else:
-                suppress_all = True
+    total = sum(int(raw[k]) for k in keys)
+    has_1_4 = any(1 <= int(raw[k]) <= 4 for k in keys)
     out: Dict[str, Dict[str, Any]] = {}
     for k in keys:
         v = int(raw[k])
-        if 1 <= v <= 4:
+        if (1 <= v <= 4) or (has_1_4 and v == 0):
             out[k] = {"count": None, "display": "<5", "suppressed": True, "reason": "primary_lt5"}
-        elif k == comp_key or (suppress_all and k not in small):
-            out[k] = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
         else:
             out[k] = {"count": v, "display": str(v), "suppressed": False, "reason": None}
+    while _partition_has_interval_leak_0_4(out, total):
+        zeros = [k for k in keys if not out[k]["suppressed"] and int(raw[k]) == 0]
+        if zeros:
+            for k in zeros:
+                out[k] = {"count": None, "display": "<5", "suppressed": True, "reason": "primary_lt5"}
+            continue
+        cands = [(int(raw[k]), k) for k in keys if not out[k]["suppressed"] and int(raw[k]) >= 5]
+        if not cands:
+            for k in keys:
+                if not out[k]["suppressed"]:
+                    out[k] = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
+            break
+        cands.sort(key=lambda item: (0 if item[0] >= 9 else 1, item[0] if item[0] >= 9 else -item[0], item[1]))
+        out[cands[0][1]] = {"count": None, "display": "supr.", "suppressed": True, "reason": "complementary"}
     return out
 
 
@@ -335,8 +358,8 @@ def build_mg_residence_occurrence_summary(
     return {
         "study_label": study_label,
         "labels": MANDATORY_LABELS,
-        "lt5_includes_zero": False,
-        "zero_policy_note": "True zero (0) is displayed explicitly when no small-cell complement is exposed; '<5' strictly means integer counts 1–4.",
+        "lt5_includes_zero": True,
+        "zero_policy_note": "'<5' includes integer counts 0–4 whenever any cell in the breakdown is suppressed; standalone '0' appears only for structural pre-pandemic boundaries (2015–2019 in C), QA audit counts, or breakdowns with zero suppressed neighbors.",
         "dedup_audit": {
             "dedup_before_classification": bool(dedup_audit["dedup_before_classification"]),
             "tie_break_rule": dedup_audit["tie_break_rule"],
@@ -409,8 +432,8 @@ def build_moc_residence_occurrence_summary(
         res_in_moc_cell = _safe_cell(res_in_moc)
         res_out_moc_cell = _safe_cell(res_out_moc)
 
-    n_other_uf_cell = _safe_cell(n_other_uf)
-    n_unk_cell = _safe_cell(n_unk)
+    n_other_uf_cell = _safe_cell(n_other_uf, has_suppressed_neighbor=cross_surface_lt5)
+    n_unk_cell = _safe_cell(n_unk, has_suppressed_neighbor=cross_surface_lt5)
     completeness_pct = round(((a_occ_total - n_unk) / a_occ_total) * 100.0, 2) if a_occ_total > 0 else 100.0
     diff_occ_minus_res = a_occ_total - a_res_total
     diff_pct_vs_res = round((diff_occ_minus_res / a_res_total) * 100.0, 2) if a_res_total > 0 else 0.0
@@ -418,7 +441,8 @@ def build_moc_residence_occurrence_summary(
     return {
         "study_label": "study_a_pediatric_mh",
         "labels": MANDATORY_LABELS,
-        "lt5_includes_zero": False,
+        "lt5_includes_zero": True,
+        "zero_policy_note": "'<5' includes integer counts 0–4 whenever any cell in the breakdown is suppressed; standalone '0' appears only for structural pre-pandemic boundaries (2015–2019 in C), QA audit counts, or breakdowns with zero suppressed neighbors.",
         "reconciliation_exact_zero": True,
         "dedup_audit_residence": {
             "duplicate_naih_rows": _safe_cell(int(dedup_audit_res["duplicate_naih_rows"])),

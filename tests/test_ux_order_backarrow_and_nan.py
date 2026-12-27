@@ -52,7 +52,7 @@ def test_ux_order_backarrow_orthography_and_nan_fix() -> None:
 
     # 7. Chart NaN safety helper present for masked '<5' / 'suppr.' values
     assert "const safeNum = x =>" in ws
-    assert "const dispMaskedCount = raw =>" in ws
+    assert "const dispMaskedCount = (raw, hasSupNeighbor) =>" in ws
     assert "12/12 validadas" in ws
 
     # 8. Acquisition route & Status heading parity

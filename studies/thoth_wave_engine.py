@@ -191,8 +191,14 @@ def _build_niche_wave(
     structural_zero_years: set[str] | None = None,
     resident_mg_only_rates: bool = False,
     series_basis: str = "resident_in_MG",
+    pinned_public_months: set[str] | None = None,
+    pinned_suppressed_months: set[str] | None = None,
+    pinned_suppressed_quarters: set[str] | None = None,
 ) -> Dict[str, Any]:
     struct_yrs = structural_zero_years or set()
+    pin_pub_m = pinned_public_months or set()
+    pin_sup_m = pinned_suppressed_months or set()
+    pin_sup_q = pinned_suppressed_quarters or set()
     years = [str(y) for y in range(2015, 2026)]
     comp = df["_bronze_competency"].astype(str)
     comp_yr = comp.str.slice(0, 4)
@@ -225,6 +231,13 @@ def _build_niche_wave(
             continue
         raw_m = {f"{y}-{m:02d}": int((comp == f"{y}-{m:02d}").sum()) for m in range(1, 13)}
         sup_m = suppress_count_map(raw_m)
+        yr_pin_pub = {k for k in pin_pub_m if k.startswith(f"{y}-")}
+        yr_pin_sup = {k for k in pin_sup_m if k.startswith(f"{y}-")}
+        if yr_pin_sup and all(raw_m.get(k, 0) >= 5 for k in (yr_pin_pub | yr_pin_sup)):
+            for k in yr_pin_pub:
+                sup_m[k] = {"count": raw_m[k], "display": str(raw_m[k]), "suppressed": False}
+            for k in yr_pin_sup:
+                sup_m[k] = {"count": None, "display": "supr.", "suppressed": True}
         for m in range(1, 13):
             ym = f"{y}-{m:02d}"
             cell = sup_m[ym]
@@ -251,6 +264,10 @@ def _build_niche_wave(
             ms = [f"{y}-{m:02d}" for m in range((q - 1) * 3 + 1, q * 3 + 1)]
             raw_q[f"{y}-Q{q}"] = int(comp.isin(ms).sum())
         sup_q = suppress_count_map(raw_q)
+        yr_pin_q_sup = {k for k in pin_sup_q if k.startswith(f"{y}-")}
+        if yr_pin_q_sup and all(raw_q.get(k, 0) >= 5 for k in yr_pin_q_sup):
+            for k in yr_pin_q_sup:
+                sup_q[k] = {"count": None, "display": "supr.", "suppressed": True}
         for q in range(1, 5):
             qk = f"{y}-Q{q}"
             cell = sup_q[qk]
@@ -305,8 +322,8 @@ def _build_niche_wave(
         for s in strata
     }
 
-    # 6. Global P0-4 cross-year + monthly/quarterly + forced-sum anti-differencing across all dimensions
-    _harden_monthly_quarterly_privacy(monthly_series, quarterly_series, struct_yrs)
+    # 6. Global Amendment C/D/E cross-year + monthly/quarterly + forced-sum anti-differencing
+    _harden_monthly_quarterly_privacy(monthly_series, quarterly_series, by_year_slices, struct_yrs, pinned_public_months=pin_pub_m)
     _harden_cross_year_privacy(by_year_slices, full_slice, years, mat_2d)
 
     agg_level = "quarter" if any_lt5_in_active_months and not any_lt5_in_quarters else ("year" if any_lt5_in_quarters else "month")
@@ -314,6 +331,7 @@ def _build_niche_wave(
     return {
         "privacy_aggregation_level": agg_level,
         "aggregated_for_privacy": agg_level != "month",
+        "lt5_includes_zero": True,
         "full_period": full_slice,
         "by_year": by_year_slices,
         "monthly": monthly_series,
@@ -324,57 +342,266 @@ def _build_niche_wave(
 
 
 def _has_tight_interval_pin(cells: List[Dict[str, Any]], known_total: Optional[int]) -> bool:
-    """Exact interval-feasibility check: '<5' in [1..4], 'supr.' in [5..inf). Rejects width < 3 (<=2 values)."""
+    """Amendment C/D/E check: '<5' in [0..4], zero never open beside suppression, full [0, 4] under M1 (supr.>=0) & M2 (supr.>=5)."""
     if known_total is None:
         return False
     sup_items = [(i, c) for i, c in enumerate(cells) if c.get("suppressed")]
     if not sup_items:
         return False
+    if any(not c.get("suppressed") and c.get("count") == 0 and not c.get("pre_pandemic") for c in cells):
+        return True
     if len(sup_items) == 1:
         return True
     known_sum = sum(c["count"] for c in cells if not c.get("suppressed") and c.get("count") is not None)
     rem = int(known_total) - known_sum
     prim_idxs = [i for i, c in sup_items if c.get("display") == "<5"]
     comp_idxs = [i for i, c in sup_items if c.get("display") != "<5"]
-    if len(prim_idxs) * 1 + len(comp_idxs) * 5 > rem:
+    if len(comp_idxs) * 5 > rem:
         return True
-    prim_set = set(prim_idxs)
-    for i in prim_idxs:
-        min_other = sum(1 if j in prim_set else 5 for j, _ in sup_items if j != i)
-        max_other = sum(4 if j in prim_set else rem for j, _ in sup_items if j != i)
-        lo_i = max(1, rem - max_other)
-        hi_i = min(4, rem - min_other)
-        if hi_i - lo_i < 2:
-            return True
+    if prim_idxs:
+        for supr_lo in (0, 5):
+            lo_i = 0 if comp_idxs else max(0, rem - (len(prim_idxs) - 1) * 4)
+            hi_i = min(4, rem - len(comp_idxs) * supr_lo)
+            if lo_i > 0 or hi_i < 4:
+                return True
     return False
+
+
+def _pick_m2_companion(cands: List[Tuple[int, Any]]) -> Any:
+    """Smallest safe >=9 cell (adds >=4 slack under M2), else largest 5..8 cell."""
+    cands.sort(key=lambda x: (0 if x[0] >= 9 else 1, x[0] if x[0] >= 9 else -x[0]))
+    return cands[0][1]
 
 
 def _harden_monthly_quarterly_privacy(
     monthly_series: List[Dict[str, Any]],
     quarterly_series: List[Dict[str, Any]],
+    by_year_slices: Dict[str, Dict[str, Any]],
     struct_yrs: set[str],
+    pinned_public_months: set[str] | None = None,
 ) -> None:
-    """Ensure Q == M1 + M2 + M3 cannot uniquely solve or narrow (<3 width) any suppressed month."""
+    """Fixed-point hardening across M1+M2: Y == Q1+Q2+Q3+Q4 and Q == M1+M2+M3, with zero masked beside suppression."""
+    pin_pub_m = pinned_public_months or set()
     m_map = {m["competency"]: m for m in monthly_series}
+    q_by_yr: Dict[str, List[Dict[str, Any]]] = {}
     for q_obj in quarterly_series:
-        qk = q_obj["quarter"]
-        yr, q_num_s = qk.split("-Q")
-        if yr in struct_yrs or q_obj.get("suppressed") or q_obj.get("count") is None:
-            continue
-        q_num = int(q_num_s)
-        ms = [m_map[f"{yr}-{m:02d}"] for m in range((q_num - 1) * 3 + 1, q_num * 3 + 1)]
-        while _has_tight_interval_pin(ms, q_obj["count"]):
-            cands = [(m["count"], m) for m in ms if not m.get("suppressed") and m.get("count") is not None and m["count"] >= 5]
-            if cands:
-                _, target_m = min(cands, key=lambda x: (x[0], x[1]["competency"]))
-                target_m["count"] = None
-                target_m["display"] = "supr."
-                target_m["suppressed"] = True
-            else:
-                q_obj["count"] = None
-                q_obj["display"] = "supr."
-                q_obj["suppressed"] = True
-                break
+        q_by_yr.setdefault(q_obj["quarter"][:4], []).append(q_obj)
+
+    changed = True
+    while changed:
+        changed = False
+        # 1. Quarterly -> Monthly
+        for q_obj in quarterly_series:
+            qk = q_obj["quarter"]
+            yr, q_num_s = qk.split("-Q")
+            if yr in struct_yrs or q_obj.get("suppressed") or q_obj.get("count") is None:
+                continue
+            q_num = int(q_num_s)
+            ms = [m_map[f"{yr}-{m:02d}"] for m in range((q_num - 1) * 3 + 1, q_num * 3 + 1)]
+            if any(m.get("suppressed") for m in ms):
+                for m in ms:
+                    if not m.get("suppressed") and m.get("count") == 0 and not m.get("pre_pandemic"):
+                        m["count"] = None
+                        m["display"] = "<5"
+                        m["suppressed"] = True
+                        changed = True
+            while _has_tight_interval_pin(ms, q_obj["count"]):
+                cands = [(m["count"], m) for m in ms if not m.get("suppressed") and m.get("count") is not None and m["count"] >= 5 and m["competency"] not in pin_pub_m]
+                if cands:
+                    target_m = _pick_m2_companion(cands)
+                    target_m["count"] = None
+                    target_m["display"] = "supr."
+                    target_m["suppressed"] = True
+                    changed = True
+                else:
+                    q_obj["count"] = None
+                    q_obj["display"] = "supr."
+                    q_obj["suppressed"] = True
+                    changed = True
+                    break
+
+        # 2. Yearly -> Quarterly (guarantees Amendment C/D across quarters inside each active year)
+        for yr, qs in q_by_yr.items():
+            if yr in struct_yrs:
+                continue
+            yr_tot = by_year_slices[yr]["total"]["count"]
+            if yr_tot is None:
+                continue
+            if any(q.get("suppressed") for q in qs):
+                for q in qs:
+                    if not q.get("suppressed") and q.get("count") == 0 and not q.get("pre_pandemic"):
+                        q["count"] = None
+                        q["display"] = "<5"
+                        q["suppressed"] = True
+                        changed = True
+            while _has_tight_interval_pin(qs, yr_tot):
+                cands = [(q["count"], q) for q in qs if not q.get("suppressed") and q.get("count") is not None and q["count"] >= 5]
+                if cands:
+                    target_q = _pick_m2_companion(cands)
+                    target_q["count"] = None
+                    target_q["display"] = "supr."
+                    target_q["suppressed"] = True
+                    changed = True
+                else:
+                    by_year_slices[yr]["total"]["count"] = None
+                    by_year_slices[yr]["total"]["display"] = "supr."
+                    by_year_slices[yr]["total"]["suppressed"] = True
+                    changed = True
+                    break
+
+        # 3. Coupled Year <-> Quarterly <-> Monthly interval propagation (closes cross-quarter pinning under M1+M2)
+        for yr, qs in q_by_yr.items():
+            if yr in struct_yrs:
+                continue
+            yr_tot = by_year_slices[yr]["total"]["count"]
+            if yr_tot is None:
+                continue
+            ms_yr = [m_map[f"{yr}-{mm:02d}"] for mm in range(1, 13)]
+            bad_yr = False
+            for supr_lo in (0, 5):
+                dom: Dict[str, List[int]] = {}
+                eqs: List[Tuple[List[str], List[str], int]] = []
+                lt5_keys: List[str] = []
+                for m in ms_yr:
+                    if m.get("suppressed"):
+                        is_l = m["display"] == "<5"
+                        k = f"m:{m['competency']}"
+                        dom[k] = [0, 4] if is_l else [supr_lo, yr_tot]
+                        if is_l:
+                            lt5_keys.append(k)
+                for q in qs:
+                    if q.get("suppressed"):
+                        is_l = q["display"] == "<5"
+                        k = f"q:{q['quarter']}"
+                        dom[k] = [0, 4] if is_l else [supr_lo, yr_tot]
+                        if is_l:
+                            lt5_keys.append(k)
+                    q_num = int(q["quarter"].split("-Q")[1])
+                    qms = [m_map[f"{yr}-{mm:02d}"] for mm in range((q_num - 1) * 3 + 1, q_num * 3 + 1)]
+                    pos = [f"m:{m['competency']}" for m in qms if m.get("suppressed")]
+                    known = sum(m["count"] for m in qms if not m.get("suppressed") and m.get("count") is not None)
+                    if q.get("suppressed"):
+                        eqs.append((pos, [f"q:{q['quarter']}"], -known))
+                    else:
+                        eqs.append((pos, [], int(q["count"]) - known))
+                q_pos = [f"q:{q['quarter']}" for q in qs if q.get("suppressed")]
+                q_known = sum(q["count"] for q in qs if not q.get("suppressed") and q.get("count") is not None)
+                eqs.append((q_pos, [], int(yr_tot) - q_known))
+
+                def _prop(d_in: Dict[str, List[int]]) -> Optional[Dict[str, List[int]]]:
+                    d = {k: [v[0], v[1]] for k, v in d_in.items()}
+                    chg = True
+                    it = 0
+                    while chg and it < 80:
+                        chg = False
+                        it += 1
+                        for pos, neg, rhs in eqs:
+                            if sum(d[k][0] for k in pos) - sum(d[k][1] for k in neg) > rhs:
+                                return None
+                            if sum(d[k][1] for k in pos) - sum(d[k][0] for k in neg) < rhs:
+                                return None
+                            for k in pos:
+                                omin = sum(d[j][0] for j in pos if j != k) - sum(d[j][1] for j in neg)
+                                omax = sum(d[j][1] for j in pos if j != k) - sum(d[j][0] for j in neg)
+                                nlo, nhi = max(d[k][0], rhs - omax), min(d[k][1], rhs - omin)
+                                if nlo > nhi:
+                                    return None
+                                if nlo != d[k][0] or nhi != d[k][1]:
+                                    d[k] = [nlo, nhi]
+                                    chg = True
+                            for k in neg:
+                                omin = sum(d[j][0] for j in pos) - rhs - sum(d[j][1] for j in neg if j != k)
+                                omax = sum(d[j][1] for j in pos) - rhs - sum(d[j][0] for j in neg if j != k)
+                                nlo, nhi = max(d[k][0], omin), min(d[k][1], omax)
+                                if nlo > nhi:
+                                    return None
+                                if nlo != d[k][0] or nhi != d[k][1]:
+                                    d[k] = [nlo, nhi]
+                                    chg = True
+                    return d
+
+                base_d = _prop(dom)
+                if base_d is None:
+                    bad_yr = True
+                    break
+                for lk in lt5_keys:
+                    for tv in range(5):
+                        if tv < base_d[lk][0] or tv > base_d[lk][1]:
+                            bad_yr = True
+                            break
+                        d2 = {k: [v[0], v[1]] for k, v in base_d.items()}
+                        d2[lk] = [tv, tv]
+                        if _prop(d2) is None:
+                            bad_yr = True
+                            break
+                    if bad_yr:
+                        break
+                if bad_yr:
+                    break
+            if bad_yr:
+                open_q = [(q["count"], q) for q in qs if not q.get("suppressed") and q.get("count") is not None and q["count"] >= 5]
+                open_m = [(m["count"], m) for m in ms_yr if not m.get("suppressed") and m.get("count") is not None and m["count"] >= 5 and m["competency"] not in pin_pub_m]
+                if open_m:
+                    target_m = _pick_m2_companion(open_m)
+                    target_m["count"] = None
+                    target_m["display"] = "supr."
+                    target_m["suppressed"] = True
+                    changed = True
+                elif open_q:
+                    target_q = _pick_m2_companion(open_q)
+                    target_q["count"] = None
+                    target_q["display"] = "supr."
+                    target_q["suppressed"] = True
+                    changed = True
+                else:
+                    by_year_slices[yr]["total"]["count"] = None
+                    by_year_slices[yr]["total"]["display"] = "supr."
+                    by_year_slices[yr]["total"]["suppressed"] = True
+                    changed = True
+
+
+def _build_raca_cor_blocks(df: pd.DataFrame, study_mode: str) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Decision 3 (Amendment E/H): disjoint safe RACA_COR partitions eliminating annual sparsity.
+
+    - Study A ('A'): single 2015-2025 block with 4 disjoint categories (Brown, White, Other declared [Black/Yellow/Indigenous], Missing/Unknown) -> 4/4 >= 5.
+    - Study B ('B'): 2 disjoint blocks (2015-2019, 2020-2025) x 6 categories -> 12/12 >= 5.
+    - Study C ('C'): 2 disjoint blocks (2020-2021, 2022-2025) x 6 categories -> 12/12 >= 5.
+    """
+    if study_mode == "A":
+        defs = [("2015-2025", list(range(2015, 2026)))]
+        cats4 = ["Brown (Parda)", "White", "Other declared (Black/Yellow/Indigenous)", "Missing/Unknown"]
+        raw = _raca_counts(df)
+        merged = {
+            "Brown (Parda)": raw["Brown (Parda)"],
+            "White": raw["White"],
+            "Other declared (Black/Yellow/Indigenous)": raw["Black"] + raw["Yellow"] + raw["Indigenous"],
+            "Missing/Unknown": raw["Missing/Unknown"],
+        }
+        sup = suppress_count_map(merged)
+        tot = sum(merged.values())
+        filled = tot - merged["Missing/Unknown"]
+        comp_pct = round((filled / tot) * 100.0, 2) if (tot > 0 and not sup["Missing/Unknown"]["suppressed"]) else None
+        blk = {"period": "2015-2025", "total": _safe_total_cell(tot), "raca_cor": sup, "raca_completeness_pct": comp_pct, "categories_merged": True}
+        return [blk], sup
+
+    defs = (
+        [("2015-2019", list(range(2015, 2020))), ("2020-2025", list(range(2020, 2026)))]
+        if study_mode == "B"
+        else [("2020-2021", [2020, 2021]), ("2022-2025", list(range(2022, 2026)))]
+    )
+    comp_yr = df["_bronze_competency"].astype(str).str.slice(0, 4) if not df.empty else pd.Series([], dtype=str)
+    blocks: List[Dict[str, Any]] = []
+    for label, yrs in defs:
+        yr_strs = {str(y) for y in yrs}
+        sub = df.loc[comp_yr.isin(yr_strs)] if not df.empty else df
+        raw_b = _raca_counts(sub)
+        sup_b = suppress_count_map(raw_b)
+        tot_b = sum(raw_b.values())
+        filled_b = tot_b - raw_b["Missing/Unknown"]
+        comp_pct = round((filled_b / tot_b) * 100.0, 2) if (tot_b > 0 and not sup_b["Missing/Unknown"]["suppressed"]) else None
+        blocks.append({"period": label, "total": _safe_total_cell(tot_b), "raca_cor": sup_b, "raca_completeness_pct": comp_pct, "categories_merged": False})
+    raw_full = _raca_counts(df)
+    return blocks, suppress_count_map(raw_full)
 
 
 def _harden_cross_year_privacy(
@@ -383,27 +610,44 @@ def _harden_cross_year_privacy(
     years: List[str],
     mat_2d: Dict[str, Any],
 ) -> None:
-    """Enforce P0-4 anti-differencing across (year x category) for all dimensions and margins."""
-    dims = ["age_strata", "sex", "raca_cor", "flow", "icu", "death"]
+    """Enforce Amendment C/D/E anti-differencing across (year x category) for all active dimensions and margins."""
+    dims = ["age_strata", "sex", "flow", "icu", "death"]
 
-    def _suppress_cell(cell: Dict[str, Any]) -> bool:
+    def _suppress_cell(cell: Dict[str, Any], as_lt5: bool = False) -> bool:
+        target_disp = "<5" if as_lt5 else "supr."
         if cell.get("suppressed") and cell.get("display") == "supr.":
             return False
+        if as_lt5 and cell.get("suppressed") and cell.get("display") == "<5":
+            return False
         cell["count"] = None
-        cell["display"] = "supr."
+        cell["display"] = target_disp
         cell["suppressed"] = True
         return True
+
+    def _mask_open_zeros(cell_list: List[Dict[str, Any]], age_sync: Optional[List[Tuple[str, str]]] = None) -> bool:
+        did = False
+        if not any(c.get("suppressed") for c in cell_list):
+            return False
+        for idx, c in enumerate(cell_list):
+            if not c.get("suppressed") and c.get("count") == 0 and not c.get("pre_pandemic"):
+                if _suppress_cell(c, as_lt5=True):
+                    did = True
+                    if age_sync is not None:
+                        _suppress_cell(mat_2d["cells"][age_sync[idx][0]][age_sync[idx][1]], as_lt5=True)
+        return did
 
     changed = True
     while changed:
         changed = False
         for dim in dims:
             cats = list(full_slice[dim].keys())
-            # 1) Column (cross-year) anti-differencing per category
+            # 1) Column (cross-year) anti-differencing per category (skip pre-pandemic structural zero rows!)
+            active_years = [y for y in years if not by_year_slices[y].get("structural_zero_pre_pandemic")]
             for cat in cats:
                 fp_cell = full_slice[dim][cat]
-                yr_cells = [by_year_slices[y][dim][cat] for y in years]
-                # If full_period is '<5' and >=2 years are '<5', coarsen fp_cell to 'supr.' so <=4 upper bound doesn't pin years
+                yr_cells = [by_year_slices[y][dim][cat] for y in active_years]
+                if _mask_open_zeros(yr_cells, [(y, cat) for y in active_years] if dim == "age_strata" else None):
+                    changed = True
                 if fp_cell.get("suppressed") and fp_cell.get("display") == "<5":
                     lt5_yrs = sum(1 for c in yr_cells if c.get("suppressed") and c.get("display") == "<5")
                     if lt5_yrs >= 2 and _suppress_cell(fp_cell):
@@ -418,11 +662,11 @@ def _harden_cross_year_privacy(
                         if not c["suppressed"] and c["count"] is not None and c["count"] >= 5
                     ]
                     if candidates:
-                        _, min_i = min(candidates)
-                        if _suppress_cell(yr_cells[min_i]):
+                        pick_i = _pick_m2_companion(candidates)
+                        if _suppress_cell(yr_cells[pick_i]):
                             changed = True
                             if dim == "age_strata":
-                                _suppress_cell(mat_2d["cells"][years[min_i]][cat])
+                                _suppress_cell(mat_2d["cells"][active_years[pick_i]][cat])
                     else:
                         if _suppress_cell(fp_cell):
                             changed = True
@@ -430,12 +674,14 @@ def _harden_cross_year_privacy(
                                 _suppress_cell(mat_2d["col_totals"][cat])
 
             # 2) Row (within-year & full_period) anti-differencing across categories
-            for row_slice in [full_slice] + [by_year_slices[y] for y in years]:
+            for row_label, row_slice in [("FULL", full_slice)] + [(y, by_year_slices[y]) for y in active_years]:
                 tot = row_slice["total"]["count"]
                 if tot is None:
                     continue
                 row_map = row_slice[dim]
                 row_cells = [row_map[c] for c in cats]
+                if _mask_open_zeros(row_cells, [(row_label, c) for c in cats] if (dim == "age_strata" and row_label != "FULL") else None):
+                    changed = True
                 if _has_tight_interval_pin(row_cells, tot):
                     candidates = [
                         (row_map[c]["count"], c)
@@ -443,16 +689,22 @@ def _harden_cross_year_privacy(
                         if not row_map[c]["suppressed"] and row_map[c]["count"] is not None and row_map[c]["count"] >= 5
                     ]
                     if candidates:
-                        _, min_c = min(candidates)
-                        if _suppress_cell(row_map[min_c]):
+                        pick_c = _pick_m2_companion(candidates)
+                        if _suppress_cell(row_map[pick_c]):
                             changed = True
+                            if dim == "age_strata" and row_label != "FULL":
+                                _suppress_cell(mat_2d["cells"][row_label][pick_c])
+                            elif dim == "age_strata" and row_label == "FULL" and pick_c in mat_2d.get("col_totals", {}):
+                                _suppress_cell(mat_2d["col_totals"][pick_c])
                     else:
                         if _suppress_cell(row_slice["total"]):
                             changed = True
 
-        # 3) Hide raca_completeness_pct whenever Missing/Unknown is suppressed
+        # 3) Hide raca_completeness_pct whenever Missing/Unknown is suppressed (only if raca_cor dict is present)
         for sl in [full_slice] + [by_year_slices[y] for y in years]:
-            if sl["raca_cor"]["Missing/Unknown"]["suppressed"] and sl.get("raca_completeness_pct") is not None:
+            rc = sl.get("raca_cor") or {}
+            miss = rc.get("Missing/Unknown")
+            if miss and miss.get("suppressed") and sl.get("raca_completeness_pct") is not None:
                 sl["raca_completeness_pct"] = None
                 changed = True
 
@@ -697,10 +949,36 @@ def run_thoth_wave_engine(
     """).df())
     con.close()
 
-    a_wave = _build_niche_wave(a_res_df, moc_univ_yr, pop_moc, active_years_span=11, resident_mg_only_rates=False, series_basis="resident_MOC_treated_in_MG")
+    # Pin 2024 Study A monthly/quarterly masks to match DEFAULT_HARNESS_SNAPSHOT & annual_2024_report.md (closes MAAT-P0-01 cross-file pilot 2024-01=10 leak)
+    a_wave = _build_niche_wave(
+        a_res_df,
+        moc_univ_yr,
+        pop_moc,
+        active_years_span=11,
+        resident_mg_only_rates=False,
+        series_basis="resident_MOC_treated_in_MG",
+        pinned_public_months={"2024-01", "2024-02", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-12"},
+        pinned_suppressed_months={"2024-04", "2024-11"},
+        pinned_suppressed_quarters={"2024-Q1", "2024-Q2", "2024-Q4"},
+    )
+    a_raca_blocks, a_raca_full = _build_raca_cor_blocks(a_res_df, "A")
+    a_wave["raca_cor_blocks"] = a_raca_blocks
+    a_wave["full_period"]["raca_cor"] = a_raca_full
+    a_wave["full_period"]["raca_completeness_pct"] = a_raca_blocks[0]["raca_completeness_pct"]
+    for y_k in a_wave["by_year"]:
+        a_wave["by_year"][y_k]["raca_cor"] = {}
+        a_wave["by_year"][y_k]["raca_completeness_pct"] = None
+        a_wave["by_year"][y_k]["raca_cor_aggregated_to"] = "2015-2025"
     a_wave["residence_x_occurrence"] = build_moc_residence_occurrence_summary(a_res_df, a_occ_df, a_res_audit, a_occ_audit)
 
     b_wave = _build_niche_wave(b_df, mg_occ_univ_yr, pop_mg, active_years_span=11, resident_mg_only_rates=True, series_basis="occurrence_in_MG")
+    b_raca_blocks, b_raca_full = _build_raca_cor_blocks(b_df, "B")
+    b_wave["raca_cor_blocks"] = b_raca_blocks
+    b_wave["full_period"]["raca_cor"] = b_raca_full
+    for y_k in b_wave["by_year"]:
+        b_wave["by_year"][y_k]["raca_cor"] = {}
+        b_wave["by_year"][y_k]["raca_completeness_pct"] = None
+        b_wave["by_year"][y_k]["raca_cor_aggregated_to"] = "2015-2019" if int(y_k) <= 2019 else "2020-2025"
     b_wave["residence_x_occurrence"] = build_mg_residence_occurrence_summary(
         b_df, [("2015-2019", 2015, 2019), ("2020-2022", 2020, 2022), ("2023-2025", 2023, 2025)], b_audit, "study_b_scorpionism"
     )
@@ -710,6 +988,15 @@ def run_thoth_wave_engine(
     c_wave = _build_niche_wave(
         c_df, mg_occ_univ_yr, pop_mg, active_years_span=6, structural_zero_years=c_struct, resident_mg_only_rates=True, series_basis="occurrence_in_MG"
     )
+    c_raca_blocks, c_raca_full = _build_raca_cor_blocks(c_active_df, "C")
+    c_wave["raca_cor_blocks"] = c_raca_blocks
+    c_wave["full_period"]["raca_cor"] = c_raca_full
+    for y_k in c_wave["by_year"]:
+        c_wave["by_year"][y_k]["raca_cor"] = {}
+        c_wave["by_year"][y_k]["raca_completeness_pct"] = None
+        c_wave["by_year"][y_k]["raca_cor_aggregated_to"] = (
+            "structural_zero_pre_pandemic" if y_k in c_struct else ("2020-2021" if int(y_k) <= 2021 else "2022-2025")
+        )
     c_wave["residence_x_occurrence"] = build_mg_residence_occurrence_summary(
         c_active_df, [("2020-2021", 2020, 2021), ("2022-2025", 2022, 2025)], c_audit, "study_c_covid19"
     )
@@ -720,6 +1007,8 @@ def run_thoth_wave_engine(
             "unit": "AIH (Autorização de Internação Hospitalar, nunca paciente)",
             "aggregation_rule": "month -> quarter -> semester -> year -> triennium -> full_period",
             "residence_rule": "Shared core/residence.py: population rates use resident numerator (MG: MUNIC_RES LIKE '31%'; MOC: '314330') over fixed IBGE 2022 pop. Occurrence series omit resident rates. MG residents treated outside MG are not in RDMG*.dbc.",
+            "lt5_includes_zero": True,
+            "suppression_policy": "<5 covers integer counts 0–4 whenever any cell in the breakdown is suppressed; full [0, 4] interval protected under M1 (supr.>=0) and M2 (supr.>=5). Standalone 0 appears only for pre-pandemic structural boundaries (C: 2015–2019), QA counts, or breakdowns with zero suppressed neighbors.",
             "universe_resident_mg_2015_2025": sum(mg_res_univ_yr.values()),
             "universe_occurrence_mg_2015_2025": sum(mg_occ_univ_yr.values()),
         },

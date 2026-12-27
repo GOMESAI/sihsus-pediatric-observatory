@@ -25,6 +25,7 @@
     'Yellow (Amarela)': 'Amarela',
     Yellow: 'Amarela',
     Indigenous: 'Indígena',
+    'Other declared (Black/Yellow/Indigenous)': 'Outras declaradas (Preta/Amarela/Indígena)',
     'Missing/Unknown': 'Ignorada/Sem registro',
   };
   const MONTHS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
@@ -494,7 +495,7 @@
       const allSafe = points.length > 0 && points.every(p => !p.suppressed && p.count !== null);
       if (allSafe) {
         const sumM = points.reduce((acc, p) => acc + Number(p.count || 0), 0);
-        filteredNumeratorDisplay = (sumM > 0 && sumM < 5) ? '<5' : String(sumM);
+        filteredNumeratorDisplay = sumM < 5 ? '<5' : String(sumM);
       } else {
         filteredNumeratorDisplay = isEn ? 'See monthly table' : 'Ver tabela mensal';
       }
@@ -538,9 +539,34 @@
     const allYearsOptLabel = isStudyC
       ? (isEn ? 'All (2020–2025 active · 2015–2019=0)' : 'Todos (2020–2025 ativos · 2015–2019=0)')
       : (isEn ? 'All (2015–2025)' : 'Todos (2015–2025)');
-    const racaMissingCount = (slice.raca_cor['Missing/Unknown'] || {}).count;
-    const racaTotalCount = slice.total.count;
+    const racaBlocks = Array.isArray(niche.raca_cor_blocks) ? niche.raca_cor_blocks : [];
+    const activeRacaBlock = (st.year !== 'ALL' && racaBlocks.length)
+      ? (racaBlocks.find(b => {
+          const m = /^(\d{4})-(\d{4})$/.exec(String(b.period || ''));
+          const yNum = Number(st.year);
+          return m && yNum >= Number(m[1]) && yNum <= Number(m[2]);
+        }) || racaBlocks[0])
+      : null;
+    const racaMap = (slice.raca_cor && Object.keys(slice.raca_cor).length)
+      ? slice.raca_cor
+      : (activeRacaBlock ? activeRacaBlock.raca_cor : {});
+    const racaTotForPct = (slice.raca_cor && Object.keys(slice.raca_cor).length)
+      ? slice.total.count
+      : (activeRacaBlock && activeRacaBlock.total ? activeRacaBlock.total.count : null);
+    const racaCompVal = (slice.raca_cor && Object.keys(slice.raca_cor).length)
+      ? slice.raca_completeness_pct
+      : (activeRacaBlock ? activeRacaBlock.raca_completeness_pct : null);
+    const racaMissingCount = (racaMap['Missing/Unknown'] || {}).count;
+    const racaTotalCount = racaTotForPct;
     const racaKnownDenom = (racaTotalCount !== null && racaMissingCount !== null) ? (racaTotalCount - racaMissingCount) : null;
+    const racaPeriodTag = activeRacaBlock
+      ? (isEn ? `block ${activeRacaBlock.period}` : `bloco ${activeRacaBlock.period}`)
+      : (isStudyC ? '2020–2025' : '2015–2025');
+    const racaCompDisplay = (slice.total.count === 0 && (racaCompVal === null || racaCompVal === undefined))
+      ? (isEn ? 'N/A (0 AIHs)' : 'N/A (0 AIHs)')
+      : (racaCompVal !== null && racaCompVal !== undefined
+        ? `${fmtD(racaCompVal, isEn)}% ${isEn ? 'filled' : 'preench.'}`
+        : (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)'));
 
     return `
       <section class="q-card" id="thothWaveExplorer" data-study-id="${esc(studyId)}">
@@ -673,7 +699,7 @@
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                 <tbody>
                   <tr><td style="padding:4px 6px;">${isEn ? 'Male / Female / Unknown' : 'Masculino / Feminino / Ignorado'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.sex.male.display, isEn))} / ${esc(fmtS(slice.sex.female.display, isEn))} / ${esc(fmtS(slice.sex.unknown.display, isEn))}</td></tr>
-                  <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Aggregated (>96% local; <5 protected)' : 'Agregado (>96% local; <5 protegido)') : esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Aggregated (complementary suppression <5)' : 'Agregado (supressão complementar <5)') : esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
                   <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)') : esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
                 </tbody>
               </table>
@@ -684,18 +710,24 @@
               </p>
             </div>
             <div class="subcard">
-              <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${racaCompStr})` : `Raça/Cor Registrada (${racaCompStr})`}</h4>
+              <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${racaPeriodTag} · ${racaCompDisplay})` : `Raça/Cor Registrada (${racaPeriodTag} · ${racaCompDisplay})`}</h4>
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                 <thead><tr><th style="text-align:left; padding:3px 6px;">${isEn ? 'Category' : 'Categoria'}</th><th style="text-align:right; padding:3px 6px;">AIHs</th><th style="text-align:right; padding:3px 6px;">${isEn ? '% Total' : '% Total'}</th><th style="text-align:right; padding:3px 6px;">${isEn ? '% Known' : '% Conhec.'}</th></tr></thead>
                 <tbody>
-                  ${Object.entries(slice.raca_cor).map(([rk, rv]) => {
+                  ${Object.entries(racaMap).map(([rk, rv]) => {
                     const isMiss = rk === 'Missing/Unknown';
                     const pctTot = (!rv.suppressed && rv.count !== null && racaTotalCount > 0) ? `${fmtD(((rv.count / racaTotalCount) * 100).toFixed(1), isEn)}%` : (rv.suppressed ? fmtS(rv.display, isEn) : '—');
-                    const pctKnown = isMiss ? '—' : ((!rv.suppressed && rv.count !== null && racaKnownDenom > 0 && !slice.raca_cor['Missing/Unknown'].suppressed) ? `${fmtD(((rv.count / racaKnownDenom) * 100).toFixed(1), isEn)}%` : (rv.suppressed ? fmtS(rv.display, isEn) : '—'));
+                    const missCell = racaMap['Missing/Unknown'];
+                    const pctKnown = isMiss ? '—' : ((!rv.suppressed && rv.count !== null && racaKnownDenom > 0 && missCell && !missCell.suppressed) ? `${fmtD(((rv.count / racaKnownDenom) * 100).toFixed(1), isEn)}%` : (rv.suppressed ? fmtS(rv.display, isEn) : '—'));
                     return `<tr><td style="padding:3px 6px;">${esc(isEn ? rk : (RACA_PT[rk] || rk))}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(fmtS(rv.display, isEn))}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(pctTot)}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(pctKnown)}</td></tr>`;
                   }).join('')}
                 </tbody>
               </table>
+              <p class="muted" style="margin:8px 0 0; font-size:11px; line-height:1.45;">
+                ${isEn
+                  ? 'Disjoint safe aggregation applied (RACACOR.CNV, 03=Brown/04=Yellow) so all published cells are ≥5 without annual sparsity leaks.'
+                  : 'Agregação disjunta segura aplicada (RACACOR.CNV, 03=Parda/04=Amarela) para manter todas as células publicadas ≥5 sem vazamentos anuais.'}
+              </p>
             </div>
           </div>
         `}
@@ -734,7 +766,7 @@
               <div class="subcard" style="margin-bottom:12px;">
                 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center; margin-bottom:6px;">
                   <h4 style="margin:0; font-size:13.5px;">${isEn ? 'Residence × Occurrence (Montes Claros · MUNIC_RES vs. MUNIC_MOV)' : 'Residência × Ocorrência (Montes Claros · MUNIC_RES vs. MUNIC_MOV)'}</h4>
-                  <span class="badge badge-cyan">${isEn ? 'Completeness' : 'Completude'} ${fmtD(rxo.munic_res_completeness_pct, isEn)}%</span>
+                  <span class="badge badge-cyan">${isEn ? 'Completeness' : 'Completude'} ${rxo.munic_res_completeness_pct === null || rxo.munic_res_completeness_pct === undefined ? '—' : `${fmtD(rxo.munic_res_completeness_pct, isEn)}%`}</span>
                 </div>
                 <p class="muted" style="margin:0 0 8px; font-size:11.5px;">${esc(isEn ? rxo.cross_surface_note_en : rxo.cross_surface_note_pt)}</p>
                 <div style="overflow-x:auto;">
@@ -744,7 +776,7 @@
                       <tr><td style="padding:4px 6px;">${isEn ? 'Montes Claros residents treated in MG (A_RES)' : 'Residentes de Montes Claros tratados em MG (A_RES)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.resident_total.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'Rate numerator ÷ 97,905 (IBGE 2022 fixed)' : 'Numerador da taxa ÷ 97.905 (IBGE 2022 fixo)'}</td></tr>
                       <tr><td style="padding:4px 6px;">${isEn ? 'Occurred in Montes Claros hospitals (A_OCC, MUNIC_MOV=314330)' : 'Ocorridas em hospitais de Montes Claros (A_OCC, MUNIC_MOV=314330)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_total.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'Occurrence count only (no resident rate)' : 'Contagem de ocorrência (sem taxa residente)'}</td></tr>
                       <tr><td style="padding:4px 6px;">${isEn ? 'Difference (occurrence − residence)' : 'Diferença (ocorrência − residência)'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtDiff(rxo.diff_occ_minus_res))} (${esc(fmtDiffPct(rxo.diff_pct_vs_res))})</td><td style="padding:4px 6px;">${isEn ? 'A_OCC breakdown suppressed (<5 cross-surface guard)' : 'Subdivisão A_OCC suprimida (proteção cruzada <5)'}</td></tr>
-                      <tr><td style="padding:4px 6px;">${isEn ? 'Other UF · Unknown/invalid MUNIC_RES' : 'Outras UFs · MUNIC_RES ignorada/inválida'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_other_UF.display, isEn))} · ${esc(fmtS(rxo.occurrence_unknown_or_invalid.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'True zeros verified' : 'Zeros verdadeiros verificados'}</td></tr>
+                      <tr><td style="padding:4px 6px;">${isEn ? 'Other UF · Unknown/invalid MUNIC_RES' : 'Outras UFs · MUNIC_RES ignorada/inválida'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(rxo.occurrence_other_UF.display, isEn))} · ${esc(fmtS(rxo.occurrence_unknown_or_invalid.display, isEn))}</td><td style="padding:4px 6px;">${isEn ? 'Masked as <5 (0–4, zero included beside suppressed cells)' : 'Mascarado como <5 (0–4, zero incluído junto a células suprimidas)'}</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1016,7 +1048,7 @@
           const numVal = (!p.suppressed && p.count !== null && p.count !== undefined) ? String(p.count) : '';
           const ciL = (p.ciLow !== null && p.ciLow !== undefined) ? String(p.ciLow) : '';
           const ciH = (p.ciHigh !== null && p.ciHigh !== undefined) ? String(p.ciHigh) : '';
-          rows.push(`"${p.label}","${st.indicator}","${basisStr}","${numVal}","${String(p.display).replace(/"/g, '""')}","${ciL}","${ciH}",${p.suppressed},"${denomStr}","<5_and_2D_anti_differencing (0=true_zero, <5_or_supr.=privacy_suppressed(never_0), N/A=missing)","2026-12-13_to_2026-12-22","${relVer}"`);
+          rows.push(`"${p.label}","${st.indicator}","${basisStr}","${numVal}","${String(p.display).replace(/"/g, '""')}","${ciL}","${ciH}",${p.suppressed},"${denomStr}","lt5_includes_zero=true (0..4=<5_beside_suppression; supr.=complementary_protection; full_[0,4]_interval_M1_M2; N/A=missing)","2026-12-13_to_2026-12-22","${relVer}"`);
         });
         const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);

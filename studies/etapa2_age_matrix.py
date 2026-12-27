@@ -18,39 +18,32 @@ DIAGSEC_COLS: Tuple[str, ...] = tuple(f"DIAGSEC{i}" for i in range(1, 10))
 DEFAULT_BRONZE_PARQUET = Path("data/bronze/RDMG_2015_2025_pediatric_bronze.parquet")
 
 
-def _is_line_pinned(sup_items: List[Tuple[str, int]]) -> bool:
-    """Return True if any suppressed cell is uniquely pinned or narrowed to <=2 values."""
+def _is_line_pinned(sup_items: List[Tuple[str, int]], has_open_zero: bool = False) -> bool:
+    """Return True if any '<5' cell fails full [0, 4] feasibility under M1 (supr.>=0) or M2 (supr.>=5), or '0' sits beside suppression."""
     if not sup_items:
         return False
+    if has_open_zero:
+        return True
     if len(sup_items) == 1:
         return True
     n_lt5 = sum(1 for reason, _ in sup_items if reason == "suppressed_lt5")
     n_comp = sum(1 for reason, _ in sup_items if reason == "complementary_suppressed")
     sup_sum = sum(val for _, val in sup_items)
-    min_sum = n_lt5 * 1 + n_comp * 5
-    if sup_sum <= min_sum:
+    if n_comp * 5 > sup_sum:
         return True
-    if n_comp == 0 and sup_sum == 4 * n_lt5:
-        return True
-    # Exact interval-feasibility check for every <5 cell: [1..4] vs supr. [5..sup_sum]
-    for idx, (reason, _) in enumerate(sup_items):
-        if reason != "suppressed_lt5":
-            continue
-        min_other = sum(1 if r == "suppressed_lt5" else 5 for j, (r, _) in enumerate(sup_items) if j != idx)
-        max_other = sum(4 if r == "suppressed_lt5" else sup_sum for j, (r, _) in enumerate(sup_items) if j != idx)
-        lo_i = max(1, sup_sum - max_other)
-        hi_i = min(4, sup_sum - min_other)
-        if hi_i - lo_i < 2:
-            return True
+    if n_lt5 > 0:
+        for supr_lo in (0, 5):
+            lo_i = 0 if n_comp >= 1 else max(0, sup_sum - (n_lt5 - 1) * 4)
+            hi_i = min(4, sup_sum - n_comp * supr_lo)
+            if lo_i > 0 or hi_i < 4:
+                return True
     return False
 
 
 def _pick_companion(cands: List[Tuple[int, str]]) -> str:
-    """Prefer >=6 companion when available so adding it breaks min-sum pinning (v > 5)."""
-    gt5 = [c for c in cands if c[0] >= 6]
-    pool = gt5 if gt5 else cands
-    pool.sort(key=lambda x: (x[0], x[1]))
-    return pool[0][1]
+    """Prefer smallest >=9 companion to immediately satisfy M2 (rem >= 4 + 5*c); else largest 5..8 companion."""
+    cands.sort(key=lambda x: (0 if x[0] >= 9 else 1, x[0] if x[0] >= 9 else -x[0], x[1]))
+    return cands[0][1]
 
 
 def suppress_2d_matrix(
@@ -82,11 +75,17 @@ def suppress_2d_matrix(
     changed = True
     while changed:
         changed = False
-        # Row pass
+        # Row pass (Amendment C: mask open zeros beside suppression; Amendment D: [0, 4] under M1+M2)
         for r in row_keys:
             if r in struct_rows:
                 continue
             sup_cols = [(suppressed[(r, c)], int(raw_matrix.get(r, {}).get(c, 0))) for c in col_keys if (r, c) in suppressed]
+            if sup_cols:
+                for c in col_keys:
+                    if (r, c) not in suppressed and int(raw_matrix.get(r, {}).get(c, 0)) == 0:
+                        suppressed[(r, c)] = "suppressed_lt5"
+                        changed = True
+                sup_cols = [(suppressed[(r, c)], int(raw_matrix.get(r, {}).get(c, 0))) for c in col_keys if (r, c) in suppressed]
             if _is_line_pinned(sup_cols):
                 cands = [
                     (int(raw_matrix.get(r, {}).get(c, 0)), c)
@@ -97,10 +96,16 @@ def suppress_2d_matrix(
                     suppressed[(r, _pick_companion(cands))] = "complementary_suppressed"
                     changed = True
 
-        # Column pass
+        # Column pass (Amendment C & D)
         for c in col_keys:
             active_rows = [r for r in row_keys if r not in struct_rows]
             sup_rows = [(suppressed[(r, c)], int(raw_matrix.get(r, {}).get(c, 0))) for r in active_rows if (r, c) in suppressed]
+            if sup_rows:
+                for r in active_rows:
+                    if (r, c) not in suppressed and int(raw_matrix.get(r, {}).get(c, 0)) == 0:
+                        suppressed[(r, c)] = "suppressed_lt5"
+                        changed = True
+                sup_rows = [(suppressed[(r, c)], int(raw_matrix.get(r, {}).get(c, 0))) for r in active_rows if (r, c) in suppressed]
             if _is_line_pinned(sup_rows):
                 cands = [
                     (int(raw_matrix.get(r, {}).get(c, 0)), r)

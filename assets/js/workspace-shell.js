@@ -257,12 +257,16 @@
                 : `${m.annualCapV.toLocaleString(loc)} Cap. V AIHs`)
           })}
           <div class="month-chart-mini" role="img" aria-label="${isEn ? 'Monthly pediatric 2024 cohort chart' : 'Gráfico mensal da coorte pediátrica 2024'}">
-            ${series.map(row => {
+            ${series.map((row, _i, arr) => {
               const rawVal = row[customMonthlyMetric];
               const isSupprLabel = rawVal === 'suppr.' || rawVal === 'supr.';
               const isLt5Label = rawVal === '<5';
               const v = safeNum(rawVal);
-              const isSup = isSupprLabel || isLt5Label || (v > 0 && v < 5);
+              const anyRowSup = arr.some(r => {
+                const rv = r[customMonthlyMetric];
+                return rv === 'suppr.' || rv === 'supr.' || rv === '<5' || (safeNum(rv) > 0 && safeNum(rv) < 5);
+              });
+              const isSup = isSupprLabel || isLt5Label || (v > 0 && v < 5) || (anyRowSup && v === 0);
               const vDisp = isSupprLabel ? (isEn ? 'suppr.' : 'supr.') : (isSup ? '<5' : String(v));
               const h = isSup ? 14 : (row.status === 'VALIDATED' ? Math.max(8, Math.round((v / maxM) * 100)) : 6);
               const isPeak = !isSup && row.status === 'VALIDATED' && v === maxM;
@@ -288,13 +292,17 @@
               denominator: `n=${m.annualAccepted.toLocaleString(loc)} / n=${m.annualCapV}`
             })}
             <div style="display:flex; flex-direction:column; gap:8px;">
-              ${AGE_ORDER.map((a, idx) => {
+              ${AGE_ORDER.map((a, idx, arr) => {
                 const allC = safeNum(m.annualAgeTotalsAll[a]);
                 const rawCv = (m.annualAgeTotalsCapV || {})[a];
                 const isSupprLabel = rawCv === 'suppr.' || rawCv === 'supr.';
                 const isLt5Label = rawCv === '<5';
                 const cvC = safeNum(rawCv);
-                const cvSup = isSupprLabel || isLt5Label || (cvC > 0 && cvC < 5);
+                const anyAgeSup = arr.some(ak => {
+                  const rv = (m.annualAgeTotalsCapV || {})[ak];
+                  return rv === 'suppr.' || rv === 'supr.' || rv === '<5' || (safeNum(rv) > 0 && safeNum(rv) < 5);
+                });
+                const cvSup = isSupprLabel || isLt5Label || (cvC > 0 && cvC < 5) || (anyAgeSup && cvC === 0);
                 const cvDisp = isSupprLabel ? (isEn ? 'suppr.' : 'supr.') : '&lt;5';
                 const cvBarW = cvSup ? 14 : Math.round((cvC / maxCapVAge) * 100);
                 return `
@@ -321,11 +329,12 @@
               denominator: `n=${m.annualCapV}`
             })}
             <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
-              ${subgroups.map(sg => {
+              ${subgroups.map((sg, _i, arr) => {
                 const isSuppr = sg.total === 'suppr.' || sg.total === 'supr.';
                 const isLt5 = sg.total === '<5';
                 const sgNum = safeNum(sg.total);
-                const sgSup = isSuppr || isLt5 || (sgNum > 0 && sgNum < 5);
+                const anySgSup = arr.some(s => s.total === 'suppr.' || s.total === 'supr.' || s.total === '<5' || (safeNum(s.total) > 0 && safeNum(s.total) < 5));
+                const sgSup = isSuppr || isLt5 || (sgNum > 0 && sgNum < 5) || (anySgSup && sgNum === 0);
                 const sgDisp = isSuppr ? (isEn ? 'suppr.' : 'supr.') : (sgSup ? '<5' : String(sgNum));
                 const pctTxt = (!sgSup && sg.pctOfChapterV !== null && sg.pctOfChapterV !== undefined)
                   ? ` (${isEn ? sg.pctOfChapterV : String(sg.pctOfChapterV).replace('.', ',')}%)`
@@ -342,11 +351,12 @@
               `; }).join('')}
             </div>
             <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; flex-direction:column; gap:6px;">
-              ${topCats.slice(0, 4).map(c => {
+              ${topCats.slice(0, 4).map((c, _i, arr) => {
                 const isSuppr = c.count === 'suppr.' || c.count === 'supr.';
                 const isLt5 = c.count === '<5';
                 const cNum = safeNum(c.count);
-                const cSup = isSuppr || isLt5 || (cNum > 0 && cNum < 5);
+                const anyCatSup = arr.some(cc => cc.count === 'suppr.' || cc.count === 'supr.' || cc.count === '<5' || (safeNum(cc.count) > 0 && safeNum(cc.count) < 5));
+                const cSup = isSuppr || isLt5 || (cNum > 0 && cNum < 5) || (anyCatSup && cNum === 0);
                 const cDisp = isSuppr ? (isEn ? 'suppr.' : 'supr.') : (cSup ? '<5' : String(cNum));
                 const cPct = (!cSup && c.pct !== null && c.pct !== undefined)
                   ? ` (${isEn ? c.pct : String(c.pct).replace('.', ',')}%)`
@@ -370,7 +380,7 @@
         <div class="grid-2">
           <div class="q-card">
             <h3>${isEn ? '4. Secondary Cap. V & Independent X60–X84' : '4. Cap. V Secundário & Dimensão X60–X84'}</h3>
-            <p class="muted">${isEn ? 'Zero non-psychiatric AIHs carried secondary Chapter V across DIAGSEC1..9. Fewer than 5 pediatric AIHs (<5, suppressed for child privacy) carried secondary X60–X84 (Group B, never equated to suicide attempt).' : 'Zero AIHs não psiquiátricas tiveram Cap. V secundário. Menos de 5 AIHs (<5, suprimidas para proteção infantil) tiveram X60–X84 secundário (Grupo B, nunca equiparado a tentativa de suicídio).'}</p>
+            <p class="muted">${isEn ? 'Two independent layers (never summed): (a) non-psychiatric cohort showed no secondary Chapter V across DIAGSEC1..9 (breakdown has zero suppressed neighbors); (b) pediatric X60–X84 secondary layer is masked as <5 (0–4, zero included) for child privacy and never equated to suicide attempt.' : 'Duas camadas independentes (não somáveis): (a) a coorte não psiquiátrica não teve Cap. V secundário em DIAGSEC1..9 (camada sem vizinhos suprimidos); (b) a camada pediátrica X60–X84 secundária aparece como <5 (0–4, incluindo zero) para proteção infantil e nunca é equiparada a tentativa de suicídio.'}</p>
             ${chartMetaBarHtml(esc, isEn, {
               population: isEn ? 'Montes Claros/MG (314330) · Non-Cap.V & 0–17y' : 'Montes Claros/MG (314330) · Não-Cap.V e 0–17a',
               period: '2024',
@@ -420,11 +430,11 @@
           const plaus = m.annualPlausibility || {};
           const surv = m.annualSurveillance || {};
           const comp = surv.diagsec_completeness || {};
-          const dispMaskedCount = raw => {
+          const dispMaskedCount = (raw, hasSupNeighbor) => {
             if (raw === 'suppr.' || raw === 'supr.') return isEn ? 'suppr.' : 'supr.';
             if (raw === '<5') return '<5';
             const n = safeNum(raw);
-            return (n > 0 && n < 5) ? '<5' : String(n);
+            return ((n > 0 && n < 5) || (hasSupNeighbor && n === 0)) ? '<5' : String(n);
           };
           const rawUiY = (surv.undetermined_intent_y10_y34 || {}).total_aihs;
           const uiY = safeNum(rawUiY);
@@ -575,8 +585,8 @@
                     ? (isEn ? 'suppr.' : 'supr.')
                     : `${isEn ? Number(v).toFixed(1) : Number(v).toFixed(1).replace('.', ',')}%`;
                   const isRetSup = (flowD.in_munic_pct === null || flowD.in_munic_pct === undefined) && (flowD.in_munic_count === 'suppr.' || flowD.in_munic_count === 'supr.' || flowD.outside_munic_count === '<5');
-                  const retTxt = isRetSup ? (isEn ? '>99% (suppr.)' : '>99% (supr.)') : fmtFPct(flowD.in_munic_pct);
-                  const retW = isRetSup ? 99 : Math.max(0, Number(flowD.in_munic_pct || 0));
+                  const retTxt = isRetSup ? (isEn ? 'Aggregated (suppr.)' : 'Agregada (supr.)') : fmtFPct(flowD.in_munic_pct);
+                  const retW = isRetSup ? 14 : Math.max(0, Number(flowD.in_munic_pct || 0));
                   return `
                 <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
                   <div>
@@ -625,7 +635,7 @@
       [isEn ? 'What is it for?' : 'Para que serve?', isEn ? 'Prevents misinterpretation of billing anomalies (such as F012 dementia in teenagers) as real clinical prevalence while protecting children and adolescents (0–17) under LGPD Art. 14.' : 'Evita que anomalias de faturamento (como demência vascular F012 em adolescentes) sejam lidas como prevalência clínica real, protegendo crianças e adolescentes (0–17) sob a LGPD Art. 14.'],
       [isEn ? 'Why does it exist?' : 'Por que existe?', isEn ? 'Administrative SIH/SUS coding combines authentic clinical admissions with hospital ICD-10/SIGTAP mismatches that must be flagged, not deleted silently.' : 'A codificação administrativa do SIH/SUS mistura internações clínicas reais com divergências CID-10/SIGTAP que exigem triagem rastreável, sem exclusão silenciosa.'],
       [isEn ? 'Who executes it?' : 'Quem executa?', isEn ? 'Python modules src/cid10_semantic.py and src/privacy_filter.py automatically inside every Extraction Harness sync and QA suite run.' : 'Módulos Python src/cid10_semantic.py e src/privacy_filter.py executados automaticamente a cada sincronização do Extraction Harness e suíte Pytest.'],
-      [isEn ? 'How does it work?' : 'Como funciona?', isEn ? 'Normalizes DIAG_PRINC/DIAGSEC1–9, maps 11 WHO blocks × 4 pediatric bands, tags COMPATIVEL/ATIPICO/INCONSISTENCIA_PROVAVEL, and suppresses cells 1–4 (<5).' : 'Normaliza DIAG_PRINC/DIAGSEC1–9, cruza 11 blocos OMS × 4 faixas etárias, classifica a plausibilidade e suprime células de 1 a 4 (<5) na camada pública.'],
+      [isEn ? 'How does it work?' : 'Como funciona?', isEn ? 'Normalizes DIAG_PRINC/DIAGSEC1–9, maps 11 WHO blocks × 4 pediatric bands, tags COMPATIVEL/ATIPICO/INCONSISTENCIA_PROVAVEL, and suppresses cells 0–4 (<5, zero included beside suppressed neighbors).' : 'Normaliza DIAG_PRINC/DIAGSEC1–9, cruza 11 blocos OMS × 4 faixas etárias, classifica a plausibilidade e suprime células de 0 a 4 (<5, incluindo zero junto a vizinho suprimido) na camada pública.'],
       [isEn ? 'What output is produced?' : 'Qual é o produto gerado?', isEn ? 'Privacy-safe aggregated matrices, F01–SIGTAP cross-audit tables, unit-of-analysis reconciliation (AIH vs. IDENT), and auditable Markdown/JSON reports.' : 'Matrizes agregadas seguras, auditoria F01–SIGTAP, separação explícita da unidade de análise (AIH vs. IDENT) e relatórios Markdown/JSON auditáveis.']
     ] : [
       [isEn ? 'What is it?' : 'O que é?', isEn ? 'An open Healthcare Data Engineering & Epidemiology platform turning Brazilian SUS hospital microdata (RD*.dbc) into reconciled analytical evidence.' : 'Plataforma aberta de Engenharia de Dados e Epidemiologia que converte microdados hospitalares públicos do SUS (RD*.dbc) em evidência analítica reconciliada.'],
@@ -720,7 +730,7 @@
         <div class="sec-head">
           <div>
             <h3>${isEn ? '11 Official WHO Chapter V Blocks × 4 Pediatric Age Bands' : '11 Blocos Oficiais OMS (F00–F99) × 4 Faixas Etárias Pediátricas'}</h3>
-            <p class="muted">${isEn ? 'Primary small cells (1–4) and complementary totals (<5) are suppressed automatically in the public layer to block child re-identification (ECA Digital & LGPD Art. 14).' : 'Células primárias (1–4) e supressões complementares (<5) são ocultadas automaticamente na camada pública contra reidentificação indireta (ECA Digital & LGPD Art. 14).'}</p>
+            <p class="muted">${isEn ? 'Primary small cells (0–4, zero included beside suppressed neighbors) and complementary totals (suppr.) are suppressed automatically in the public layer to block child re-identification (ECA Digital & LGPD Art. 14).' : 'Células primárias (0–4, incluindo zero junto a vizinho suprimido) e supressões complementares (supr.) são ocultadas automaticamente na camada pública contra reidentificação indireta (ECA Digital & LGPD Art. 14).'}</p>
           </div>
           <span class="badge badge-cyan mono">n=${totalCapV.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</span>
         </div>
@@ -826,7 +836,7 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.0');
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 194;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 212;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 219;
     const panelId = options.idAttr ? ` id="${esc(options.idAttr)}"` : '';
     const extraCls = options.useNeon ? ' ws-neon-panel is-tech-tone' : '';
     const delayStyle = options.useNeon ? ' style="--neon-delay:-3.1s;"' : '';
@@ -888,8 +898,8 @@
             <div class="ws-tech-def-box">
               <h3>${isEn ? 'Privacy, Suppression &amp; Reproducibility' : 'Privacidade, Supressão e Reprodutibilidade'}</h3>
               <p style="margin:0;">${isEn
-                ? `Rule <code>&lt;5</code> covers integer counts <code>1–4</code> strictly (<code>lt5_includes_zero = false</code>; true <code>0</code> shown only when safe). 2D + interval feasibility solver (<code>hi − lo ≥ 2</code>; <code>test_p0_4_anti_differencing.py</code>). Checks: <strong>${testTotal} pytest</strong>, <strong>7/7 release gates</strong>, <strong>${shaTotal} SHA-256</strong> digests.`
-                : `Regra <code>&lt;5</code> cobre estritamente inteiros <code>1–4</code> (<code>lt5_includes_zero = false</code>; <code>0</code> verdadeiro só quando seguro). Solver 2D + intervalo (<code>hi − lo ≥ 2</code>; <code>test_p0_4_anti_differencing.py</code>). Checagens: <strong>${testTotal} pytest</strong>, <strong>7/7 release gates</strong>, <strong>${shaTotal} SHA-256</strong>.`}</p>
+                ? `Rule <code>&lt;5</code> covers integer counts <code>0–4</code> (zero included whenever a neighbor is suppressed; <code>lt5_includes_zero = true</code>). Standalone <code>0</code> appears only for structural pre-pandemic boundaries (C: <code>2015–2019</code>), QA counts, or breakdowns with no suppressed neighbor. Full <code>[0, 4]</code> interval verified under <code>M1</code> (<code>suppr. ≥ 0</code>) and <code>M2</code> (<code>suppr. ≥ 5</code>) (<code>test_p0_4_anti_differencing.py</code>). Checks: <strong>${testTotal} pytest</strong>, <strong>7/7 release gates</strong>, <strong>${shaTotal} SHA-256</strong> digests.`
+                : `Regra <code>&lt;5</code> cobre contagens inteiras <code>0–4</code> (zero incluído sempre que houver vizinho suprimido; <code>lt5_includes_zero = true</code>). O <code>0</code> isolado só aparece em limites estruturais pré-pandêmicos (C: <code>2015–2019</code>), QA ou recortes sem vizinho suprimido. Intervalo completo <code>[0, 4]</code> verificado sob <code>M1</code> (<code>supr. ≥ 0</code>) e <code>M2</code> (<code>supr. ≥ 5</code>) (<code>test_p0_4_anti_differencing.py</code>). Checagens: <strong>${testTotal} pytest</strong>, <strong>7/7 release gates</strong>, <strong>${shaTotal} SHA-256</strong>.`}</p>
             </div>
             <div class="ws-tech-def-box">
               <h3>${isEn ? 'Audit Findings &amp; Open Limits' : 'Achados de Auditoria e Limites Abertos'}</h3>
@@ -974,8 +984,8 @@
         </div>
         <p class="ws-mode-summary-lead">
           ${isEn
-            ? 'Descriptive, exploratory platform organizing public <strong>SIH/SUS (DATASUS)</strong> hospital microdata into three independent studies of <strong>children and adolescents aged 0 to 17</strong>, covering 2015–2025 — 132 monthly competencies processed. The counting unit is the <strong>AIH</strong> — hospital admission authorization — which does not necessarily represent a unique patient. Readmissions and continuation AIHs may generate more than one record for the same person. These figures do not measure incidence, community prevalence, number of affected children, or cause-and-effect relationships.'
-            : 'Plataforma descritiva e exploratória que organiza microdados hospitalares públicos do <strong>SIH/SUS (DATASUS)</strong> em três estudos independentes sobre <strong>crianças e adolescentes de 0 a 17 anos</strong>, referentes a 2015–2025 — 132 competências mensais processadas. A unidade de contagem é a <strong>AIH</strong> — autorização de internação hospitalar —, que não corresponde necessariamente a um paciente único. Reinternações e AIHs de continuidade podem gerar mais de um registro para a mesma pessoa. Os números não medem incidência, prevalência na comunidade, número de crianças afetadas nem relações de causa e efeito.'}
+            ? 'Descriptive, exploratory platform organizing public <strong>SIH/SUS (DATASUS)</strong> hospital microdata into three independent studies of <strong>children and adolescents aged 0 to 17</strong>, covering 2015–2025 — 132 monthly competencies processed. The counting unit is the <strong>AIH</strong> — hospital admission authorization — which does not necessarily represent a unique patient. Readmissions and continuation AIHs may generate more than one record for the same person. These figures do not measure incidence, community prevalence, number of affected children and adolescents, or cause-and-effect relationships.'
+            : 'Plataforma descritiva e exploratória que organiza microdados hospitalares públicos do <strong>SIH/SUS (DATASUS)</strong> em três estudos independentes sobre <strong>crianças e adolescentes de 0 a 17 anos</strong>, referentes a 2015–2025 — 132 competências mensais processadas. A unidade de contagem é a <strong>AIH</strong> — autorização de internação hospitalar —, que não corresponde necessariamente a um paciente único. Reinternações e AIHs de continuidade podem gerar mais de um registro para a mesma pessoa. Os números não medem incidência, prevalência na comunidade, número de crianças e adolescentes afetados nem relações de causa e efeito.'}
         </p>
         <div class="ws-summary-abc-grid">
           ${cards.map(c => `
@@ -1011,8 +1021,8 @@
         <p class="ws-mode-summary-closing">
           <strong>${isEn ? 'Common limits:' : 'Limites comuns:'}</strong>
           ${isEn
-            ? 'the three niches must not be summed or ranked against each other, as territories, definitions, and selection criteria differ. Counts from 1 to 4 are displayed as “&lt;5”. Zero is shown separately only when doing so cannot expose protected values. Complementary suppression prevents derivation via totals, percentages, or neighboring categories. Fixed <strong>IBGE 2022 Census</strong> denominators for the resident population aged 0 to 17: Montes Claros, 97,905; Minas Gerais, 4,517,400. Rates include only AIHs of residents hospitalized in Minas Gerais; Minas Gerais residents hospitalized in other states are excluded. <strong>Seal state: IN DEVELOPMENT.</strong> External validation in progress since 2026-12-23.'
-            : 'os três nichos não devem ser somados nem comparados como se formassem um ranking, pois territórios, definições e critérios de seleção diferem. Contagens de 1 a 4 são exibidas como “&lt;5”. O zero só é mostrado separadamente quando isso não permite recuperar valores protegidos. Aplica-se supressão complementar para impedir a derivação por totais, percentuais ou categorias vizinhas. Denominadores fixos do <strong>Censo 2022 do IBGE</strong> para a população residente de 0 a 17 anos: Montes Claros, 97.905; Minas Gerais, 4.517.400. As taxas usam somente AIHs de residentes internados em Minas Gerais; residentes mineiros internados em outros estados não estão incluídos. <strong>Estado do selo: em desenvolvimento.</strong> Validação externa em andamento desde 23/12/2026.'}
+            ? 'the three niches must not be summed or ranked against each other, as territories, definitions, and selection criteria differ. Counts from 0 to 4 are displayed as “&lt;5” whenever any cell in the breakdown is suppressed (zero included). Standalone “0” appears only for structural pre-pandemic boundaries (2015–2019 in C), QA audit counts, or breakdowns with zero suppressed neighbors. Complementary suppression prevents derivation via totals, percentages, or neighboring categories. Fixed <strong>IBGE 2022 Census</strong> denominators for the resident population aged 0 to 17: Montes Claros, 97,905; Minas Gerais, 4,517,400. Rates include only AIHs of residents hospitalized in Minas Gerais; Minas Gerais residents hospitalized in other states are excluded. <strong>Seal state: IN DEVELOPMENT.</strong> External validation in progress since 2026-12-23.'
+            : 'os três nichos não devem ser somados nem comparados como se formassem um ranking, pois territórios, definições e critérios de seleção diferem. Contagens de 0 a 4 são exibidas como “&lt;5” sempre que houver qualquer célula suprimida no recorte (zero incluído). O “0” isolado aparece apenas em fronteiras estruturais pré-pandêmicas (2015–2019 no Estudo C), contagens de QA ou recortes sem vizinhos suprimidos. Aplica-se supressão complementar para impedir a derivação por totais, percentuais ou categorias vizinhas. Denominadores fixos do <strong>Censo 2022 do IBGE</strong> para a população residente de 0 a 17 anos: Montes Claros, 97.905; Minas Gerais, 4.517.400. As taxas usam somente AIHs de residentes internados em Minas Gerais; residentes mineiros internados em outros estados não estão incluídos. <strong>Estado do selo: em desenvolvimento.</strong> Validação externa em andamento desde 23/12/2026.'}
         </p>
       </section>
     `;
@@ -1303,13 +1313,17 @@
           { lbl: isEn ? 'Self-Harm X60–X84' : 'Autolesão X60–X84', val: String(histSelfHarm), sub: isEn ? 'Independent layer' : 'Camada separada', cls: 'accent-rose' }
         ],
         ageTitle: isEn ? 'Chapter V Primary AIHs by Pediatric Age Stratum (2015–2025 · unequal widths: 1y, 4y, 5y, 5y, 3y)' : 'Internações de Saúde Mental por Faixa Etária (2015–2025 · larguras desiguais: 1a, 4a, 5a, 5a, 3a)',
-        ageRows: AGE_ORDER.map(k => {
+        ageRows: AGE_ORDER.map((k, _i, arr) => {
           const raw = aAgeTotals[k];
           if (raw === 'suppr.' || raw === 'supr.' || raw === '<5' || raw === null || raw === undefined) {
             return { lbl: isEn ? k : AGE_PT[k], count: 0, display: raw === '<5' ? '<5' : (isEn ? 'suppr.' : 'supr.'), suppressed: true };
           }
+          const anySup = arr.some(ak => {
+            const rv = aAgeTotals[ak];
+            return rv === 'suppr.' || rv === 'supr.' || rv === '<5' || rv === null || rv === undefined || (Number(rv) > 0 && Number(rv) < 5);
+          });
           const rawVal = Number(raw || 0);
-          const sup = rawVal > 0 && rawVal < 5;
+          const sup = (rawVal > 0 && rawVal < 5) || (anySup && rawVal === 0);
           return { lbl: isEn ? k : AGE_PT[k], count: rawVal, display: sup ? '<5' : rawVal.toLocaleString(isEn ? 'en-US' : 'pt-BR'), suppressed: sup };
         }),
         barCls: 'bar-indigo',
@@ -1319,7 +1333,7 @@
         limits: [
           isEn ? 'Admission counts do not represent unique patients or readmissions (no persistent patient ID in public data).' : 'Contagens de internação não representam pacientes únicos nem reinternações (sem chave fixa de paciente nos dados públicos).',
           isEn ? 'X60–X84 records are kept independent and never labeled automatically as suicide attempts.' : 'Registros X60–X84 ficam independentes e nunca são rotulados automaticamente como tentativa de suicídio.',
-          isEn ? 'Counts between 1 and 4 are masked as <5 to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Contagens entre 1 e 4 aparecem como <5 para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
+          isEn ? 'Counts from 0 to 4 are masked as <5 (zero included beside suppressed neighbors) to protect children and adolescents (LGPD Art. 14 / ECA Digital).' : 'Contagens de 0 a 4 aparecem como <5 (zero incluído junto a vizinho suprimido) para proteger crianças e adolescentes (LGPD Art. 14 / ECA Digital).'
         ],
         extraLinks: `
           <button type="button" data-ws-route="research/charts">${isEn ? '2015–2025 Charts & Indicators →' : 'Gráficos 2015–2025 →'}</button>
@@ -1705,7 +1719,7 @@
       const q8 = [
         [isEn ? 'What is the problem?' : 'Qual é o problema?', isEn ? 'Pediatric SUS hospitalization data are public yet hard to verify, reconcile, and translate safely into planning signals.' : 'Dados de internações pediátricas do SUS são públicos, mas difíceis de conferir, reconciliar e traduzir com segurança para gestão.'],
         [isEn ? 'Where and who?' : 'Onde e em quem?', isEn ? 'Residents aged 0–17 strictly: Montes Claros/MG (Niche A, mental health) and Minas Gerais statewide (Niches B & C, scorpionism & COVID-19).' : 'Exclusivamente 0–17 anos: Montes Claros/MG (Nicho A, saúde mental) e Minas Gerais estadual (Nichos B e C, escorpionismo e COVID-19).'],
-        [isEn ? 'Magnitude and uncertainty (IBGE 2022)?' : 'Magnitude e incerteza (IBGE 2022)?', isEn ? '2024 rates (fixed Censo 2022 pop., Garwood Poisson 95% CI): Cap. V MOC = 11.75/10k (=117.46/100k; CI95: 9.70–14.10/10k); 15–17y MOC = 43.67/10k (=436.68/100k; CI95: 34.29–54.82/10k); Scorpionism MG = 9.21/100k (8.35–10.14); COVID-19 MG = 3.32/100k (2.81–3.90). Do not compare /10k and /100k without equalizing scale.' : 'Taxas 2024 (pop. fixa Censo 2022, IC 95% Poisson): Cap. V MOC = 11,75/10 mil (=117,46/100 mil; IC95: 9,70–14,10/10 mil); 15–17a MOC = 43,67/10 mil (=436,68/100 mil; IC95: 34,29–54,82/10 mil); Escorpionismo MG = 9,21/100 mil (8,35–10,14); COVID-19 MG = 3,32/100 mil (2,81–3,90). Não compare /10 mil e /100 mil sem equalizar a escala.'],
+        [isEn ? 'Magnitude and uncertainty (IBGE 2022)?' : 'Magnitude e incerteza (IBGE 2022)?', isEn ? 'Audited resident rates (fixed Censo 2022 pop., Garwood Poisson 95% CI): Cap. V MOC 2024 = 11.75/10k (=117.46/100k; CI95: 9.70–14.10/10k); 15–17y MOC = 43.67/10k (=436.68/100k; CI95: 34.29–54.82/10k); Scorpionism MG residents 2015–2025 (n=5,485) = 11.04/100k/yr (11y cum.: 121.42/100k; CI95: 118.23–124.68); COVID-19 MG residents 2020–2025 (n=3,967) = 14.64/100k/yr (6y cum.: 87.82/100k; CI95: 85.10–90.59). Single-year 2024 B/C occurrence slices show counts only (416 / 150) — no resident rate division.' : 'Taxas residentes auditadas (pop. fixa Censo 2022, IC 95% Poisson): Cap. V MOC 2024 = 11,75/10 mil (=117,46/100 mil; IC95: 9,70–14,10/10 mil); 15–17a MOC = 43,67/10 mil (=436,68/100 mil; IC95: 34,29–54,82/10 mil); Escorpionismo residentes MG 2015–2025 (n=5.485) = 11,04/100 mil/ano (acum. 11a: 121,42/100 mil; IC95: 118,23–124,68); COVID-19 residentes MG 2020–2025 (n=3.967) = 14,64/100 mil/ano (acum. 6a: 87,82/100 mil; IC95: 85,10–90,59). Recortes anuais de ocorrência 2024 (B/C) exibem apenas contagens (416 / 150), sem dividir por população residente.'],
         [isEn ? 'What changed over time?' : 'O que mudou no tempo?', isEn ? 'MOC Cap. V AIHs rose from 42 (2015) and 14 (2017) to 115 (2024) and 125 (2025). RACA_COR completeness reached 100% in 2024–2025; DIAGSEC1 remains low (8.8%–9.6%).' : 'AIHs Cap. V em MOC passaram de 42 (2015) e 14 (2017) para 115 (2024) e 125 (2025). Completude de RACA_COR atingiu 100% em 2024–2025; DIAGSEC1 segue baixa (8,8%–9,6%).'],
         [isEn ? 'What this does not prove' : 'O que isso não prova', isEn ? 'Does not measure unique children and adolescents, community prevalence, readmissions, outpatient CAPS care, private hospitals, real hospital cost (VAL_TOT is nominal billing), or policy impact.' : 'Não mede crianças e adolescentes únicos, prevalência comunitária, reinternações, atendimento em CAPS, rede privada, custo hospitalar real (VAL_TOT é valor faturado nominal) nem causalidade.'],
         [isEn ? 'Recommended management action' : 'Ação recomendada à gestão', isEn ? 'Audit F012/F32–F33 coding with the local hospital network, cross-check MG scorpionism with SINAN, and monitor DIAGSEC1 completeness & prolonged youth stays.' : 'Revisar a codificação F012/F32–F33 junto à rede hospitalar, cruzar escorpionismo com SINAN e monitorar preenchimento de DIAGSEC1 e permanência em saúde mental.'],
@@ -1725,8 +1739,8 @@
             </div>
             <div class="ws-kpi-grid" style="margin-top:16px; position:relative;">
               <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Finding 1 · Mental Health (MOC 2024)' : 'Achado 1 · Saúde Mental (MOC 2024)'}</p><span class="badge badge-indigo mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /10k (MOC)' : 'Base: /10 mil (MOC)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '117.46 / 100k' : '117,46 / 100 mil'}</p><p class="muted">${isEn ? 'MOC res. treated in MG · =11.75/10k (CI95: 9.70–14.10/10k) · 15–17y: 43.67/10k (=436.68/100k)' : 'Res. MOC em MG · =11,75/10 mil (IC95: 9,70–14,10/10 mil) · 15–17a: 43,67/10 mil (=436,68/100 mil)'}</p></div>
-              <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'Finding 2 · Scorpionism (MG 2024)' : 'Achado 2 · Escorpionismo (MG 2024)'}</p><span class="badge badge-warning mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k (MG)' : 'Base: /100 mil (MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '9.21 / 100k' : '9,21 / 100 mil'}</p><p class="muted">${isEn ? 'MG residents treated in MG · CI95: 8.35–10.14 · 1–4y: 22.93/100k' : 'Residentes MG em MG · IC95: 8,35–10,14 · 1–4a: 22,93/100 mil'}</p></div>
-              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'Finding 3 · COVID-19 (MG 2024)' : 'Achado 3 · COVID-19 (MG 2024)'}</p><span class="badge badge-teal mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k (MG)' : 'Base: /100 mil (MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '3.32 / 100k' : '3,32 / 100 mil'}</p><p class="muted">${isEn ? 'MG residents treated in MG · CI95: 2.81–3.90 · <1y: 43.42/100k' : 'Residentes MG em MG · IC95: 2,81–3,90 · <1a: 43,42/100 mil'}</p></div>
+              <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'Finding 2 · Scorpionism (MG 2015–2025)' : 'Achado 2 · Escorpionismo (MG 2015–2025)'}</p><span class="badge badge-warning mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k/yr (MG res.)' : 'Base: /100 mil/ano (res. MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '11.04 / 100k/yr' : '11,04 / 100 mil/ano'}</p><p class="muted">${isEn ? 'MG res. treated in MG (n=5,485) · 11y cum. 121.42/100k (CI95: 118.23–124.68) · 2024 occ.: 416 AIHs' : 'Res. MG em MG (n=5.485) · acum. 11a: 121,42/100 mil (IC95: 118,23–124,68) · ocorr. 2024: 416 AIHs'}</p></div>
+              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'Finding 3 · COVID-19 (MG 2020–2025)' : 'Achado 3 · COVID-19 (MG 2020–2025)'}</p><span class="badge badge-teal mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k/yr (MG res.)' : 'Base: /100 mil/ano (res. MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '14.64 / 100k/yr' : '14,64 / 100 mil/ano'}</p><p class="muted">${isEn ? 'MG res. treated in MG (n=3,967) · 6y cum. 87.82/100k (CI95: 85.10–90.59) · 2024 occ.: 150 AIHs' : 'Res. MG em MG (n=3.967) · acum. 6a: 87,82/100 mil (IC95: 85,10–90,59) · ocorr. 2024: 150 AIHs'}</p></div>
               <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Denominator Source' : 'Fonte do Denominador'}</p><p class="kpi-num mono" style="font-size:18px;">IBGE 2022</p><p class="muted">${isEn ? 'MOC 97,905 · MG 4,517,400 (0–17y)' : 'MOC 97.905 · MG 4.517.400 (0–17a)'}</p></div>
             </div>
             <p class="muted" style="margin:8px 0 0; font-size:11.5px;">${isEn ? 'Scale note: all 3 headlines are unified on /100k; Finding 1 also preserves the municipal /10k reference (Montes Claros) so /10k and /100k are never compared raw.' : 'Nota de escala: os 3 destaques estão unificados em /100 mil; o Achado 1 preserva também a referência municipal /10 mil (Montes Claros) para evitar comparação direta entre escalas distintas.'}</p>
@@ -1753,7 +1767,7 @@
             </div>
             <ul class="pub-list" style="margin-bottom:14px;">
               <li><strong>0:00–1:00 · ${isEn ? 'Human problem & scope' : 'Problema humano e escopo'}:</strong> ${isEn ? 'Public pediatric hospital data (0–17y only, LGPD/ECA <5 shield).' : 'Internações pediátricas do SUS (0–17 anos, recorte estrito; proteção LGPD/ECA <5).'}</li>
-              <li><strong>1:00–2:30 · ${isEn ? 'Three verified signals' : 'Três sinais verificados'}:</strong> ${isEn ? '15–17y youth mental health (43.67/10k = 436.68/100k MOC), 1–4y scorpionism (22.93/100k MG), <1y COVID-19 coded B34.2 (43.42/100k MG).' : 'Saúde mental 15–17a (43,67/10 mil = 436,68/100 mil MOC), escorpionismo 1–4a (22,93/100 mil MG) e COVID-19 <1a codificada como B34.2 (43,42/100 mil MG).'}</li>
+              <li><strong>1:00–2:30 · ${isEn ? 'Three verified signals' : 'Três sinais verificados'}:</strong> ${isEn ? '15–17y youth mental health (43.67/10k = 436.68/100k MOC 2024), scorpionism (11.04/100k/yr MG residents 2015–2025; 416 occ. AIHs in 2024), COVID-19 coded B34.2 (14.64/100k/yr MG residents 2020–2025; 150 occ. AIHs in 2024).' : 'Saúde mental 15–17a (43,67/10 mil = 436,68/100 mil MOC 2024), escorpionismo (11,04/100 mil/ano res. MG 2015–2025; 416 AIHs ocorr. em 2024) e COVID-19 codificada como B34.2 (14,64/100 mil/ano res. MG 2020–2025; 150 AIHs ocorr. em 2024).'}</li>
               <li><strong>2:30–4:00 · ${isEn ? 'What data cannot claim' : 'O que os dados não afirmam'}:</strong> ${isEn ? 'Fixed Censo 2022 denominator, AIH ≠ patient, VAL_TOT ≠ real cost, DIAGSEC1 ~9% filled.' : 'Censo 2022 fixo, AIH ≠ paciente, VAL_TOT ≠ custo real, DIAGSEC1 ~9% preenchido.'}</li>
               <li><strong>4:00–5:00 · ${isEn ? 'Actionable next steps' : 'Próximos passos acionáveis'}:</strong> ${isEn ? 'Cross-check SINAN/SIVEP/CAPS and improve hospital coding quality.' : 'Cruzar SINAN/SIVEP/CAPS e qualificar preenchimento hospitalar.'}</li>
             </ul>
@@ -1810,7 +1824,7 @@
               <ul class="pub-list">
                 <li>${isEn ? 'They do <strong>not</strong> count outpatient clinic visits, health posts, emergency rooms without admission, or private hospitals.' : 'Não contam atendimentos em postos de saúde, ambulatórios, pronto-socorro sem internação nem hospitais particulares.'}</li>
                 <li>${isEn ? 'One child or adolescent may have more than one hospital stay, so <strong>115 admissions</strong> do not necessarily mean 115 different children and adolescents.' : 'Uma mesma criança ou adolescente pode precisar de mais de uma internação; portanto, <strong>115 internações</strong> não significam necessariamente 115 crianças e adolescentes diferentes.'}</li>
-                <li>${isEn ? 'Very small counts (1 to 4) are protected as <strong>&lt;5</strong> to safeguard the privacy of families, children, and adolescents.' : 'Contagens muito pequenas (de 1 a 4) aparecem protegidas como <strong>&lt;5</strong> para resguardar a privacidade das famílias, das crianças e dos adolescentes.'}</li>
+                <li>${isEn ? 'Very small counts (0 to 4, including zero beside protected cells) are masked as <strong>&lt;5</strong> to safeguard the privacy of families, children, and adolescents.' : 'Contagens muito pequenas (de 0 a 4, incluindo zero junto a células protegidas) aparecem como <strong>&lt;5</strong> para resguardar a privacidade das famílias, das crianças e dos adolescentes.'}</li>
               </ul>
             </article>
           </div>
@@ -2169,8 +2183,8 @@
         [isEn ? 'Neutral Bronze (MG Base)' : 'Bronze Neutro (Base MG)', isEn ? 'MG statewide (MUNIC_RES / MUNIC_MOV)' : 'MG estadual (MUNIC_RES / MUNIC_MOV)', '2015–2025 (132m)', '14,430,324 → 1,982,744', isEn ? 'COD_IDADE 2(d)/3(m)/4(y) 0–17; IDENT 1 (1,982,348) + 5 (396); 12,447,580 adults/invalid excluded' : 'COD_IDADE 2(d)/3(m)/4(a) 0–17; IDENT 1 (1.982.348) + 5 (396); 12.447.580 adultos/inválidos excluídos'],
         [isEn ? '2024 MOC Annual Slice' : 'Coorte Anual MOC 2024', 'Montes Claros (MUNIC_RES=314330)', '2024 (12m)', '5,281', isEn ? 'Subset of Neutral Bronze for 2024 MOC residents aged 0–17 (explains 5,281)' : 'Subconjunto do Bronze Neutro para residentes 0–17 de MOC em 2024 (explica 5.281)'],
         [isEn ? 'Study A · Mental Health' : 'Estudo A · Saúde Mental', 'Montes Claros (MUNIC_RES=314330)', '2015–2025 (132m)', '46,134 → 715 (Cap. V)', isEn ? 'DIAG_PRINC F00–F99 (715); X60–X84 (28) in separate non-additive layer' : 'DIAG_PRINC F00–F99 (715); X60–X84 (28) em camada separada não aditiva'],
-        [isEn ? 'Study B · Scorpionism' : 'Estudo B · Escorpionismo', isEn ? 'Minas Gerais statewide' : 'Minas Gerais estadual', '2015–2025 (132m)', '1,982,744 → 5,515', isEn ? 'DIAG_PRINC T63.2 (5,515); 3,209 paired with DIAGSEC1..9=X22; 256 X22 without T63.2' : 'DIAG_PRINC T63.2 (5.515); 3.209 pareadas com DIAGSEC1..9=X22; 256 X22 sem T63.2'],
-        [isEn ? 'Study C · COVID-19' : 'Estudo C · COVID-19', isEn ? 'Minas Gerais statewide' : 'Minas Gerais estadual', isEn ? '2020–2025 active (72m)' : '2020–2025 ativo (72m)', '1,062,126 → 3,992', isEn ? 'Union B34.2 (3,823 primary + 169 secondary-only = 3,992; U07.1/U07.2=0; 2015–2019=0 control; no MIS-C)' : 'União B34.2 (3.823 principal + 169 só secundário = 3.992; U07.1/U07.2=0; 2015–2019=0 controle; sem SIM-P)']
+        [isEn ? 'Study B · Scorpionism' : 'Estudo B · Escorpionismo', isEn ? 'Minas Gerais statewide' : 'Minas Gerais estadual', '2015–2025 (132m)', '1,982,744 / 1,982,381 → 5,515', isEn ? 'DIAG_PRINC T63.2 (5,515; 1,982,744 Bronze rows / 1,982,381 dedup N_AIH, Δ=363); 3,209 paired with DIAGSEC1..9=X22; 256 X22 without T63.2' : 'DIAG_PRINC T63.2 (5.515; 1.982.744 linhas Bronze / 1.982.381 N_AIH únicos, Δ=363); 3.209 pareadas com DIAGSEC1..9=X22; 256 X22 sem T63.2'],
+        [isEn ? 'Study C · COVID-19' : 'Estudo C · COVID-19', isEn ? 'Minas Gerais statewide' : 'Minas Gerais estadual', isEn ? '2020–2025 active (72m)' : '2020–2025 ativo (72m)', '1,062,133 → 3,992', isEn ? 'Union B34.2 (3,823 primary + 169 secondary-only = 3,992; U07.1/U07.2=0; 2015–2019=0 control; no MIS-C)' : 'União B34.2 (3.823 principal + 169 só secundário = 3.992; U07.1/U07.2=0; 2015–2019=0 controle; sem SIM-P)']
       ];
       mountEl.innerHTML = `
         <div class="q-card glow">
@@ -2224,7 +2238,7 @@
           in: isEn ? 'Bronze & study-scoped dataframes (A, B, C)' : 'Camada Bronze e dataframes isolados (A, B e C)',
           out: isEn ? 'Balanced stage logs + <5 anti-differencing tables' : 'Reconciliação equilibrada + tabelas <5 protegidas',
           mods: 'src/validate_data.py · tests/test_p0_4_anti_differencing.py',
-          gate: isEn ? 'Rule <5 covers integers 1–4 strictly; 2D + interval feasibility solver blocks subtraction leaks.' : 'Regra <5 cobre inteiros 1–4 estritamente; solver 2D + intervalo bloqueia vazamento por subtração.'
+          gate: isEn ? 'Rule <5 covers integers 0–4 (zero included beside suppressed neighbors); 2D + coupled M1/M2 interval solver blocks subtraction leaks.' : 'Regra <5 cobre inteiros 0–4 (zero incluído junto a vizinho suprimido); solver 2D + intervalo acoplado M1/M2 bloqueia vazamento por subtração.'
         }],
         ['05', 'SQL Modeling (sql/)', isEn ? 'Star Schema + AIH-unit Queries' : 'Star Schema + Queries por AIH', {
           in: isEn ? 'Validated Study A historical cohort (46,134 AIHs)' : 'Coorte histórica validada Estudo A (46.134 AIHs)',
@@ -2684,7 +2698,7 @@
             <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Seven deterministic release gates' : 'Sete portões determinísticos no CI'}</h3><p class="pub-sec-sub">scripts/verify_release_gates.py</p></div></div>
             <ul class="pub-list" style="margin-bottom:14px;">
               <li><strong>SSOT, Lockfile &amp; Active UI Hygiene:</strong> ${isEn ? 'Blocks stale versions, outdated references, and internal meta-labels.' : 'Bloqueia versões antigas, referências obsoletas e rótulos internos.'}</li>
-              <li><strong>LGPD/ECA Child Privacy &amp; Adversarial Audit:</strong> ${isEn ? 'Verifies zero raw 1–4 counts, complementary suppression, and zero child PII in public HTML/MD.' : 'Garante zero contagens 1–4 puras, supressão complementar e zero PII infantil no HTML/MD público.'}</li>
+              <li><strong>LGPD/ECA Child Privacy &amp; Adversarial Audit:</strong> ${isEn ? 'Verifies zero raw 0–4 counts beside suppressed cells, complementary suppression, and zero child PII in public HTML/MD.' : 'Garante zero contagens 0–4 expostas junto a células suprimidas, supressão complementar e zero PII infantil no HTML/MD público.'}</li>
               <li><strong>Security Guard, Links &amp; SHA-256 Manifest:</strong> ${isEn ? `Validates relative Markdown links and checksums across ${artCount} tracked repository artifacts.` : `Valida links relativos Markdown e hashes SHA-256 nos ${artCount} artefatos rastreados.`}</li>
             </ul>
             <div class="btn-row">

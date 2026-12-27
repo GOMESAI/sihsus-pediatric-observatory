@@ -23,7 +23,7 @@
 
 </div>
 
-> **Seal & Claim Freeze Status (`IN DEVELOPMENT`):** The **Triad of Judges** seal (`Ptah · Ma'at · Thoth`) stays strictly locked in **`IN DEVELOPMENT`** while external validation (started `2026-12-23`) is in progress. Diary Entries `1–81` are reviewed and approved by the author (`2026-12-27`); Entry `82` awaits review (no approval seal yet). See [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nothing here constitutes peer review, external validation, or institutional endorsement.
+> **Seal & Claim Freeze Status (`IN DEVELOPMENT`):** The **Triad of Judges** seal (`Ptah · Ma'at · Thoth`) stays strictly locked in **`IN DEVELOPMENT`** while external validation (started `2026-12-23`) is in progress. Diary Entries `1–81` are reviewed and approved by the author (`2026-12-27`); Entries `82–83` await review (no approval seal yet). See [`P0_AUDIT_AND_ERRATA_2026_12_23.md`](./P0_AUDIT_AND_ERRATA_2026_12_23.md). Nothing here constitutes peer review, external validation, or institutional endorsement.
 
 ---
 
@@ -106,9 +106,9 @@ Track `B34.2` AIHs (`72/72m`, `2015–2019 = 0` control, `U07.1/U07.2 = 0`); pub
 ## 4. Methods, Definitions & Privacy (`<5`)
 
 - **Shared Neutral Bronze:** `data/raw/sihsus/RDMG1501..2512.dbc` (`14,430,324` raw rows; SHA-256 manifest in `manifests/datasus_132_dbc_hashes.json`) normalized via `core/bronze.py`, `core/contracts.py` (`PEDIATRIC_ENVELOPE_0_17`), and `DuckDB 1.5.6 + Pandera 0.37.1` (`1,982,744` strict `0–17y` rows; `COD_IDADE` `2`=days, `3`=months, `4`=years, `5`=100+ excluded).
-- **Residence × Occurrence (`core/residence.py`):** `100.00%` `MUNIC_RES` completeness (`0` unknown across `1,982,744` rows). **`MUNIC_RES ≠ MUNIC_MOV`** — population rates use only MG residents treated in MG over fixed IBGE Censo 2022 (`t/9514`).
+- **Residence × Occurrence (`core/residence.py`):** `100.00%` `MUNIC_RES` completeness across the MG Bronze (`0` unknown across `1,982,744` pre-dedup rows / `1,982,381` deduplicated `N_AIH` occurrence MG; masked as `<5` beside suppressed cells inside Study A `A_OCC`). **`MUNIC_RES ≠ MUNIC_MOV`** — population rates use only MG residents treated in MG over fixed IBGE Censo 2022 (`t/9514`).
 - **Rates & Uncertainty:** Rates per `100,000` (plus `/10,000` municipal reference in MOC) use exact Garwood Poisson `95% CI` assuming independent events (caveat: repeat AIHs may narrow CIs).
-- **Privacy & Anti-Differencing (`<5`):** **`lt5_includes_zero = false`** — `<5` masks integer counts `1–4` only; true `0` is displayed only when no complement is derivable. A 2D + interval-feasibility solver (`hi − lo ≥ 2`, `tests/test_p0_4_anti_differencing.py`) protects tables, charts, tooltips, percentages, rates, and exports (`LGPD Art. 14` / `ECA`).
+- **Privacy & Anti-Differencing (`<5`):** **`lt5_includes_zero = true`** — `<5` indicates integer counts **`0–4` (zero included)** whenever any cell in the breakdown is suppressed; `suppr.` marks complementary suppression to preserve the full `[0, 4]` feasible interval under both `M1` (`suppr. ≥ 0`) and `M2` (`suppr. ≥ 5`) across tables, charts, tooltips, percentages, rates, and exports (`LGPD Art. 14` / `ECA`). Standalone `0` appears only for structural pre-pandemic boundaries (`2015–2019` in C), QA metrics, or breakdowns with zero suppressed neighbors.
 
 ---
 
@@ -120,9 +120,9 @@ Track `B34.2` AIHs (`72/72m`, `2015–2019 = 0` control, `U07.1/U07.2 = 0`); pub
 <summary><strong>🟣 5.1. Niche A — Mental Health (<code>F00–F99</code>, Montes Claros/MG)</strong></summary>
 
 - **Full `2015–2025` Series (`132/132m`):** `14,430,324` raw MG → `298,329` MOC → **`46,134`** accepted `0–17y` AIHs (`0` cross-month dupes) → **`715`** Cap. V principal (`709` plausible after flagging `6` under-5 anomalies). **Rate (IBGE `97,905`):** `66.39/100k/yr` mean; `11y` cumulative `730.30/100k` (`95% CI 677.74–785.85`).
-- **Yearly:** `2015: 42` · `2016: 25` · `2017: 14` · `2018: 44` · `2019: 42` · `2020: 44` · `2021: 75` · `2022: 95` · `2023: 94` · `2024: 115` · **`2025: 125`**. Depressive episodes (`F32–F33`): `282` (`supr.` plausible); female `63.1%` (`80.9%` in `F32–F33`); urgency `93.8%`; local retention `>99%`; in-hospital deaths `0`; `X60–X84: 28` (`11` plausible, separate layer); `F012: 17` records in forensic audit.
+- **Yearly:** `2015: 42` · `2016: 25` · `2017: 14` · `2018: 44` · `2019: 42` · `2020: 44` · `2021: 75` · `2022: 95` · `2023: 94` · `2024: 115` · **`2025: 125`**. Depressive episodes (`F32–F33`): `282` (`supr.` plausible); female `63.1%` (`80.9%` in `F32–F33`); urgency `93.8%`; local retention suppressed (aggregated); in-hospital deaths `0`; `X60–X84: 28` (`11` plausible, separate layer); `F012: 17` records in forensic audit.
 - **2024 Cohort:** `5,281` accepted `0–17y` → `115` Cap. V (`15–17y: 74`, `64.3%`; leading category **`F32`** (*Depressive episode*, `suppr.` protecting `F320`/`F33` `<5` splits); `F329: 20`).
-- **Pilot (`RDMG2401.dbc`):** `122,143` raw → `2,803` MOC → `407` `0–17y` (`Cap. V = 10`, `X60–X84 = 0`, mean LOS `4.20d`).
+- **Pilot (`RDMG2401.dbc`):** `122,143` raw → `2,803` MOC → `407` `0–17y` (`Cap. V = 10`, `X60–X84 = <5`, mean LOS `4.20d`).
 - **Reports:** [`docs/historical_2015_2025_report.md`](./docs/historical_2015_2025_report.md) · [`docs/annual_2024_report.md`](./docs/annual_2024_report.md) · [`docs/CID10_SEMANTIC_AND_F01_REPORT.md`](./docs/CID10_SEMANTIC_AND_F01_REPORT.md).
 
 </details>
@@ -158,7 +158,7 @@ Track `B34.2` AIHs (`72/72m`, `2015–2019 = 0` control, `U07.1/U07.2 = 0`); pub
 - **No incidence, prevalence, risk, or causality:** Inpatient SUS billing only; **`X60–X84 ≠ confirmed suicide attempt`**; **`B34.2`** is not synonymous with laboratory-confirmed COVID-19 (`SIVEP-Gripe`).
 - **Residence × occurrence boundary:** MG residents hospitalized outside MG are absent from `RDMG*.dbc` and not estimated.
 - **Race/color (`RACA_COR`):** Official `RACACOR.CNV` archived (`SHA-256: 9a9a88bea4575d91f1f5a81ad8b3423e235f4ce21d3e3541825a529b131e63f7`); `03`/`04` swap fixed. Completeness: `A = 89.51%`, `B = 81.58%`, `C = 81.94%`. No race-specific IBGE denominator is applied.
-- **2025 lag, privacy & cost:** `2025-10..12` provisional; `<5` protects `1–4` (`lt5_includes_zero = false`); `VAL_TOT` is nominal billed BRL (`33.71%` filled in A).
+- **2025 lag, privacy & cost:** `2025-10..12` provisional; `<5` protects **`0–4`** (`lt5_includes_zero = true`, zero included beside suppression; full `[0, 4]` protection interval); `VAL_TOT` is nominal billed BRL (`33.71%` filled in A). See [Historical Exposure Scope](./docs/HISTORICAL_EXPOSURE_SCOPE.md).
 - **ECA Terminology (`Law 8.069/1990`):** Cohort `0–17` is strictly termed **`children and adolescents aged 0–17`** (`crianças e adolescentes` / `infantojuvenil`).
 
 ---
@@ -219,4 +219,4 @@ python -m acquisition.cli serve-dashboard --port 8080
   - **Legacy Provenance Reference:** `media_1797967364202_2fc2e0ad.jpg` (`209,329` B, SHA-256 `9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c`).
 - **Scientific Rigor Benchmark Journals** *(reference bar only — not a publication promise):* *Epidemiologia e Serviços de Saúde*; *Cadernos de Saúde Pública*; *Revista de Saúde Pública*; *Jornal de Pediatria*; *Revista Brasileira de Epidemiologia*; *BMC Public Health*; *PLOS ONE*; *BMJ Open*; *The Lancet Child & Adolescent Health*; *Pediatrics*.
 - **License, Security & Authorship:** **Apache-2.0** ([`LICENSE`](./LICENSE)) · [`SECURITY.md`](./SECURITY.md) · [`AUTHORS.md`](./AUTHORS.md) · [`COPYRIGHT.md`](./COPYRIGHT.md) · [`PROJECT_ORIGIN.md`](./PROJECT_ORIGIN.md) · [`INTELLECTUAL_PROPERTY.md`](./INTELLECTUAL_PROPERTY.md) · [`CREATOR_GLOSSARY.md`](./CREATOR_GLOSSARY.md).
-- **First-Person Development Diary & Build History:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entries `1–81` approved by author; Entry `82` pending review · [PT PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [EN PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).
+- **First-Person Development Diary & Build History:** [`docs/AUTHOR_DEVELOPMENT_DIARY.md`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) (Entries `1–81` approved by author; Entries `82–83` pending review · [PT PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf) · [EN PDF](./docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)) · [`docs/BUILD_JOURNAL.md`](./docs/BUILD_JOURNAL.md) · [`docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md`](./docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [`docs/AI_DISCLOSURE_AND_PROVENANCE.md`](./docs/AI_DISCLOSURE_AND_PROVENANCE.md).

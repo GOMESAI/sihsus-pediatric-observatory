@@ -9,8 +9,8 @@
 
 | Year | Months | Raw MG AIHs | MOC `314330` | Accepted `0–17` | Cap. V (`F00–F99`) | `F32–F33` | `X60–X84` | Cap. V Mean LOS | All `0–17` Mean LOS |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `2015` | 12/12 (`VALIDATED`) | 1,219,598 | 25,472 | 3,992 | 42 (1.05%) | 0 | 0 | 1.45 | 5.93 |
-| `2016` | 12/12 (`VALIDATED`) | 1,198,396 | 26,007 | 3,853 | 25 (0.65%) | 0 | 0 | 5.28 | 6.33 |
+| `2015` | 12/12 (`VALIDATED`) | 1,219,598 | 25,472 | 3,992 | 42 (1.05%) | <5 | <5 | 1.45 | 5.93 |
+| `2016` | 12/12 (`VALIDATED`) | 1,198,396 | 26,007 | 3,853 | 25 (0.65%) | <5 | <5 | 5.28 | 6.33 |
 | `2017` | 12/12 (`VALIDATED`) | 1,198,560 | 23,440 | 3,496 | 14 (0.40%) | <5 | <5 | 10.86 | 6.61 |
 | `2018` | 12/12 (`VALIDATED`) | 1,245,760 | 24,876 | 4,062 | 44 (1.08%) | 11 | <5 | 7.41 | 5.89 |
 | `2019` | 12/12 (`VALIDATED`) | 1,292,500 | 25,495 | 3,703 | 42 (1.13%) | supr. | <5 | 7.19 | 5.99 |
@@ -19,9 +19,9 @@
 | `2022` | 12/12 (`VALIDATED`) | 1,347,584 | 26,687 | 4,747 | 95 (2.00%) | 46 | <5 | 4.21 | 5.85 |
 | `2023` | 12/12 (`VALIDATED`) | 1,437,650 | 29,270 | 4,748 | 94 (1.98%) | 44 | <5 | 4.05 | 5.38 |
 | `2024` | 12/12 (`VALIDATED`) | 1,558,079 | 34,454 | 5,281 | 115 (2.18%) | 55 | <5 | 4.59 | 5.10 |
-| `2025` | 12/12 (`VALIDATED`) | 1,598,858 | 36,282 | 5,389 | 125 (2.32%) | 61 | <5 | 4.03 | 4.75 |
+| `2025` | 12/12 (`VALIDATED`) | 1,598,858 | 36,282 | 5,389 | 125 (2.32%) | supr. | <5 | 4.03 | 4.75 |
 
-> **LGPD / ECA Privacy Note:** Primary small-cell (`<5`) and complementary (`supr.` on `2019 F32–F33`) suppression applied across `F32–F33` and `X60–X84` annual counts to prevent indirect reconstruction of `1–4` cells; multi-year totals (`F32–F33 = 282`, `X60–X84 = 28`) remain preserved.
+> **LGPD / ECA Privacy Note:** Primary small-cell (`<5` = `0–4` incl. zero beside suppressed neighbors) and complementary (`supr.` on `2019` and `2025 F32–F33`) suppression applied across `F32–F33` and `X60–X84` annual counts to prevent indirect reconstruction of protected `0–4` cells; multi-year totals (`F32–F33 = 282`, `X60–X84 = 28`) remain preserved.
 
 ## 2. Cumulative Mathematical Reconciliation (2015–2025)
 
@@ -40,7 +40,7 @@
 - **Top 3-Char Chapter V Category Overall:** `F32` — *Depressive episode* (`263` AIHs, `36.8%`)
 - **Clinical-Age Plausibility Sensitivity:** Raw Cap. V `715` vs. Plausible `709` (`23` HIGH anomalies, `6` REVIEW flags preserved without deletion)
 - **Secondary Surveillance (Separate Dimensions):** `X60–X84` = `28` · `Y10–Y34` = `21` · `T36–T50` = `155`
-- **Factorial Care Profile (Chapter V):** Female share `63.1%` · Urgency admissions (`CAR_INT=02`) `93.8%` · In-municipality retention (`MUNIC_MOV=314330`) `>99%` *(outside-municipality `<5` & complementary `suppr.` protected)*
+- **Factorial Care Profile (Chapter V):** Female share `63.1%` · Urgency admissions (`CAR_INT=02`) `93.8%` · In-municipality retention (`MUNIC_MOV=314330`) suppressed (`aggregated`; outside-municipality `<5` & complementary `suppr.` protected)
 
 ## 4. Descriptive Period Comparison (Pre-Pandemic vs. Pandemic vs. Post-Pandemic)
 
