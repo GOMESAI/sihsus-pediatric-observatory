@@ -51,17 +51,22 @@
   --edge-fade-bg: rgba(14, 23, 41, 0.96);
   --card-glow: 0 0 0 1px rgba(34, 211, 238, 0.18), 0 14px 36px rgba(2, 6, 23, 0.48);
 
-  /* Observatory Niche Lighting Tokens */
-  --niche-a: #6366f1;
-  --niche-a-2: #22d3ee;
-  --niche-a-soft: rgba(99, 102, 241, 0.16);
+  /* Observatory Niche Lighting Tokens (V2 Equalized Continuous Neon) */
+  --niche-a: #a855f7;
+  --niche-a-2: #6366f1;
+  --niche-a-soft: rgba(168, 85, 247, 0.20);
   --niche-b: #f59e0b;
-  --niche-b-2: #fb7185;
-  --niche-b-soft: rgba(245, 158, 11, 0.15);
+  --niche-b-2: #fbbf24;
+  --niche-b-soft: rgba(245, 158, 11, 0.18);
   --niche-c: #10b981;
-  --niche-c-2: #14b8a6;
-  --niche-c-soft: rgba(16, 185, 129, 0.15);
-  --obs-dot: rgba(148, 166, 201, 0.16);
+  --niche-c-2: #34d399;
+  --niche-c-soft: rgba(16, 185, 129, 0.18);
+  --obs-dot: rgba(148, 166, 201, 0.14);
+  --bg-glow-1: rgba(34, 211, 238, 0.13);
+  --bg-glow-2: rgba(168, 85, 247, 0.11);
+  --bg-glow-3: rgba(16, 185, 129, 0.09);
+  --surface-glass: linear-gradient(180deg, rgba(17, 28, 52, 0.88) 0%, rgba(9, 16, 32, 0.94) 100%);
+  --surface-glass-alt: linear-gradient(180deg, rgba(14, 24, 46, 0.84) 0%, rgba(8, 14, 28, 0.92) 100%);
 }
 
 html[data-theme="light"] {
@@ -109,16 +114,21 @@ html[data-theme="light"] {
   --glass-bg: rgba(255, 255, 255, 0.92);
   --edge-fade-bg: rgba(255, 255, 255, 0.96);
   --card-glow: 0 0 0 1px rgba(8, 145, 178, 0.22), 0 12px 28px rgba(15, 23, 42, 0.08);
-  --niche-a: #4f46e5;
-  --niche-a-2: #0891b2;
-  --niche-a-soft: rgba(79, 70, 229, 0.09);
+  --niche-a: #7e22ce;
+  --niche-a-2: #4f46e5;
+  --niche-a-soft: rgba(126, 34, 206, 0.11);
   --niche-b: #d97706;
-  --niche-b-2: #e11d48;
-  --niche-b-soft: rgba(217, 119, 6, 0.09);
+  --niche-b-2: #b45309;
+  --niche-b-soft: rgba(217, 119, 6, 0.11);
   --niche-c: #059669;
   --niche-c-2: #0d9488;
-  --niche-c-soft: rgba(5, 150, 105, 0.09);
-  --obs-dot: rgba(71, 85, 105, 0.13);
+  --niche-c-soft: rgba(5, 150, 105, 0.11);
+  --obs-dot: rgba(71, 85, 105, 0.11);
+  --bg-glow-1: rgba(8, 145, 178, 0.08);
+  --bg-glow-2: rgba(126, 34, 206, 0.06);
+  --bg-glow-3: rgba(5, 150, 105, 0.06);
+  --surface-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.96) 100%);
+  --surface-glass-alt: linear-gradient(180deg, rgba(248, 251, 255, 0.94) 0%, rgba(240, 246, 255, 0.94) 100%);
 }
 
 /* Focus accessibility & reduced motion */

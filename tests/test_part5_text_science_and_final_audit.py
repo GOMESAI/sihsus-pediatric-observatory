@@ -106,7 +106,7 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     # Stage 2 (2026-12-26): A/B/C cover summaries, mode-switch parity, README restructure & CSS-only neon
     assert "function renderModeSummaryPanel(" in ws
     assert "idAttr: 'coverModeSummary', useNeon: true" in ws
-    assert "idAttr: 'execSummaryModePanel', useNeon: false" in ws
+    assert "idAttr: 'execSummaryModePanel', useNeon: true" in ws
     assert "Resumo executivo integrado: três nichos, de 0 a 17 anos" in ws
     assert "Resumo Técnico & Auditoria · Pipeline, Definições e Pendências" in ws
     assert "lt5_includes_zero = false" in ws

@@ -2150,3 +2150,703 @@ html[data-theme="light"] .ws-neon-panel.is-niche-b::after {
     contain-intrinsic-size: auto 280px;
   }
 }
+
+/* ==========================================================================
+   STAGE 1 V2 (THOTH) — LUMINOUS FRAMING, CENTERED HEADERS, CONTINUOUS 360°
+   NEON LINE + SOFT OUTER GLOW HALO, SHINING A/B/C KPI ANCHORS & MOBILE 375px
+   CSS-only. Zero JS animation. Full reduced-motion & fallback support.
+   ========================================================================== */
+
+/* 1. Layered luminous background depth (dark & light) */
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 44% at 50% -6%, var(--bg-glow-1, rgba(34, 211, 238, 0.13)), transparent 70%),
+    radial-gradient(ellipse 46% 38% at 12% 28%, var(--bg-glow-2, rgba(168, 85, 247, 0.11)), transparent 72%),
+    radial-gradient(ellipse 48% 40% at 90% 56%, var(--bg-glow-3, rgba(16, 185, 129, 0.09)), transparent 72%),
+    radial-gradient(circle at 1px 1px, var(--obs-dot, rgba(148, 166, 201, 0.12)) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+  background-attachment: fixed;
+}
+
+@media (max-width: 900px) {
+  body { background-attachment: scroll; }
+}
+
+/* 2. Unified centered frame, symmetric side margins & proportional sidebar gutter */
+.ws-topbar-inner {
+  max-width: 1360px;
+  padding-inline: clamp(4px, 1.5vw, 14px);
+}
+
+.ws-body {
+  max-width: 1360px;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px clamp(18px, 3vw, 40px) 60px;
+}
+
+.ws-app.sidebar-collapsed .ws-body {
+  max-width: 1180px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 24px clamp(18px, 3.5vw, 44px) 60px;
+}
+
+.ws-main {
+  gap: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ws-sidebar {
+  background: var(--surface-glass, var(--surface));
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 12px 36px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* 3. Glass surface elevation & prevent halo clipping */
+.ws-cover-hero,
+.ws-mode-summary,
+.ws-niche-hub-panel,
+.ws-niche-card,
+.ws-portal-card,
+.ws-page-header,
+.ws-summary-abc-card,
+.pub-hero,
+.pub-card,
+.exec-sixq-card,
+.exec-sixq-item,
+.niche-hero {
+  overflow: visible;
+  background: var(--surface-glass, var(--surface));
+  box-shadow:
+    0 14px 36px rgba(2, 6, 23, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ws-cover-hero::before,
+.ws-page-header::before,
+.ws-niche-card::before,
+.pub-card::before,
+.exec-sixq-card::before {
+  content: none;
+  display: none;
+}
+
+/* Remove thin top-only borders on cards now wrapped in continuous 360° neon */
+.ws-summary-abc-card,
+.exec-sixq-card,
+.exec-sixq-item,
+.pub-card,
+.ws-niche-card {
+  border-top-width: 1px;
+  border-top-color: color-mix(in srgb, var(--neon-c1, var(--viz-cyan)) 48%, transparent);
+}
+
+/* 4. Continuous 360° neon ring + 14-20px soft outer glow halo (brighter vision) */
+.ws-neon-panel {
+  position: relative;
+  border: 1.5px solid color-mix(in srgb, var(--neon-c1) 44%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--neon-c1) 24%, transparent),
+    0 0 16px color-mix(in srgb, var(--neon-c1) 22%, transparent),
+    0 0 28px color-mix(in srgb, var(--neon-c2) 12%, transparent),
+    0 14px 38px rgba(2, 6, 23, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.ws-neon-panel::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 2.25px;
+  background: conic-gradient(
+    from var(--ws-neon-angle),
+    color-mix(in srgb, var(--neon-c1) 46%, transparent) 0deg,
+    color-mix(in srgb, var(--neon-c2) 42%, transparent) 110deg,
+    color-mix(in srgb, var(--neon-c1) 52%, transparent) 205deg,
+    color-mix(in srgb, var(--neon-c1) 100%, transparent) 272deg,
+    color-mix(in srgb, var(--neon-c2) 100%, #ffffff 34%) 308deg,
+    color-mix(in srgb, var(--neon-c2) 100%, transparent) 338deg,
+    color-mix(in srgb, var(--neon-c1) 46%, transparent) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 1;
+  animation: wsNeonOrbit 9s linear infinite;
+  animation-delay: var(--neon-delay, 0s);
+}
+
+/* Equalize perceived brightness across A (violet), B (amber), C (emerald) */
+.ws-neon-panel.is-niche-a { --neon-c1: var(--niche-a); --neon-c2: var(--niche-a-2); }
+.ws-neon-panel.is-niche-b { --neon-c1: var(--niche-b); --neon-c2: var(--niche-b-2); }
+.ws-neon-panel.is-niche-c { --neon-c1: var(--niche-c); --neon-c2: var(--niche-c-2); }
+.ws-neon-panel.is-niche-b::after { opacity: 0.90; }
+
+/* Extend continuous luminous border to inner cards across all 47 routes (Families, Gov, Niche Qs) */
+.pub-hero,
+.pub-card,
+.exec-sixq-card,
+.exec-sixq-item,
+.ws-niche-card {
+  --neon-c1: var(--card-accent, var(--pub-accent, var(--nc-1, var(--viz-cyan))));
+  --neon-c2: var(--nc-2, var(--viz-indigo));
+  border: 1.5px solid color-mix(in srgb, var(--neon-c1) 46%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--neon-c1) 18%, transparent),
+    0 0 14px color-mix(in srgb, var(--neon-c1) 18%, transparent),
+    0 12px 28px rgba(2, 6, 23, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.pub-hero::after,
+.pub-card::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--ws-neon-angle),
+    color-mix(in srgb, var(--neon-c1) 40%, transparent) 0deg,
+    color-mix(in srgb, var(--neon-c1) 46%, transparent) 240deg,
+    color-mix(in srgb, var(--neon-c1) 96%, #ffffff 22%) 304deg,
+    color-mix(in srgb, var(--neon-c1) 40%, transparent) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+  animation: wsNeonOrbit 9s linear infinite;
+  animation-delay: -2.4s;
+}
+
+html[data-theme="light"] .ws-neon-panel::after,
+html[data-theme="light"] .pub-hero::after,
+html[data-theme="light"] .pub-card::after {
+  opacity: 0.92;
+}
+
+html[data-theme="light"] .ws-neon-panel.is-niche-b::after {
+  opacity: 0.84;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-neon-panel::after,
+  .pub-hero::after,
+  .pub-card::after {
+    animation: none !important;
+    --ws-neon-angle: 135deg;
+    opacity: 0.88 !important;
+  }
+}
+
+@supports not (mask-composite: exclude) {
+  .ws-neon-panel::after,
+  .pub-hero::after,
+  .pub-card::after {
+    background: none !important;
+    border: 2.25px solid color-mix(in srgb, var(--neon-c1) 75%, transparent) !important;
+    animation: none !important;
+    opacity: 0.88 !important;
+  }
+}
+
+/* 5. CENTERED HEADER COMPOSITION across cover, summaries & all 47 routes */
+.ws-cover-hero {
+  text-align: center;
+  padding: clamp(28px, 3.8vw, 44px) clamp(20px, 3.2vw, 40px);
+}
+
+.ws-telemetry-bar,
+.ws-cover-quick-actions,
+.ws-flow-strip {
+  justify-content: center;
+}
+
+.ws-cover-title {
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+
+.ws-cover-sub {
+  margin: 14px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 68ch;
+}
+
+.ws-cover-prose {
+  margin: 12px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 72ch;
+}
+
+.ws-flow-strip {
+  margin: 22px auto 0;
+  max-width: fit-content;
+}
+
+/* Inner route page header (shared by ALL 47 inner routes) */
+.ws-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(22px, 2.8vw, 30px) clamp(18px, 3vw, 36px);
+  border-radius: 18px;
+}
+
+.ws-page-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 74ch;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ws-page-header-block .q-eyebrow {
+  margin: 0;
+}
+
+.ws-page-header-block h1 {
+  margin: 0;
+  font-size: clamp(21px, 2.6vw, 28px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ws-page-header-desc {
+  margin: 2px auto 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--muted);
+  max-width: 68ch;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ws-header-controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* Centered Executive / Technical Summary header block */
+.ws-mode-summary {
+  padding: clamp(24px, 3vw, 34px) clamp(18px, 2.6vw, 28px);
+  margin-top: 0;
+}
+
+.ws-mode-summary-head {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ws-mode-summary-head h2 {
+  margin: 0;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.ws-mode-summary-lead {
+  margin: 0 auto 22px;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 72ch;
+  font-size: 13.8px;
+  line-height: 1.62;
+}
+
+.ws-mode-summary-closing {
+  margin: 20px auto 0;
+  text-align: center;
+  max-width: 78ch;
+  text-wrap: balance;
+}
+
+/* Centered Niche Hub, Families Hero & Portal Headers */
+.ws-niche-hub-head {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.ws-niche-hub-head p,
+.ws-niche-hub-panel > p {
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 70ch;
+}
+
+.pub-hero {
+  text-align: center;
+  padding: clamp(24px, 3.2vw, 34px) clamp(18px, 3vw, 32px);
+}
+
+.pub-kicker {
+  margin-inline: auto;
+}
+
+.pub-title {
+  margin-inline: auto;
+  text-wrap: balance;
+  max-width: 34ch;
+}
+
+.pub-lead {
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 68ch;
+}
+
+/* 6. Shining KPI anchors & equalized A/B/C summary cards */
+.ws-summary-abc-grid {
+  gap: 18px;
+  align-items: stretch;
+}
+
+.ws-summary-abc-card {
+  border-radius: 16px;
+  padding: 18px 18px 15px;
+  gap: 12px;
+  background: var(--surface-glass-alt, var(--surface-alt));
+}
+
+.ws-summary-abc-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.ws-summary-abc-badges {
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+}
+
+.ws-summary-abc-badges .badge {
+  padding: 2px 7px;
+  font-size: 9.8px;
+  white-space: nowrap;
+}
+
+.ws-summary-abc-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ws-summary-kpi-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--neon-c1, var(--viz-cyan)) 9%, var(--surface-alt));
+  border: 1px solid color-mix(in srgb, var(--neon-c1, var(--viz-cyan)) 34%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ws-summary-kpi-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ws-summary-kpi-num {
+  font-size: clamp(28px, 2.8vw, 35px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--neon-c1, var(--viz-cyan));
+  text-shadow: 0 0 16px color-mix(in srgb, var(--neon-c1, var(--viz-cyan)) 48%, transparent);
+}
+
+.ws-summary-kpi-unit {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0.92;
+}
+
+.ws-summary-kpi-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.ws-summary-kpi-basis {
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.ws-summary-abc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  flex: 1 1 auto;
+}
+
+.ws-summary-abc-row {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ws-summary-abc-row strong {
+  color: color-mix(in srgb, var(--neon-c1, var(--viz-cyan)) 70%, var(--text));
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ws-portal-card {
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* 7. README collapsible summary inline-code spacing fix */
+details.readme-section-details > summary {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+details.readme-section-details > summary::after {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* 8. Tablet / 200% zoom (<=960px) & Mobile 375px / 320px zero-overflow & smooth neon perf */
+@media (max-width: 960px) {
+  .ws-body,
+  .ws-app.sidebar-collapsed .ws-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+    max-width: 100%;
+  }
+
+  .ws-sidebar {
+    display: none;
+  }
+
+  .ws-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .ws-topbar .ws-brand-btn,
+  .ws-topbar .ws-brand-group .badge,
+  .ws-topbar .ws-save-pill {
+    display: none;
+  }
+
+  .ws-search-trigger {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .ws-body,
+  .ws-app.sidebar-collapsed .ws-body {
+    padding: 14px max(12px, env(safe-area-inset-right, 0px)) 40px max(12px, env(safe-area-inset-left, 0px));
+    gap: 16px;
+  }
+
+  .ws-main {
+    gap: 18px;
+  }
+
+  .ws-cover-hero,
+  .ws-mode-summary,
+  .ws-niche-hub-panel,
+  .ws-page-header,
+  .pub-hero,
+  .pub-card {
+    padding: 18px 14px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .ws-cover-title {
+    font-size: clamp(22px, 6.4vw, 29px);
+    max-width: 100%;
+  }
+
+  .ws-cover-sub {
+    font-size: 14.5px;
+    max-width: 100%;
+  }
+
+  .ws-cover-quick-actions {
+    width: 100%;
+  }
+
+  .ws-quick-pill {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .ws-flow-strip {
+    max-width: 100%;
+    width: 100%;
+    padding: 10px 8px;
+    gap: 6px;
+  }
+
+  .ws-flow-node {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .ws-search-trigger {
+    min-width: 0;
+    padding: 6px 8px;
+  }
+
+  .ws-search-trigger .ws-kbd,
+  .ws-search-trigger span:not(:first-child) {
+    display: none;
+  }
+
+  .ws-topbar {
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+  }
+
+  .ws-topbar-inner {
+    gap: 6px;
+    padding-inline: 0;
+    flex-wrap: nowrap;
+  }
+
+  .ws-brand-btn,
+  .ws-brand-group .badge,
+  .ws-save-pill,
+  .ws-topbar .ws-lens-switch {
+    display: none !important;
+  }
+
+  .ws-top-actions {
+    gap: 5px;
+    margin-left: auto;
+  }
+
+  #wsToolsBtn {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .ws-summary-abc-badges {
+    flex-wrap: wrap;
+  }
+
+  .ws-neon-panel {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--neon-c1) 24%, transparent),
+      0 0 10px color-mix(in srgb, var(--neon-c1) 18%, transparent),
+      0 8px 22px rgba(2, 6, 23, 0.44);
+  }
+
+  .ws-neon-panel::after,
+  .pub-hero::after,
+  .pub-card::after {
+    padding: 1.875px;
+  }
+
+  /* Ensure halos are never clipped by content-visibility paint containment */
+  .ws-mode-summary,
+  .ws-niche-hub-panel,
+  .ws-portal-card {
+    content-visibility: visible;
+  }
+}
+
+/* Official derived IN DEVELOPMENT circular Triad Seal image styling */
+.ws-triad-seal-img {
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+  object-fit: cover;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.42));
+  animation: wsTriadGlow 4.2s ease-in-out infinite;
+}
+
+@media (max-width: 420px) {
+  #wsToolsBtn .ws-tools-label {
+    display: none;
+  }
+
+  .ws-topbar {
+    padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  }
+
+  .ws-topbar-inner {
+    gap: 4px;
+  }
+
+  .ws-top-actions {
+    gap: 4px;
+  }
+
+  .ws-topbar button,
+  .ws-topbar .lang-switch button {
+    padding: 5px 7px;
+    min-width: 30px;
+    min-height: 32px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-triad-seal-img {
+    animation: none !important;
+  }
+}

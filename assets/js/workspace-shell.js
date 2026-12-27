@@ -911,7 +911,12 @@
 
     const cards = [
       {
-        cls: 'is-a',
+        cls: 'is-a ws-neon-panel is-niche-a',
+        delay: '-1.2s',
+        kpiNum: '715',
+        kpiUnit: 'AIHs',
+        kpiSub: isEn ? '66.39 / 100k / yr · cum. 11y: 730.30' : '66,39 / 100 mil / ano · acum. 11a: 730,30',
+        kpiBasis: isEn ? 'MOC residents · F00–F99' : 'Residentes MOC · F00–F99',
         badge: isEn ? 'Niche A · F00–F99' : 'Nicho A · F00–F99',
         badgeCls: 'badge-indigo',
         title: isEn ? 'Child & Adolescent Mental Health' : 'Saúde mental infantojuvenil',
@@ -923,7 +928,12 @@
         cta: isEn ? 'Explore Niche A →' : 'Explorar nicho A →'
       },
       {
-        cls: 'is-b',
+        cls: 'is-b ws-neon-panel is-niche-b',
+        delay: '-4.2s',
+        kpiNum: isEn ? '5,515' : '5.515',
+        kpiUnit: isEn ? 'AIHs (occ.)' : 'AIHs (ocorr.)',
+        kpiSub: isEn ? '11.04 / 100k / yr · 5,485 MG res.' : '11,04 / 100 mil / ano · 5.485 res. MG',
+        kpiBasis: isEn ? 'MG hospitals · T63.2 · X22' : 'Hospitais MG · T63.2 · X22',
         badge: isEn ? 'Niche B · T63.2 · X22' : 'Nicho B · T63.2 · X22',
         badgeCls: 'badge-warning',
         title: isEn ? 'Pediatric Scorpionism' : 'Escorpionismo pediátrico',
@@ -935,7 +945,12 @@
         cta: isEn ? 'Explore Niche B →' : 'Explorar nicho B →'
       },
       {
-        cls: 'is-c',
+        cls: 'is-c ws-neon-panel is-niche-c',
+        delay: '-7.2s',
+        kpiNum: isEn ? '3,992' : '3.992',
+        kpiUnit: isEn ? 'AIHs (occ.)' : 'AIHs (ocorr.)',
+        kpiSub: isEn ? '14.64 / 100k / yr · 3,967 res. · 3,823 prim.' : '14,64 / 100 mil / ano · 3.967 res. · 3.823 prim.',
+        kpiBasis: isEn ? 'MG 2020–2025 · B34.2 union' : 'MG 2020–2025 · união B34.2',
         badge: isEn ? 'Niche C · B34.2' : 'Nicho C · B34.2',
         badgeCls: 'badge-teal',
         title: isEn ? 'COVID-19 / Coronavirus (B34.2)' : 'Infecções por coronavírus (B34.2)',
@@ -964,13 +979,23 @@
         </p>
         <div class="ws-summary-abc-grid">
           ${cards.map(c => `
-            <article class="ws-summary-abc-card ${c.cls}">
-              <div style="display:flex; flex-direction:column; gap:6px;">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center;">
+            <article class="ws-summary-abc-card ${c.cls}" style="--neon-delay:${c.delay};">
+              <div class="ws-summary-abc-top">
+                <div class="ws-summary-abc-badges">
                   <span class="badge ${c.badgeCls} mono">${esc(c.badge)}</span>
                   <span class="badge badge-muted mono" style="font-size:10px;">${isEn ? 'IN DEVELOPMENT' : 'em desenvolvimento'}</span>
                 </div>
                 <h3>${esc(c.title)}</h3>
+                <div class="ws-summary-kpi-block">
+                  <div class="ws-summary-kpi-line">
+                    <span class="ws-summary-kpi-num">${esc(c.kpiNum)}</span>
+                    <span class="ws-summary-kpi-unit">${esc(c.kpiUnit)}</span>
+                  </div>
+                  <span class="ws-summary-kpi-sub">${esc(c.kpiSub)}</span>
+                  <span class="ws-summary-kpi-basis">${esc(c.kpiBasis)}</span>
+                </div>
+              </div>
+              <div class="ws-summary-abc-body">
                 <p class="ws-summary-abc-row"><strong>${isEn ? 'Question:' : 'Pergunta:'}</strong> ${esc(c.q)}</p>
                 <p class="ws-summary-abc-row"><strong>${isEn ? 'Territory and definition:' : 'Território e definição:'}</strong> ${esc(c.terr)}</p>
                 <p class="ws-summary-abc-row"><strong>${isEn ? 'Main finding:' : 'Achado principal:'}</strong> ${esc(c.finding)}</p>
@@ -1875,7 +1900,7 @@
         return;
       }
       mountEl.innerHTML = `
-        ${renderModeSummaryPanel(ctx, m, { idAttr: 'execSummaryModePanel', useNeon: false })}
+        ${renderModeSummaryPanel(ctx, m, { idAttr: 'execSummaryModePanel', useNeon: true })}
         <div class="q-card" style="margin-top:14px;">
           <div class="btn-row">
             <button type="button" class="btn-primary" data-ws-route="audit/harness-demo">${isEn ? '1. Operational Harness Sandbox' : '1. Simular Harness (Sandbox Operacional)'}</button>
@@ -2907,8 +2932,11 @@
             <button type="button" id="wsThemeBtn" aria-label="${isEn ? 'Switch theme' : 'Alternar tema'}" title="${isEn ? 'Switch light/dark theme' : 'Alternar tema claro/escuro'}">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
             <span class="badge badge-success mono ws-save-pill" role="status" aria-label="${isEn ? (safeTs ? 'Saved locally at ' + safeTs : 'Saved locally in browser') : (safeTs ? 'Salvo localmente às ' + safeTs : 'Salvo localmente no navegador')}" title="${isEn ? (safeTs ? 'Saved locally in browser at ' + safeTs : 'Saved locally in browser') : (safeTs ? 'Salvo localmente no navegador às ' + safeTs : 'Salvo localmente no navegador')}">●<span class="ws-save-label">${safeTs ? ` ${isEn ? 'Saved' : 'Salvo'} ${safeTs}` : ''}</span></span>
             <div class="ws-tools-anchor">
-              <button type="button" id="wsToolsBtn" aria-expanded="${toolsOpen ? 'true' : 'false'}">⚙ ${isEn ? 'Tools' : 'Ferramentas'} ▾</button>
+              <button type="button" id="wsToolsBtn" aria-expanded="${toolsOpen ? 'true' : 'false'}" aria-label="${isEn ? 'Tools menu' : 'Menu de ferramentas'}">⚙<span class="ws-tools-label"> ${isEn ? 'Tools' : 'Ferramentas'} ▾</span></button>
               <div id="wsToolsMenu" class="ws-tools-menu ${toolsOpen ? '' : 'hidden'}">
+                <button type="button" class="ws-tools-item" data-ws-proxy="wsLensExecBtn">📘 ${isEn ? 'Mode: Executive' : 'Modo: Executivo'}</button>
+                <button type="button" class="ws-tools-item" data-ws-proxy="wsLensTechBtn">🛠 ${isEn ? 'Mode: Technical' : 'Modo: Técnico'}</button>
+                <div class="ws-tools-sep"></div>
                 <button type="button" class="ws-tools-item" data-ws-proxy="printPdfBtn">🖨️ ${isEn ? 'Print / Export PDF (A4)' : 'Imprimir / Exportar PDF (A4)'}</button>
                 <button type="button" class="ws-tools-item" data-ws-proxy="exportJsonBtn">⬇ ${isEn ? 'Export Backup JSON' : 'Exportar Backup JSON'}</button>
                 <button type="button" class="ws-tools-item" data-ws-proxy="importJsonBtn">⬆ ${isEn ? 'Import Backup JSON' : 'Importar Backup JSON'}</button>
@@ -2961,15 +2989,29 @@
         headerEl.innerHTML = '';
       } else {
         headerEl.classList.remove('hidden');
+        const nicheTone = nav.activeRoute.includes('mental-health')
+          ? ' is-niche-a'
+          : nav.activeRoute.includes('scorpionism')
+            ? ' is-niche-b'
+            : nav.activeRoute.includes('covid19')
+              ? ' is-niche-c'
+              : nav.activeRoute.startsWith('engineering/')
+                ? ' is-tech-tone'
+                : nav.activeRoute.startsWith('docs/')
+                  ? ' is-emerald-tone'
+                  : '';
+        headerEl.className = `ws-page-header ws-neon-panel${nicheTone}`;
+        headerEl.style.setProperty('--neon-delay', '-0.8s');
         headerEl.innerHTML = `
-          <div>
+          <div class="ws-page-header-block">
             <p class="q-eyebrow">${esc(isEn ? routeMeta.catEn : routeMeta.catPt)}</p>
-            <h1 style="margin:0; font-size:20px;">${esc(isEn ? routeMeta.en : routeMeta.pt)}</h1>
-            <p class="muted" style="margin-top:4px;">${esc(isEn ? routeMeta.descEn : routeMeta.descPt)}</p>
-          </div>
-          <div class="ws-header-controls">
-            <button type="button" id="wsBackArrowBtn" class="ws-back-arrow-btn" aria-label="${isEn ? 'Back to previous page' : 'Voltar à página anterior'}" title="${isEn ? 'Back to previous page' : 'Voltar à página anterior'}">←</button>
-            <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens === 'executive' ? (isEn ? 'EXECUTIVE' : 'EXECUTIVO') : routeMeta.lens === 'technical' ? (isEn ? 'TECHNICAL' : 'TÉCNICO') : (isEn ? 'EXEC · TECH' : 'EXEC · TÉC'))}</span>
+            <h1>${esc(isEn ? routeMeta.en : routeMeta.pt)}</h1>
+            <div class="ws-header-controls">
+              <button type="button" id="wsBackArrowBtn" class="ws-back-arrow-btn" aria-label="${isEn ? 'Back to previous page' : 'Voltar à página anterior'}" title="${isEn ? 'Back to previous page' : 'Voltar à página anterior'}">←</button>
+              <span class="badge ${routeMeta.lens === 'executive' ? 'badge-cyan' : routeMeta.lens === 'technical' ? 'badge-indigo' : 'badge-teal'} mono">${esc(routeMeta.lens === 'executive' ? (isEn ? 'EXECUTIVE' : 'EXECUTIVO') : routeMeta.lens === 'technical' ? (isEn ? 'TECHNICAL' : 'TÉCNICO') : (isEn ? 'EXEC · TECH' : 'EXEC · TÉC'))}</span>
+              <span class="badge badge-muted mono">${isEn ? 'IN DEVELOPMENT' : 'em desenvolvimento'}</span>
+            </div>
+            <p class="ws-page-header-desc">${esc(isEn ? routeMeta.descEn : routeMeta.descPt)}</p>
           </div>
         `;
       }

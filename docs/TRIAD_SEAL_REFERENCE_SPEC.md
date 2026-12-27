@@ -6,6 +6,11 @@
 - **SHA-256:** `197943ccc3336e94bc7e04e11c6d572a2209d9899c013bb58ba8daad41b30d7d`  
 - **Source:** Designated official by Gabriel Gomes da Silva (`2026-12-26`; byte-for-byte identical to `media_1798021699655_7dc5e973.jpg` and `media_1798334700190_8e67c2c4.jpg`).
 
+**Active Derived `IN DEVELOPMENT` Seal (Option A — Approved `2026-12-27`):** [`assets/brand/triad-seal-in-development.png`](../assets/brand/triad-seal-in-development.png)  
+- **Dimensions / Size:** `512×512` transparent-alpha circular PNG · `433,562` bytes  
+- **SHA-256:** `50413a8ec61bcbcde4927cdf381467bfd8fbf0531d5ae59e256699fd0132bf18`  
+- **Derivation:** Preserves 100% of the official master center artwork (`MA'AT`, `PTAH`, `THOTH`, shield, ECG, silhouette, bars, orbital rings, `"TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT"`, `"• AIH ≠ PATIENT"`). Only the bottom-left arc (`88°–177.5°`, `r=486..558` on the `1600×1600` master) was replaced with curved **`IN DEVELOPMENT`** typography so no live surface or README displays `"VERIFIED EVIDENCE"` while external validation (`2026-12-23`) remains open.
+
 ---
 
 ## 1. Comparison of All Uploaded Copies & Deduplication Record
