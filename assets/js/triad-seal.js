@@ -21,7 +21,18 @@
   // Official master parameter baseline saved in repository
   const OFFICIAL_MASTER_SEAL_SHA256 = '197943ccc3336e94bc7e04e11c6d572a2209d9899c013bb58ba8daad41b30d7d';
   const OFFICIAL_MASTER_ASSET_PATH = 'assets/brand/triad-seal-official-reference.jpg';
+  // Derived Option A IN DEVELOPMENT live seal (exact official center artwork; bottom-left arc updated)
+  const OFFICIAL_IN_DEV_SEAL_PATH = 'assets/brand/triad-seal-in-development.png';
+  const OFFICIAL_IN_DEV_SEAL_SHA256 = '50413a8ec61bcbcde4927cdf381467bfd8fbf0531d5ae59e256699fd0132bf18';
   let uidSeq = 0;
+
+  function renderOfficialSealImg(isEn, stateLabel, sizePx) {
+    const sz = sizePx || 62;
+    const alt = isEn
+      ? `Triad of Judges official seal (${stateLabel}): SIH/SUS, AIH not equal to Patient, Ptah, Ma'at, Thoth`
+      : `Selo oficial da Tríade de Juízes (${stateLabel}): SIH/SUS, AIH diferente de Paciente, Ptah, Ma'at, Thoth`;
+    return `<img class="ws-triad-seal-img" src="${OFFICIAL_IN_DEV_SEAL_PATH}" width="${sz}" height="${sz}" alt="${alt}" decoding="sync" loading="eager" />`;
+  }
 
   function renderSealSvg(isEn, stateLabel, sizePx) {
     uidSeq += 1;
@@ -108,7 +119,7 @@
         <div class="ws-search-modal" style="max-width:640px; padding:18px 20px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
             <div style="display:flex; align-items:center; gap:12px;">
-              ${renderSealSvg(isEn, CURRENT_SEAL_STATE, 78)}
+              ${renderOfficialSealImg(isEn, CURRENT_SEAL_STATE, 86)}
               <div>
                 <p class="q-eyebrow" style="margin:0 0 4px;">TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT</p>
                 <h2 id="wsTriadSealModalTitle" style="margin:0; font-size:17px;">${isEn ? 'Triad Provenance & Audit Status' : 'Proveniência da Tríade & Estado de Auditoria'}</h2>
@@ -125,7 +136,7 @@
           <ul class="pub-list" style="font-size:12.5px; margin:8px 0 12px;">
             <li><strong>Ptah (Executor):</strong> ${isEn ? `Deterministic pipeline, ${testTotal} pytest checks, 7/7 release gates, ${shaTotal} SHA-256 artifacts (${ver}).` : `Pipeline determinístico, ${testTotal} testes pytest, 7/7 release gates e ${shaTotal} artefatos SHA-256 (${ver}).`}</li>
             <li><strong>Ma'at (Auditor):</strong> ${isEn ? 'Active veto on VERIFIED EVIDENCE while screen-reader & external validation checks remain open.' : 'Veto ativo sobre VERIFIED EVIDENCE enquanto checagens de leitor de tela e validação externa estiverem em aberto.'}</li>
-            <li><strong>Thoth (Signature &amp; Evidence):</strong> ${isEn ? `Route "${esc(routeId || 'cover')}" · 132/132 MG DBCs (A/B/C 2015–2025) · 10 target-journal rigor benchmark · Official master seal (${OFFICIAL_MASTER_ASSET_PATH}) SHA-256 ${OFFICIAL_MASTER_SEAL_SHA256.slice(0, 16)}… (legacy ref. ${REFERENCE_IMAGE_SHA256.slice(0, 12)}…)` : `Rota "${esc(routeId || 'cover')}" · 132/132 DBCs MG (A/B/C 2015–2025) · Régua de 10 revistas-alvo · Selo mestre oficial (${OFFICIAL_MASTER_ASSET_PATH}) SHA-256 ${OFFICIAL_MASTER_SEAL_SHA256.slice(0, 16)}… (ref. legada ${REFERENCE_IMAGE_SHA256.slice(0, 12)}…)`}</li>
+            <li><strong>Thoth (Signature &amp; Evidence):</strong> ${isEn ? `Route "${esc(routeId || 'cover')}" · 132/132 MG DBCs (A/B/C 2015–2025) · 10 target-journal rigor benchmark · Live derived seal (${OFFICIAL_IN_DEV_SEAL_PATH}) SHA-256 ${OFFICIAL_IN_DEV_SEAL_SHA256.slice(0, 12)}… · Master baseline (${OFFICIAL_MASTER_ASSET_PATH}) SHA-256 ${OFFICIAL_MASTER_SEAL_SHA256.slice(0, 12)}… (legacy ref. ${REFERENCE_IMAGE_SHA256.slice(0, 12)}…)` : `Rota "${esc(routeId || 'cover')}" · 132/132 DBCs MG (A/B/C 2015–2025) · Régua de 10 revistas-alvo · Selo ativo derivado (${OFFICIAL_IN_DEV_SEAL_PATH}) SHA-256 ${OFFICIAL_IN_DEV_SEAL_SHA256.slice(0, 12)}… · Base mestre (${OFFICIAL_MASTER_ASSET_PATH}) SHA-256 ${OFFICIAL_MASTER_SEAL_SHA256.slice(0, 12)}… (ref. legada ${REFERENCE_IMAGE_SHA256.slice(0, 12)}…)`}</li>
           </ul>
           <div class="btn-row" style="justify-content:flex-end;">
             <button type="button" id="wsTriadSealDoneBtn" class="btn-primary">${isEn ? 'Close' : 'Fechar'}</button>
@@ -149,7 +160,7 @@
     host.innerHTML = `
       <aside class="ws-triad-seal-bar" aria-label="${isEn ? 'Triad provenance stamp' : 'Selo de proveniência da Tríade'}">
         <button type="button" id="wsTriadSealEvidenceBtn" class="ws-triad-seal-btn ${isVerified ? 'is-verified' : 'is-in-dev'} ${isPlainPublic ? 'is-compact' : ''}" title="${esc(disclaimer)}">
-          ${renderSealSvg(isEn, CURRENT_SEAL_STATE, isPlainPublic ? 40 : 62)}
+          ${renderOfficialSealImg(isEn, CURRENT_SEAL_STATE, isPlainPublic ? 46 : 68)}
           <span class="ws-triad-seal-meta">
             <strong class="mono">${esc(stateBadgeTxt)}</strong>
             ${isPlainPublic ? `<span>${esc(disclaimer)}</span>` : `<span>${esc(stateTxt)}</span><span class="muted">${esc(disclaimer)}</span>`}
@@ -206,6 +217,7 @@
     closeModal: () => {
       if (typeof global.__wsTriadCloseModal === 'function') global.__wsTriadCloseModal();
     },
-    renderSealSvg
+    renderSealSvg,
+    renderOfficialSealImg
   };
 })(window);
