@@ -210,8 +210,8 @@
     },
     {
       "path": "assets/js/project-profile.js",
-      "size_bytes": 7387,
-      "sha256": "b82f2874c58126df1c2c08e9804dd836499543655a25a0b3f843129a77018e23"
+      "size_bytes": 7263,
+      "sha256": "1d2d9e97e3bf5a0599a8051fe5945959ffbe117c93a80b01dde460cd3db19ad2"
     },
     {
       "path": "assets/js/scroll-manager.js",
