@@ -29,10 +29,8 @@ html, body {
   top: 0;
   z-index: 800;
   background: var(--surface);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.28);
   padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
 }
 
@@ -621,7 +619,7 @@ html, body {
   margin: 12px 0 0;
   font-size: clamp(15.5px, 1.85vw, 18.5px);
   font-weight: 500;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--viz-cyan);
   max-width: 72ch;
 }
@@ -629,9 +627,9 @@ html, body {
 .ws-cover-prose {
   margin: 12px 0 0;
   font-size: 14.5px;
-  line-height: 1.68;
+  line-height: 1.6;
   color: var(--muted);
-  max-width: 74ch;
+  max-width: 72ch;
 }
 
 .ws-flow-strip {
@@ -1451,7 +1449,7 @@ details.readme-section-details:not([open]) > summary::after {
 .pub-lead {
   position: relative;
   margin: 0;
-  max-width: 78ch;
+  max-width: 72ch;
   font-size: 15.5px;
   line-height: 1.65;
   color: var(--muted);
@@ -1670,11 +1668,16 @@ details.readme-section-details:not([open]) > summary::after {
   outline-offset: 2px;
 }
 
-/* Triad of Judges Translucent Neo-Blue Seal Footer (IN DEVELOPMENT / VERIFIED EVIDENCE) */
+/* Triad of Judges Translucent Neo-Blue Seal Band (Centered · Zero Overlap) */
 .ws-triad-seal-bar {
-  margin: 18px 0 6px;
+  margin: 22px auto 10px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
 }
 .ws-triad-seal-btn {
   display: inline-flex;
@@ -1719,17 +1722,26 @@ html[data-theme="light"] .ws-triad-seal-btn {
   gap: 8px;
 }
 @media (max-width: 600px) {
-  .ws-triad-seal-bar {
-    justify-content: center;
-  }
   .ws-triad-seal-btn {
     border-radius: 14px;
-    padding: 7px 10px;
+    padding: 8px 12px;
     gap: 8px;
+    min-height: 44px;
+    overflow-wrap: anywhere;
   }
   .ws-triad-seal-svg {
     width: 44px;
     height: 44px;
+  }
+  .ws-quick-pill,
+  .ws-niche-cta-btn {
+    min-height: 44px;
+  }
+  .ws-cover-meta-line,
+  footer.q-card .badges {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
 }
 .ws-triad-seal-svg {
@@ -1908,7 +1920,7 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
   .ws-neon-panel::after {
     animation: none !important;
     --ws-neon-angle: 135deg;
-    opacity: 0.42;
+    opacity: 0.63;
   }
 }
 
@@ -1943,15 +1955,15 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
 .ws-neon-panel::after {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: -2px;
   border-radius: inherit;
-  padding: 1.5px;
+  padding: 2.25px;
   background: conic-gradient(
     from var(--ws-neon-angle),
     transparent 0deg,
     transparent 248deg,
-    color-mix(in srgb, var(--neon-c1) 88%, transparent) 294deg,
-    color-mix(in srgb, var(--neon-c2) 96%, transparent) 334deg,
+    color-mix(in srgb, var(--neon-c1) 100%, transparent) 294deg,
+    color-mix(in srgb, var(--neon-c2) 100%, transparent) 334deg,
     transparent 360deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -1960,20 +1972,28 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
   mask-composite: exclude;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.92;
+  opacity: 1.0;
   animation: wsNeonOrbit 9s linear infinite;
   animation-delay: var(--neon-delay);
   will-change: auto;
 }
 
+/* Equalize perceived luminance of amber Niche B vs. violet A and emerald C */
+.ws-neon-panel.is-niche-b::after {
+  opacity: 0.86;
+}
+
 html[data-theme="light"] .ws-neon-panel::after {
-  opacity: 0.72;
+  opacity: 0.95;
+}
+html[data-theme="light"] .ws-neon-panel.is-niche-b::after {
+  opacity: 0.82;
 }
 
 @supports not (mask-composite: exclude) {
   .ws-neon-panel::after {
     background: none;
-    border: 1.5px solid color-mix(in srgb, var(--neon-c1) 45%, transparent);
+    border: 2.25px solid color-mix(in srgb, var(--neon-c1) 67.5%, transparent);
     animation: none;
     opacity: 0.7;
   }
@@ -2003,7 +2023,7 @@ html[data-theme="light"] .ws-neon-panel::after {
   font-size: 13.5px;
   line-height: 1.58;
   color: var(--muted);
-  max-width: 92ch;
+  max-width: 72ch;
 }
 
 .ws-summary-abc-grid {
@@ -2104,8 +2124,11 @@ html[data-theme="light"] .ws-neon-panel::after {
 
 @media (max-width: 600px) {
   .ws-neon-panel::after {
-    padding: 1.25px;
-    opacity: 0.78;
+    padding: 1.875px;
+    opacity: 1.0;
+  }
+  .ws-neon-panel.is-niche-b::after {
+    opacity: 0.86;
   }
   .ws-mode-summary {
     padding: 15px 14px;

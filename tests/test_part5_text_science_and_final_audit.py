@@ -107,9 +107,16 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     assert "function renderModeSummaryPanel(" in ws
     assert "idAttr: 'coverModeSummary', useNeon: true" in ws
     assert "idAttr: 'execSummaryModePanel', useNeon: false" in ws
-    assert "Resumo Executivo Integrado · Três Nichos (0–17 anos)" in ws
+    assert "Resumo executivo integrado: três nichos, de 0 a 17 anos" in ws
     assert "Resumo Técnico & Auditoria · Pipeline, Definições e Pendências" in ws
     assert "lt5_includes_zero = false" in ws
+    assert "MODO TÉCNICO ATIVO EM TODO O PAINEL" in ws
+    assert "assets/brand/triad-seal-official-reference.jpg" in _read("assets/js/triad-seal.js")
+    assert Path("assets/brand/triad-seal-official-reference.jpg").exists()
+    assert "justify-content: center;" in wcss.split(".ws-triad-seal-bar", 1)[1].split("}", 1)[0]
+    assert "padding: 2.25px;" in wcss
+    assert "padding: 1.875px;" in wcss
+    assert "inset: -2px;" in wcss
     assert "@property --ws-neon-angle" in wcss
     assert "@keyframes wsNeonOrbit" in wcss
     assert ".ws-neon-panel::after" in wcss

@@ -14,9 +14,13 @@
     UNSEALED: 'UNSEALED'
   };
 
-  // Locked by Ma'at while D7/D12 live/external validation checks remain open
+  // Locked by Ma'at while external validation remains open
   const CURRENT_SEAL_STATE = SEAL_STATES.IN_DEVELOPMENT;
+  // Historical legacy reference hash preserved for provenance continuity (docs/TRIAD_SEAL_REFERENCE_SPEC.md)
   const REFERENCE_IMAGE_SHA256 = '9d2cb11f6cda5e46a035962849485fcf7da0e6036fccdb71ba93dc6a6c43890c';
+  // Official master parameter baseline saved in repository
+  const OFFICIAL_MASTER_SEAL_SHA256 = '197943ccc3336e94bc7e04e11c6d572a2209d9899c013bb58ba8daad41b30d7d';
+  const OFFICIAL_MASTER_ASSET_PATH = 'assets/brand/triad-seal-official-reference.jpg';
   let uidSeq = 0;
 
   function renderSealSvg(isEn, stateLabel, sizePx) {
@@ -121,7 +125,7 @@
           <ul class="pub-list" style="font-size:12.5px; margin:8px 0 12px;">
             <li><strong>Ptah (Executor):</strong> ${isEn ? `Deterministic pipeline, ${testTotal} pytest checks, 7/7 release gates, ${shaTotal} SHA-256 artifacts (${ver}).` : `Pipeline determinístico, ${testTotal} testes pytest, 7/7 release gates e ${shaTotal} artefatos SHA-256 (${ver}).`}</li>
             <li><strong>Ma'at (Auditor):</strong> ${isEn ? 'Active veto on VERIFIED EVIDENCE while screen-reader & external validation checks remain open.' : 'Veto ativo sobre VERIFIED EVIDENCE enquanto checagens de leitor de tela e validação externa estiverem em aberto.'}</li>
-            <li><strong>Thoth (Signature &amp; Evidence):</strong> ${isEn ? `Route "${esc(routeId || 'cover')}" · 132/132 MG DBCs (A/B/C 2015–2025) · 10 target-journal rigor benchmark · Reference seal SHA-256 ${REFERENCE_IMAGE_SHA256.slice(0, 16)}…` : `Rota "${esc(routeId || 'cover')}" · 132/132 DBCs MG (A/B/C 2015–2025) · Régua de 10 revistas-alvo · Hash do selo de referência ${REFERENCE_IMAGE_SHA256.slice(0, 16)}…`}</li>
+            <li><strong>Thoth (Signature &amp; Evidence):</strong> ${isEn ? `Route "${esc(routeId || 'cover')}" · 132/132 MG DBCs (A/B/C 2015–2025) · 10 target-journal rigor benchmark · Official master seal (${OFFICIAL_MASTER_ASSET_PATH}) SHA-256 ${OFFICIAL_MASTER_SEAL_SHA256.slice(0, 16)}… (legacy ref. ${REFERENCE_IMAGE_SHA256.slice(0, 12)}…)` : `Rota "${esc(routeId || 'cover')}" · 132/132 DBCs MG (A/B/C 2015–2025) · Régua de 10 revistas-alvo · Selo mestre oficial (${OFFICIAL_MASTER_ASSET_PATH}) SHA-256 ${OFFICIAL_MASTER_SEAL_SHA256.slice(0, 16)}… (ref. legada ${REFERENCE_IMAGE_SHA256.slice(0, 12)}…)`}</li>
           </ul>
           <div class="btn-row" style="justify-content:flex-end;">
             <button type="button" id="wsTriadSealDoneBtn" class="btn-primary">${isEn ? 'Close' : 'Fechar'}</button>
@@ -139,14 +143,15 @@
     const { isEn, escapeHtml: esc } = ctx;
     const isVerified = CURRENT_SEAL_STATE === SEAL_STATES.VERIFIED_EVIDENCE;
     const isPlainPublic = routeId === 'overview/public-plain';
-    const stateTxt = isEn ? 'IN DEVELOPMENT · Translucent validation mode' : 'EM DESENVOLVIMENTO · Modo translúcido em validação';
+    const stateTxt = isEn ? 'IN DEVELOPMENT · Translucent validation mode' : 'em desenvolvimento · modo translúcido em validação';
+    const stateBadgeTxt = isEn ? CURRENT_SEAL_STATE : 'em desenvolvimento';
     const disclaimer = isEn ? 'Internal audit only — not peer review' : 'Auditoria interna — não substitui revisão por pares';
     host.innerHTML = `
       <aside class="ws-triad-seal-bar" aria-label="${isEn ? 'Triad provenance stamp' : 'Selo de proveniência da Tríade'}">
         <button type="button" id="wsTriadSealEvidenceBtn" class="ws-triad-seal-btn ${isVerified ? 'is-verified' : 'is-in-dev'} ${isPlainPublic ? 'is-compact' : ''}" title="${esc(disclaimer)}">
           ${renderSealSvg(isEn, CURRENT_SEAL_STATE, isPlainPublic ? 40 : 62)}
           <span class="ws-triad-seal-meta">
-            <strong class="mono">${CURRENT_SEAL_STATE}</strong>
+            <strong class="mono">${esc(stateBadgeTxt)}</strong>
             ${isPlainPublic ? `<span>${esc(disclaimer)}</span>` : `<span>${esc(stateTxt)}</span><span class="muted">${esc(disclaimer)}</span>`}
           </span>
         </button>
@@ -176,6 +181,20 @@
     if (mBack) {
       mBack.addEventListener('click', (e) => {
         if (e.target === mBack) closeModal();
+      });
+      mBack.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = mBack.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       });
     }
   }
