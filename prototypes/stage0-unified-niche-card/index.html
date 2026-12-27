@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Stage 0 Simulation — Unified Niche Card (Thoth · IN DEVELOPMENT)</title>
+  <!-- Reuses existing design tokens & official icon library (zero duplicated assets) -->
+  <link rel="stylesheet" href="../../assets/css/design-system.css" />
+  <script src="../../assets/js/niche-icons.js" defer></script>
+  <style>
+    /* ======================================================================
+       STAGE 0 CONCEPTION SIMULATOR — ISOLATED PROTOTYPE (NOT PRODUCTION)
+       Unified single component per niche: Executive cards ↔ Technical table.
+       Reuses :root / [data-theme="light"] tokens from design-system.css.
+       WCAG AA text-safe accent overrides where raw neon stops < 4.5:1:
+         - Dark  Niche A text: #c084fc (6.77:1 on #0e1729; border keeps #a855f7)
+         - Dark  Indigo  text: #818cf8 (6.00:1 on #0e1729; border keeps #6366f1)
+         - Light Niche B text: #92400e (6.84:1 on #fffbeb) / #b45309 (5.02:1 on #fff)
+         - Light Niche C text: #047857 (5.48:1 on #fff)
+       ====================================================================== */
+
+    @property --uc-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes ucOrbit {
+      from { --uc-angle: 0deg; }
+      to   { --uc-angle: 360deg; }
+    }
+
+    :root {
+      --uc-bg-page: var(--bg);
+      --uc-card-bg: linear-gradient(180deg, rgba(16, 26, 48, 0.92) 0%, rgba(9, 16, 32, 0.96) 100%);
+      --uc-surface-inner: rgba(11, 18, 34, 0.86);
+      --uc-border-subtle: rgba(148, 163, 184, 0.18);
+      --uc-text-a: #c084fc;
+      --uc-text-b: #fbbf24;
+      --uc-text-c: #34d399;
+      --uc-text-tech: #818cf8;
+      --uc-text-cyan: #22d3ee;
+      --uc-focus-ring: #38bdf8;
+      --uc-btn-a-bg: rgba(168, 85, 247, 0.18);
+      --uc-btn-b-bg: rgba(245, 158, 11, 0.18);
+      --uc-btn-c-bg: rgba(16, 185, 129, 0.18);
+      --uc-btn-a-bd: rgba(192, 132, 252, 0.65);
+      --uc-btn-b-bd: rgba(251, 191, 36, 0.65);
+      --uc-btn-c-bd: rgba(52, 211, 153, 0.65);
+      --uc-caveat-bg: rgba(15, 23, 42, 0.72);
+      --uc-caveat-bd: rgba(148, 163, 184, 0.28);
+      --uc-shadow-card: 0 16px 40px rgba(2, 6, 23, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --uc-cta-fg-solid: #ffffff;
+    }
+
+    html[data-theme="light"] {
+      --uc-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 250, 255, 0.98) 100%);
+      --uc-surface-inner: #f1f5fb;
+      --uc-border-subtle: #cbd5e1;
+      --uc-text-a: #6b21a8;
+      --uc-text-b: #92400e;
+      --uc-text-c: #065f46;
+      --uc-text-tech: #4338ca;
+      --uc-text-cyan: #0e7490;
+      --uc-focus-ring: #0369a1;
+      --uc-btn-a-bg: #6b21a8;
+      --uc-btn-b-bg: #92400e;
+      --uc-btn-c-bg: #065f46;
+      --uc-btn-a-bd: #6b21a8;
+      --uc-btn-b-bd: #92400e;
+      --uc-btn-c-bd: #065f46;
+      --uc-caveat-bg: #f8fafc;
+      --uc-caveat-bd: #cbd5e1;
+      --uc-shadow-card: 0 12px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --uc-cta-fg-solid: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 68% 42% at 50% -4%, var(--bg-glow-1, rgba(34, 211, 238, 0.13)), transparent 70%),
+        radial-gradient(ellipse 46% 36% at 10% 34%, var(--bg-glow-2, rgba(168, 85, 247, 0.11)), transparent 72%),
+        radial-gradient(ellipse 46% 36% at 92% 58%, var(--bg-glow-3, rgba(16, 185, 129, 0.09)), transparent 72%),
+        radial-gradient(circle at 1px 1px, var(--obs-dot, rgba(148, 166, 201, 0.12)) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    /* -------- Simulator Controls Bar (NOT part of production panel) -------- */
+    .sim-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px clamp(14px, 3vw, 32px);
+    }
+
+    .sim-bar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sim-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--uc-text-cyan);
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .sim-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--uc-text-cyan);
+      flex-shrink: 0;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .sim-seg button,
+    .sim-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      min-height: 36px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .sim-seg button[aria-pressed="true"],
+    .sim-toggle[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--uc-text-cyan) 20%, var(--surface));
+      color: var(--text);
+      box-shadow: inset 0 -2px 0 var(--uc-text-cyan);
+    }
+
+    .sim-toggle {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .sim-toggle[aria-pressed="false"] {
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .uc-nowrap { white-space: nowrap; }
+
+    .sim-seg button:focus-visible,
+    .sim-toggle:focus-visible {
+      outline: 2.5px solid var(--uc-focus-ring);
+      outline-offset: -2px;
+      z-index: 2;
+    }
+
+    /* -------- Main Centered Container (real desktop + clean mobile) -------- */
+    .sim-shell {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(20px, 3.2vw, 38px) clamp(14px, 3vw, 32px) 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    /* Simulated compact cover banner showing this REPLACES BOTH summary + menu */
+    .sim-context-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--uc-surface-inner);
+      border: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .sim-seal-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .sim-context-banner strong { color: var(--text); }
+
+    /* -------- Unified Section Shell (replaces coverModeSummary + coverNicheHub) -------- */
+    .uc-section {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      border-radius: 20px;
+      padding: clamp(22px, 3vw, 34px) clamp(16px, 2.8vw, 30px);
+      background: var(--uc-card-bg);
+      border: 1.5px solid color-mix(in srgb, var(--uc-shell-c1, var(--viz-cyan)) 44%, transparent);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--uc-shell-c1, var(--viz-cyan)) 18%, transparent),
+        0 0 22px color-mix(in srgb, var(--uc-shell-c1, var(--viz-cyan)) 14%, transparent),
+        var(--uc-shadow-card);
+      overflow-wrap: anywhere;
+    }
+
+    .uc-section.is-tech {
+      --uc-shell-c1: var(--viz-indigo);
+      --uc-shell-c2: var(--viz-cyan);
+    }
+
+    .uc-section.is-exec {
+      --uc-shell-c1: var(--viz-cyan);
+      --uc-shell-c2: var(--viz-indigo);
+    }
+
+    /* CSS-only continuous 360° border orbit — decorative only, pointer-events: none */
+    .uc-neon::after {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 2px;
+      background: conic-gradient(
+        from var(--uc-angle),
+        color-mix(in srgb, var(--nc1, var(--viz-cyan)) 36%, transparent) 0deg,
+        color-mix(in srgb, var(--nc2, var(--viz-indigo)) 32%, transparent) 120deg,
+        color-mix(in srgb, var(--nc1, var(--viz-cyan)) 95%, transparent) 288deg,
+        color-mix(in srgb, var(--nc2, var(--viz-indigo)) 95%, #ffffff 28%) 320deg,
+        color-mix(in srgb, var(--nc1, var(--viz-cyan)) 36%, transparent) 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.92;
+      animation: ucOrbit 9s linear infinite;
+      animation-delay: var(--uc-delay, 0s);
+    }
+
+    .uc-section.uc-neon {
+      --nc1: var(--uc-shell-c1);
+      --nc2: var(--uc-shell-c2);
+      --uc-delay: 0s;
+    }
+
+    .uc-section.uc-neon::after {
+      opacity: 0.56;
+    }
+
+    @supports not (mask-composite: exclude) {
+      .uc-neon::after {
+        background: none;
+        border: 2px solid color-mix(in srgb, var(--nc1, var(--viz-cyan)) 68%, transparent);
+        animation: none;
+      }
+    }
+
+    /* -------- Section Header (Centered Composition) -------- */
+    .uc-section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .uc-eyebrow {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--uc-text-cyan);
+    }
+
+    .uc-section.is-tech .uc-eyebrow {
+      color: var(--uc-text-tech);
+    }
+
+    .uc-section-title {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 27px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      max-width: 34ch;
+    }
+
+    .uc-state-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .uc-lead {
+      margin: 0 auto 24px;
+      text-align: center;
+      text-wrap: balance;
+      max-width: 72ch;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .uc-lead strong { color: var(--text); }
+    .uc-lead code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--uc-surface-inner);
+      border: 1px solid var(--uc-border-subtle);
+      color: var(--text);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* -------- Badges (WCAG AA compliant in both dark & light) -------- */
+    .uc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      border: 1px solid var(--uc-border-subtle);
+      background: var(--uc-surface-inner);
+      color: var(--text);
+    }
+
+    .uc-badge.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .uc-badge.is-cyan { color: var(--uc-text-cyan); border-color: color-mix(in srgb, var(--viz-cyan) 42%, transparent); }
+    .uc-badge.is-tech { color: var(--uc-text-tech); border-color: color-mix(in srgb, var(--viz-indigo) 45%, transparent); }
+    .uc-badge.is-a { color: var(--uc-text-a); border-color: color-mix(in srgb, var(--niche-a) 48%, transparent); }
+    .uc-badge.is-b { color: var(--uc-text-b); border-color: color-mix(in srgb, var(--niche-b) 50%, transparent); }
+    .uc-badge.is-c { color: var(--uc-text-c); border-color: color-mix(in srgb, var(--niche-c) 48%, transparent); }
+    .uc-badge.is-muted { color: var(--muted); }
+
+    /* ======================================================================
+       EXECUTIVE VIEW — 3 UNIFIED CARDS (one component, zero duplicate menu)
+       Hierarchy: Identity → KPI → Question → Territory → Finding → Caveats → CTA
+       ====================================================================== */
+    .uc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1080px) {
+      .uc-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    .uc-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+      border-radius: 18px;
+      padding: 20px;
+      gap: 14px;
+      background: var(--uc-card-bg);
+      border: 1.5px solid color-mix(in srgb, var(--nc1) 44%, transparent);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--nc1) 16%, transparent),
+        0 0 14px color-mix(in srgb, var(--nc1) 16%, transparent),
+        var(--uc-shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      overflow-wrap: anywhere;
+    }
+
+    .uc-card.is-a {
+      --nc1: var(--niche-a);
+      --nc2: var(--niche-a-2);
+      --nc-text: var(--uc-text-a);
+      --nc-soft: var(--niche-a-soft);
+      --nc-btn-bg: var(--uc-btn-a-bg);
+      --nc-btn-bd: var(--uc-btn-a-bd);
+      --uc-delay: -0.9s;
+    }
+
+    .uc-card.is-b {
+      --nc1: var(--niche-b);
+      --nc2: var(--niche-b-2);
+      --nc-text: var(--uc-text-b);
+      --nc-soft: var(--niche-b-soft);
+      --nc-btn-bg: var(--uc-btn-b-bg);
+      --nc-btn-bd: var(--uc-btn-b-bd);
+      --uc-delay: -3.9s;
+    }
+
+    .uc-card.is-c {
+      --nc1: var(--niche-c);
+      --nc2: var(--niche-c-2);
+      --nc-text: var(--uc-text-c);
+      --nc-soft: var(--niche-c-soft);
+      --nc-btn-bg: var(--uc-btn-c-bg);
+      --nc-btn-bd: var(--uc-btn-c-bd);
+      --uc-delay: -6.9s;
+    }
+
+    /* Equalize perceived brightness of amber vs violet/emerald */
+    .uc-card.is-b.uc-neon::after { opacity: 0.80; }
+
+    /* Hover & pressed — ONLY elevates when pointer hovers fine devices; touch gets immediate press */
+    @media (hover: hover) and (pointer: fine) {
+      .uc-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--nc1);
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--nc1) 50%, transparent),
+          0 0 24px color-mix(in srgb, var(--nc1) 28%, transparent),
+          0 18px 42px rgba(2, 6, 23, 0.56);
+      }
+
+      html[data-theme="light"] .uc-card:hover {
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--nc1) 55%, transparent),
+          0 14px 32px color-mix(in srgb, var(--nc1) 18%, rgba(15, 23, 42, 0.12));
+      }
+
+      .uc-card:hover .uc-cta-arrow { transform: translateX(4px); }
+    }
+
+    .uc-card.is-pressed {
+      transform: scale(0.992);
+      border-color: var(--nc1);
+      box-shadow:
+        0 0 0 2px color-mix(in srgb, var(--nc1) 65%, transparent),
+        0 6px 18px rgba(2, 6, 23, 0.45);
+    }
+
+    /* Single card-level keyboard focus ring (Cond. 5 — 1 Tab stop: .uc-cta) */
+    .uc-card:has(.uc-cta:focus-visible),
+    .uc-card.is-focus-visible {
+      outline: 3px solid var(--uc-focus-ring);
+      outline-offset: 4px;
+      border-color: var(--nc1);
+    }
+
+    .uc-card .uc-cta:focus-visible {
+      outline: none; /* Drawn once cleanly around the entire card */
+    }
+
+    /* Activation-eligible zones (Header, KPI, Footer) — body stays pure text! */
+    .uc-zone-hit {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: text; /* Even KPI numbers stay copyable */
+    }
+
+    /* 1. Identity + Semantic Title Link */
+    .uc-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .uc-orb {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--nc-text);
+      background: radial-gradient(circle at center, var(--nc-soft), transparent 76%);
+      border: 1px solid color-mix(in srgb, var(--nc1) 46%, transparent);
+      box-shadow: 0 0 18px var(--nc-soft);
+      flex-shrink: 0;
+    }
+
+    .uc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .uc-title {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .uc-zone-hit:hover .uc-title {
+      text-decoration: underline;
+      text-decoration-color: var(--nc-text);
+      text-underline-offset: 4px;
+    }
+
+    /* 2. Headline Metric Anchor (calm surface, crisp contrast, tabular numbers) */
+    .uc-kpi {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      padding: 13px 12px;
+      border-radius: 13px;
+      background: var(--uc-surface-inner);
+      border: 1px solid color-mix(in srgb, var(--nc1) 34%, transparent);
+    }
+
+    .uc-kpi-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .uc-kpi-num {
+      font-size: clamp(30px, 2.8vw, 38px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--nc-text);
+    }
+
+    .uc-kpi-unit {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .uc-kpi-sub {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .uc-kpi-basis {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 3–6. Body Copy (ALWAYS selectable, NEVER triggers navigation!) */
+    .uc-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: text;
+      user-select: text;
+    }
+
+    .uc-dl {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .uc-row {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .uc-row dt {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--nc-text);
+    }
+
+    .uc-row dd {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--text);
+    }
+
+    /* Caveat block stays visually prominent, NEVER tiny decorative text (Cond. 2 & 7) */
+    .uc-caveat-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--uc-caveat-bg);
+      border: 1px solid var(--uc-caveat-bd);
+      border-left: 3px solid var(--nc1);
+    }
+
+    .uc-caveat-box dt {
+      color: var(--text);
+    }
+
+    .uc-caveat-box dd {
+      font-size: 12.6px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* 7. Footer: Unit invariant + Explicit CTA Anchor (Cond. 3 & 4 — identical baseline A/B/C) */
+    .uc-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--uc-border-subtle);
+      margin-top: auto;
+    }
+
+    .uc-unit-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 10px;
+      text-align: center;
+    }
+
+    .uc-unit-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .uc-check-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .uc-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: var(--nc-btn-bg);
+      border: 1.5px solid var(--nc-btn-bd);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    html[data-theme="light"] .uc-cta {
+      color: var(--uc-cta-fg-solid);
+    }
+
+    .uc-cta:hover {
+      background: color-mix(in srgb, var(--nc1) 28%, var(--surface));
+    }
+
+    html[data-theme="light"] .uc-cta:hover {
+      filter: brightness(0.92);
+    }
+
+    .uc-cta:active {
+      transform: scale(0.985);
+      filter: brightness(0.94);
+    }
+
+    .uc-cta-arrow {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    /* ======================================================================
+       TECHNICAL VIEW — AUDIT TABLE (Cond. 6: explicit <a> in 1st cell, no clickable <tr>)
+       ====================================================================== */
+    .uc-table-wrap {
+      width: 100%;
+      overflow-x: visible;
+    }
+
+    .uc-audit-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      font-size: 12.6px;
+    }
+
+    .uc-audit-table thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 12px 6px;
+      border-bottom: 1px solid var(--uc-border-subtle);
+      vertical-align: bottom;
+    }
+
+    .uc-audit-table tbody tr {
+      background: var(--uc-surface-inner);
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .uc-audit-table tbody td {
+      padding: 14px 12px;
+      vertical-align: top;
+      border-top: 1px solid var(--uc-border-subtle);
+      border-bottom: 1px solid var(--uc-border-subtle);
+      user-select: text;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .uc-audit-table tbody td:first-child {
+      border-left: 3.5px solid var(--row-accent, var(--viz-cyan));
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+      min-width: 215px;
+    }
+
+    .uc-audit-table tbody td:last-child {
+      border-right: 1px solid var(--uc-border-subtle);
+      border-top-right-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+
+    .uc-audit-table tbody tr.is-a { --row-accent: var(--niche-a); --row-text: var(--uc-text-a); }
+    .uc-audit-table tbody tr.is-b { --row-accent: var(--niche-b); --row-text: var(--uc-text-b); }
+    .uc-audit-table tbody tr.is-c { --row-accent: var(--niche-c); --row-text: var(--uc-text-c); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .uc-audit-table tbody tr:hover {
+        background: color-mix(in srgb, var(--row-accent) 9%, var(--uc-surface-inner));
+      }
+      .uc-audit-table tbody tr:hover .uc-cta-arrow { transform: translateX(3px); }
+    }
+
+    .uc-audit-table tbody tr:has(.uc-row-link:focus-visible) td,
+    .uc-audit-table tbody tr.is-row-focus td {
+      box-shadow: inset 0 2px 0 var(--uc-focus-ring), inset 0 -2px 0 var(--uc-focus-ring);
+    }
+    .uc-audit-table tbody tr:has(.uc-row-link:focus-visible) td:first-child,
+    .uc-audit-table tbody tr.is-row-focus td:first-child {
+      box-shadow: inset 3px 0 0 var(--uc-focus-ring), inset 0 2px 0 var(--uc-focus-ring), inset 0 -2px 0 var(--uc-focus-ring);
+    }
+    .uc-audit-table tbody tr:has(.uc-row-link:focus-visible) td:last-child,
+    .uc-audit-table tbody tr.is-row-focus td:last-child {
+      box-shadow: inset -2px 0 0 var(--uc-focus-ring), inset 0 2px 0 var(--uc-focus-ring), inset 0 -2px 0 var(--uc-focus-ring);
+    }
+
+    .uc-row-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 7px;
+    }
+
+    .uc-row-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--row-text);
+      border: 1px solid color-mix(in srgb, var(--row-accent) 44%, transparent);
+      background: color-mix(in srgb, var(--row-accent) 12%, transparent);
+      flex-shrink: 0;
+    }
+
+    .uc-row-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--text);
+      display: block;
+    }
+
+    .uc-row-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .uc-row-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1.5px solid color-mix(in srgb, var(--row-accent) 55%, transparent);
+      background: color-mix(in srgb, var(--row-accent) 14%, transparent);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 2px;
+    }
+
+    html[data-theme="light"] .uc-row-link {
+      color: var(--row-text);
+    }
+
+    .uc-row-link:active {
+      transform: scale(0.985);
+      filter: brightness(0.92);
+    }
+
+    .uc-row-link:focus-visible {
+      outline: 2.5px solid var(--uc-focus-ring);
+      outline-offset: 2px;
+    }
+
+    .uc-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    .uc-cell-sub {
+      display: block;
+      margin-top: 5px;
+      font-size: 11.8px;
+      color: var(--muted);
+      line-height: 1.44;
+    }
+
+    .uc-cell-caveat {
+      display: block;
+      margin-top: 6px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--uc-caveat-bg);
+      border-left: 2.5px solid var(--row-accent);
+      font-size: 11.6px;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* Mobile & narrow screens: rows convert to clean stacked audit blocks */
+    @media (max-width: 900px) {
+      .uc-audit-table,
+      .uc-audit-table tbody,
+      .uc-audit-table tr,
+      .uc-audit-table td {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        border-spacing: 0;
+        overflow-wrap: anywhere;
+      }
+      .uc-audit-table thead { display: none; }
+      .uc-audit-table tbody tr {
+        margin-bottom: 16px;
+        border-radius: 14px;
+        border: 1.5px solid color-mix(in srgb, var(--row-accent) 44%, transparent);
+        border-left: 4px solid var(--row-accent);
+        overflow: hidden;
+      }
+      .uc-audit-table tbody td,
+      .uc-audit-table tbody td:first-child,
+      .uc-audit-table tbody td:last-child {
+        border: 0;
+        border-top: 1px solid var(--uc-border-subtle);
+        border-radius: 0;
+        padding: 11px 14px;
+        min-width: 0;
+      }
+      .uc-audit-table tbody td:first-child { border-top: 0; }
+      .uc-audit-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--row-text);
+        margin-bottom: 3px;
+      }
+      .uc-audit-table tbody td:first-child::before { display: none; }
+      .uc-row-link { width: 100%; justify-content: center; min-height: 44px; margin-top: 8px; }
+    }
+
+    /* -------- Technical audit boxes & Common limits closing -------- */
+    .uc-tech-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .uc-tech-boxes { grid-template-columns: 1fr; }
+    }
+
+    .uc-tech-box {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: var(--uc-surface-inner);
+      border: 1px solid var(--uc-border-subtle);
+      font-size: 12.6px;
+      line-height: 1.56;
+      color: var(--muted);
+    }
+
+    .uc-tech-box h3 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .uc-tech-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      color: var(--text);
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .uc-closing {
+      margin: 22px auto 0;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--uc-surface-inner);
+      border: 1px solid var(--uc-border-subtle);
+      font-size: 12.6px;
+      line-height: 1.56;
+      color: var(--muted);
+      text-align: center;
+      text-wrap: balance;
+      max-width: 88ch;
+    }
+
+    .uc-closing strong { color: var(--text); }
+
+    /* -------- Reduced Motion (both OS preference AND simulator toggle) -------- */
+    @media (prefers-reduced-motion: reduce) {
+      .uc-neon::after,
+      .niche-svg * {
+        animation: none !important;
+        --uc-angle: 135deg;
+      }
+      .uc-card,
+      .uc-cta,
+      .uc-cta-arrow,
+      .uc-audit-table tbody tr {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    html[data-reduced-motion="true"] .uc-neon::after,
+    html[data-reduced-motion="true"] .niche-svg * {
+      animation: none !important;
+      --uc-angle: 135deg;
+    }
+    html[data-reduced-motion="true"] .uc-card,
+    html[data-reduced-motion="true"] .uc-cta,
+    html[data-reduced-motion="true"] .uc-cta-arrow,
+    html[data-reduced-motion="true"] .uc-audit-table tbody tr {
+      transition: none !important;
+      transform: none !important;
+    }
+
+    /* SVG micro-animations mirroring production */
+    .ico-synapse-flow { stroke-dasharray: 4 3; animation: ucDash 3.6s linear infinite; }
+    .ico-pulse-node { animation: ucPulse 2.8s ease-in-out infinite; transform-origin: center; }
+    .ico-slow-spin { transform-origin: 24px 24px; animation: ucSpin 26s linear infinite; }
+    .ico-scorpion-tail { transform-origin: 24px 31px; animation: ucTail 4.4s ease-in-out infinite; }
+    .delay-1 { animation-delay: 0.7s; }
+    .delay-2 { animation-delay: 1.4s; }
+    @keyframes ucDash { to { stroke-dashoffset: -28; } }
+    @keyframes ucPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @keyframes ucSpin { to { transform: rotate(360deg); } }
+    @keyframes ucTail { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+
+    /* -------- Simulator Telemetry Log (NOT part of production panel) -------- */
+    .sim-log {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--uc-surface-inner);
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+    }
+
+    .sim-log strong { color: var(--text); }
+    .sim-log code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--uc-text-cyan);
+    }
+
+    /* Mobile spacing polish (390px baseline — zero horizontal overflow) */
+    @media (max-width: 600px) {
+      .sim-bar { padding: 10px 12px; }
+      .sim-bar-inner { gap: 8px; }
+      .sim-controls { width: 100%; gap: 6px; }
+      .sim-seg button, .sim-toggle { padding: 6px 9px; font-size: 11.5px; }
+      .sim-shell { padding: 14px 12px 40px; gap: 16px; }
+      .sim-context-banner { padding: 10px 12px; font-size: 12px; gap: 8px; }
+      .uc-section { padding: 18px 13px; border-radius: 16px; }
+      .uc-section-title { font-size: 20px; max-width: 100%; }
+      .uc-badge { white-space: normal; text-align: center; }
+      .uc-lead { font-size: 13px; max-width: 100%; }
+      .uc-card { padding: 16px 13px; border-radius: 15px; }
+      .uc-row-head > span:last-child { min-width: 0; }
+      .uc-cta { white-space: normal; text-align: center; }
+      .uc-row-link { white-space: normal; text-align: center; }
+      .uc-tech-box { padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+      .uc-closing { padding: 12px; font-size: 12px; max-width: 100%; }
+      .uc-neon::after { padding: 1.75px; }
+      .uc-section.uc-neon::after { opacity: 0.44; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sim-bar" role="region" aria-label="Stage 0 Simulator Controls">
+    <div class="sim-bar-inner">
+      <div class="sim-tag">
+        <span class="sim-dot" aria-hidden="true"></span>
+        <span id="simLabel">STAGE 0 SIMULATION · CONCEPTION ONLY · NO DATA TOUCHED · NOT IN PRODUCTION</span>
+      </div>
+      <div class="sim-controls">
+        <div class="sim-seg" role="group" aria-label="Reading mode">
+          <button type="button" id="btnExec" aria-pressed="true">Executive</button>
+          <button type="button" id="btnTech" aria-pressed="false">Technical</button>
+        </div>
+        <div class="sim-seg" role="group" aria-label="Language">
+          <button type="button" id="btnPt" aria-pressed="true">PT-BR</button>
+          <button type="button" id="btnEn" aria-pressed="false">EN</button>
+        </div>
+        <div class="sim-seg" role="group" aria-label="Theme">
+          <button type="button" id="btnDark" aria-pressed="true">Dark</button>
+          <button type="button" id="btnLight" aria-pressed="false">Light</button>
+        </div>
+        <button type="button" class="sim-toggle" id="btnRm" aria-pressed="false">Reduced motion</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sim-shell" id="simMain">
+    <div class="sim-context-banner" role="note">
+      <img class="sim-seal-mini" src="../../assets/brand/triad-seal-in-development.png" width="34" height="34" decoding="sync" loading="eager" alt="Selo oficial da Tríade de Juízes — estado IN DEVELOPMENT" />
+      <span id="bannerText"></span>
+    </div>
+
+    <div id="unifiedMount"></div>
+
+    <div class="sim-log" role="status" aria-live="polite">
+      <span><strong id="logLabel">Simulator telemetry (not in production):</strong> <code id="logEvent">waiting for interaction — try selecting body text, clicking header/KPI/CTA, or pressing Tab</code></span>
+      <span id="entryCheck"></span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        mode: params.get('mode') === 'technical' ? 'technical' : 'executive',
+        lang: params.get('lang') === 'en' ? 'en' : 'pt',
+        theme: params.get('theme') === 'light' ? 'light' : 'dark',
+        reduced: params.get('rm') === '1'
+      };
+
+      const COPY = {
+        pt: {
+          simLabel: 'SIMULAÇÃO ETAPA 0 · APENAS CONCEPÇÃO · ZERO DADOS ALTERADOS · FORA DE PRODUÇÃO',
+          banner: '<strong>1 componente unificado por nicho:</strong> substitui simultaneamente o antigo <em>Resumo Executivo/Técnico</em> <strong>e</strong> o antigo <em>Menu Personalizado de Nichos</em>. Nenhum menu duplicado existe nesta simulação.',
+          logLabel: 'Telemetria do simulador (não vai para produção):',
+          entryExec: 'Entradas por nicho: <strong>1</strong> · Modo: <strong>Executivo</strong>',
+          entryTech: 'Entradas por nicho: <strong>1</strong> (link explícito na 1ª coluna) · Modo: <strong>Técnico</strong>',
+          execEyebrow: 'Modo Executivo · Fonte Única · Três Estudos Paralelos',
+          execTitle: 'Explore os três nichos pediátricos (0 a 17 anos)',
+          execBadges: ['em desenvolvimento', 'v5.7.1', '132/132 competências MG (2015–2025)', 'Mesma base oficial · zero mistura de populações'],
+          execLead: 'Plataforma descritiva e exploratória sobre microdados hospitalares públicos do <strong>SIH/SUS (DATASUS)</strong> em três estudos independentes de <strong>crianças e adolescentes de <span class="uc-nowrap">0 a 17 anos</span></strong>. A unidade contada é a <strong>AIH</strong> (autorização de internação hospitalar) — <strong>não é paciente único</strong>. Reinternações e AIHs de continuidade podem gerar mais de um registro para a mesma pessoa. Os números não medem incidência, prevalência comunitária nem causalidade.',
+          execClosing: '<strong>Limites comuns:</strong> não somar A + B + C nem criar ranking entre nichos (territórios, definições e critérios diferem). Contagens de 0 a 4 aparecem como “&lt;5” sempre que houver vizinho suprimido (zero incluído); “0” isolado só em fronteiras estruturais (2015–2019 em C), QA ou recortes sem vizinhos suprimidos, com supressão complementar anti-derivação. Denominadores fixos do <strong>Censo IBGE 2022</strong> (<span class="uc-nowrap">0 a 17 anos</span>): Montes Claros 97.905; Minas Gerais 4.517.400. Taxas consideram somente AIHs de residentes internados em MG (residentes mineiros internados em outras UFs estão ausentes). <strong>Selo: IN DEVELOPMENT.</strong> Validação externa em andamento desde 23/12/2026.',
+          techEyebrow: 'Modo Técnico · Fonte Única de Verdade · Auditoria',
+          techTitle: 'Resumo Técnico & Auditoria: Nichos A, B e C (0–17 anos)',
+          techBadges: ['em desenvolvimento', 'v5.7.1', 'MODO TÉCNICO ATIVO EM TODO O PAINEL', 'Mesmo data/raw/sihsus/ · namespaces isolados'],
+          techLead: '<strong>Fonte e Pipeline:</strong> DATASUS/SIH-SUS (<code>RDMG1501..2512.dbc</code>, <code>132/132</code> meses; execuções <code>exec-20261213T162921Z-971b73</code> → <code>exec-20261213T230256Z-dc0d4b</code>; <code>14.430.324</code> linhas brutas → <code>1.982.744</code> linhas estritas <span class="uc-nowrap">0–17</span> em Bronze neutro <code>DuckDB 1.5.6 + Pandera 0.37.1</code>) → <code>core/residence.py</code> → <code>studies/*</code> → Star Schema SQLite (<code>SQL == Python</code>) → painel estático. Unidade: <strong>AIH</strong> (nunca paciente único).',
+          techClosing: '<strong>Governança da Tríade:</strong> Ptah executa · Ma’at audita com veto · Thoth comunica evidência checada. Validação externa iniciada em 23/12/2026 (em progresso). Nunca somar A+B+C nem ranquear nichos. A troca de modo altera só a profundidade textual — contagens e limites são idênticos. <strong>Selo: IN DEVELOPMENT.</strong>',
+          cols: ['Nicho e Ação', 'Definição CID-10', 'Território e Período (0–17a)', 'Residência × Ocorrência', 'Denominador e Taxas (IBGE 2022 fixo)'],
+          labels: { q: 'Pergunta', terr: 'Território e escopo', find: 'Achado principal', caveat: 'Ressalvas que afetam a leitura', unit: 'AIH ≠ paciente' },
+          techBox1Title: 'Privacidade, Supressão e Reprodutibilidade',
+          techBox1Body: 'Regra <code>&lt;5</code> cobre contagens inteiras <code>0–4</code> (zero incluído quando houver vizinho suprimido; <code>lt5_includes_zero = true</code>). O <code>0</code> isolado só aparece em limites estruturais pré-pandêmicos (C: <code>2015–2019</code>), QA ou recortes sem vizinho suprimido. Intervalo completo <code>[0, 4]</code> verificado sob <code>M1</code> (<code>supr. ≥ 0</code>) e <code>M2</code> (<code>supr. ≥ 5</code>) (<code>test_p0_4_anti_differencing.py</code>). Checagens atuais: <strong>196 pytest</strong>, <strong>7/7 release gates</strong>, <strong>222 artefatos SHA-256</strong>.',
+          techBox2Title: 'Achados de Auditoria e Limites Abertos',
+          techBox2Body: '<strong>TabNetBD C (2023–2025):</strong> causa provada (Entrada 71) — posição diagnóstica apenas (<code>DIAG_PRINC = 154/123/84</code> vs. teto 0–19 <code>155/125/86</code>; união <code>177/150/95</code> soma <code>23/27/11</code> secundárias-apenas). <strong>A · F01.2 (<code>DIAG_PRINC: F012</code>):</strong> revisão forense (não soma <code>X60–X84</code>). <strong>RACA_COR:</strong> <code>RACACOR.CNV</code> corrigido (troca 03/04; A=89,51%, B=81,58%, C=81,94%; sem denom. pop.). <strong>2025-10..12:</strong> provisório. <strong>MG fora de MG:</strong> ausente em <code>RDMG*.dbc</code>.',
+          niches: [
+            {
+              key: 'A', cls: 'is-a', icon: 'mentalHealth', route: '#research/niche-mental-health',
+              badge: 'Nicho A · F00–F99', status: 'em desenvolvimento', checkNote: '132/132 competências conferidas · 2015–2025',
+              title: 'Saúde mental infantojuvenil',
+              ariaExec: 'Explorar Nicho A — Saúde mental infantojuvenil em Montes Claros',
+              ariaTech: 'Abrir auditoria do Nicho A — Saúde mental infantojuvenil em Montes Claros',
+              ctaExec: 'Explorar Nicho A', ctaTech: 'Abrir auditoria do Nicho A',
+              kpiNum: '715', kpiUnit: 'AIHs (res.)',
+              kpiSub: '66,39 / 100 mil / ano · acum. 11a: 730,30',
+              kpiBasis: 'Residentes MOC (314330) · DIAG_PRINC F00–F99',
+              q: 'Quantas AIHs de residentes de Montes Claros, internados em Minas Gerais, tiveram diagnóstico principal de transtornos mentais e comportamentais?',
+              terr: 'Montes Claros/MG, por residência (MUNIC_RES = 314330), 2015–2025 (11 anos), 0 a 17 anos, diagnóstico principal F00–F99.',
+              find: '715 AIHs de residentes (66,39 por 100 mil/ano; acumulado 11 anos: 730,30/100 mil; IC 95%: 677,74–785,85). Medida distinta por ocorrência: 851 AIHs em hospitais de Montes Claros.',
+              caveat: 'Outubro a dezembro de 2025 seguem provisórios; codificação F01.2 em revisão; X60–X84 isolados (não somados aqui); residentes de MOC internados fora de MG não entram.',
+              tIcd: 'DIAG_PRINC F00–F99', tIcdSub: 'Matriz 11 blocos; F01.2 (DIAG_PRINC: F012) em revisão SIGTAP; camada X60–X84 isolada.',
+              tTerr: 'Montes Claros/MG (314330) · 2015–2025', tTerrSub: '132/132 RD*.dbc conferidas internamente · AIH ≠ paciente.',
+              tRes: '715 res. em MG · 851 A_OCC (MUNIC_MOV=314330)', tResSub: 'RACA_COR completude: 89,51% (sem denom. pop.).',
+              tDen: '97.905 → 66,39/100 mil/ano', tDenSub: 'Acum. 11a: 730,30 (IC 95%: 677,74–785,85).',
+              tCav: 'Provisório 2025-10..12 · F01.2 (F012) em revisão · X60–X84 não somados · residentes fora de MG ausentes.'
+            },
+            {
+              key: 'B', cls: 'is-b', icon: 'scorpionism', route: '#research/niche-scorpionism',
+              badge: 'Nicho B · T63.2 · X22', status: 'em desenvolvimento', checkNote: '132/132 competências conferidas · 2015–2025',
+              title: 'Escorpionismo pediátrico',
+              ariaExec: 'Explorar Nicho B — Escorpionismo pediátrico em Minas Gerais',
+              ariaTech: 'Abrir auditoria do Nicho B — Escorpionismo pediátrico em Minas Gerais',
+              ctaExec: 'Explorar Nicho B', ctaTech: 'Abrir auditoria do Nicho B',
+              kpiNum: '5.515', kpiUnit: 'AIHs (ocorr.)',
+              kpiSub: '11,04 / 100 mil / ano · 5.485 res. MG',
+              kpiBasis: 'Hospitais MG · DIAG_PRINC T63.2 · X22 sec.',
+              q: 'Quantas AIHs com diagnóstico principal T63.2 foram registradas em hospitais de Minas Gerais?',
+              terr: 'Minas Gerais (estadual), 2015–2025 (11 anos), 0 a 17 anos, diagnóstico principal T63.2, com X22 secundário quando registrado (3.209 pareadas; 416 AIHs em 2024).',
+              find: '5.515 AIHs por ocorrência em MG; 5.485 de residentes mineiros internados em MG (taxa: 11,04/100 mil/ano; acumulado 11 anos: 121,42/100 mil; IC 95%: 118,23–124,68).',
+              caveat: 'Outubro a dezembro de 2025 provisórios; residentes mineiros internados fora de MG estão fora da taxa; não cobre todas as picadas nem substitui notificações do SINAN.',
+              tIcd: 'DIAG_PRINC T63.2', tIcdSub: 'X22 em DIAGSEC1..9 (3.209 pareadas; 416 AIHs em 2024).',
+              tTerr: 'Minas Gerais (estadual) · 2015–2025', tTerrSub: '132/132 RD*.dbc conferidas internamente · AIH ≠ paciente.',
+              tRes: '5.515 ocorr. MG · 5.485 res. MG · 30 outras UFs · 0 ign.', tResSub: 'RACA_COR completude: 81,58% (sem denom. pop.).',
+              tDen: '4.517.400 → 11,04/100 mil/ano', tDenSub: 'Acum. 11a: 121,42 (IC 95%: 118,23–124,68). Numerador: res. MG.',
+              tCav: 'Provisório 2025-10..12 · MG fora de MG ausente · não substitui SINAN.'
+            },
+            {
+              key: 'C', cls: 'is-c', icon: 'covid19', route: '#research/niche-covid19',
+              badge: 'Nicho C · B34.2', status: 'em desenvolvimento', checkNote: '132/132 competências conferidas · registros em 2020–2025',
+              title: 'Infecções por coronavírus (B34.2)',
+              ariaExec: 'Explorar Nicho C — Infecções por coronavírus (B34.2) em Minas Gerais',
+              ariaTech: 'Abrir auditoria do Nicho C — Infecções por coronavírus (B34.2) em Minas Gerais',
+              ctaExec: 'Explorar Nicho C', ctaTech: 'Abrir auditoria do Nicho C',
+              kpiNum: '3.992', kpiUnit: 'AIHs (ocorr.)',
+              kpiSub: '14,64 / 100 mil / ano · 3.967 res. · 3.823 prim.',
+              kpiBasis: 'MG 2020–2025 (72 meses) · união B34.2',
+              q: 'Quantas AIHs com B34.2 como diagnóstico principal ou secundário foram registradas em hospitais de Minas Gerais entre 2020 e 2025?',
+              terr: 'Minas Gerais (estadual), 2020–2025 (72 meses; 2015–2019 = 0 estrutural), 0 a 17 anos, união B34.2 (150 AIHs em 2024; U07.1/U07.2 = 0).',
+              find: '3.992 AIHs por ocorrência (3.823 principal e 169 apenas secundário). Residentes de MG em MG: 3.967 (14,64/100 mil/ano; acumulado 6 anos: 87,82/100 mil; IC 95%: 85,10–90,59).',
+              caveat: 'Outubro a dezembro de 2025 provisórios; total união não é diretamente comparável ao TabNetBD (restrito ao principal); sem registros U07.1/U07.2; MG fora de MG ausente.',
+              tIcd: 'União B34.2 (prim. + sec.)', tIcdSub: '3.823 prim. + 169 sec.-apenas · 150 em 2024 · U07.1/U07.2 = 0.',
+              tTerr: 'Minas Gerais · 2020–2025 (72 m)', tTerrSub: '2015–2019 = 0 (pré-pandemia) · AIH ≠ paciente.',
+              tRes: '3.992 ocorr. · 3.967 res. MG · 25 outras UFs · 0 ign.', tResSub: 'RACA_COR completude: 81,94% (sem denom. pop.).',
+              tDen: '4.517.400 → 14,64/100 mil/ano', tDenSub: 'Acum. 6a: 87,82 (IC 95%: 85,10–90,59). Numerador: res. MG.',
+              tCav: 'Provisório 2025-10..12 · TabNetBD ≠ união (ver box abaixo) · MG fora de MG ausente.'
+            }
+          ]
+        },
+        en: {
+          simLabel: 'STAGE 0 SIMULATION · CONCEPTION ONLY · ZERO DATA TOUCHED · NOT IN PRODUCTION',
+          banner: '<strong>1 unified component per niche:</strong> replaces both the old <em>Executive/Technical Summary</em> <strong>and</strong> the old <em>Personalized Niche Menu</em>. No duplicate menu exists in this simulation.',
+          logLabel: 'Simulator telemetry (not in production):',
+          entryExec: 'Entry points per niche: <strong>1</strong> · Mode: <strong>Executive</strong>',
+          entryTech: 'Entry points per niche: <strong>1</strong> (explicit link in 1st cell) · Mode: <strong>Technical</strong>',
+          execEyebrow: 'Executive Mode · Single Source · Three Parallel Studies',
+          execTitle: 'Explore the three pediatric niches (ages 0–17)',
+          execBadges: ['IN DEVELOPMENT', 'v5.7.1', '132/132 MG competencies (2015–2025)', 'Same official source · zero mixed populations'],
+          execLead: 'Descriptive, exploratory platform organizing public <strong>SIH/SUS (DATASUS)</strong> hospital microdata into three independent studies of <strong>children and adolescents aged <span class="uc-nowrap">0–17</span></strong>. The counting unit is the <strong>AIH</strong> (hospital admission authorization) — <strong>not a unique patient</strong>. Readmissions and continuation AIHs may generate multiple records for one person. Figures do not measure incidence, community prevalence, or causality.',
+          execClosing: '<strong>Common limits:</strong> never sum A + B + C or rank niches against each other (territories, definitions, and criteria differ). Counts 0–4 display as “&lt;5” whenever any cell in the breakdown is suppressed (zero included); standalone “0” appears only for structural boundaries (2015–2019 in C), QA checks, or breakdowns with zero suppressed neighbors, with complementary anti-differencing suppression. Fixed <strong>IBGE 2022 Census</strong> denominators (ages <span class="uc-nowrap">0–17</span>): Montes Claros 97,905; Minas Gerais 4,517,400. Rates include only MG residents hospitalized in MG (MG residents treated in other states are absent). <strong>Seal: IN DEVELOPMENT.</strong> External validation ongoing since 2026-12-23.',
+          techEyebrow: 'Technical Mode · Single Source of Truth · Audit',
+          techTitle: 'Technical & Audit Summary: Niches A, B and C (0–17y)',
+          techBadges: ['IN DEVELOPMENT', 'v5.7.1', 'TECHNICAL MODE ACROSS PANEL', 'Shared data/raw/sihsus/ · isolated namespaces'],
+          techLead: '<strong>Source &amp; Pipeline:</strong> DATASUS/SIH-SUS (<code>RDMG1501..2512.dbc</code>, <code>132/132</code> months; runs <code>exec-20261213T162921Z-971b73</code> → <code>exec-20261213T230256Z-dc0d4b</code>; <code>14,430,324</code> raw rows → <code>1,982,744</code> strict <span class="uc-nowrap">0–17</span> rows in Neutral Bronze <code>DuckDB 1.5.6 + Pandera 0.37.1</code>) → <code>core/residence.py</code> → <code>studies/*</code> → SQLite Star Schema (<code>SQL == Python</code>) → static panel. Unit: <strong>AIH</strong> (never unique patient).',
+          techClosing: '<strong>Triad Governance:</strong> Ptah executes · Ma’at audits with veto · Thoth communicates checked evidence. External validation started 2026-12-23 (ongoing). Never sum A+B+C or rank niches. Mode switching alters prose depth only — counts and limits remain identical. <strong>Seal: IN DEVELOPMENT.</strong>',
+          cols: ['Niche & Action', 'ICD-10 Definition', 'Territory & Period (0–17y)', 'Residence vs. Occurrence', 'Denominator & Rates (IBGE 2022 fixed)'],
+          labels: { q: 'Question', terr: 'Territory and scope', find: 'Main finding', caveat: 'Caveats affecting interpretation', unit: 'AIH ≠ patient' },
+          techBox1Title: 'Privacy, Suppression & Reproducibility',
+          techBox1Body: 'Rule <code>&lt;5</code> covers integer counts <code>0–4</code> (zero included whenever a neighbor is suppressed; <code>lt5_includes_zero = true</code>). Standalone <code>0</code> appears only for structural pre-pandemic boundaries (C: <code>2015–2019</code>), QA, or breakdowns with zero suppressed neighbors. Full <code>[0, 4]</code> interval verified under <code>M1</code> (<code>suppr. ≥ 0</code>) and <code>M2</code> (<code>suppr. ≥ 5</code>) (<code>test_p0_4_anti_differencing.py</code>). Current checks: <strong>196 pytest</strong>, <strong>7/7 release gates</strong>, <strong>222 SHA-256 artifacts</strong>.',
+          techBox2Title: 'Audit Findings & Open Limits',
+          techBox2Body: '<strong>TabNetBD C (2023–2025):</strong> root cause proven (Entry 71) — diagnostic position only (<code>DIAG_PRINC = 154/123/84</code> vs. 0–19 ceiling <code>155/125/86</code>; union <code>177/150/95</code> adds <code>23/27/11</code> secondary-only). <strong>A · F01.2 (<code>DIAG_PRINC: F012</code>):</strong> forensic review (excludes <code>X60–X84</code>). <strong>RACA_COR:</strong> <code>RACACOR.CNV</code> fixed (03/04 swap; A=89.51%, B=81.58%, C=81.94%; no pop. denom.). <strong>2025-10..12:</strong> provisional. <strong>MG outside MG:</strong> absent from <code>RDMG*.dbc</code>.',
+          niches: [
+            {
+              key: 'A', cls: 'is-a', icon: 'mentalHealth', route: '#research/niche-mental-health',
+              badge: 'Niche A · F00–F99', status: 'IN DEVELOPMENT', checkNote: '132/132 checked competencies · 2015–2025',
+              title: 'Child & adolescent mental health',
+              ariaExec: 'Explore Niche A — Child & adolescent mental health, Montes Claros',
+              ariaTech: 'Open Niche A audit — Child & adolescent mental health, Montes Claros',
+              ctaExec: 'Explore Niche A', ctaTech: 'Open Niche A audit',
+              kpiNum: '715', kpiUnit: 'AIHs (res.)',
+              kpiSub: '66.39 / 100k / yr · cum. 11y: 730.30',
+              kpiBasis: 'MOC residents (314330) · DIAG_PRINC F00–F99',
+              q: 'How many AIHs of Montes Claros residents hospitalized in Minas Gerais had a primary diagnosis of mental and behavioral disorders?',
+              terr: 'Montes Claros/MG, by residence (MUNIC_RES = 314330), 2015–2025 (11 years), ages 0–17, primary diagnosis F00–F99.',
+              find: '715 resident AIHs (66.39 per 100,000/yr; 11-year cumulative: 730.30/100k; 95% CI: 677.74–785.85). Separate occurrence measure: 851 AIHs in Montes Claros hospitals.',
+              caveat: 'October–December 2025 remain provisional; F01.2 coding is under review; X60–X84 are isolated (not summed here); MOC residents treated outside MG are excluded.',
+              tIcd: 'DIAG_PRINC F00–F99', tIcdSub: '11-block matrix; F01.2 (DIAG_PRINC: F012) under SIGTAP review; X60–X84 layer isolated.',
+              tTerr: 'Montes Claros/MG (314330) · 2015–2025', tTerrSub: '132/132 RD*.dbc internally checked · AIH ≠ patient.',
+              tRes: '715 res. in MG · 851 A_OCC (MUNIC_MOV=314330)', tResSub: 'RACA_COR completeness: 89.51% (no pop. denom.).',
+              tDen: '97,905 → 66.39/100k/yr', tDenSub: 'Cum. 11y: 730.30 (95% CI: 677.74–785.85).',
+              tCav: 'Provisional 2025-10..12 · F01.2 (F012) under review · X60–X84 excluded · out-of-state residents absent.'
+            },
+            {
+              key: 'B', cls: 'is-b', icon: 'scorpionism', route: '#research/niche-scorpionism',
+              badge: 'Niche B · T63.2 · X22', status: 'IN DEVELOPMENT', checkNote: '132/132 checked competencies · 2015–2025',
+              title: 'Pediatric scorpionism',
+              ariaExec: 'Explore Niche B — Pediatric scorpionism, Minas Gerais',
+              ariaTech: 'Open Niche B audit — Pediatric scorpionism, Minas Gerais',
+              ctaExec: 'Explore Niche B', ctaTech: 'Open Niche B audit',
+              kpiNum: '5,515', kpiUnit: 'AIHs (occ.)',
+              kpiSub: '11.04 / 100k / yr · 5,485 MG res.',
+              kpiBasis: 'MG hospitals · DIAG_PRINC T63.2 · X22 sec.',
+              q: 'How many AIHs with primary diagnosis T63.2 were recorded in Minas Gerais hospitals?',
+              terr: 'Minas Gerais (state-level), 2015–2025 (11 years), ages 0–17, primary diagnosis T63.2, with X22 secondary when present (3,209 paired; 416 AIHs in 2024).',
+              find: '5,515 AIHs by occurrence in MG; 5,485 MG residents hospitalized in MG (rate: 11.04/100k/yr; 11-year cumulative: 121.42/100k; 95% CI: 118.23–124.68).',
+              caveat: 'October–December 2025 provisional; MG residents hospitalized outside MG are excluded from rates; does not cover all stings or replace SINAN notifications.',
+              tIcd: 'DIAG_PRINC T63.2', tIcdSub: 'X22 in DIAGSEC1..9 (3,209 paired; 416 AIHs in 2024).',
+              tTerr: 'Minas Gerais (state-level) · 2015–2025', tTerrSub: '132/132 RD*.dbc internally checked · AIH ≠ patient.',
+              tRes: '5,515 occ. MG · 5,485 res. MG · 30 other UF · 0 unk.', tResSub: 'RACA_COR completeness: 81.58% (no pop. denom.).',
+              tDen: '4,517,400 → 11.04/100k/yr', tDenSub: 'Cum. 11y: 121.42 (95% CI: 118.23–124.68). Num.: MG res.',
+              tCav: 'Provisional 2025-10..12 · MG outside MG absent · does not replace SINAN.'
+            },
+            {
+              key: 'C', cls: 'is-c', icon: 'covid19', route: '#research/niche-covid19',
+              badge: 'Niche C · B34.2', status: 'IN DEVELOPMENT', checkNote: '132/132 checked competencies · records in 2020–2025',
+              title: 'COVID-19 / Coronavirus (B34.2)',
+              ariaExec: 'Explore Niche C — COVID-19 / Coronavirus (B34.2), Minas Gerais',
+              ariaTech: 'Open Niche C audit — COVID-19 / Coronavirus (B34.2), Minas Gerais',
+              ctaExec: 'Explore Niche C', ctaTech: 'Open Niche C audit',
+              kpiNum: '3,992', kpiUnit: 'AIHs (occ.)',
+              kpiSub: '14.64 / 100k / yr · 3,967 res. · 3,823 prim.',
+              kpiBasis: 'MG 2020–2025 (72 months) · B34.2 union',
+              q: 'How many AIHs with B34.2 as primary or secondary diagnosis were recorded in Minas Gerais hospitals between 2020 and 2025?',
+              terr: 'Minas Gerais (state-level), 2020–2025 (72 months; 2015–2019 = 0 structural), ages 0–17, B34.2 union (150 AIHs in 2024; U07.1/U07.2 = 0).',
+              find: '3,992 AIHs by occurrence (3,823 primary and 169 secondary only). MG residents in MG: 3,967 (14.64/100k/yr; 6-year cumulative: 87.82/100k; 95% CI: 85.10–90.59).',
+              caveat: 'October–December 2025 provisional; union total is not directly comparable to TabNetBD (primary-only); no U07.1/U07.2 records found; MG outside MG absent.',
+              tIcd: 'Union B34.2 (prim. + sec.)', tIcdSub: '3,823 prim. + 169 sec.-only · 150 in 2024 · U07.1/U07.2 = 0.',
+              tTerr: 'Minas Gerais · 2020–2025 (72 mo)', tTerrSub: '2015–2019 = 0 (pre-pandemic) · AIH ≠ patient.',
+              tRes: '3,992 occ. · 3,967 res. MG · 25 other UF · 0 unk.', tResSub: 'RACA_COR completeness: 81.94% (no pop. denom.).',
+              tDen: '4,517,400 → 14.64/100k/yr', tDenSub: 'Cum. 6y: 87.82 (95% CI: 85.10–90.59). Num.: MG res.',
+              tCav: 'Provisional 2025-10..12 · TabNetBD ≠ union (see box below) · MG outside MG absent.'
+            }
+          ]
+        }
+      };
+
+      const logEl = document.getElementById('logEvent');
+      function log(msg) { logEl.textContent = msg; }
+
+      function iconHtml(name, size) {
+        const api = window.NICHE_ICONS || {};
+        return typeof api[name] === 'function' ? api[name](size) : name[0].toUpperCase();
+      }
+
+      function render() {
+        document.documentElement.lang = state.lang === 'en' ? 'en' : 'pt-BR';
+        document.documentElement.dataset.theme = state.theme;
+        document.documentElement.dataset.reducedMotion = String(state.reduced);
+
+        document.getElementById('btnExec').setAttribute('aria-pressed', String(state.mode === 'executive'));
+        document.getElementById('btnTech').setAttribute('aria-pressed', String(state.mode === 'technical'));
+        document.getElementById('btnPt').setAttribute('aria-pressed', String(state.lang === 'pt'));
+        document.getElementById('btnEn').setAttribute('aria-pressed', String(state.lang === 'en'));
+        document.getElementById('btnDark').setAttribute('aria-pressed', String(state.theme === 'dark'));
+        document.getElementById('btnLight').setAttribute('aria-pressed', String(state.theme === 'light'));
+        document.getElementById('btnRm').setAttribute('aria-pressed', String(state.reduced));
+
+        const t = COPY[state.lang];
+        document.getElementById('simLabel').textContent = t.simLabel;
+        document.getElementById('bannerText').innerHTML = t.banner;
+        document.getElementById('logLabel').textContent = t.logLabel;
+        document.getElementById('entryCheck').innerHTML = state.mode === 'executive' ? t.entryExec : t.entryTech;
+
+        const mount = document.getElementById('unifiedMount');
+        if (state.mode === 'executive') {
+          mount.innerHTML = `
+            <section class="uc-section is-exec uc-neon" id="unifiedNicheSection" aria-label="${t.execTitle}">
+              <div class="uc-section-head">
+                <p class="uc-eyebrow">${t.execEyebrow}</p>
+                <h1 class="uc-section-title">${t.execTitle}</h1>
+                <div class="uc-state-row">
+                  <span class="uc-badge is-cyan mono">${t.execBadges[0]}</span>
+                  <span class="uc-badge mono">${t.execBadges[1]}</span>
+                  <span class="uc-badge is-muted">${t.execBadges[2]}</span>
+                  <span class="uc-badge is-muted">${t.execBadges[3]}</span>
+                </div>
+              </div>
+              <p class="uc-lead">${t.execLead}</p>
+
+              <div class="uc-grid">
+                ${t.niches.map(n => `
+                  <article class="uc-card ${n.cls} uc-neon" data-uc-card="${n.key}" aria-labelledby="uc-title-${n.key}">
+                    <header class="uc-zone-hit uc-header" data-uc-hit="true" data-uc-route="${n.route}" data-uc-label="${n.ariaExec}">
+                      <div class="uc-orb" aria-hidden="true">${iconHtml(n.icon, 36)}</div>
+                      <div class="uc-badges">
+                        <span class="uc-badge ${n.cls} mono">${n.badge}</span>
+                        <span class="uc-badge is-muted mono">${n.status}</span>
+                      </div>
+                      <h2 class="uc-title" id="uc-title-${n.key}">${n.title}</h2>
+                    </header>
+
+                    <div class="uc-zone-hit uc-kpi" data-uc-hit="true" data-uc-route="${n.route}" data-uc-label="${n.ariaExec}">
+                      <div class="uc-kpi-line">
+                        <span class="uc-kpi-num">${n.kpiNum}</span>
+                        <span class="uc-kpi-unit">${n.kpiUnit}</span>
+                      </div>
+                      <p class="uc-kpi-sub">${n.kpiSub}</p>
+                      <p class="uc-kpi-basis">${n.kpiBasis}</p>
+                    </div>
+
+                    <div class="uc-body">
+                      <dl class="uc-dl">
+                        <div class="uc-row"><dt>${t.labels.q}</dt><dd>${n.q}</dd></div>
+                        <div class="uc-row"><dt>${t.labels.terr}</dt><dd>${n.terr}</dd></div>
+                        <div class="uc-row"><dt>${t.labels.find}</dt><dd>${n.find}</dd></div>
+                        <div class="uc-row uc-caveat-box"><dt>${t.labels.caveat}</dt><dd>${n.caveat}</dd></div>
+                      </dl>
+                    </div>
+
+                    <footer class="uc-zone-hit uc-footer" data-uc-hit="true" data-uc-route="${n.route}" data-uc-label="${n.ariaExec}">
+                      <div class="uc-unit-group">
+                        <span class="uc-unit-note">${t.labels.unit}</span>
+                        <span class="uc-check-note">${n.checkNote}</span>
+                      </div>
+                      <a class="uc-cta" href="${n.route}" aria-label="${n.ariaExec}">
+                        <span>${n.ctaExec}</span>
+                        <span class="uc-cta-arrow" aria-hidden="true">→</span>
+                      </a>
+                    </footer>
+                  </article>
+                `).join('')}
+              </div>
+
+              <p class="uc-closing">${t.execClosing}</p>
+            </section>
+          `;
+        } else {
+          mount.innerHTML = `
+            <section class="uc-section is-tech uc-neon" id="unifiedNicheSection" aria-label="${t.techTitle}">
+              <div class="uc-section-head">
+                <p class="uc-eyebrow">${t.techEyebrow}</p>
+                <h1 class="uc-section-title">${t.techTitle}</h1>
+                <div class="uc-state-row">
+                  <span class="uc-badge is-tech mono">${t.techBadges[0]}</span>
+                  <span class="uc-badge mono">${t.techBadges[1]}</span>
+                  <span class="uc-badge is-tech">${t.techBadges[2]}</span>
+                  <span class="uc-badge is-muted mono">${t.techBadges[3]}</span>
+                </div>
+              </div>
+              <p class="uc-lead">${t.techLead}</p>
+
+              <div class="uc-table-wrap">
+                <table class="uc-audit-table">
+                  <thead>
+                    <tr>
+                      ${t.cols.map(c => `<th scope="col">${c}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${t.niches.map(n => `
+                      <tr class="${n.cls}">
+                        <td data-label="${t.cols[0]}">
+                          <div class="uc-row-head">
+                            <span class="uc-row-icon" aria-hidden="true">${iconHtml(n.icon, 22)}</span>
+                            <span>
+                              <span class="uc-row-title">${n.key} · ${n.title}</span>
+                              <span class="uc-row-meta">${n.status} · ${t.labels.unit}</span>
+                            </span>
+                          </div>
+                          <a class="uc-row-link" href="${n.route}" aria-label="${n.ariaTech}">
+                            <span>${n.ctaTech}</span>
+                            <span class="uc-cta-arrow" aria-hidden="true">→</span>
+                          </a>
+                        </td>
+                        <td data-label="${t.cols[1]}">
+                          <span class="uc-mono">${n.tIcd}</span>
+                          <span class="uc-cell-sub">${n.tIcdSub}</span>
+                        </td>
+                        <td data-label="${t.cols[2]}">
+                          <strong>${n.tTerr}</strong>
+                          <span class="uc-cell-sub">${n.tTerrSub}</span>
+                          <span class="uc-cell-caveat">${n.tCav}</span>
+                        </td>
+                        <td data-label="${t.cols[3]}">
+                          <span class="uc-mono">${n.tRes}</span>
+                          <span class="uc-cell-sub">${n.tResSub}</span>
+                        </td>
+                        <td data-label="${t.cols[4]}">
+                          <span class="uc-mono"><strong>${n.tDen}</strong></span>
+                          <span class="uc-cell-sub">${n.tDenSub}</span>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="uc-tech-boxes">
+                <div class="uc-tech-box">
+                  <h3>${t.techBox1Title}</h3>
+                  <p style="margin:0;">${t.techBox1Body}</p>
+                </div>
+                <div class="uc-tech-box">
+                  <h3>${t.techBox2Title}</h3>
+                  <p style="margin:0;">${t.techBox2Body}</p>
+                </div>
+              </div>
+
+              <p class="uc-closing">${t.techClosing}</p>
+            </section>
+          `;
+        }
+
+        bindSimulatedInteractions();
+      }
+
+      function bindSimulatedInteractions() {
+        /* 1. Single semantic anchor per niche (.uc-cta in Exec, .uc-row-link in Tech):
+              safe for keyboard, NVDA/VoiceOver Rotor, Touch Explore, right/middle-click, and synthetic AT clicks */
+        document.querySelectorAll('.uc-cta, .uc-row-link').forEach(link => {
+          let hasPointerDown = false, downX = 0, downY = 0;
+          const card = link.closest('.uc-card');
+          link.addEventListener('pointerdown', e => {
+            hasPointerDown = true; downX = e.clientX; downY = e.clientY;
+            if (card) card.classList.add('is-pressed');
+          });
+          const clearPress = () => { if (card) card.classList.remove('is-pressed'); };
+          link.addEventListener('pointerup', clearPress);
+          link.addEventListener('pointercancel', () => { hasPointerDown = false; clearPress(); });
+          link.addEventListener('pointerleave', clearPress);
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            const isSynthetic = (e.detail === 0 || !hasPointerDown);
+            const dist = isSynthetic ? 0 : Math.hypot(e.clientX - downX, e.clientY - downY);
+            hasPointerDown = false;
+            clearPress();
+            if (!isSynthetic && dist > 6) {
+              const selObj = window.getSelection ? window.getSelection() : null;
+              const selTxt = selObj ? selObj.toString().trim() : '';
+              if (selTxt.length > 0 && selObj.containsNode && selObj.containsNode(link, true)) {
+                log(`BLOCKED link drag-selection (drag=${dist.toFixed(1)}px, sel="${selTxt.slice(0, 28)}")`);
+                return;
+              }
+            }
+            const route = link.getAttribute('href');
+            const modeTag = state.mode === 'technical' ? ' [Technical]' : ' [Executive]';
+            log(`NAVIGATE → ${route}${modeTag} (semantic <a>: "${link.getAttribute('aria-label')}")`);
+          });
+        });
+
+        /* 2. Enlarged activation zones (header, KPI, non-link footer ONLY) — NEVER body text! */
+        document.querySelectorAll('[data-uc-hit="true"]').forEach(zone => {
+          let hasPointerDown = false, downX = 0, downY = 0, downTime = 0;
+          const card = zone.closest('.uc-card');
+
+          zone.addEventListener('pointerdown', e => {
+            if (e.target.closest('a, button')) return;
+            hasPointerDown = true; downX = e.clientX; downY = e.clientY; downTime = Date.now();
+            if (card) card.classList.add('is-pressed');
+          });
+
+          const release = () => { if (card) card.classList.remove('is-pressed'); };
+          zone.addEventListener('pointerup', release);
+          zone.addEventListener('pointercancel', () => { hasPointerDown = false; release(); });
+          zone.addEventListener('pointerleave', release);
+
+          zone.addEventListener('click', e => {
+            if (e.target.closest('a, button, input, select, textarea')) return;
+            const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+            const isSynthetic = (e.detail === 0 || !hasPointerDown);
+            const dist = isSynthetic ? 0 : Math.hypot(e.clientX - downX, e.clientY - downY);
+            const elapsed = isSynthetic ? 0 : (Date.now() - downTime);
+            hasPointerDown = false;
+            release();
+            if (sel.length > 0) {
+              log(`BLOCKED zone click (active selection: "${sel.slice(0, 32)}")`);
+              return;
+            }
+            if (!isSynthetic && dist > 6) {
+              log(`BLOCKED zone click (scroll/drag gesture: ${dist.toFixed(1)}px)`);
+              return;
+            }
+            if (!isSynthetic && elapsed > 600) {
+              log(`BLOCKED zone click (long-press / selection start: ${elapsed}ms)`);
+              return;
+            }
+            log(`NAVIGATE via zone (${zone.tagName.toLowerCase()}) → ${zone.dataset.ucRoute} ("${zone.dataset.ucLabel}")`);
+          });
+        });
+
+        /* 3. Body text confirmation for simulator telemetry */
+        document.querySelectorAll('.uc-body').forEach(body => {
+          body.addEventListener('click', () => {
+            const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+            log(sel ? `TEXT SELECTED in body (zero navigation): "${sel.slice(0, 38)}"` : 'BODY clicked (non-navigating copy-safe zone)');
+          });
+        });
+
+        /* 4. Fallback focus classes for browsers without :has() (Exec card + Tech row) */
+        if (!CSS.supports || !CSS.supports('selector(:has(*))')) {
+          document.querySelectorAll('.uc-cta').forEach(el => {
+            const card = el.closest('.uc-card');
+            el.addEventListener('focus', () => card && card.classList.add('is-focus-visible'));
+            el.addEventListener('blur', () => card && card.classList.remove('is-focus-visible'));
+          });
+          document.querySelectorAll('.uc-row-link').forEach(el => {
+            const tr = el.closest('tr');
+            el.addEventListener('focus', () => tr && tr.classList.add('is-row-focus'));
+            el.addEventListener('blur', () => tr && tr.classList.remove('is-row-focus'));
+          });
+        }
+      }
+
+      document.getElementById('btnExec').addEventListener('click', () => { state.mode = 'executive'; render(); log('Mode switched → Executive (1 unified card per niche)'); });
+      document.getElementById('btnTech').addEventListener('click', () => { state.mode = 'technical'; render(); log('Mode switched → Technical (1 audit table row + explicit <a> link per niche)'); });
+      document.getElementById('btnPt').addEventListener('click', () => { state.lang = 'pt'; render(); log('Language switched → PT-BR'); });
+      document.getElementById('btnEn').addEventListener('click', () => { state.lang = 'en'; render(); log('Language switched → EN'); });
+      document.getElementById('btnDark').addEventListener('click', () => { state.theme = 'dark'; render(); log('Theme switched → Dark'); });
+      document.getElementById('btnLight').addEventListener('click', () => { state.theme = 'light'; render(); log('Theme switched → Light'); });
+      document.getElementById('btnRm').addEventListener('click', () => { state.reduced = !state.reduced; render(); log(`Reduced motion → ${state.reduced}`); });
+
+      document.addEventListener('DOMContentLoaded', render);
+      if (document.readyState !== 'loading') render();
+    })();
+  </script>
+</body>
+</html>
