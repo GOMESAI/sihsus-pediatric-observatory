@@ -10,7 +10,7 @@
 **Author:** Gabriel Gomes da Silva (`GOMESAI`) · **Release:** `v5.7.1`
 
 [![Live Interactive Panel](https://img.shields.io/badge/Live_Panel-GitHub_Pages-0ea5e9?style=for-the-badge&logo=github)](https://gomesai.github.io/sihsus-pediatric-observatory/)
-[![Version](https://img.shields.io/badge/Version-v5.7.1-0891b2?style=for-the-badge)](#8-architecture-reproducibility--execution)
+[![Version](https://img.shields.io/static/v1?label=Version&message=v5.7.1&color=0891b2&style=for-the-badge)](#8-architecture-reproducibility--execution)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-2563eb?style=for-the-badge)](./LICENSE)
 [![DATASUS](https://img.shields.io/badge/DATASUS-2015--2025_(132%2F132)-16a34a?style=for-the-badge)](#7-bibliographic-review--verified-official-sources)
 [![Seal](https://img.shields.io/badge/Seal-IN_DEVELOPMENT-d97706?style=for-the-badge)](#9-governance-security-attribution--history)

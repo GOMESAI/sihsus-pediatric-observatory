@@ -100,13 +100,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 21927,
-      "sha256": "bb2a6305d695babbd81baec30ff82e790facfc4172398f782326427ee4818e55"
+      "size_bytes": 21951,
+      "sha256": "00e0b8beefabe8159171fdd063d858d3fc0bace4adf67016af1908f4eab3dcfd"
     },
     {
       "path": "README.pt-BR.md",
-      "size_bytes": 22929,
-      "sha256": "71a6f0c83d29acdaff5285797401e9336f7ce618941be3c0a2d0b1188d4b5606"
+      "size_bytes": 22953,
+      "sha256": "f975a7e04e1a7e452a7b1cf891e25562aa77ae2e8baa4a8a4e9765c3322185fb"
     },
     {
       "path": "SECURITY.md",
@@ -366,7 +366,7 @@
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
       "size_bytes": 344751,
-      "sha256": "5322060b841fdcb0447d1685aff5cb395b5f352b355274b29a420687c14da312"
+      "sha256": "b10cdddb15e7398bf8651aa9f08a2584608f4f8c309a28a211b880bf4828581e"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -555,13 +555,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 9075056,
-      "sha256": "396ea1fa8620e10a3274b027f3dcbc3db08587f1be2b6cf972e956a6ac0f7859"
+      "size_bytes": 9075046,
+      "sha256": "5cc9ddf5f80e05c36025bad78faaca5755a075efabfb09fe2edfbe1efd647277"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 9000780,
-      "sha256": "15bc483ec20d0236eaaeb2207acc82841eb31f3f268270f0ef4d1a3c7fdb447a"
+      "size_bytes": 9000767,
+      "sha256": "eba9fa932bcd5ae319ac5daedd90bd92c74f0e0272bbe5dc6798f1e5b29aca15"
     },
     {
       "path": "docs/historical_2015_2025_report.md",

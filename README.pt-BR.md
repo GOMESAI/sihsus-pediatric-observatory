@@ -10,7 +10,7 @@
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`) · **Versão:** `v5.7.1`
 
 [![Painel ao Vivo](https://img.shields.io/badge/Painel_ao_Vivo-GitHub_Pages-0ea5e9?style=for-the-badge&logo=github)](https://gomesai.github.io/sihsus-pediatric-observatory/)
-[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v5.7.1-0891b2?style=for-the-badge)](#8-arquitetura-reprodutibilidade-e-execução)
+[![Versão](https://img.shields.io/static/v1?label=Vers%C3%A3o&message=v5.7.1&color=0891b2&style=for-the-badge)](#8-arquitetura-reprodutibilidade-e-execução)
 [![Licença: Apache-2.0](https://img.shields.io/badge/Licen%C3%A7a-Apache_2.0-2563eb?style=for-the-badge)](./LICENSE)
 [![DATASUS](https://img.shields.io/badge/DATASUS-2015--2025_(132%2F132)-16a34a?style=for-the-badge)](#7-revisão-bibliográfica-e-fontes-oficiais-verificadas)
 [![Selo](https://img.shields.io/badge/Selo-em_desenvolvimento-d97706?style=for-the-badge)](#9-governança-segurança-autoria-e-histórico)
