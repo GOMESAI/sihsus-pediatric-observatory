@@ -3,10 +3,10 @@
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
 **Contexto do Autor (`2026-12-26`):** Técnico em Enfermagem servidor público (`UNIMONTES`, `mar/2020–atual` · atuação em Enfermagem desde `2016`) · Graduando em Análise e Desenvolvimento de Sistemas (`Unigranrio | Afya` EAD, `dez/2026–jul/2029`, aulas `fev/2027`) · Anotador/Avaliador de IA e Tradutor PT-BR (`OneForma`, ativo `out/2026–atual`; `Outlier AI`, concluído `jul–dez/2026`) · `13` certificados · `3` cursos · `8` experiências · `25` competências · Português (nativo) · Inglês (`A2`, básico) · [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) · *(detalhamento completo na Entrada `73`; e-mail pessoal e preferências privadas de recrutador omitidos por minimização LGPD)*.  
 **Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação) · [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) (*validação externa **em progresso** desde `23/12/2026`, atualização **semanal** via Google Forms*).  
-**Download Bilíngue em PDF (Auditado · Entradas `1–79` · Selo `IN DEVELOPMENT`):**  
+**Download Bilíngue em PDF (Auditado · Entradas `1–81` · Selo `IN DEVELOPMENT`):**  
 - **[⬇️ Português (PT-BR) — Diário Cronológico Completo (PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf)**  
 - **[⬇️ English (EN Companion + Verbatim PT-BR Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
-*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–79` marcadas `DRAFT`.)*
+*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed; Entradas `63–81` marcadas `DRAFT`.)*
 
 > **Regra de Integridade Narrativa & Proveniência:** Este diário preserva a perspectiva real de um estudante em transição para Engenharia e Ciência de Dados em Saúde, sem inventar datas, citações ou conhecimentos não documentados. Cada registro distingue explicitamente:
 > - **`[Registro original do autor]`** — decisões, descobertas ou pedidos registrados diretamente por mim ao longo do projeto;
@@ -1367,3 +1367,36 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Estado:** branch local `feat/cover-summaries-readme-neon-thoth` apenas (**sem merge e sem push**), aguardando aprovação visual de Gabriel dos prints desktop/mobile (`Executivo` e `Técnico`) e estado `reduced-motion`. Selo permanece estritamente em **`IN DEVELOPMENT`**.
 
 *(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando revisão visual das capturas antes de merge, push ou mudança de selo.)*
+
+---
+
+### Entrada 80 — `2026-12-26` *(branch local `feat/wp2-wp9-seal-neon-align` · sem push)* · Selo Oficial Mestre Arquivado, Centralização da Banda do Selo, Neon `1,5×` nos `11` Painéis da Capa & Textos Aprovados do Apêndice (`WP1–WP9`) *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+
+* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Após auditar visualmente `f92443a` em desktop e mobile, aprovei o inventário **`WP1`** (`47` rotas folha + `cover` + `1` subpasta `docs/weeks`) e designei formalmente a imagem **`media_1798334700190_8e67c2c4.jpg`** (`331.425` bytes, `SHA-256: 197943ccc3336e94bc7e04e11c6d572a2209d9899c013bb58ba8daad41b30d7d`) como **selo oficial mestre** do observatório, determinando preservá-la no repositório como parâmetro de comparação em futuras evoluções, manter o selo vivo em **`IN DEVELOPMENT`** (`em desenvolvimento` em PT), aplicar o aumento neon **`1,5×` apenas nos `11` painéis da capa** sem cortar nem ocultar dados existentes e revisar os textos do Apêndice antes do `git push`.
+* **O que foi alterado (sem nenhuma mudança em dados, definições ou números — reconciliado em `WP5`):**
+  1. **Selo oficial arquivado & especificação (`assets/brand/triad-seal-official-reference.jpg` + `docs/TRIAD_SEAL_REFERENCE_SPEC.md`):** imagem mestre renomeada e copiada ao repositório (`331.425` B, `SHA-256: 197943cc...`, idêntica byte a byte a `media_1798021699655_7dc5e973.jpg`). Comparação com as cópias antigas (`9d2cb11f...`, `209.329` B; `7748f94b...`, `207.486` B — ambas fora do repositório, zero imagens obsoletas em Git para excluir). Como a imagem mestre contém `"VERIFIED EVIDENCE"` gravado nos pixels, ela permanece como **linha de base documental** enquanto `triad-seal.js` exibe a evolução vetorial em **`em desenvolvimento` / `IN DEVELOPMENT`**, agora **centralizada horizontalmente (`justify-content: center`)** com espaço reservado (zero sobreposição em scroll), foco por `Tab` preso no modal e texto PT localizado.
+  2. **Neon `1,5×` estrito nos `11` painéis da capa (`assets/css/workspace.css`):** `padding 1.5px → 2.25px` (mobile `1.25px → 1.875px`), `inset -1px → -2px`, `color-mix 100%`, opacidade `1.0` escuro / `0.95` claro / `1.0` mobile / `0.63` em `prefers-reduced-motion: reduce`, fallback `@supports` `2.25px @ 67.5%`, mantido ciclo `9s` e atrasos escalonados, além de equalização de luminância do âmbar do Nicho B (`0.86` escuro / `0.82` claro). `.ws-cover-aurora` preservada em `display: none`.
+  3. **Legibilidade, medida editorial e barra superior (`workspace.css`, `index-core.css`):** topbar sólida (`background: var(--surface)`, sem títulos vazando atrás dos ícones), medida unificada `max-width: 72ch` em `.ws-cover-sub`, `.ws-cover-prose`, `.pub-lead` e `.ws-mode-summary-lead`, `.container` legado alinhado em `1460px`, alvos mínimos `44px` no mobile e quebra segura de pills/rodapé em `320px`.
+  4. **Textos exatos aprovados do Apêndice (`workspace-shell.js`):** aplicados integralmente em PT (com espelho semântico EN) em `#coverModeSummary` / `#overview/executive-summary` (Intro, Cards A/B/C, Limites comuns e cards inferiores *Gráficos de evidências e limitações* / *Diário de desenvolvimento e validação externa*), e rótulo explícito **`MODO TÉCNICO ATIVO EM TODO O PAINEL`** no modo Técnico.
+* **O que NÃO foi alterado:** zero mudanças nos datasets, scripts Python, fórmulas, supressão `<5`, `README.md` (exceto registro do novo hash mestre junto ao hash legado `9d2cb11f...` e `1–80`) ou PDFs além da sincronização automática do diário.
+* **Limitações mantidas:** validação externa em curso desde `23/12/2026`; `2025-10..2025-12` provisórios; residentes de MG tratados fora de MG ausentes de `RDMG*.dbc`; causa raiz de `TabNetBD C` (`Entrada 71`) e revisão de `F01.2` preservadas sem afirmações causais; `.user_uploaded/` gerenciado fora do Git pelo cliente.
+* **Estado:** branch local `feat/wp2-wp9-seal-neon-align` apenas (**sem merge e sem push**), aguardando revisão final das capturas e aprovação de Gabriel para efetuar o Git. Selo permanece **`IN DEVELOPMENT`**.
+
+*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando aprovação expressa de Gabriel Gomes da Silva antes de merge, push ou mudança de selo.)*
+
+---
+
+### Entrada 81 — `2026-12-26` *(branch local `feat/wp2-wp9-seal-neon-align` · sem push)* · Rodada Fina de Vazios Internos, Grades Órfãs, Hero `Stack`, Arquitetura & Rodapé Responsivo *(DRAFT — NOT YET DEVELOPER-APPROVED)*
+
+* `[Registro original do autor · Auditoria externa guiada e revisada pelo desenvolvedor]` Na sequência da **Entrada `80`**, autorizei uma rodada adicional focada exclusivamente em **vazios internos, cards órfãos e alinhamento fino**, preservando integralmente dados, números, definições, privacidade `<5` e o selo **`IN DEVELOPMENT`**.
+* **Ajustes executados (`Ptah` & `Thoth`):**
+  1. **`overview/stack` (`#introHeroCard` em `index.html`):** deixou de espremer o texto ao lado dos 4 botões em `260px` (aspecto de coluna estreita); passou para pilha editorial com `max-width: 72ch` e os 4 botões alinhados à esquerda logo abaixo.
+  2. **`engineering/architecture` (`workspace-shell.js`):** o painel de detalhes da camada selecionada deixou de mostrar apenas `1` frase curta; agora exibe `Entrada`, `Saída`, `Módulos` e `Garantia / Portão` reais e verificados para cada uma das `6` camadas (`DATASUS FTP` → `Observatório Web & BI`).
+  3. **`overview/government-brief` (`workspace-shell.js` + `workspace.css`):** grade de `8` perguntas ajustada para `.exec-sixq-grid.is-cols-2` (`4` linhas equilibradas de `2`, eliminando o `3º` slot vazio da última linha).
+  4. **`Complete Journey` (`#pipelineContainer` em `assets/css/index-core.css`):** o `7º` card de auditoria passou a ocupar a linha inteira (`grid-column: 1 / -1`), eliminando o card órfão.
+  5. **`Sexo & Fluxo` vs. `Raça/Cor` (`thoth-wave-ui.js`) & `card 06` (`workspace.css`):** `align-items: start` nas grades `.grid-2` de ondas e `.exec-sixq-grid` + nota factual concisa de leitura em `Sexo & Fluxo` (`MUNIC_RES ≠ MUNIC_MOV` e `RACA_COR` sem denominador populacional), eliminando vazios centrais e inferiores forçados pela altura do card vizinho.
+  6. **Rodapé `.site-footer` (`assets/css/index-core.css`):** grade responsiva esquerda (`minmax(0, 1fr) auto`, `1fr` em `<=720px`) com quebra segura (`overflow-wrap: anywhere`) nas pills de versão/manifesto em `320px` e zoom `200%`.
+* **O que NÃO foi alterado:** zero mudanças em datasets, scripts Python, fórmulas, supressão `<5`, `11` painéis neon `1,5×` ou selo mestre oficial (`assets/brand/triad-seal-official-reference.jpg`).
+* **Estado:** branch local `feat/wp2-wp9-seal-neon-align` (**sem merge e sem push**), aguardando aprovação final de Gabriel para merge em `main` e publicação. Selo permanece **`IN DEVELOPMENT`**.
+
+*(Rascunho: DRAFT — NOT YET DEVELOPER-APPROVED — aguardando aprovação expressa de Gabriel Gomes da Silva antes de merge, push ou mudança de selo.)*

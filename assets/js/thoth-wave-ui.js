@@ -667,7 +667,7 @@
             <strong>${isEn ? 'Filter Contract Active:' : 'Contrato de Filtro Ativo:'}</strong> ${esc(blockedMsg)}
           </div>
         ` : `
-          <div class="grid-2" style="margin-bottom:12px;">
+          <div class="grid-2" style="margin-bottom:12px; align-items:start;">
             <div class="subcard">
               <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Sex & Residence→Occurrence Flow (${st.year})` : `Sexo & Fluxo Residência→Ocorrência (${st.year})`}</h4>
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
@@ -677,6 +677,11 @@
                   <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)') : esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
                 </tbody>
               </table>
+              <p class="muted" style="margin:10px 0 0; font-size:11.5px; line-height:1.5;">
+                ${isEn
+                  ? 'Reading note: same vs. different municipality compares residence against hospital location. Race/color alongside describes AIHs with recorded values only — no race-specific population denominator is applied.'
+                  : 'Nota de leitura: mesmo vs. outro município compara residência com o local do hospital. Ao lado, raça/cor descreve apenas AIHs com preenchimento — sem denominador populacional por raça/cor.'}
+              </p>
             </div>
             <div class="subcard">
               <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${racaCompStr})` : `Raça/Cor Registrada (${racaCompStr})`}</h4>

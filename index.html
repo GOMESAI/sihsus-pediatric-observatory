@@ -1568,14 +1568,14 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       const daysFilled = countFilledDays();
 
       document.getElementById('introHeroCard').innerHTML = `
-        <div class="callout info" style="padding:14px 16px;">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px;">
-            <div class="hero-main">
+        <div class="callout info" style="padding:16px 18px;">
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:12px;">
+            <div class="hero-main" style="width:100%;">
               <p class="callout-title">${escapeHtml(tr.introHero.badge)}</p>
               <h2 style="margin-bottom:6px;">${escapeHtml(tr.introHero.heading)}</h2>
-              <p class="muted" style="color:var(--text);">${tr.introHero.body}</p>
+              <p class="muted" style="color:var(--text); max-width:72ch; line-height:1.58;">${tr.introHero.body}</p>
             </div>
-            <div class="btn-row">
+            <div class="btn-row" style="width:100%;">
               <button type="button" class="btn-primary" onclick="window.__goTab('analytics')">${escapeHtml(tr.introHero.btnAnalytics)}</button>
               <button type="button" onclick="window.__goTab('notes')">${escapeHtml(tr.introHero.btnLog)}</button>
               <button type="button" onclick="window.__goTab('checklist')">${escapeHtml(tr.introHero.btnChecklist)}</button>
