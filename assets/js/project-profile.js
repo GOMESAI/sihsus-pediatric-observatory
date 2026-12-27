@@ -12,7 +12,7 @@
     subtitlePt: 'Pipeline reprodutível de engenharia de dados (2015–2025, faixa estrita de 0 a 17 anos) com ingestão Bronze neutra, portões automatizados de qualidade, denominadores IBGE 2022 (IC 95% de Garwood) e supressão de pequenas células (<5, LGPD/ECA).',
     releaseVersion: 'v5.7.1',
     automatedTestCount: 196,
-    manifestArtifactCount: 219,
+    manifestArtifactCount: 221,
     diaryEntryCount: 84,
     authorSnapshotDate: '2026-12-26',
     linkedinUrl: 'https://www.linkedin.com/in/gabriel-gomes-599030142',

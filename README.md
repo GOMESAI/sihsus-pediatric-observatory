@@ -10,7 +10,7 @@
 **Author:** Gabriel Gomes da Silva (`GOMESAI`) · **Release:** `v5.7.1`
 
 [![Live Interactive Panel](https://img.shields.io/badge/Live_Panel-GitHub_Pages-0ea5e9?style=for-the-badge&logo=github)](https://gomesai.github.io/sihsus-pediatric-observatory/)
-[![Version](https://img.shields.io/static/v1?label=Version&message=v5.7.1&color=0891b2&style=for-the-badge)](#8-architecture-reproducibility--execution)
+[![Version](./assets/brand/badge-version-en.svg)](#8-architecture-reproducibility--execution)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-2563eb?style=for-the-badge)](./LICENSE)
 [![DATASUS](https://img.shields.io/badge/DATASUS-2015--2025_(132%2F132)-16a34a?style=for-the-badge)](#7-bibliographic-review--verified-official-sources)
 [![Seal](https://img.shields.io/badge/Seal-IN_DEVELOPMENT-d97706?style=for-the-badge)](#9-governance-security-attribution--history)
@@ -68,7 +68,7 @@ The **SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)** con
 - **`2026-11-28` → `2026-12-03` → `2026-12-07` (Origin in Niche A):** Conceived as a smartphone draft (`2026-11-28`), migrated to desktop (`2026-12-03`), and published on GitHub (`2026-12-07`) strictly for **Niche A — Mental Health (Montes Claros/MG, `MUNIC_RES = 314330`)**.
 - **`2026-12-18` (`v5.0.0`, commit `7e1b7ec` — Multi-Niche Integration):** Added shared **Neutral Bronze (`core/`)**, 7 preventive barriers, and integrated **Niche B (`studies/study_b_scorpionism/`)** and **Niche C (`studies/study_c_covid19/`)** reusing the exact same `132` `RDMG*.dbc` files.
 - **`2026-12-26` (commit `01faa3e` — Residence × Occurrence Alignment):** Added shared `core/residence.py` across A, B, and C after an external public comment by **Hugo Hoffmann** (`2026-12-23`), separating MG occurrence from MG residents treated in MG (`MUNIC_RES LIKE '31%'`) for fixed IBGE 2022 denominators.
-- **Current Real State (`v5.7.1`):** `132/132` monthly MG files (`14,430,324` raw rows → `1,982,744` strict `0–17y` rows), **`196` automated `pytest` checks**, **`7/7` CI release gates**, **`219` SHA-256 artifacts**, SQLite Star Schema (`SQL == Python`), and Power BI `.pbip`. External validation started `2026-12-23` remains ongoing.
+- **Current Real State (`v5.7.1`):** `132/132` monthly MG files (`14,430,324` raw rows → `1,982,744` strict `0–17y` rows), **`196` automated `pytest` checks**, **`7/7` CI release gates**, **`221` SHA-256 artifacts**, SQLite Star Schema (`SQL == Python`), and Power BI `.pbip`. External validation started `2026-12-23` remains ongoing.
 
 ## 2. Comparative Scope Table (`A / B / C`)
 

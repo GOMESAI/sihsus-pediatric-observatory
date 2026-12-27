@@ -10,7 +10,7 @@
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`) · **Versão:** `v5.7.1`
 
 [![Painel ao Vivo](https://img.shields.io/badge/Painel_ao_Vivo-GitHub_Pages-0ea5e9?style=for-the-badge&logo=github)](https://gomesai.github.io/sihsus-pediatric-observatory/)
-[![Versão](https://img.shields.io/static/v1?label=Vers%C3%A3o&message=v5.7.1&color=0891b2&style=for-the-badge)](#8-arquitetura-reprodutibilidade-e-execução)
+[![Versão](./assets/brand/badge-version-pt.svg)](#8-arquitetura-reprodutibilidade-e-execução)
 [![Licença: Apache-2.0](https://img.shields.io/badge/Licen%C3%A7a-Apache_2.0-2563eb?style=for-the-badge)](./LICENSE)
 [![DATASUS](https://img.shields.io/badge/DATASUS-2015--2025_(132%2F132)-16a34a?style=for-the-badge)](#7-revisão-bibliográfica-e-fontes-oficiais-verificadas)
 [![Selo](https://img.shields.io/badge/Selo-em_desenvolvimento-d97706?style=for-the-badge)](#9-governança-segurança-autoria-e-histórico)
@@ -68,7 +68,7 @@ O **Observatório Pediátrico de Internações SIH/SUS (0–17 anos, 2015–2025
 - **`2026-11-28` → `2026-12-03` → `2026-12-07` (Origem no Nicho A):** Iniciado como rascunho no celular (`28/11/2026`), migrado para desktop (`03/12/2026`) e publicado no GitHub (`07/12/2026`) exclusivamente para o **Nicho A — Saúde Mental (Montes Claros/MG, `MUNIC_RES = 314330`)**.
 - **`2026-12-18` (`v5.0.0`, commit `7e1b7ec` — Integração Multinicho):** Adicionada camada **Bronze Neutro (`core/`)**, 7 barreiras preventivas e integrados **Nicho B (`studies/study_b_scorpionism/`)** e **Nicho C (`studies/study_c_covid19/`)**, reaproveitando os mesmos `132` arquivos `RDMG*.dbc`.
 - **`2026-12-26` (commit `01faa3e` — Alinhamento Residência × Ocorrência):** Adicionado módulo compartilhado `core/residence.py` em A, B e C após observação pública externa de **Hugo Hoffmann** (`23/12/2026`), separando ocorrência em MG de residentes de MG internados em MG (`MUNIC_RES LIKE '31%'`) para denominadores fixos IBGE 2022.
-- **Estado Real Atual (`v5.7.1`):** `132/132` competências mensais MG (`14.430.324` linhas brutas → `1.982.744` linhas estritas `0–17a`), **`196` testes automatizados `pytest`**, **`7/7` release gates CI**, **`219` artefatos SHA-256**, Star Schema SQLite (`SQL == Python`) e Power BI `.pbip`. Validação externa iniciada em `23/12/2026` segue em andamento.
+- **Estado Real Atual (`v5.7.1`):** `132/132` competências mensais MG (`14.430.324` linhas brutas → `1.982.744` linhas estritas `0–17a`), **`196` testes automatizados `pytest`**, **`7/7` release gates CI**, **`221` artefatos SHA-256**, Star Schema SQLite (`SQL == Python`) e Power BI `.pbip`. Validação externa iniciada em `23/12/2026` segue em andamento.
 
 ## 2. Matriz Comparativa de Escopo (`A / B / C`)
 

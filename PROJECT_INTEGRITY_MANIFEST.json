@@ -6,7 +6,7 @@
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
   "git_commit": "ef0493d1f2bf54c49104e4944eba4e38b17dd4ca",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 219,
+  "artifact_count": 221,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -100,13 +100,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 21951,
-      "sha256": "00e0b8beefabe8159171fdd063d858d3fc0bace4adf67016af1908f4eab3dcfd"
+      "size_bytes": 21892,
+      "sha256": "0206de30c968a9df1a160d7c11ed639b9322912f4b7ca8953a5e03daed89f965"
     },
     {
       "path": "README.pt-BR.md",
-      "size_bytes": 22953,
-      "sha256": "f975a7e04e1a7e452a7b1cf891e25562aa77ae2e8baa4a8a4e9765c3322185fb"
+      "size_bytes": 22890,
+      "sha256": "8f781ed7500c1c81ff6221b7c3718cccb08944efc39f469a6f373f6990ba7d96"
     },
     {
       "path": "SECURITY.md",
@@ -179,6 +179,16 @@
       "sha256": "6487655ce56dbacacf25bb3deb8eb7bae9cb91a0d54f988c872ed894e64ca4a0"
     },
     {
+      "path": "assets/brand/badge-version-en.svg",
+      "size_bytes": 611,
+      "sha256": "c11a98460c0190897af4b1cc7f16ad1369e80d100be20ace27a85dcac784d8df"
+    },
+    {
+      "path": "assets/brand/badge-version-pt.svg",
+      "size_bytes": 611,
+      "sha256": "61ac9a2acc9d3b24e84d14e2b883f403dad645220dc151a93eb70c8776c62607"
+    },
+    {
       "path": "assets/brand/panel-cover-v2-neon.png",
       "size_bytes": 1078171,
       "sha256": "1a3b596a4f37ac4d07befaac496fe641ee26346b4de2fbc7ab2d389d8a360006"
@@ -231,7 +241,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7263,
-      "sha256": "0b7f1478dcb136d31aa274cdf663760ba9b75eedaf8ef06956681f4cf465ee9e"
+      "sha256": "5443a95ef1474fe9154d4bf71a865cb107c517c57cb7d640b17f7c258d8ea412"
     },
     {
       "path": "assets/js/scroll-manager.js",
