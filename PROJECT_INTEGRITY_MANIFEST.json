@@ -41,7 +41,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "size_bytes": 998,
-      "sha256": "6fb6fcaf406520115e51fb18b0640ee7a98527c7c729c95f7a3c98391ce1a361"
+      "sha256": "83824a1ff92c52f95f437ae4a1e7ae3567cb1d88f43fffdab56bf349482b8bee"
     },
     {
       "path": ".gitignore",
@@ -190,13 +190,13 @@
     },
     {
       "path": "assets/brand/panel-cover-v2-neon.png",
-      "size_bytes": 1078171,
-      "sha256": "1a3b596a4f37ac4d07befaac496fe641ee26346b4de2fbc7ab2d389d8a360006"
+      "size_bytes": 428778,
+      "sha256": "93f1a6f242c807e8d6bf159d10d4396ce83ab12fa68286f6431c663aa02faf2e"
     },
     {
       "path": "assets/brand/panel-niche-b-v2-neon.png",
-      "size_bytes": 577238,
-      "sha256": "bec8dc89f6e5d805b6d855ea8570c48dc179787880e7ff2ea4b5f402376e46e4"
+      "size_bytes": 385120,
+      "sha256": "53fe432752a49b567253c97cc987a87a2681e5d9f025d95d02f79ca698fff08e"
     },
     {
       "path": "assets/brand/triad-seal-in-development.png",
