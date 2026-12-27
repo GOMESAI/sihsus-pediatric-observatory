@@ -24,7 +24,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert f"releaseVersion: 'v{ver}'" in profile
     assert "automatedTestCount: 196" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 84" in profile
+    assert "diaryEntryCount: 85" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme

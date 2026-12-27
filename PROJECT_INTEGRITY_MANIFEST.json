@@ -100,13 +100,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 22678,
-      "sha256": "e5c8ae61c06eabdc457201cf7e1ea42157343d5b3b8d424a68c164dee3815656"
+      "size_bytes": 22671,
+      "sha256": "3da28279679c43bf08f39d1bed0c1fda69605ce18adc2b1181e0f20ef87356d1"
     },
     {
       "path": "README.pt-BR.md",
-      "size_bytes": 23756,
-      "sha256": "f47545f4ede1c914ddeb2bd284d41a6aea8d6aae819a4269378d586593c14d3a"
+      "size_bytes": 23735,
+      "sha256": "20d52501ac6f6a3e64c605b2f2010167d5a5d92d108f9e845d09de14e465816c"
     },
     {
       "path": "SECURITY.md",
@@ -231,7 +231,7 @@
     {
       "path": "assets/js/navigation-schema.js",
       "size_bytes": 30468,
-      "sha256": "57e10ec874c52fb67aa6c876c71a2ed48e1e57f27fcf773057b76f10355f0e25"
+      "sha256": "6f8a81d21a7496ee5a43ab42d9bb3f3baee2ebc85e51cea9b7c2430cb3af6e01"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -241,7 +241,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7263,
-      "sha256": "6878d768934dbdb3269b0c5d56176e711a7524937aac54571b4088485c180d4b"
+      "sha256": "23777dddd45b8286b04549f4e8b2032945e771537a41f288e71906493ba6aeee"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -375,8 +375,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 344751,
-      "sha256": "b10cdddb15e7398bf8651aa9f08a2584608f4f8c309a28a211b880bf4828581e"
+      "size_bytes": 349850,
+      "sha256": "e21a2f676e82353413e95236f4dbd8a079bfd772692cb3c022ce2d8e5397e3f1"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -570,13 +570,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 9075046,
-      "sha256": "5cc9ddf5f80e05c36025bad78faaca5755a075efabfb09fe2edfbe1efd647277"
+      "size_bytes": 9194626,
+      "sha256": "2858a18cd59e0af7c5c713cdb087a171752dd370fdf2bac3479bca3438cf10d1"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 9000767,
-      "sha256": "eba9fa932bcd5ae319ac5daedd90bd92c74f0e0272bbe5dc6798f1e5b29aca15"
+      "size_bytes": 9107331,
+      "sha256": "ac20ef4f10c145df58427d2202452632a26aada9849807922a64f242f65f2b98"
     },
     {
       "path": "docs/historical_2015_2025_report.md",
@@ -685,8 +685,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 35237,
-      "sha256": "ea2bd9591ef9908e66078a4626e9b0f3ab902754b8b904fef961d4d792023b81"
+      "size_bytes": 36074,
+      "sha256": "1b52b9707a7fa315f8e6174da4908822486eef33607da6110523f9fa5a21a511"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -1016,7 +1016,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 4586,
-      "sha256": "f62422fc00872a665d3fba5fa710eeb0987e2c65cc63edbd900f1a78e354272b"
+      "sha256": "563ba30b0bc201fa8147e7375ca2e39555684bf6522dfd15bd8a5199938d4416"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -1086,7 +1086,7 @@
     {
       "path": "tests/test_tabnetbd_reconciliation.py",
       "size_bytes": 5458,
-      "sha256": "33535e7038c7ba26b708a51794a8f0a102d06e949ebc447f344b0484e1031241"
+      "sha256": "aa51690c2582f6a1bd87bc58c9dd4a4c12215c668d3019daf0fc8331cfbd84ac"
     },
     {
       "path": "tests/test_terminologia_etaria_eca.py",
