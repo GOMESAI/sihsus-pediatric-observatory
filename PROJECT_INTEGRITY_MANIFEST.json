@@ -220,8 +220,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 75449,
-      "sha256": "8dd5d07dd71cbb8b8de28b8846475f097c1c1df3c96265c0b524d2f228b11def"
+      "size_bytes": 86314,
+      "sha256": "1d37df684f5cdbfce94b48e85af1bf63e0be330d0ddc9fbf438ebf8d3a72b696"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -235,8 +235,8 @@
     },
     {
       "path": "assets/js/niche-icons.js",
-      "size_bytes": 11179,
-      "sha256": "ca66b136ce8621f442346b1cb9331a1f9ad53ee3cb69cef2509927cc35317238"
+      "size_bytes": 13609,
+      "sha256": "62e6695109ba2ec2d1f695e78403447d19694ce12a91ec9274be75496b55475c"
     },
     {
       "path": "assets/js/project-profile.js",
@@ -275,8 +275,8 @@
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 317962,
-      "sha256": "635a6908e71612cb4172bfdc0a5ea7f31dcc5cd4848e2cb246ba9dd1f5140d31"
+      "size_bytes": 322535,
+      "sha256": "3f463e34277fdb7072d1f152f7f0afd21188ac59901366616db8487b7ae6ed7d"
     },
     {
       "path": "bi/POWERBI_INTEGRATION_GUIDE.md",

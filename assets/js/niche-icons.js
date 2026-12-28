@@ -13,6 +13,8 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${px}" height="${px}" class="niche-svg${extraCls}" role="img" aria-label="${safeLabel}" fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
   }
 
+  let _covSeq = 0;
+
   const NICHE_ICONS = {
     mentalHealth(size, cls) {
       return svgWrap(
@@ -57,18 +59,51 @@
     },
 
     covid19(size, cls) {
+      const uid = `cov-${++_covSeq}`;
       return svgWrap(
+        `<defs>` +
+          `<radialGradient id="${uid}-body" cx="38%" cy="34%" r="64%">` +
+            `<stop offset="0%" stop-color="currentColor" stop-opacity="0.58"/>` +
+            `<stop offset="55%" stop-color="currentColor" stop-opacity="0.24"/>` +
+            `<stop offset="100%" stop-color="currentColor" stop-opacity="0.06"/>` +
+          `</radialGradient>` +
+          `<radialGradient id="${uid}-knob" cx="35%" cy="35%" r="70%">` +
+            `<stop offset="0%" stop-color="currentColor" stop-opacity="1"/>` +
+            `<stop offset="100%" stop-color="currentColor" stop-opacity="0.72"/>` +
+          `</radialGradient>` +
+          `<radialGradient id="${uid}-spec" cx="35%" cy="30%" r="48%">` +
+            `<stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>` +
+            `<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>` +
+          `</radialGradient>` +
+        `</defs>` +
         `<g class="ico-slow-spin">` +
-          `<circle cx="24" cy="24" r="10.5" stroke="currentColor" stroke-width="2"/>` +
-          `<path d="M24 13.5V8M24 40v-5.5M13.5 24H8M40 24h-5.5" stroke="currentColor" stroke-width="2"/>` +
-          `<path d="M16.6 16.6l-3.8-3.8M35.2 35.2l-3.8-3.8M31.4 16.6l3.8-3.8M12.8 35.2l3.8-3.8" stroke="currentColor" stroke-width="1.8"/>` +
-          `<circle cx="24" cy="7.5" r="2" fill="currentColor"/><circle cx="24" cy="40.5" r="2" fill="currentColor"/>` +
-          `<circle cx="7.5" cy="24" r="2" fill="currentColor"/><circle cx="40.5" cy="24" r="2" fill="currentColor"/>` +
-          `<circle cx="12.3" cy="12.3" r="1.6" fill="currentColor"/><circle cx="35.7" cy="35.7" r="1.6" fill="currentColor"/>` +
-          `<circle cx="35.7" cy="12.3" r="1.6" fill="currentColor"/><circle cx="12.3" cy="35.7" r="1.6" fill="currentColor"/>` +
-        `</g>` +
-        `<circle cx="20.5" cy="21.5" r="1.8" fill="currentColor" fill-opacity="0.7" class="ico-pulse-node"/>` +
-        `<circle cx="27" cy="26.5" r="2.2" fill="currentColor" fill-opacity="0.55" class="ico-pulse-node delay-1"/>`,
+          /* 8 primary glycoprotein spike proteins with tapered stalks + bulb trimer crowns */
+          `<path d="M24 13.5V8.6M24 34.5v4.9M13.5 24H8.6M34.5 24h4.9M16.58 16.58l-3.46-3.46M31.42 31.42l3.46 3.46M31.42 16.58l3.46-3.46M16.58 31.42l-3.46 3.46" stroke="currentColor" stroke-width="1.6"/>` +
+          `<ellipse cx="24" cy="7.2" rx="2.7" ry="1.8" fill="url(#${uid}-knob)"/>` +
+          `<ellipse cx="24" cy="40.8" rx="2.7" ry="1.8" fill="url(#${uid}-knob)"/>` +
+          `<ellipse cx="7.2" cy="24" rx="1.8" ry="2.7" fill="url(#${uid}-knob)"/>` +
+          `<ellipse cx="40.8" cy="24" rx="1.8" ry="2.7" fill="url(#${uid}-knob)"/>` +
+          `<circle cx="11.9" cy="11.9" r="2.1" fill="url(#${uid}-knob)"/>` +
+          `<circle cx="36.1" cy="36.1" r="2.1" fill="url(#${uid}-knob)"/>` +
+          `<circle cx="36.1" cy="11.9" r="2.1" fill="url(#${uid}-knob)"/>` +
+          `<circle cx="11.9" cy="36.1" r="2.1" fill="url(#${uid}-knob)"/>` +
+          /* 4 secondary depth spikes for scientific 3D silhouette at 24/48/96px */
+          `<path d="M20.2 14.3l-1.5-3.3M27.8 14.3l1.5-3.3M20.2 33.7l-1.5 3.3M27.8 33.7l1.5 3.3" stroke="currentColor" stroke-opacity="0.58" stroke-width="1.2"/>` +
+          `<circle cx="18.2" cy="10.2" r="1.45" fill="currentColor" fill-opacity="0.68"/>` +
+          `<circle cx="29.8" cy="10.2" r="1.45" fill="currentColor" fill-opacity="0.68"/>` +
+          `<circle cx="18.2" cy="37.8" r="1.45" fill="currentColor" fill-opacity="0.68"/>` +
+          `<circle cx="29.8" cy="37.8" r="1.45" fill="currentColor" fill-opacity="0.68"/>` +
+          /* Spherical lipid-bilayer envelope with radial shading & specular highlight */
+          `<circle cx="24" cy="24" r="11" fill="url(#${uid}-body)" stroke="currentColor" stroke-width="1.8"/>` +
+          `<circle cx="24" cy="24" r="8.6" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="2.4 2.2" stroke-width="0.95"/>` +
+          `<circle cx="24" cy="24" r="10.2" fill="url(#${uid}-spec)"/>` +
+          /* Subtle interior nucleocapsid / membrane surface nodes */
+          `<circle cx="20.4" cy="21.4" r="1.6" fill="currentColor" fill-opacity="0.62"/>` +
+          `<circle cx="27.3" cy="22.1" r="1.2" fill="currentColor" fill-opacity="0.48"/>` +
+          `<circle cx="25.8" cy="27.6" r="1.9" fill="currentColor" fill-opacity="0.52"/>` +
+          `<circle cx="19.8" cy="27.2" r="1.1" fill="currentColor" fill-opacity="0.42"/>` +
+          `<circle cx="23.5" cy="17.8" r="0.95" fill="currentColor" fill-opacity="0.44"/>` +
+        `</g>`,
         size, cls, 'COVID-19 ICD-10 B34.2 and U07.1'
       );
     },

@@ -529,7 +529,26 @@ html, body {
 .ico-pulse-node.delay-1 { animation-delay: 1.1s; }
 .ico-pulse-node.delay-2 { animation-delay: 2.2s; }
 .ico-pulse-stroke { animation: icoPulseStroke 3.6s ease-in-out infinite; }
-.ico-slow-spin { transform-origin: 24px 24px; animation: icoSlowSpin 24s linear infinite; }
+.ico-slow-spin {
+  transform-origin: 24px 24px;
+  transform-box: view-box;
+  will-change: transform;
+  animation: icoSlowSpin 16s linear infinite;
+}
+html[data-tab-hidden="true"] .ico-slow-spin,
+html[data-tab-hidden="true"] .ico-scorpion-tail,
+html[data-tab-hidden="true"] .ico-synapse-flow,
+html[data-tab-hidden="true"] .ico-pulse-node,
+html[data-tab-hidden="true"] .ico-amber-sweep,
+html[data-tab-hidden="true"] .ico-shield-glow,
+svg[data-ico-offscreen="true"] .ico-slow-spin,
+svg[data-ico-offscreen="true"] .ico-scorpion-tail,
+svg[data-ico-offscreen="true"] .ico-synapse-flow,
+svg[data-ico-offscreen="true"] .ico-pulse-node,
+svg[data-ico-offscreen="true"] .ico-amber-sweep,
+svg[data-ico-offscreen="true"] .ico-shield-glow {
+  animation-play-state: paused !important;
+}
 .ico-amber-sweep { animation: icoAmberSweep 4.2s ease-in-out infinite; }
 .ico-shield-glow { animation: icoShieldGlow 5.5s ease-in-out infinite; }
 .ico-synapse-flow {
@@ -1754,11 +1773,12 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
   color: #0369a1;
 }
 
-/* Part 5 (A6 & C5) — Mobile Paint/Animation Optimizations */
+/* Part 5 (A6 & C5) — Mobile Paint/Animation Optimizations
+   NOTE (2026-12-27): .ico-slow-spin intentionally stays ACTIVE on mobile (16s GPU transform-only)
+   with IntersectionObserver + visibilitychange pause & prefers-reduced-motion stop. */
 @media (max-width: 600px) {
   .ico-pulse-node,
   .ico-pulse-stroke,
-  .ico-slow-spin,
   .ico-amber-sweep,
   .ico-shield-glow {
     animation: none !important;
@@ -3113,5 +3133,463 @@ html[data-theme="light"] .uc-row-link { color: var(--row-text); }
   .uc-audit-table tbody tr {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   MASTER STAGE 1 — 5-TIER MOBILE-FIRST DESKTOP LAYOUT, P0 1024px FIX,
+   NICHE DIFFERENTIATION CHIPS (A/B/C), & REALISTIC VIRUS MOTION
+   Mobile <=768px baseline preserved (only chips + rotating virus changed).
+   ========================================================================== */
+
+/* A. Niche differentiation chips + separated shared footnote (quieter than LGPD badges) */
+.ws-niche-chip-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 14px auto 6px;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.ws-niche-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.ws-niche-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--chip-c, var(--border)) 42%, transparent);
+  background: color-mix(in srgb, var(--surface-alt) 78%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.3;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ws-niche-chip.is-a { --chip-c: var(--niche-a); --chip-fg: var(--uc-text-a, #c084fc); }
+.ws-niche-chip.is-b { --chip-c: var(--niche-b); --chip-fg: var(--uc-text-b, #fbbf24); }
+.ws-niche-chip.is-c { --chip-c: var(--niche-c); --chip-fg: var(--uc-text-c, #34d399); }
+
+html[data-theme="light"] .ws-niche-chip {
+  background: #f8fafc;
+  border-color: color-mix(in srgb, var(--chip-c) 55%, #cbd5e1);
+}
+
+html[data-theme="light"] .ws-niche-chip:hover {
+  background: #eef2f7;
+  border-color: var(--chip-fg);
+}
+
+.ws-chip-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 1px solid var(--chip-fg);
+  color: var(--chip-fg);
+  background: color-mix(in srgb, var(--chip-c) 12%, transparent);
+}
+
+html[data-theme="light"] .ws-chip-letter {
+  background: var(--chip-fg);
+  color: #ffffff;
+  border-color: var(--chip-fg);
+}
+
+.ws-chip-text {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ws-chip-scope {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-left: auto;
+  padding-left: 8px;
+  border-left: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .ws-niche-chip {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 430px) {
+  .ws-niche-chip {
+    flex-wrap: wrap;
+    border-radius: 12px;
+    padding: 6px 10px;
+    row-gap: 2px;
+    text-align: left;
+  }
+  .ws-chip-text,
+  .ws-chip-scope {
+    white-space: normal;
+    text-align: left;
+  }
+  .ws-chip-scope {
+    margin-left: 30px;
+    padding-left: 0;
+    border-left: 0;
+    width: calc(100% - 30px);
+  }
+}
+
+.ws-niche-chip:hover {
+  border-color: var(--chip-fg);
+  background: color-mix(in srgb, var(--chip-c) 10%, var(--surface-alt));
+  transform: translateY(-1px);
+}
+
+.ws-niche-chip:focus-visible {
+  outline: 2.5px solid var(--uc-focus-ring, #38bdf8);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .ws-niche-chip { border: 1.5px solid ButtonText; }
+  .ws-chip-letter { border: 1.5px solid ButtonText; }
+}
+
+.ws-niche-shared-note {
+  margin: 2px auto 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--border) 85%, transparent);
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: var(--muted);
+  text-align: center;
+  max-width: 66ch;
+}
+
+/* Cover right rail (hidden on mobile/tablet so mobile baseline stays clean & unchanged) */
+.ws-cover-rail {
+  display: none;
+}
+
+.ws-cover-desktop-grid {
+  display: block;
+}
+
+/* Mobile Niche A/B/C hero: prevent long status badges from clipping right border at <=600px */
+@media (max-width: 600px) {
+  .ws-niche-hero {
+    padding: 16px 14px;
+  }
+  .ws-niche-hero > div > div {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .ws-niche-hero > div > div > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ws-niche-hero .badge {
+    white-space: normal;
+    line-height: 1.3;
+    max-width: 100%;
+    text-align: left;
+  }
+}
+
+/* Fix 481-768px tablet hanging arrow in .ws-flow-strip */
+@media (max-width: 768px) {
+  .ws-flow-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .ws-flow-arrow { display: none; }
+  .ws-flow-node {
+    justify-content: center;
+    text-align: center;
+  }
+  .ws-flow-node:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Prevent topbar version badge clipping beside search trigger around 961-1080px */
+@media (max-width: 1080px) {
+  .ws-topbar .ws-brand-group .badge {
+    display: none;
+  }
+}
+
+/* P0 FIX (961px-1024px cascade clash): drawer + single column up through 1024px! */
+@media (max-width: 1024px) {
+  .ws-body,
+  .ws-app.sidebar-collapsed .ws-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 100%;
+    padding: 14px max(14px, env(safe-area-inset-right, 0px)) 44px max(14px, env(safe-area-inset-left, 0px));
+    gap: 18px;
+  }
+  .ws-sidebar,
+  #wsSidebarToggleBtn {
+    display: none !important;
+  }
+  .ws-mobile-menu-btn {
+    display: inline-flex !important;
+  }
+}
+
+/* B. Real desktop layout (>=1025px) — asymmetric, left-aligned prose, sticky sidebar */
+@media (min-width: 1025px) {
+  .ws-topbar-inner {
+    max-width: 1380px;
+    padding-inline: 18px;
+  }
+
+  .ws-body {
+    width: 100%;
+    max-width: 1380px;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 24px;
+    padding: 22px clamp(20px, 2.4vw, 32px) 56px;
+  }
+
+  .ws-app.sidebar-collapsed .ws-body {
+    max-width: 1320px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ws-sidebar {
+    position: sticky;
+    top: 76px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+
+  /* Hero: left-aligned primary column + right status/scope rail */
+  .ws-cover-hero {
+    text-align: left;
+    padding: 32px 34px 28px;
+  }
+
+  .ws-telemetry-bar {
+    justify-content: flex-start;
+  }
+
+  .ws-cover-desktop-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.72fr) minmax(224px, 0.56fr);
+    gap: 22px;
+    align-items: start;
+    margin-top: 12px;
+  }
+
+  .ws-cover-primary {
+    min-width: 0;
+  }
+
+  .ws-cover-title {
+    margin: 0;
+    text-align: left;
+    max-width: 22ch;
+    font-size: clamp(32px, 3vw, 44px);
+    line-height: 1.08;
+  }
+
+  .ws-cover-sub {
+    margin: 14px 0 0;
+    text-align: left;
+    text-wrap: pretty;
+    max-width: 64ch;
+  }
+
+  .ws-niche-chip-group {
+    align-items: flex-start;
+    margin: 16px 0 12px;
+  }
+
+  .ws-niche-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .ws-niche-chip {
+    flex: 0 1 auto;
+    gap: 6px;
+    padding: 4px 10px 4px 5px;
+    font-size: 11.5px;
+  }
+
+  .ws-chip-scope {
+    margin-left: 0;
+    padding-left: 6px;
+    font-size: 11px;
+  }
+
+  .ws-niche-shared-note {
+    text-align: left;
+    margin: 0;
+    padding: 7px 0 0;
+    border-radius: 0;
+    max-width: 72ch;
+  }
+
+  .ws-cover-quick-actions {
+    justify-content: flex-start;
+    margin: 14px 0 0;
+    gap: 7px;
+  }
+
+  .ws-cover-quick-actions .ws-quick-pill {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .ws-cover-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ws-rail-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--surface-alt) 86%, transparent);
+    border: 1px solid color-mix(in srgb, var(--viz-cyan) 26%, transparent);
+  }
+
+  html[data-theme="light"] .ws-rail-stat {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .ws-rail-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ws-rail-stat strong {
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .ws-rail-s {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+
+  .ws-flow-strip {
+    justify-content: space-between;
+    margin: 22px 0 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Desktop multi-line prose left-aligned across sections (supersedes Entry 82 centering on desktop) */
+  .uc-lead,
+  .uc-closing {
+    text-align: left;
+    margin-inline: 0;
+    max-width: 74ch;
+  }
+
+  /* Compact desktop inner page header (reduces vertical double-header waste above the fold) */
+  .ws-page-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    padding: 16px 24px;
+  }
+
+  .ws-page-header-block {
+    align-items: flex-start;
+    margin: 0;
+    max-width: 74ch;
+  }
+
+  .ws-page-header-desc {
+    text-align: left;
+    margin: 2px 0 0;
+    max-width: 68ch;
+  }
+
+  .ws-header-controls {
+    justify-content: flex-start;
+  }
+
+  .pub-hero {
+    text-align: left;
+    padding: 24px 28px;
+  }
+
+  .pub-kicker { margin-inline: 0; }
+  .pub-title { margin-inline: 0; max-width: 28ch; }
+  .pub-lead { margin-inline: 0; text-align: left; max-width: 68ch; }
+}
+
+/* Widescreen (>1440px): balanced framing without 560px empty black margins */
+@media (min-width: 1441px) {
+  .ws-topbar-inner,
+  .ws-body {
+    max-width: 1560px;
+  }
+  .ws-app.sidebar-collapsed .ws-body {
+    max-width: 1380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-niche-chip {
+    transition: none !important;
+    transform: none !important;
+  }
+  .ico-slow-spin,
+  .ico-scorpion-tail,
+  .ico-synapse-flow,
+  .ico-pulse-node,
+  .ico-amber-sweep,
+  .ico-shield-glow {
+    animation: none !important;
+    will-change: auto;
   }
 }
