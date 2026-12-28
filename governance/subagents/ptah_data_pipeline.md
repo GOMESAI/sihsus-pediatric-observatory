@@ -13,3 +13,4 @@
 - [ ] Keep `MUNIC_RES = '314330'` (A) separated from MG occurrence (`RDMG*.dbc`) and MG residents (`MUNIC_RES LIKE '31%'`) for B and C rates; document MG residents treated outside MG as absent.
 - [ ] Never emit `rate_100k` by dividing occurrence numerators by resident IBGE 2022 denominators; tag omitted annual occurrence rates explicitly as `omitted_occurrence_series`.
 - [ ] (`2026-12-27`, Entry `87`) Never ship parallel JSON snapshots (`DEFAULT_HARNESS_SNAPSHOT`, `THOTH_WAVES_2015_2025`, `BC_SERIES_2015_2025`) with divergent underlying counts or un-synced age totals.
+- [ ] (`2026-12-28`, Entry `89`, `R7/R8`) Study A `secondary_chapter_v_aih_count == 0` verified directly in Bronze (`46,134 = 715 + 4,792 + 40,627 + 0`); keep `2024` masked (`<5`) consistent across prose and table without altering safe historical totals; always power cross-niche comparative charts from `THOTH_WAVES_2015_2025.niches` (never duplicate annual arrays).

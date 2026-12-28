@@ -174,11 +174,11 @@
           id: 'research/charts',
           en: 'Charts and Indicators',
           pt: 'Gráficos e Indicadores',
-          descEn: 'Study A (Montes Claros) analytical charts with explicit Population, Period, Unit & Denominator metadata.',
-          descPt: 'Gráficos analíticos do Estudo A (Montes Claros) com População, Período, Unidade e Denominador explícitos.',
+          descEn: 'Study A (Montes Claros) analytical charts plus comparative 2015–2025 series (Niches A, B & C: absolute & indexed) with explicit metadata.',
+          descPt: 'Gráficos analíticos do Estudo A (Montes Claros) e série comparativa 2015–2025 (Nichos A, B e C: absolutas e indexadas) com População, Período, Unidade e Denominador explícitos.',
           lens: 'executive',
           renderer: { type: 'custom', key: 'charts-indicators' },
-          keywords: 'charts bars length of stay secondary diagnosis x60 x84 indicators'
+          keywords: 'charts bars comparative indexed 2015 2025 length of stay secondary diagnosis x60 x84 indicators'
         },
         {
           id: 'research/age-distribution',
@@ -340,8 +340,8 @@
           id: 'docs/build-journal',
           en: 'Build Journal & AI Provenance',
           pt: 'Diário de Construção & Uso de IA',
-          descEn: '1st-person diary (1–88), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
-          descPt: 'Diário em 1ª pessoa (1–88), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
+          descEn: '1st-person diary (1–89), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
+          descPt: 'Diário em 1ª pessoa (1–89), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
           lens: 'both',
           renderer: { type: 'custom', key: 'build-journal' },
           keywords: 'build journal provenance dio itau prompt engineering human in the loop icmje credit oneforma fiocruz a2'
@@ -572,6 +572,10 @@
 
   function getBreadcrumbs(routeId, isEn) {
     const crumbs = [{ routeId: 'cover', label: isEn ? 'Cover' : 'Capa' }];
+    if (routeId === 'not-found') {
+      crumbs.push({ routeId: 'not-found', label: isEn ? '404 · Not Found' : '404 · Não Encontrada', current: true });
+      return crumbs;
+    }
     if (routeId === 'cover' || !ROUTE_INDEX[routeId]) return crumbs;
     const meta = ROUTE_INDEX[routeId];
     const cat = WS_CATEGORIES.find(c => c.id === meta.catId);

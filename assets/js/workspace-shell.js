@@ -17,6 +17,7 @@
   let activePipelineIdx = 0;
   let guidedHarnessStep = 6;
   let customMonthlyMetric = 'chapter_v_aihs';
+  let comparativeMode = 'absolute';
   let invalidHashAttempt = '';
 
   const AGE_ORDER = ['< 1 year', '1 to 4 years', '5 to 9 years', '10 to 14 years', '15 to 17 years'];
@@ -201,6 +202,210 @@
     `;
   }
 
+  function renderComparativeAbcCard(ctx) {
+    const { isEn, escapeHtml: esc } = ctx;
+    const waves = global.THOTH_WAVES_2015_2025;
+    if (!waves || !waves.niches) return '';
+    const nA = waves.niches.study_a_pediatric_mh;
+    const nB = waves.niches.study_b_scorpionism;
+    const nC = waves.niches.study_c_covid19;
+    if (!nA || !nB || !nC) return '';
+
+    const years = Object.keys(nA.by_year || {}).sort();
+    const isIdx = comparativeMode === 'indexed';
+    const baseA = Number(((nA.by_year || {})['2015'] || {}).total?.count || 0) || 1;
+    const baseB = Number(((nB.by_year || {})['2015'] || {}).total?.count || 0) || 1;
+    const baseC = Number(((nC.by_year || {})['2020'] || {}).total?.count || 0) || 1;
+    const fmtN = (v) => (v === null || v === undefined ? '—' : Number(v).toLocaleString(isEn ? 'en-US' : 'pt-BR'));
+    const fmtI = (v) => (v === null || v === undefined ? '—' : (isEn ? Number(v).toFixed(1) : Number(v).toFixed(1).replace('.', ',')));
+
+    const rows = years.map(y => {
+      const aObj = (nA.by_year || {})[y] || {};
+      const bObj = (nB.by_year || {})[y] || {};
+      const cObj = (nC.by_year || {})[y] || {};
+      const aVal = aObj.total && !aObj.total.suppressed ? Number(aObj.total.count) : null;
+      const bVal = bObj.total && !bObj.total.suppressed ? Number(bObj.total.count) : null;
+      const cPre = Boolean(cObj.structural_zero_pre_pandemic);
+      const cVal = cObj.total && !cObj.total.suppressed ? Number(cObj.total.count) : null;
+      return {
+        year: y,
+        aAbs: aVal, bAbs: bVal, cAbs: cVal, cPre,
+        aIdx: aVal !== null ? (aVal / baseA) * 100 : null,
+        bIdx: bVal !== null ? (bVal / baseB) * 100 : null,
+        cIdx: (!cPre && cVal !== null) ? (cVal / baseC) * 100 : null
+      };
+    });
+
+    const W = 760, H = 268, padL = 56, padR = 22, padT = 22, padB = 36;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const rawVals = isIdx
+      ? rows.flatMap(r => [r.aIdx, r.bIdx, r.cIdx]).filter(v => v !== null)
+      : rows.flatMap(r => [r.aAbs, r.bAbs, r.cAbs]).filter(v => v !== null);
+    const maxRaw = Math.max(10, ...rawVals);
+    const maxY = isIdx ? Math.ceil(maxRaw / 50) * 50 : Math.ceil(maxRaw / 200) * 200;
+    const xOf = (i) => Math.round((padL + (rows.length > 1 ? (i / (rows.length - 1)) * plotW : plotW / 2)) * 10) / 10;
+    const yOf = (v) => Math.round((padT + plotH - (v / maxY) * plotH) * 10) / 10;
+
+    const buildLine = (getter) => {
+      let d = '', pen = false;
+      rows.forEach((r, i) => {
+        const v = getter(r);
+        if (v === null || v === undefined) { pen = false; return; }
+        d += `${pen ? ' L' : (d ? ' M' : 'M')}${xOf(i)},${yOf(v)}`;
+        pen = true;
+      });
+      return d;
+    };
+
+    const yTicks = isIdx
+      ? [0, 100, Math.round(maxY / 2), maxY].filter((v, idx, arr) => v <= maxY && arr.indexOf(v) === idx).sort((a, b) => a - b)
+      : [0, Math.round(maxY * 0.25), Math.round(maxY * 0.5), Math.round(maxY * 0.75), maxY];
+
+    const dA = buildLine(r => isIdx ? r.aIdx : r.aAbs);
+    const dB = buildLine(r => isIdx ? r.bIdx : r.bAbs);
+    const dC = buildLine(r => isIdx ? r.cIdx : (r.cPre ? null : r.cAbs));
+    const unitTag = isIdx ? (isEn ? 'Index (base = 100)' : 'Índice (base = 100)') : (isEn ? 'AIHs / year' : 'AIHs / ano');
+    const cZeroNote = isEn
+      ? 'Hollow gray circles on 0 baseline = C structural pre-pandemic zero (2015–2019; not missing data).'
+      : 'Círculos cinza vazados na base 0 = zero estrutural pré-pandemia de C (2015–2019; não é ausência de dados).';
+
+    return `
+      <section class="q-card ws-comp-card" id="comparativeAbcCard">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <p class="q-eyebrow" style="margin:0;">${isEn ? 'Cross-Niche Overview · 2015–2025 (Single Source of Truth)' : 'Visão Comparativa Entre Nichos · 2015–2025 (Fonte Única)'}</p>
+            <h3 style="margin:4px 0 2px;">${isEn ? '0. Comparative Annual Series — Niches A, B & C (0–17 Years)' : '0. Série Anual Comparativa — Nichos A, B e C (0–17 Anos)'}</h3>
+            <p class="muted" style="margin:0; font-size:12.5px;">${isEn
+              ? 'Toggle between annual AIH volumes and indexed trend shapes. Different shapes/dashes distinguish series without relying on color alone.'
+              : 'Alterne entre volumes anuais de AIHs e tendências indexadas. Formas e traços distintos diferenciam as séries sem depender só da cor.'}</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="${isEn ? 'Comparative chart mode' : 'Modo do gráfico comparativo'}">
+            <button type="button" class="filter-btn ${!isIdx ? 'active' : ''}" data-ws-comp-mode="absolute" aria-pressed="${!isIdx ? 'true' : 'false'}">${isEn ? 'Absolute AIHs' : 'AIHs Absolutas'}</button>
+            <button type="button" class="filter-btn ${isIdx ? 'active' : ''}" data-ws-comp-mode="indexed" aria-pressed="${isIdx ? 'true' : 'false'}">${isEn ? 'Indexed Trend (=100)' : 'Tendência Indexada (=100)'}</button>
+          </div>
+        </div>
+
+        <p class="ws-comp-warn" role="note">
+          <strong>${isEn ? 'Universe warning (do NOT sum A+B+C):' : 'Aviso de universos (NÃO somar A+B+C):'}</strong>
+          ${isEn
+            ? 'A = Montes Claros/MG residents (MUNIC_RES=314330; pop. 97,905) · B & C = Minas Gerais occurrence (IBGE 2022 MG pop. 4,517,400 applies only to MG residents). October–December 2025 remain provisional. AIH ≠ unique patient.'
+            : 'A = residentes de Montes Claros/MG (MUNIC_RES=314330; pop. 97.905) · B e C = ocorrência em Minas Gerais (pop. IBGE 2022 MG 4.517.400 vale apenas para residentes de MG). Outubro a dezembro de 2025 seguem provisórios. AIH ≠ paciente único.'}
+          ${isIdx
+            ? (isEn
+              ? ' <strong>Baselines differ:</strong> A & B use 2015=100; C uses 2020=100 (first pandemic year). Curves compare trajectory shape, not risk.'
+              : ' <strong>Bases diferentes:</strong> A e B usam 2015=100; C usa 2020=100 (primeiro ano pandêmico). As curvas comparam formato de trajetória, não risco.')
+            : ''}
+        </p>
+
+        ${chartMetaBarHtml(esc, isEn, {
+          population: isEn ? 'A: MOC res. (0–17y) · B/C: MG occ. (0–17y)' : 'A: res. MOC (0–17a) · B/C: ocorr. MG (0–17a)',
+          period: isEn ? '2015–2025 (11y · 2025-10..12 prov.)' : '2015–2025 (11a · 2025-10..12 prov.)',
+          unit: unitTag,
+          denominator: isIdx
+            ? (isEn ? 'A: 2015=42 · B: 2015=349 · C: 2020=537' : 'A: 2015=42 · B: 2015=349 · C: 2020=537')
+            : (isEn ? 'A=715 · B=5,515 · C=3,992 (never summed)' : 'A=715 · B=5.515 · C=3.992 (nunca somados)')
+        })}
+
+        <div class="ws-comp-svg-wrap">
+          <svg class="ws-comp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(isEn
+            ? `Comparative 2015 to 2025 chart for Niches A, B and C (${isIdx ? 'indexed trend' : 'absolute AIHs'}). Do not sum across territories.`
+            : `Gráfico comparativo 2015 a 2025 dos Nichos A, B e C (${isIdx ? 'tendência indexada' : 'AIHs absolutas'}). Não somar entre territórios.`)}">
+            ${yTicks.map(tv => {
+              const yy = yOf(tv);
+              return `<line class="comp-grid" x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="rgba(148,163,184,0.22)" stroke-width="1" ${tv === 100 && isIdx ? 'stroke-dasharray="4 3"' : ''} />
+                <text class="comp-axis-txt mono" x="${padL - 8}" y="${yy + 4.5}" text-anchor="end" font-size="13.5" fill="var(--muted)">${esc(String(tv))}</text>`;
+            }).join('')}
+            <line class="comp-axis" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1.2" />
+            <line class="comp-axis" x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1.2" />
+            ${dB ? `<path class="comp-line-b" d="${dB}" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="7 4" stroke-linejoin="round" />` : ''}
+            ${dC ? `<path class="comp-line-c" d="${dC}" fill="none" stroke="#10b981" stroke-width="2.4" stroke-dasharray="2.5 3" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            ${dA ? `<path class="comp-line-a" d="${dA}" fill="none" stroke="#818cf8" stroke-width="2.6" stroke-linejoin="round" />` : ''}
+            ${rows.map((r, i) => {
+              const x = xOf(i);
+              const vA = isIdx ? r.aIdx : r.aAbs;
+              const vB = isIdx ? r.bIdx : r.bAbs;
+              const vC = isIdx ? r.cIdx : (r.cPre ? null : r.cAbs);
+              const parts = [`<text class="comp-axis-txt mono" x="${x}" y="${H - 10}" text-anchor="middle" font-size="13.5" fill="var(--text)">${esc(r.year.slice(2))}</text>`];
+              if (vB !== null) {
+                const yb = yOf(vB);
+                parts.push(`<rect class="comp-dot-b" x="${x - 3.6}" y="${yb - 3.6}" width="7.2" height="7.2" fill="#f59e0b" stroke="var(--surface)" stroke-width="1"><title>${esc(`B ${r.year}: ${isIdx ? fmtI(vB) + ' (2015=100)' : fmtN(vB) + ' AIHs (occ. MG)'}`)}</title></rect>`);
+              }
+              if (r.cPre) {
+                const yz = yOf(0);
+                parts.push(`<circle class="comp-zero-dot" cx="${x}" cy="${yz}" r="3.6" fill="var(--surface)" stroke="#94a3b8" stroke-width="1.5"><title>${esc(`C ${r.year}: 0 (${isEn ? 'structural pre-pandemic zero' : 'zero estrutural pré-pandemia'})`)}</title></circle>`);
+              } else if (vC !== null) {
+                const yc = yOf(vC);
+                parts.push(`<polygon class="comp-dot-c" points="${x},${yc - 4.8} ${x + 4.8},${yc} ${x},${yc + 4.8} ${x - 4.8},${yc}" fill="#10b981" stroke="var(--surface)" stroke-width="1"><title>${esc(`C ${r.year}: ${isIdx ? fmtI(vC) + ' (2020=100)' : fmtN(vC) + ' AIHs (occ. MG)'}`)}</title></polygon>`);
+              }
+              if (vA !== null) {
+                const ya = yOf(vA);
+                parts.push(`<circle class="comp-dot-a" cx="${x}" cy="${ya}" r="4" fill="#818cf8" stroke="var(--surface)" stroke-width="1"><title>${esc(`A ${r.year}: ${isIdx ? fmtI(vA) + ' (2015=100)' : fmtN(vA) + ' AIHs (res. MOC)'}`)}</title></circle>`);
+              }
+              return parts.join('');
+            }).join('')}
+          </svg>
+        </div>
+
+        <p class="r3-mini-legend" style="margin:0;">
+          <span>${esc(cZeroNote)}</span>
+          <span>${isEn ? 'Year ticks: ’15 = 2015 … ’25 = 2025 (2025-10..12 prov.).' : 'Eixo X: ’15 = 2015 … ’25 = 2025 (2025-10..12 prov.).'}</span>
+        </p>
+
+        <div class="ws-comp-legend">
+          <button type="button" class="ws-comp-chip" data-ws-route="research/niche-mental-health">
+            <svg class="ws-comp-swatch-svg" width="28" height="12" viewBox="0 0 28 12" aria-hidden="true"><line x1="0" y1="6" x2="28" y2="6" stroke="#818cf8" stroke-width="2.6"/><circle cx="14" cy="6" r="3.5" fill="#818cf8"/></svg>
+            <span><strong>A · ${isEn ? 'Mental Health' : 'Saúde Mental'}</strong><br/><span class="muted">${isEn ? 'Montes Claros res. (314330) · 715 AIHs' : 'Res. Montes Claros (314330) · 715 AIHs'}${isIdx ? ' · base 2015=100' : ''}</span></span>
+          </button>
+          <button type="button" class="ws-comp-chip" data-ws-route="research/niche-scorpionism">
+            <svg class="ws-comp-swatch-svg" width="28" height="12" viewBox="0 0 28 12" aria-hidden="true"><line x1="0" y1="6" x2="28" y2="6" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 3"/><rect x="10.5" y="2.5" width="7" height="7" fill="#f59e0b"/></svg>
+            <span><strong>B · ${isEn ? 'Scorpionism' : 'Escorpionismo'}</strong><br/><span class="muted">${isEn ? 'MG occ. (T63.2) · 5,515 AIHs' : 'Ocorr. MG (T63.2) · 5.515 AIHs'}${isIdx ? ' · base 2015=100' : ''}</span></span>
+          </button>
+          <button type="button" class="ws-comp-chip" data-ws-route="research/niche-covid19">
+            <svg class="ws-comp-swatch-svg" width="28" height="12" viewBox="0 0 28 12" aria-hidden="true"><line x1="0" y1="6" x2="28" y2="6" stroke="#10b981" stroke-width="2.4" stroke-dasharray="2.5 2.5"/><polygon points="14,1.5 18.5,6 14,10.5 9.5,6" fill="#10b981"/></svg>
+            <span><strong>C · COVID-19</strong><br/><span class="muted">${isEn ? 'MG occ. (B34.2) · 3,992 AIHs' : 'Ocorr. MG (B34.2) · 3.992 AIHs'}${isIdx ? ' · base 2020=100' : ''}</span></span>
+          </button>
+        </div>
+
+        <details class="subcard">
+          <summary style="cursor:pointer; font-weight:700; font-size:12.5px;">${isEn ? 'Equivalent Accessible Comparative Table (2015–2025 · 11 years · A/B/C)' : 'Tabela Acessível Equivalente Comparativa (2015–2025 · 11 anos · A/B/C)'}</summary>
+          <div class="table-wrap" style="margin-top:8px; overflow-x:auto;">
+            <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+              <thead>
+                <tr>
+                  <th style="text-align:left; padding:4px 6px;">${isEn ? 'Year' : 'Ano'}</th>
+                  <th style="text-align:right; padding:4px 6px;">${isEn ? 'A (res. MOC)' : 'A (res. MOC)'}</th>
+                  <th style="text-align:right; padding:4px 6px;">${isEn ? 'A idx (2015=100)' : 'A índ. (2015=100)'}</th>
+                  <th style="text-align:right; padding:4px 6px;">${isEn ? 'B (occ. MG)' : 'B (ocor. MG)'}</th>
+                  <th style="text-align:right; padding:4px 6px;">${isEn ? 'B idx (2015=100)' : 'B índ. (2015=100)'}</th>
+                  <th style="text-align:right; padding:4px 6px;">${isEn ? 'C (occ. MG)' : 'C (ocor. MG)'}</th>
+                  <th style="text-align:right; padding:4px 6px;">${isEn ? 'C idx (2020=100)' : 'C índ. (2020=100)'}</th>
+                  <th style="text-align:left; padding:4px 6px;">${isEn ? 'Note' : 'Nota'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td class="mono" style="padding:4px 6px;">${esc(r.year)}</td>
+                    <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtN(r.aAbs))}</td>
+                    <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtI(r.aIdx))}</td>
+                    <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtN(r.bAbs))}</td>
+                    <td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtI(r.bIdx))}</td>
+                    <td class="mono" style="text-align:right; padding:4px 6px;">${r.cPre ? '0' : esc(fmtN(r.cAbs))}</td>
+                    <td class="mono" style="text-align:right; padding:4px 6px;">${r.cPre ? '—' : esc(fmtI(r.cIdx))}</td>
+                    <td style="padding:4px 6px;">${r.cPre
+                      ? (isEn ? 'C: pre-pandemic structural 0' : 'C: 0 estrutural pré-pandemia')
+                      : (r.year === '2025' ? (isEn ? '2025-10..12 prov.' : '2025-10..12 prov.') : (isEn ? 'Reconciled' : 'Reconciliado'))}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    `;
+  }
+
   function renderChartsGalleryHtml(ctx, m) {
     const { isEn, escapeHtml: esc } = ctx;
     const series = m.annualMonthlySeries || [];
@@ -240,6 +445,7 @@
 
     return `
       <div style="display:flex; flex-direction:column; gap:14px;">
+        ${renderComparativeAbcCard(ctx)}
         <div class="q-card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
@@ -283,6 +489,7 @@
               `;
             }).join('')}
           </div>
+          <p class="r3-mini-legend"><span><span class="r3-mini-swatch" aria-hidden="true"></span>${isEn ? 'Hatched band = suppressed to protect small cells (<5 = 0–4; no magnitude shown).' : 'Faixa hachurada = suprimido para proteger pequenas células (<5 = 0–4; sem magnitude).'}</span><span>${isEn ? 'Emerald bar = peak month.' : 'Barra verde = mês de pico.'}</span></p>
         </div>
 
         <div class="grid-2">
@@ -390,37 +597,60 @@
         <div class="grid-2">
           <div class="q-card">
             <h3>${isEn ? '4. Secondary Cap. V & Independent X60–X84' : '4. Cap. V Secundário & Dimensão X60–X84'}</h3>
-            <p class="muted">${isEn ? 'Two independent layers (never summed): (a) non-psychiatric cohort showed no secondary Chapter V across DIAGSEC1..9 (breakdown has zero suppressed neighbors); (b) pediatric X60–X84 secondary layer is masked as <5 (0–4, zero included) for child privacy and never equated to suicide attempt.' : 'Duas camadas independentes (não somáveis): (a) a coorte não psiquiátrica não teve Cap. V secundário em DIAGSEC1..9 (camada sem vizinhos suprimidos); (b) a camada pediátrica X60–X84 secundária aparece como <5 (0–4, incluindo zero) para proteção infantil e nunca é equiparada a tentativa de suicídio.'}</p>
+            <p class="muted">${isEn ? 'Two independent layers (never summed): (a) in the 2024 slice, secondary Chapter V across DIAGSEC1..9 is masked as <5 (0–4, zero included) with complementary suppression on its neighbor (0 verified across the 2015–2025 full period); (b) pediatric X60–X84 secondary layer is masked as <5 (0–4, zero included) for child privacy and never equated to suicide attempt.' : 'Duas camadas independentes (não somáveis): (a) no recorte de 2024, o Cap. V secundário em DIAGSEC1..9 aparece como <5 (0–4, zero incluído) com supressão complementar no vizinho (0 verificado no período completo 2015–2025); (b) a camada pediátrica X60–X84 secundária aparece como <5 (0–4, zero incluído) para proteção infantil e nunca é equiparada a tentativa de suicídio.'}</p>
             ${chartMetaBarHtml(esc, isEn, {
-              population: isEn ? 'Montes Claros/MG (314330) · Non-Cap.V & 0–17y' : 'Montes Claros/MG (314330) · Não-Cap.V e 0–17a',
+              population: isEn ? 'Montes Claros/MG (314330) · Non-Cap.V & 0–17y' : 'Montes Claros/MG (314330) · Não-Cap.V e 0–17 anos',
               period: '2024',
-              unit: 'Unique AIHs',
+              unit: isEn ? 'Unique AIHs' : 'AIHs únicas',
               denominator: `n=${secNonPrin.toLocaleString(loc)} / n=${m.annualAccepted.toLocaleString(loc)}`
             })}
+            ${(() => {
+              const supAria = isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)';
+              const supTxt = isEn ? 'Suppressed — no magnitude bar shown' : 'Suprimido — sem barra de magnitude';
+              const laneHtml = `<div class="r3-suppressed-lane" role="img" aria-label="${supAria}"><span>${supTxt}</span></div>`;
+              const isSupCell = raw => {
+                const n = safeNum(raw);
+                return raw === '<5' || raw === 'suppr.' || raw === 'supr.' || (n > 0 && n < 5);
+              };
+              const fmtSupBadge = raw => `<span class="privacy-cell-suppressed">${raw === 'suppr.' || raw === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>`;
+              const rawS = sec.secondary_chapter_v_aih_count;
+              const supS = isSupCell(rawS);
+              const rawO = sec.secondary_non_chapter_v_count;
+              const supO = isSupCell(rawO);
+              const rawX = xh.total_self_harm_aihs;
+              const supX = isSupCell(rawX);
+              const nS = safeNum(rawS);
+              const nO = safeNum(rawO);
+              const nX = safeNum(rawX);
+              return `
             <div style="display:flex; flex-direction:column; gap:8px;">
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Secondary Cap. V (F00–F99)' : 'Cap. V Secundário'}</span>${(() => { const rawS = sec.secondary_chapter_v_aih_count; const nS = safeNum(rawS); const supS = rawS === '<5' || rawS === 'suppr.' || rawS === 'supr.' || (nS > 0 && nS < 5); return supS ? `<span class="privacy-cell-suppressed">${rawS === 'suppr.' || rawS === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono">${nS}</strong>`; })()}</div>
-                <div class="bar-bg sm"><div class="hbar-fill bar-violet" style="width:0%;"></div></div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Secondary Cap. V (F00–F99)' : 'Cap. V Secundário'}</span>${supS ? fmtSupBadge(rawS) : `<strong class="mono">${nS}</strong>`}</div>
+                ${supS ? laneHtml : `<div class="bar-bg sm"><div class="hbar-fill bar-violet" style="width:${Math.round((nS / secNonPrin) * 100)}%;"></div></div>`}
               </div>
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Other non-Cap. V secondary' : 'Outros diagn. secundários'}</span>${(() => { const rawO = sec.secondary_non_chapter_v_count; const nO = safeNum(rawO); const supO = rawO === '<5' || rawO === 'suppr.' || rawO === 'supr.' || (nO > 0 && nO < 5); return supO ? `<span class="privacy-cell-suppressed">${rawO === 'suppr.' || rawO === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono">${nO}</strong>`; })()}</div>
-                <div class="bar-bg sm"><div class="hbar-fill bar-teal" style="width:${Math.round((safeNum(sec.secondary_non_chapter_v_count) / secNonPrin) * 100)}%;"></div></div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Other non-Cap. V secondary' : 'Outros diagn. secundários'}</span>${supO ? fmtSupBadge(rawO) : `<strong class="mono">${nO}</strong>`}</div>
+                ${supO ? laneHtml : `<div class="bar-bg sm"><div class="hbar-fill bar-teal" style="width:${Math.round((nO / secNonPrin) * 100)}%;"></div></div>`}
               </div>
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Independent X60–X84 (Group B)' : 'X60–X84 Separado (Grupo B)'}</span>${(() => { const rawX = xh.total_self_harm_aihs; const xN = safeNum(rawX); const xSup = rawX === '<5' || rawX === 'suppr.' || rawX === 'supr.' || (xN > 0 && xN < 5); return xSup ? `<span class="privacy-cell-suppressed">${rawX === 'suppr.' || rawX === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '&lt;5'}</span>` : `<strong class="mono" style="color:var(--viz-rose);">${xN}</strong>`; })()}</div>
-                <div class="bar-bg sm"><div class="hbar-fill bar-rose" style="width:6%;"></div></div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Independent X60–X84 (Group B)' : 'X60–X84 Separado (Grupo B)'}</span>${supX ? fmtSupBadge(rawX) : `<strong class="mono" style="color:var(--viz-rose);">${nX}</strong>`}</div>
+                ${supX ? laneHtml : `<div class="bar-bg sm"><div class="hbar-fill bar-rose" style="width:${Math.min(100, Math.round((nX / Math.max(1, m.annualAccepted)) * 100))}%;"></div></div>`}
               </div>
             </div>
+            <p class="r3-mini-legend"><span><span class="r3-mini-swatch" aria-hidden="true"></span>${isEn ? 'Hatched lane = suppressed (<5 = 0–4; no magnitude shown).' : 'Faixa hachurada = suprimido (<5 = 0–4; sem magnitude).'}</span></p>`;
+            })()}
           </div>
 
           <div class="q-card">
             <h3>${isEn ? '5. Length of Hospital Stay (DIAS_PERM)' : '5. Tempo de Permanência (DIAS_PERM)'}</h3>
             <p class="muted">${isEn ? '100% populated across 5,281 accepted AIHs (0 missing; 961 same-day 0-day stays preserved cleanly).' : '100% preenchido nas 5.281 AIHs aceitas (0 ausentes; 961 altas de 0 dia preservadas).'}</p>
             ${chartMetaBarHtml(esc, isEn, {
-              population: isEn ? 'Montes Claros/MG (314330) · 0–17y' : 'Montes Claros/MG (314330) · 0–17a',
-              period: '2024 (12m)',
-              unit: 'Stay days (DIAS_PERM)',
-              denominator: `${m.annualAccepted.toLocaleString(loc)} / ${m.annualAccepted.toLocaleString(loc)} valid`
+              population: isEn ? 'Montes Claros/MG (314330) · 0–17y' : 'Montes Claros/MG (314330) · 0–17 anos',
+              period: isEn ? '2024 (12m)' : '2024 (12 meses)',
+              unit: isEn ? 'Stay days (DIAS_PERM)' : 'Dias de permanência (DIAS_PERM)',
+              denominator: isEn
+                ? `${m.annualAccepted.toLocaleString(loc)} / ${m.annualAccepted.toLocaleString(loc)} valid`
+                : `${m.annualAccepted.toLocaleString(loc)} / ${m.annualAccepted.toLocaleString(loc)} válidas`
             })}
             <div style="display:flex; flex-direction:column; gap:8px;">
               ${losRows.map(c => `
@@ -458,35 +688,50 @@
           const fmtCompPct = v => (v === null || v === undefined || Number.isNaN(Number(v)))
             ? (isEn ? 'suppr.' : 'supr.')
             : `${isEn ? Number(v).toFixed(1) : Number(v).toFixed(1).replace('.', ',')}%`;
+          const isSupVal = raw => {
+            if (raw === '<5' || raw === 'suppr.' || raw === 'supr.') return true;
+            const n = safeNum(raw);
+            return n > 0 && n < 5;
+          };
+          const supAria6 = isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)';
+          const supTxt6 = isEn ? 'Suppressed — no magnitude bar shown' : 'Suprimido — sem barra de magnitude';
+          const supDpT = isSupVal(rawDpT);
+          const supUiY = isSupVal(rawUiY);
+          const supFlagged = isSupVal(rawFlagged);
           const bars = [
             {
               lbl: isEn ? 'DIAGSEC1 Completeness (all 0–17)' : 'Completude DIAGSEC1 (geral 0–17)',
               valTxt: `${dispMaskedCount(comp.diagsec1_filled)}/${dispMaskedCount(comp.total_aihs ?? 5281)} (${fmtCompPct(comp.diagsec1_pct)})`,
+              sup: isSupVal(comp.diagsec1_filled) || comp.diagsec1_pct === null || comp.diagsec1_pct === undefined,
               pct: Math.min(100, Math.max(4, Number(comp.diagsec1_pct ?? 0))),
               cls: 'bar-cyan'
             },
             {
               lbl: isEn ? 'DIAGSEC1 in Trauma/Poisoning (S/T)' : 'DIAGSEC1 em Traumas/Intoxicações (S/T)',
               valTxt: `${dispMaskedCount(comp.st_primary_with_diagsec1)}/${dispMaskedCount(comp.st_primary_total ?? 420)} (${fmtCompPct(comp.st_primary_pct)})`,
+              sup: isSupVal(comp.st_primary_with_diagsec1) || comp.st_primary_pct === null || comp.st_primary_pct === undefined,
               pct: Math.min(100, Math.max(4, Number(comp.st_primary_pct ?? 0))),
               cls: 'bar-teal'
             },
             {
               lbl: isEn ? `Drug Poisonings T36–T50 (excl. ${t63Excl} T63 venom)` : `Intoxicações Medicamentosas T36–T50 (excl. ${t63Excl} T63 peçonha)`,
               valTxt: `${dispMaskedCount(rawDpT)} AIHs`,
-              pct: (rawDpT === '<5' || rawDpT === 'suppr.' || rawDpT === 'supr.') ? 14 : Math.min(100, Math.max(8, Math.round((dpT / 20) * 100))),
+              sup: supDpT,
+              pct: supDpT ? 0 : Math.min(100, Math.max(8, Math.round((dpT / 20) * 100))),
               cls: 'bar-indigo'
             },
             {
               lbl: isEn ? 'Undetermined Intent Y10–Y34' : 'Intenção Indeterminada Y10–Y34',
               valTxt: `${dispMaskedCount(rawUiY)} AIHs`,
-              pct: (rawUiY === '<5' || rawUiY === 'suppr.' || rawUiY === 'supr.') ? 14 : Math.min(100, Math.max(6, Math.round((uiY / 20) * 100))),
+              sup: supUiY,
+              pct: supUiY ? 0 : Math.min(100, Math.max(6, Math.round((uiY / 20) * 100))),
               cls: 'bar-violet'
             },
             {
               lbl: isEn ? 'Clinical-Age Plausibility Alerts' : 'Alertas de Plausibilidade Clínico-Etária',
               valTxt: `${dispMaskedCount(rawFlagged)} (${dispMaskedCount(rawAnom)} HIGH · ${dispMaskedCount(rawRev)} REV)`,
-              pct: (rawFlagged === '<5' || rawFlagged === 'suppr.' || rawFlagged === 'supr.') ? 14 : Math.min(100, Math.max(6, Math.round((flaggedN / 20) * 100))),
+              sup: supFlagged,
+              pct: supFlagged ? 0 : Math.min(100, Math.max(6, Math.round((flaggedN / 20) * 100))),
               cls: 'bar-amber'
             }
           ];
@@ -500,9 +745,9 @@
                 <button type="button" class="btn-primary" data-ws-route="research/epidemiology">${isEn ? 'Open Research Filter & Evidence →' : 'Abrir Filtro & Auditoria →'}</button>
               </div>
               ${chartMetaBarHtml(esc, isEn, {
-                population: isEn ? 'Montes Claros/MG (314330) · 0–17y' : 'Montes Claros/MG (314330) · 0–17a',
-                period: `${m.annualYear} (12m)`,
-                unit: 'Unique AIHs / Completeness %',
+                population: isEn ? 'Montes Claros/MG (314330) · 0–17y' : 'Montes Claros/MG (314330) · 0–17 anos',
+                period: isEn ? `${m.annualYear} (12m)` : `${m.annualYear} (12 meses)`,
+                unit: isEn ? 'Unique AIHs / Completeness %' : 'AIHs únicas / Completude %',
                 denominator: `n=${m.annualAccepted.toLocaleString(loc)}`
               })}
               <div style="display:flex; flex-direction:column; gap:8px;">
@@ -512,10 +757,13 @@
                       <span>${esc(b.lbl)}</span>
                       <strong class="mono">${esc(b.valTxt)}</strong>
                     </div>
-                    <div class="bar-bg sm"><div class="hbar-fill ${b.cls}" style="width:${b.pct}%;"></div></div>
+                    ${b.sup
+                      ? `<div class="r3-suppressed-lane" role="img" aria-label="${supAria6}"><span>${supTxt6}</span></div>`
+                      : `<div class="bar-bg sm"><div class="hbar-fill ${b.cls}" style="width:${b.pct}%;"></div></div>`}
                   </div>
                 `).join('')}
               </div>
+              <p class="r3-mini-legend"><span><span class="r3-mini-swatch" aria-hidden="true"></span>${isEn ? 'Hatched lane = suppressed (<5 = 0–4; no magnitude shown).' : 'Faixa hachurada = suprimido (<5 = 0–4; sem magnitude).'}</span></p>
             </div>
           `;
         })()}
@@ -542,9 +790,9 @@
                 <h3>${isEn ? `7. Historical Evolution (2015–2025 · ${m.histMonthsValidated}/132 Months)` : `7. Evolução Histórica (2015–2025 · ${m.histMonthsValidated}/132 Meses)`}</h3>
                 <p class="muted">${isEn ? `11-year consolidated Chapter V hospital series (n=${totHistCapV.toLocaleString(isEn ? 'en-US' : 'pt-BR')} out of ${totHistAcc.toLocaleString(isEn ? 'en-US' : 'pt-BR')} 0–17 AIHs). Peak year: ${peakYr.year || 2025} (${peakYr.chapter_v_aihs || 125} AIHs).` : `Série histórica consolidada de 11 anos do Cap. V (n=${totHistCapV.toLocaleString(isEn ? 'en-US' : 'pt-BR')} de ${totHistAcc.toLocaleString(isEn ? 'en-US' : 'pt-BR')} AIHs 0–17). Ano de pico: ${peakYr.year || 2025} (${peakYr.chapter_v_aihs || 125} AIHs).`}</p>
                 ${chartMetaBarHtml(esc, isEn, {
-                  population: isEn ? 'Montes Claros/MG (314330) · 0–17y' : 'Montes Claros/MG (314330) · 0–17a',
-                  period: '2015–2025 (132m)',
-                  unit: 'Chapter V AIHs / yr',
+                  population: isEn ? 'Montes Claros/MG (314330) · 0–17y' : 'Montes Claros/MG (314330) · 0–17 anos',
+                  period: isEn ? '2015–2025 (132m)' : '2015–2025 (132 meses)',
+                  unit: isEn ? 'Chapter V AIHs / yr' : 'AIHs Cap. V / ano',
                   denominator: `n=${totHistCapV.toLocaleString(loc)} Cap.V`
                 })}
                 <div class="table-wrap" style="overflow-x:auto;">
@@ -567,6 +815,7 @@
                   }).join('')}
                 </div>
                 </div>
+                <p class="r3-mini-legend"><span><span class="r3-mini-swatch" aria-hidden="true"></span>${isEn ? 'Hatched band = suppressed (<5 = 0–4; no magnitude shown).' : 'Faixa hachurada = suprimido (<5 = 0–4; sem magnitude).'}</span><span>${isEn ? 'Emerald bar = peak year.' : 'Barra verde = ano de pico.'}</span></p>
                 ${pandList.length ? `
                   <div class="grid-3" style="margin-top:10px;">
                     ${pandList.map(p => `
@@ -585,8 +834,8 @@
                 <p class="muted">${isEn ? 'Female share shifts from 46.5% overall to 63.1% in Chapter V and 80.9% in Depressive Episodes (F32–F33). Zero Cap. V deaths recorded.' : 'Participação feminina salta de 46,5% no geral para 63,1% no Cap. V e 80,9% em F32–F33. Zero óbitos hospitalares no Cap. V.'}</p>
                 ${chartMetaBarHtml(esc, isEn, {
                   population: isEn ? 'Montes Claros/MG (314330) · 2015–2025' : 'Montes Claros/MG (314330) · 2015–2025',
-                  period: '132m Validated',
-                  unit: '% Share & AIH counts',
+                  period: isEn ? '132m Validated' : '132 meses validados',
+                  unit: isEn ? '% Share & AIH counts' : '% participação e contagens AIH',
                   denominator: `n=${totHistCapV.toLocaleString(loc)} Cap.V`
                 })}
                 ${(() => {
@@ -847,8 +1096,8 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
-    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 207;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 241;
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 213;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 243;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -1405,7 +1654,7 @@
         kpis: [
           { lbl: isEn ? 'Accepted 0–17 AIHs' : 'AIHs 0–17 Aceitas', val: Number(histRec.final_validated || 46134).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: isEn ? '2015–2025 · 132/132m' : '2015–2025 · 132/132m', cls: 'accent-indigo' },
           { lbl: isEn ? 'Primary Chapter V' : 'Cap. V Principal', val: (histCapV || 715).toLocaleString(isEn ? 'en-US' : 'pt-BR'), sub: 'F00–F99', cls: 'accent-cyan' },
-          { lbl: isEn ? 'Secondary Cap. V' : 'Cap. V Secundário', val: String(histSecCapV), sub: isEn ? 'Non-primary slots' : 'Outros registros', cls: 'accent-violet' },
+          { lbl: isEn ? 'Secondary Cap. V' : 'Cap. V Secundário', val: String(histSecCapV), sub: isEn ? '2015–2025 · DIAGSEC1..9 · 0 verified' : '2015–2025 · DIAGSEC1..9 · 0 verif.', cls: 'accent-violet' },
           { lbl: isEn ? 'Self-Harm X60–X84' : 'Autolesão X60–X84', val: String(histSelfHarm), sub: isEn ? 'Independent layer' : 'Camada separada', cls: 'accent-rose' }
         ],
         ageTitle: isEn ? 'Chapter V Primary AIHs by Pediatric Age Stratum (2015–2025 · unequal widths: 1y, 4y, 5y, 5y, 3y)' : 'Internações de Saúde Mental por Faixa Etária (2015–2025 · larguras desiguais: 1a, 4a, 5a, 5a, 3a)',
@@ -1613,7 +1862,29 @@
           <div class="ws-kpi-grid">
             ${spec.kpis.map(k => `<div class="kpi-tile ${k.cls}"><p class="kpi-lbl">${esc(k.lbl)}</p><p class="kpi-num mono">${esc(k.val)}</p><p class="muted">${esc(k.sub)}</p></div>`).join('')}
           </div>
-          <p class="muted" style="margin:10px 0 0; font-size:11.5px;">${isEn ? `Rate note: ${isB ? 'CUMULATIVE IN PERIOD (11y):' : 'CUMULATIVE IN PERIOD (6y):'} cumulative rates are NOT annual rates. Population rates use MG residents treated in MG (excl. outside MG) ÷ fixed IBGE Censo 2022 (4,517,400); Garwood Poisson 95% CI assumes independent events (repeat AIHs may narrow CIs).` : `Nota de taxa: ${isB ? 'ACUMULADA NO PERÍODO (11a):' : 'ACUMULADA NO PERÍODO (6a):'} taxas acumuladas NÃO são taxas anuais. As taxas populacionais usam residentes de MG tratados em MG (exclui fora de MG) ÷ IBGE Censo 2022 fixo (4.517.400); o IC Poisson Garwood 95% assume eventos independentes (AIHs repetidas podem estreitar ICs).`}</p>
+          <p class="muted" style="margin:10px 0 0; font-size:11.5px;">${esc((() => {
+            if (isA) {
+              return isEn
+                ? 'Rate note: CUMULATIVE IN PERIOD (11y): 2015–2025 — cumulative rates are NOT annual rates. Population rates use Montes Claros residents treated in MG (MUNIC_RES=314330; excl. treated outside MG) ÷ fixed IBGE Censo 2022 (97,905); mean annual 66.39/100k/yr; cum. 11y 730.30/100k (95% CI 677.74–785.85). Garwood Poisson 95% CI assumes independent events (repeat AIHs may narrow CIs).'
+                : 'Nota de taxa: ACUMULADA NO PERÍODO (11a): 2015–2025 — taxas acumuladas NÃO são taxas anuais. As taxas populacionais usam residentes de Montes Claros tratados em MG (MUNIC_RES=314330; exclui fora de MG) ÷ IBGE Censo 2022 fixo (97.905); média anual 66,39/100 mil/ano; acum. 11a 730,30/100 mil (IC 95% 677,74–785,85). O IC Poisson Garwood 95% assume eventos independentes (AIHs repetidas podem estreitar ICs).';
+            }
+            if (spec.periodMode === '2024') {
+              return isB
+                ? (isEn
+                  ? 'Rate note: single-year 2024 MG occurrence slice displays counts only (416 T63.2 AIHs; no resident rate division to prevent mismatch and cross-commit <5 differencing). Switch to 2015–2025 (11y) for MG resident rates.'
+                  : 'Nota de taxa: o recorte anual de ocorrência em MG (2024) exibe apenas contagens (416 AIHs T63.2; sem divisão por população residente para evitar incompatibilidade e derivação <5 entre commits). Alterne para 2015–2025 (11 anos) para taxas residentes de MG.')
+                : (isEn
+                  ? 'Rate note: single-year 2024 MG occurrence slice displays counts only (150 B34.2 AIHs; no resident rate division to prevent mismatch and cross-commit <5 differencing). Switch to 2020–2025 (6y active) for MG resident rates.'
+                  : 'Nota de taxa: o recorte anual de ocorrência em MG (2024) exibe apenas contagens (150 AIHs B34.2; sem divisão por população residente para evitar incompatibilidade e derivação <5 entre commits). Alterne para 2020–2025 (6 anos ativos) para taxas residentes de MG.');
+            }
+            return isB
+              ? (isEn
+                ? 'Rate note: CUMULATIVE IN PERIOD (11y): 2015–2025 — cumulative rates are NOT annual rates. Population rates use MG residents treated in MG (5,485 AIHs; excl. outside MG) ÷ fixed IBGE Censo 2022 (4,517,400); mean annual 11.04/100k/yr; cum. 11y 121.42/100k (95% CI 118.23–124.68). Garwood Poisson 95% CI assumes independent events (repeat AIHs may narrow CIs).'
+                : 'Nota de taxa: ACUMULADA NO PERÍODO (11a): 2015–2025 — taxas acumuladas NÃO são taxas anuais. As taxas populacionais usam residentes de MG tratados em MG (5.485 AIHs; exclui fora de MG) ÷ IBGE Censo 2022 fixo (4.517.400); média anual 11,04/100 mil/ano; acum. 11a 121,42/100 mil (IC 95% 118,23–124,68). O IC Poisson Garwood 95% assume eventos independentes (AIHs repetidas podem estreitar ICs).')
+              : (isEn
+                ? 'Rate note: CUMULATIVE IN PERIOD (6y): 2020–2025 active (2015–2019 = 0 pre-pandemic) — cumulative rates are NOT annual rates. Population rates use MG residents treated in MG (3,967 AIHs; excl. outside MG) ÷ fixed IBGE Censo 2022 (4,517,400); mean annual 14.64/100k/yr; cum. 6y 87.82/100k (95% CI 85.10–90.59). Garwood Poisson 95% CI assumes independent events (repeat AIHs may narrow CIs).'
+                : 'Nota de taxa: ACUMULADA NO PERÍODO (6a): 2020–2025 ativos (2015–2019 = 0 pré-pandemia) — taxas acumuladas NÃO são taxas anuais. As taxas populacionais usam residentes de MG tratados em MG (3.967 AIHs; exclui fora de MG) ÷ IBGE Censo 2022 fixo (4.517.400); média anual 14,64/100 mil/ano; acum. 6a 87,82/100 mil (IC 95% 85,10–90,59). O IC Poisson Garwood 95% assume eventos independentes (AIHs repetidas podem estreitar ICs).');
+          })())}</p>
         </section>
 
         <section class="q-card">
@@ -1804,8 +2075,8 @@
           <h2 class="pub-title">${isEn ? 'Page route not found' : 'Rota não encontrada'}</h2>
           <p class="pub-lead">
             ${isEn
-              ? `No observatory route matches <code style="background:var(--surface-alt); padding:2px 6px; border-radius:4px;">#${safeHash}</code>. Instead of redirecting silently, this page reports the invalid address explicitly.`
-              : `Nenhuma rota do observatório corresponde a <code style="background:var(--surface-alt); padding:2px 6px; border-radius:4px;">#${safeHash}</code>. Em vez de redirecionar silenciosamente, esta tela sinaliza o endereço inválido de forma explícita.`}
+              ? `No observatory route matches <code style="background:var(--surface-alt); padding:2px 6px; border-radius:4px; overflow-wrap:anywhere;">#${safeHash}</code>. Instead of redirecting silently, this page reports the invalid address explicitly.`
+              : `Nenhuma rota do observatório corresponde a <code style="background:var(--surface-alt); padding:2px 6px; border-radius:4px; overflow-wrap:anywhere;">#${safeHash}</code>. Em vez de redirecionar silenciosamente, esta tela sinaliza o endereço inválido de forma explícita.`}
           </p>
           <div class="btn-row" style="margin-top:16px; justify-content:center;">
             <button type="button" class="btn-primary" data-ws-route="cover">${isEn ? 'Back to Official Cover' : 'Voltar à Capa Oficial'}</button>
@@ -2098,7 +2369,7 @@
           <div class="sec-head">
             <div>
               <h2>${isEn ? 'Project Status & External Validation Progress' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
-              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (207 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (207 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
+              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (213 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (213 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED'}</span>
           </div>
@@ -2177,6 +2448,7 @@
                 return `<div class="month-mini-col" title="${esc(row.competency)}: ${esc(vDisp)} AIHs"><span class="mono" style="font-size:10.5px; font-weight:700; color:${isPk ? 'var(--viz-emerald)' : 'var(--text)'};">${esc(vDisp)}</span><div class="month-mini-track">${isSup ? `<div class="r3-suppressed-col" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"></div>` : `<div class="month-mini-bar ${isPk ? 'peak' : ''}" style="height:${h}%;"></div>`}</div><span class="month-mini-lbl mono">${esc(isEn ? row.shortEn : row.shortPt)}</span></div>`;
               }).join('')}
             </div>
+            <p class="r3-mini-legend"><span><span class="r3-mini-swatch" aria-hidden="true"></span>${isEn ? 'Hatched band = suppressed to protect small cells (<5 = 0–4; no magnitude shown).' : 'Faixa hachurada = suprimido para proteger pequenas células (<5 = 0–4; sem magnitude).'}</span><span>${isEn ? 'Emerald bar = peak month.' : 'Barra verde = mês de pico.'}</span></p>
           </div>
 
           <div class="q-card">
@@ -2185,7 +2457,7 @@
               <table class="responsive-cards">
                 <thead><tr><th>${isEn ? 'Competency' : 'Competência'}</th><th>${isEn ? 'Accepted 0–17' : 'Aceitas 0–17'}</th><th>Cap. V</th><th>F32–F33</th><th>${isEn ? 'Mean LOS Cap. V' : 'Média DIAS_PERM'}</th></tr></thead>
                 <tbody>
-                  ${series.map(r => `<tr><td data-label="Comp." class="mono"><strong>${esc(r.competency)}</strong> (${esc(isEn ? r.shortEn : r.shortPt)})</td><td data-label="0–17" class="mono">${esc(dispMask(r.accepted_aihs))}</td><td data-label="Cap. V" class="mono">${esc(dispMask(r.chapter_v_aihs))}</td><td data-label="F32–F33" class="mono">${esc(dispMask(r.depressive_episodes))}</td><td data-label="LOS" class="mono">${r.mean_los_cap_v != null ? (isEn ? Number(r.mean_los_cap_v).toFixed(2) : Number(r.mean_los_cap_v).toFixed(2).replace('.', ',')) + 'd' : '—'}</td></tr>`).join('')}
+                  ${series.map(r => `<tr><td data-label="${isEn ? 'Comp.' : 'Comp.'}" class="mono"><strong>${esc(r.competency)}</strong> (${esc(isEn ? r.shortEn : r.shortPt)})</td><td data-label="0–17" class="mono">${esc(dispMask(r.accepted_aihs))}</td><td data-label="Cap. V" class="mono">${esc(dispMask(r.chapter_v_aihs))}</td><td data-label="F32–F33" class="mono">${esc(dispMask(r.depressive_episodes))}</td><td data-label="${isEn ? 'LOS' : 'Perm.'}" class="mono">${r.mean_los_cap_v != null ? (isEn ? Number(r.mean_los_cap_v).toFixed(2) : Number(r.mean_los_cap_v).toFixed(2).replace('.', ',')) + 'd' : '—'}</td></tr>`).join('')}
                 </tbody>
               </table>
             </div>
@@ -2233,7 +2505,7 @@
               <table class="responsive-cards">
                 <thead><tr><th>${isEn ? 'Age Band' : 'Faixa Etária'}</th><th>${isEn ? '2024 All 0–17' : '2024 Geral 0–17'}</th><th>${isEn ? '2024 Cap. V' : '2024 Cap. V'}</th><th>${isEn ? '2015–2025 Cap. V' : '2015–2025 Cap. V'}</th></tr></thead>
                 <tbody>
-                  ${AGE_ORDER.map(a => `<tr><td data-label="Age"><strong>${esc(isEn ? a : AGE_PT[a])}</strong></td><td data-label="All 0–17" class="mono">${dispCellD(m.annualAgeTotalsAll[a])}</td><td data-label="2024 Cap.V" class="mono">${dispCellD((m.annualAgeTotalsCapV || {})[a])}</td><td data-label="15–25 Cap.V" class="mono">${dispCellD(histAgeAll[a])}</td></tr>`).join('')}
+                  ${AGE_ORDER.map(a => `<tr><td data-label="${isEn ? 'Age Band' : 'Faixa Etária'}"><strong>${esc(isEn ? a : AGE_PT[a])}</strong></td><td data-label="${isEn ? '2024 All 0–17' : '2024 Geral 0–17'}" class="mono">${dispCellD(m.annualAgeTotalsAll[a])}</td><td data-label="2024 Cap. V" class="mono">${dispCellD((m.annualAgeTotalsCapV || {})[a])}</td><td data-label="2015–2025 Cap. V" class="mono">${dispCellD(histAgeAll[a])}</td></tr>`).join('')}
                 </tbody>
               </table>
             </div>
@@ -2273,10 +2545,10 @@
             <h2>${isEn ? 'Geographic Delimitation: MUNIC_RES vs. MUNIC_MOV (A, B & C)' : 'Análise Geográfica: MUNIC_RES vs. MUNIC_MOV (A, B e C)'}</h2>
             <p class="muted" style="margin:6px 0 14px;">${isEn ? 'Study A separates Montes Claros residents (314330) from hospital occurrence (MUNIC_MOV=314330). Studies B & C separate MG residents treated in MG (rate numerator) from occurrence in MG. Limitation: MG residents hospitalized outside MG are absent from RDMG*.dbc.' : 'O Estudo A separa residentes de Montes Claros (314330) da ocorrência hospitalar (MUNIC_MOV=314330). Os Estudos B e C separam residentes de MG tratados em MG (numerador da taxa) da ocorrência em MG. Limitação: residentes de MG internados fora de MG não constam em RDMG*.dbc.'}</p>
             <div class="ws-kpi-grid">
-              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">Raw MG (2024 12m)</p><p class="kpi-num mono">${m.annualRaw.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">100% MG RD files</p></div>
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Raw MG (2024 · 12m)' : 'Brutos MG (2024 · 12 meses)'}</p><p class="kpi-num mono">${m.annualRaw.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">${isEn ? '100% MG RD files' : '100% arquivos RD MG'}</p></div>
               <div class="kpi-tile accent-rose"><p class="kpi-lbl">${isEn ? 'Excluded Stage 1 (A)' : 'Excluídas Etapa 1 (A)'}</p><p class="kpi-num mono">${Number(m.reconciliationAnnual.rejected_stage_1_geography || 1523625).toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">MUNIC_RES != 314330</p></div>
-              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">MOC Residents (2024)</p><p class="kpi-num mono">${m.annualMoc.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">MUNIC_RES = "314330"</p></div>
-              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">MOC Pediatric (0–17 · 2024)</p><p class="kpi-num mono">${m.annualAccepted.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">${((m.annualAccepted / Math.max(1, m.annualMoc)) * 100).toFixed(1)}% of MOC AIHs</p></div>
+              <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'MOC Residents (2024)' : 'Residentes MOC (2024)'}</p><p class="kpi-num mono">${m.annualMoc.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">MUNIC_RES = "314330"</p></div>
+              <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'MOC Pediatric (0–17 · 2024)' : 'MOC Pediátrico (0–17 · 2024)'}</p><p class="kpi-num mono">${m.annualAccepted.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</p><p class="muted">${isEn ? `${((m.annualAccepted / Math.max(1, m.annualMoc)) * 100).toFixed(1)}% of MOC AIHs` : `${((m.annualAccepted / Math.max(1, m.annualMoc)) * 100).toFixed(1).replace('.', ',')}% das AIHs de MOC`}</p></div>
             </div>
           </div>
           <div class="q-card">
@@ -2285,9 +2557,9 @@
               <table class="responsive-cards">
                 <thead><tr><th>${isEn ? 'Study' : 'Estudo'}</th><th>${isEn ? 'Occurrence' : 'Ocorrência'}</th><th>${isEn ? 'Residents (treated in MG)' : 'Residentes (tratados em MG)'}</th><th>${isEn ? 'Other UF' : 'Outras UFs'}</th><th>${isEn ? 'Unknown/Inv.' : 'Ign./Inv.'}</th></tr></thead>
                 <tbody>
-                  ${aRxo ? `<tr><td data-label="Study"><strong>A · Montes Claros (F00–F99)</strong></td><td data-label="Occ." class="mono">${fmtG(aRxo.occurrence_total)} (MUNIC_MOV=314330)</td><td data-label="Res." class="mono">${fmtG(aRxo.resident_total)} (MUNIC_RES=314330)</td><td data-label="Other UF" class="mono">${fmtG(aRxo.occurrence_other_UF)}</td><td data-label="Unk." class="mono">${fmtG(aRxo.occurrence_unknown_or_invalid)}</td></tr>` : ''}
-                  ${bRxo ? `<tr><td data-label="Study"><strong>B · Minas Gerais (T63.2)</strong></td><td data-label="Occ." class="mono">${fmtG(bRxo.occurrence_total)}</td><td data-label="Res." class="mono">${fmtG(bRxo.resident_MG)}</td><td data-label="Other UF" class="mono">${fmtG(bRxo.resident_other_UF)}</td><td data-label="Unk." class="mono">${fmtG(bRxo.residence_unknown_or_invalid)}</td></tr>` : ''}
-                  ${cRxo ? `<tr><td data-label="Study"><strong>C · Minas Gerais (B34.2, 2020–2025)</strong></td><td data-label="Occ." class="mono">${fmtG(cRxo.occurrence_total)}</td><td data-label="Res." class="mono">${fmtG(cRxo.resident_MG)}</td><td data-label="Other UF" class="mono">${fmtG(cRxo.resident_other_UF)}</td><td data-label="Unk." class="mono">${fmtG(cRxo.residence_unknown_or_invalid)}</td></tr>` : ''}
+                  ${aRxo ? `<tr><td data-label="${isEn ? 'Study' : 'Estudo'}"><strong>A · Montes Claros (F00–F99)</strong></td><td data-label="${isEn ? 'Occ.' : 'Ocor.'}" class="mono">${fmtG(aRxo.occurrence_total)} (MUNIC_MOV=314330)</td><td data-label="${isEn ? 'Res.' : 'Res.'}" class="mono">${fmtG(aRxo.resident_total)} (MUNIC_RES=314330)</td><td data-label="${isEn ? 'Other UF' : 'Outra UF'}" class="mono">${fmtG(aRxo.occurrence_other_UF)}</td><td data-label="${isEn ? 'Unk.' : 'Ign.'}" class="mono">${fmtG(aRxo.occurrence_unknown_or_invalid)}</td></tr>` : ''}
+                  ${bRxo ? `<tr><td data-label="${isEn ? 'Study' : 'Estudo'}"><strong>B · Minas Gerais (T63.2)</strong></td><td data-label="${isEn ? 'Occ.' : 'Ocor.'}" class="mono">${fmtG(bRxo.occurrence_total)}</td><td data-label="${isEn ? 'Res.' : 'Res.'}" class="mono">${fmtG(bRxo.resident_MG)}</td><td data-label="${isEn ? 'Other UF' : 'Outra UF'}" class="mono">${fmtG(bRxo.resident_other_UF)}</td><td data-label="${isEn ? 'Unk.' : 'Ign.'}" class="mono">${fmtG(bRxo.residence_unknown_or_invalid)}</td></tr>` : ''}
+                  ${cRxo ? `<tr><td data-label="${isEn ? 'Study' : 'Estudo'}"><strong>C · Minas Gerais (B34.2, 2020–2025)</strong></td><td data-label="${isEn ? 'Occ.' : 'Ocor.'}" class="mono">${fmtG(cRxo.occurrence_total)}</td><td data-label="${isEn ? 'Res.' : 'Res.'}" class="mono">${fmtG(cRxo.resident_MG)}</td><td data-label="${isEn ? 'Other UF' : 'Outra UF'}" class="mono">${fmtG(cRxo.resident_other_UF)}</td><td data-label="${isEn ? 'Unk.' : 'Ign.'}" class="mono">${fmtG(cRxo.residence_unknown_or_invalid)}</td></tr>` : ''}
                 </tbody>
               </table>
             </div>
@@ -3583,7 +3855,13 @@
       btn.addEventListener('click', () => navigateTo(btn.dataset.searchRoute));
     });
 
-    // Interactive chart metric / pipeline / walkthrough buttons inside customStage
+    // Interactive chart metric / comparative mode / pipeline / walkthrough buttons inside customStage
+    document.querySelectorAll('[data-ws-comp-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        comparativeMode = btn.dataset.wsCompMode === 'indexed' ? 'indexed' : 'absolute';
+        renderWorkspaceShell();
+      });
+    });
     document.querySelectorAll('[data-ws-monthly]').forEach(btn => {
       btn.addEventListener('click', () => {
         customMonthlyMetric = btn.dataset.wsMonthly;

@@ -769,8 +769,8 @@
           <div class="ws-thoth-guardrail" style="margin-bottom:10px;">
             ${curMonthMode === 'month'
               ? (isEn
-                ? `<strong>Safe Monthly Series Active (${esc(st.year)}):</strong> All 12 months in ${esc(st.year)} meet ≥5 privacy criteria — displaying real monthly counts (AIH ≠ patient).`
-                : `<strong>Série Mensal Segura Ativa (${esc(st.year)}):</strong> Todos os 12 meses de ${esc(st.year)} atendem ao critério ≥5 — exibindo contagens mensais reais (AIH ≠ paciente).`)
+                ? `<strong>Safe Monthly Series Active (${esc(st.year)}):</strong> All 12 months in ${esc(st.year)} meet ≥5 privacy criteria — displaying real monthly counts (AIH ≠ patient).${st.year === '2025' ? ' <strong>Note:</strong> 2025-10..2025-12 remain provisional until final DATASUS annual closure.' : ''}`
+                : `<strong>Série Mensal Segura Ativa (${esc(st.year)}):</strong> Todos os 12 meses de ${esc(st.year)} atendem ao critério ≥5 — exibindo contagens mensais reais (AIH ≠ paciente).${st.year === '2025' ? ' <strong>Nota:</strong> 2025-10..2025-12 permanecem provisórios até o fechamento anual definitivo do DATASUS.' : ''}`)
               : curMonthMode === 'quarter'
                 ? (isEn
                   ? `<strong>Safe Quarterly Aggregation (${esc(st.year)}):</strong> Monthly cells in ${esc(st.year)} contain suppressed &lt;5 counts; displaying 4 safe quarters instead.${safeMonthYrs.length ? ` Full safe months available in:` : ''}`
@@ -794,23 +794,42 @@
           <div class="table-wrap" style="overflow-x:auto;">${renderWaveSvg(points, activeIdx, st, isEn, esc)}</div>
           <div id="thothWaveReadout" aria-live="polite" style="margin-top:8px; font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
             <span><strong style="color:var(--thoth-yellow, #facc15);">${esc(activePt.label)}</strong>: <strong class="mono">${esc(activePt.display)}</strong> ${activePt.ciLow !== null && activePt.ciLow !== undefined ? `(${ciLbl} ${fmtD(activePt.ciLow, isEn)}–${fmtD(activePt.ciHigh, isEn)})` : ''} ${activePt.prePandemic ? (isEn ? '(Pre-pandemic structural zero)' : '(Zero estrutural pré-pandemia)') : ''}</span>
-            <span class="muted">${isEn ? 'Unit: AIH (not patient)' : 'Unidade: AIH (não paciente)'}${(st.indicator === 'rate' && !(points.length > 0 && points.every(p => p.rateOmitted))) ? ` · ${isEn ? 'Yellow band = 95% CI' : 'Faixa amarela = IC 95%'}` : ''}</span>
+            <span class="muted">${esc((() => {
+              const unitMap = isEn
+                ? {
+                    aih: 'Unit: AIH count (not patient)',
+                    rate: 'Unit: Rate / 100k resident pop. (AIH ≠ patient)',
+                    prop: 'Unit: Share % of 0–17y AIHs (AIH ≠ patient)',
+                    los: 'Unit: Median stay days (DIAS_PERM; AIH ≠ patient)',
+                    val_tot: 'Unit: Nominal SUS billing BRL (VAL_TOT; AIH ≠ patient)'
+                  }
+                : {
+                    aih: 'Unidade: contagem de AIH (não paciente)',
+                    rate: 'Unidade: Taxa / 100 mil hab. res. (AIH ≠ paciente)',
+                    prop: 'Unidade: Participação % das AIHs 0–17a (AIH ≠ paciente)',
+                    los: 'Unidade: Permanência mediana em dias (DIAS_PERM; AIH ≠ paciente)',
+                    val_tot: 'Unidade: Faturamento nominal SUS em R$ (VAL_TOT; AIH ≠ paciente)'
+                  };
+              return unitMap[st.indicator] || (isEn ? 'Unit: AIH (not patient)' : 'Unidade: AIH (não paciente)');
+            })())}${(st.indicator === 'rate' && !(points.length > 0 && points.every(p => p.rateOmitted))) ? ` · ${isEn ? 'Yellow band = 95% CI' : 'Faixa amarela = IC 95%'}` : ''}</span>
           </div>
           ${st.monthResetNotice ? `<p class="muted" style="margin:6px 0 0; font-size:11.5px; color:var(--thoth-yellow, #facc15);">${isEn ? 'Monthly scale displays AIH volume for all ages 0–17y (previous rate/age filter reset).' : 'A escala mensal exibe volume de AIHs para todas as idades 0–17a (filtro anterior de taxa/faixa redefinido).'}</p>` : ''}
         </div>
 
         ${renderSmallMultiples(niche, st, isEn, esc, isStudyC)}
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; font-size:12px;">
+        <div class="ws-wave-compare">
           <span class="muted">${isEn ? 'Compare 2 years (same denominator):' : 'Comparar 2 anos (mesmo denominador):'}</span>
-          <select id="thothCmpA" aria-label="${isEn ? 'Comparison year A' : 'Ano de comparação A'}" style="padding:3px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
-            ${yearsList.map(y => `<option value="${y}" ${st.cmpA === y ? 'selected' : ''}>${y}</option>`).join('')}
-          </select>
-          <span>vs</span>
-          <select id="thothCmpB" aria-label="${isEn ? 'Comparison year B' : 'Ano de comparação B'}" style="padding:3px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
-            ${yearsList.map(y => `<option value="${y}" ${st.cmpB === y ? 'selected' : ''}>${y}</option>`).join('')}
-          </select>
-          <span class="mono" style="color:var(--thoth-green, #22c55e);"><strong>${esc(cmpText)}</strong></span>
+          <div class="ws-wave-compare-pair">
+            <select id="thothCmpA" aria-label="${isEn ? 'Comparison year A' : 'Ano de comparação A'}">
+              ${yearsList.map(y => `<option value="${y}" ${st.cmpA === y ? 'selected' : ''}>${y}</option>`).join('')}
+            </select>
+            <span class="muted">vs</span>
+            <select id="thothCmpB" aria-label="${isEn ? 'Comparison year B' : 'Ano de comparação B'}">
+              ${yearsList.map(y => `<option value="${y}" ${st.cmpB === y ? 'selected' : ''}>${y}</option>`).join('')}
+            </select>
+          </div>
+          <span class="mono ws-wave-compare-res"><strong>${esc(cmpText)}</strong></span>
         </div>
 
         <div class="ws-kpi-grid" style="margin-bottom:12px;">

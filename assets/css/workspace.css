@@ -3732,3 +3732,150 @@ html[data-theme="light"] .r3-suppressed-col {
     will-change: auto;
   }
 }
+
+/* ==========================================================================
+   Stage 3: Comparative 2015–2025 A/B/C Chart, Compact Wave Compare & R3 Notes
+   ========================================================================== */
+.ws-wave-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.ws-wave-compare-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ws-wave-compare-pair select {
+  min-height: 30px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.ws-wave-compare-res {
+  color: var(--thoth-green, #22c55e);
+  font-size: 12px;
+}
+
+html[data-theme="light"] .ws-wave-compare-res {
+  color: #166534;
+}
+
+.r3-mini-legend {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.r3-mini-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  border-radius: 2px;
+  vertical-align: -1px;
+  margin-right: 4px;
+  border: 1px dashed rgba(250, 204, 21, 0.72);
+  background: repeating-linear-gradient(-45deg, rgba(250, 204, 21, 0.16), rgba(250, 204, 21, 0.16) 3px, transparent 3px, transparent 6px);
+}
+
+html[data-theme="light"] .r3-mini-swatch {
+  border-color: #92400e;
+  background: repeating-linear-gradient(-45deg, rgba(217, 119, 6, 0.18), rgba(217, 119, 6, 0.18) 3px, transparent 3px, transparent 6px);
+}
+
+.ws-comp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ws-comp-warn {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  background: rgba(250, 204, 21, 0.08);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+html[data-theme="light"] .ws-comp-warn {
+  border-color: #92400e;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.ws-comp-svg-wrap {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  padding: 8px 8px 6px;
+  box-sizing: border-box;
+}
+
+.ws-comp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ws-comp-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.ws-comp-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-comp-chip:hover,
+.ws-comp-chip:focus-visible {
+  border-color: var(--viz-cyan);
+  outline: 2px solid transparent;
+}
+
+.ws-comp-swatch-svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+html[data-theme="light"] .ws-comp-svg .comp-line-a { stroke: #4f46e5; }
+html[data-theme="light"] .ws-comp-svg .comp-line-b { stroke: #92400e; }
+html[data-theme="light"] .ws-comp-svg .comp-line-c { stroke: #047857; }
+html[data-theme="light"] .ws-comp-svg .comp-dot-a { fill: #4f46e5; }
+html[data-theme="light"] .ws-comp-svg .comp-dot-b { fill: #92400e; }
+html[data-theme="light"] .ws-comp-svg .comp-dot-c { fill: #047857; }
+html[data-theme="light"] .ws-comp-svg .comp-zero-dot { fill: #f8fafc; stroke: #475569; }
+html[data-theme="light"] .ws-comp-svg .comp-axis-txt { fill: #334155; }
+html[data-theme="light"] .ws-comp-svg .comp-grid { stroke: rgba(15, 23, 42, 0.14); }
+html[data-theme="light"] .ws-comp-svg .comp-axis { stroke: #64748b; }

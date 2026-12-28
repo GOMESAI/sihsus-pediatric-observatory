@@ -120,11 +120,16 @@ def test_r3_menu_especial_no_fake_10pct_bar_and_no_2024_typo() -> None:
     bj = (ROOT / "docs/BUILD_JOURNAL.md").read_text(encoding="utf-8")
     diary = (ROOT / "docs/AUTHOR_DEVELOPMENT_DIARY.md").read_text(encoding="utf-8")
 
-    # R3: Zero fake 6/8/10/12/14/15/16% magnitude bars anywhere in HTML or JS
-    fake_bar_pat = re.compile(r"(?:sup|Sup|suppr|Suppr)\w*\s*\?\s*(?:6|8|10|12|14|15|16)\s*:")
-    assert not fake_bar_pat.findall(html), f"Fake bars in index.html: {fake_bar_pat.findall(html)}"
-    assert not fake_bar_pat.findall(ws), f"Fake bars in workspace-shell.js: {fake_bar_pat.findall(ws)}"
-    assert not fake_bar_pat.findall(ui), f"Fake bars in thoth-wave-ui.js: {fake_bar_pat.findall(ui)}"
+    # R3: Zero fake 0/6/8/10/12/14/15/16% magnitude bars anywhere in HTML or JS (tightened post MAAT-TR-S3-01/02)
+    fake_bar_pats = (
+        re.compile(r"(?:sup|Sup|suppr|Suppr)\w*\s*\?\s*(?:6|8|10|12|14|15|16)\s*:"),
+        re.compile(r"\)\s*\?\s*(?:6|8|10|12|14|15|16)\s*:"),
+        re.compile(r"hbar-fill[^>]*width\s*:\s*(?:0|6|8|10|12|14|15|16)%"),
+    )
+    for pat in fake_bar_pats:
+        assert not pat.findall(html), f"Fake bars in index.html ({pat.pattern}): {pat.findall(html)}"
+        assert not pat.findall(ws), f"Fake bars in workspace-shell.js ({pat.pattern}): {pat.findall(ws)}"
+        assert not pat.findall(ui), f"Fake bars in thoth-wave-ui.js ({pat.pattern}): {pat.findall(ui)}"
     assert "r3-suppressed-col" in (ROOT / "assets/css/workspace.css").read_text(encoding="utf-8")
 
     # MAAT-TR-S2-04 (NOT REPRODUCED on disk): core/bronze.py emits RD{uf}_{start}_{end}_pediatric_bronze.parquet
@@ -142,12 +147,12 @@ def test_r3_menu_especial_no_fake_10pct_bar_and_no_2024_typo() -> None:
     assert "Sex & Residence→Occurrence Flow (${fYrLbl})" in ui
 
     # MAAT-TR-S2-05: SSOT parity across README*, BUILD_JOURNAL, and diary header
-    assert "`241` SHA-256 artifacts" in readme
-    assert "Entries `82–88` await review" in readme
-    assert "Entries `82–88` pending review" in readme
-    assert "`241` artefatos SHA-256" in readme_pt
-    assert "Entradas `82–88`" in readme_pt
-    assert "`207` automated checks" in bj
-    assert "`88` entradas" in bj
-    assert "Entradas `1–88`" in diary
-    assert "Entradas `82–88`" in diary
+    assert "`243` SHA-256 artifacts" in readme
+    assert "Entries `82–89` await review" in readme
+    assert "Entries `82–89` pending review" in readme
+    assert "`243` artefatos SHA-256" in readme_pt
+    assert "Entradas `82–89`" in readme_pt
+    assert "`213` automated checks" in bj
+    assert "`89` entradas" in bj
+    assert "Entradas `1–89`" in diary
+    assert "Entradas `82–89`" in diary

@@ -14,3 +14,4 @@
 - [ ] (`2026-12-27`, Entry `87`, `R11`) Verify mobile performance budget metrics (HTML KB, inline JS KB, infinite animations, `backdrop-filter`, `will-change`, `content-visibility: auto`, `prefers-reduced-motion`).
 - [ ] Verify PT/EN residue sweep (no `"1 periodos"`, `"mes -> year"`, or unlocalized labels) and zero fixed-seal content overlap on mobile.
 - [ ] (`2026-12-27`, Entry `88`, `R6/R10`) Always test `390px` Light theme with `transition: none` (avoid mid-transition dark-chip false readings) and always probe real `audit/harness-demo` (not `#operations/harness`) when visually capturing `#tab-harness`.
+- [ ] (`2026-12-28`, Entry `89`, `R7/R8/R10`) Always capture Light theme on `#thothWaveExplorer` (caught low-contrast bright `--thoth-yellow` on white!), check `320px/390px` SVG axis readability, verify `search` counter == rendered hits == API total, and probe XSS `#<img src=x onerror=...>` escaping with `0` executions.
