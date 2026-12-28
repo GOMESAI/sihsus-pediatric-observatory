@@ -340,8 +340,8 @@
           id: 'docs/build-journal',
           en: 'Build Journal & AI Provenance',
           pt: 'Diário de Construção & Uso de IA',
-          descEn: '1st-person diary (1–87), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
-          descPt: 'Diário em 1ª pessoa (1–87), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
+          descEn: '1st-person diary (1–88), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
+          descPt: 'Diário em 1ª pessoa (1–88), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
           lens: 'both',
           renderer: { type: 'custom', key: 'build-journal' },
           keywords: 'build journal provenance dio itau prompt engineering human in the loop icmje credit oneforma fiocruz a2'
@@ -562,6 +562,14 @@
     return isValidRoute(cleaned) ? cleaned : null;
   }
 
+  function parseRawHashRoute() {
+    const raw = (global.location && global.location.hash) || '';
+    if (!raw || raw === '#') return { raw: '', valid: true, route: null };
+    const cleaned = raw.replace(/^#\/?/, '').trim();
+    if (!cleaned) return { raw: '', valid: true, route: null };
+    return { raw: cleaned, valid: isValidRoute(cleaned), route: isValidRoute(cleaned) ? cleaned : null };
+  }
+
   function getBreadcrumbs(routeId, isEn) {
     const crumbs = [{ routeId: 'cover', label: isEn ? 'Cover' : 'Capa' }];
     if (routeId === 'cover' || !ROUTE_INDEX[routeId]) return crumbs;
@@ -607,6 +615,7 @@
     isValidRoute,
     resolveRoute,
     parseHashRoute,
+    parseRawHashRoute,
     getBreadcrumbs,
     mapLegacyTabToRoute: tabId => LEGACY_TAB_MAP[tabId] || 'overview/stack'
   };

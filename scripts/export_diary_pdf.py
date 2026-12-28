@@ -200,6 +200,9 @@ def _en_companion_block(entry_count: int) -> str:
         <tr><td><strong>Entry 83</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>P0 privacy blocker closure (<code>lt5_includes_zero = true</code>, full <code>[0, 4]</code> protection under <code>M1</code> + <code>M2</code>), disjoint <code>RACA_COR</code> blocks, <code>H1</code> historical exposure scope doc, cross-file closure (<code>MAAT-P0-01</code>, <code>MAAT-NEW-P0-01</code>, <code>MAAT-R3-P1-01</code>, <code>MAAT-R5-P1-01</code>), <code>DAX</code>/<code>model.bim</code> parity, and 6 blind audit rounds by <strong>Ma'at</strong> (zero raw <code>1–4</code> values; seal remains <code>IN DEVELOPMENT</code>).</td></tr>
         <tr><td><strong>Entry 84</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>Patch release <code>v5.7.1</code>: <code>?v=5.7.1</code> cache busting across all 14 CSS/JS assets + HTML revalidation meta tags, SSOT sync (<code>196</code> <code>pytest</code> checks, <code>#docs/build-journal</code> subtitle <code>1–84</code>), <code>CHANGELOG.md</code> <code>[5.7.1]</code>, and post-<code>b0706f2</code> green CI record (<code>CI #98</code>, <code>CodeQL #83</code>, <code>Pages #63</code>). Seal stays <code>IN DEVELOPMENT</code>.</td></tr>
         <tr><td><strong>Entry 85</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>Unified single niche component (Stage 0 <code>bdfa01f</code> + Stage 1 <code>ab83842</code> &rarr; merged into <code>main</code>): replaced duplicate Executive/Technical summary + Personalized Niche Menu with <code>#unifiedNicheSection</code> (reused on <code>overview/executive-summary</code>), fixed <code>WCAG 1.4.3</code> light-mode hover, <code>WCAG 2.5.3</code> Label in Name, AT-safe click guards, Niche A <code>tCav</code> wording, <code>379</code> duplicate CSS lines &amp; <code>12/12</code> local cache dirs cleaned, <code>prototypes/</code> sandbox retired, READMEs/cover refreshed. Verified <code>196 passed</code>, <code>7/7 gates</code>, Ma'at R2 <code>APPROVE STAGE 1</code>. Seal stays <code>IN DEVELOPMENT</code>.</td></tr>
+        <tr><td><strong>Entry 86</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>Desktop asymmetric layout (<code>&ge;1025px</code> / <code>&gt;1440px</code>), 3 clickable A/B/C <code>&lt;nav&gt;</code> chips, mobile-active GPU rotating COVID-19 SVG (<code>IntersectionObserver</code> + <code>visibilitychange</code> + reduced-motion stop), <code>.badge-indigo</code> dark/light AA fix, and permanent 5-gate Ma'at protocol (<code>c47cd54</code>). Seal stays <code>IN DEVELOPMENT</code>.</td></tr>
+        <tr><td><strong>Entry 87</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>Triad Reform Stage 1 (<code>87879f5</code>, local branch): judge self-indictments, Permanent Rules <code>R1–R12</code>, 9 senior subagent charters, single suppression authority <code>src/suppression_authority.py</code> v1.1.0 (coupled <code>M1+M2</code> solver, <code>105</code> justified / <code>0</code> unjustified / <code>0</code> false-in-proofs / <code>17</code> omitted occurrence rates), Study A <code>0–4 = 19</code> merge, R3 upper hatch lanes, and Ma'at-1 R1&rarr;R2&rarr;R3 closure (<code>PASS WITH NON-BLOCKING CAVEATS</code>). Seal stays <code>IN DEVELOPMENT</code>.</td></tr>
+        <tr><td><strong>Entry 88</strong> <em>(Pending review)</em></td><td>2026-12-27</td><td>Triad Reform Stage 2 (<code>feat/triad-reform-stage2-waves-r6-r9-r10</code>): saved Portuguese governance guide, rebuilt <code>scale='full'</code> (11/11/6 active points), unlocked verified safe monthly years (A <code>2025</code>, B all 11, C <code>2021/2022</code>) + quarterly aggregations, dynamic runtime Harness banner (<code>R9</code>), explicit escaped Not-Found route (<code>R10</code>), removed remaining <code>10%</code>/<code>14%</code> fake bars (<code>R3</code>), fixed CSV <code>basisStr</code> &amp; SSOT parity (<code>207</code> pytest / <code>241</code> artifacts). Seal stays <code>IN DEVELOPMENT</code>.</td></tr>
       </tbody>
     </table>
     <p><strong>Bilingual Glossary:</strong> <em>Entrada</em> = Entry &middot; <em>Registro original do autor</em> = Author's original log &middot; <em>Registro t&eacute;cnico verificado</em> = Verified technical record &middot; <em>Reconstru&ccedil;&atilde;o retrospectiva</em> = Retrospective reconstruction &middot; <em>Limita&ccedil;&atilde;o documental</em> = Documentary limitation &middot; <em>Interna&ccedil;&otilde;es</em> = Hospitalizations (AIH billing records, not unique patients) &middot; <em>Supress&atilde;o complementar (<code>supr.</code>)</em> = Complementary suppression preventing reconstruction of <code>&lt;5</code> cells.</p>
@@ -479,15 +482,20 @@ def export_diary_pdfs(lang: str = "both") -> dict[str, str]:
         for code, out_pdf in targets:
             hp = Path(td) / f"diary_{code}.html"
             hp.write_text(md_to_html(md_text, src_sha, lang=code), encoding="utf-8")
+            prof_dir = Path(td) / f"prof_{code}"
+            prof_dir.mkdir(parents=True, exist_ok=True)
             cmd = [
                 str(browser),
                 "--headless=new",
                 "--disable-gpu",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                f"--user-data-dir={prof_dir}",
                 "--no-pdf-header-footer",
                 f"--print-to-pdf={out_pdf}",
                 hp.as_uri(),
             ]
-            res = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=90)
+            res = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=180)
             if res.returncode != 0 or not out_pdf.exists():
                 raise RuntimeError(f"PDF_EXPORT_FAIL ({code}) rc={res.returncode}: {res.stderr}")
             pdf_sha = hashlib.sha256(out_pdf.read_bytes()).hexdigest()

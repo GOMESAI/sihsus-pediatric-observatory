@@ -59,8 +59,9 @@ def test_p0_small_cell_masking_and_honest_empty_state_and_safe_root() -> None:
     # Honest privacy empty state in explorer table
     assert "Individual child records are withheld in the public version for privacy protection" in html
 
-    # Root URL without hash always opens Cover
-    assert "const startRoute = hashRoute || 'cover';" in shell_js
+    # Root URL without hash always opens Cover; invalid #hash shows explicit Not-Found (R10)
+    assert "const startRoute = parsed.route || 'cover';" in shell_js
+    assert "navigateTo('not-found', { skipHashUpdate: true });" in shell_js
 
     # Chart count matches 8 (not 6)
     assert "Six color-coded analytical charts" not in nav_js

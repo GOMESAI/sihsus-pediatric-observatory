@@ -17,6 +17,7 @@
   let activePipelineIdx = 0;
   let guidedHarnessStep = 6;
   let customMonthlyMetric = 'chapter_v_aihs';
+  let invalidHashAttempt = '';
 
   const AGE_ORDER = ['< 1 year', '1 to 4 years', '5 to 9 years', '10 to 14 years', '15 to 17 years'];
   const AGE_COLORS = ['bar-cyan', 'bar-teal', 'bar-indigo', 'bar-amber', 'bar-violet'];
@@ -78,7 +79,10 @@
     if (!ctx) return;
     const nav = getNavState(ctx.state);
     const prevRoute = nav.activeRoute;
-    const nextRoute = global.WS_NAV_HELPERS.resolveRoute(routeId, 'cover');
+    const nextRoute = routeId === 'not-found'
+      ? 'not-found'
+      : global.WS_NAV_HELPERS.resolveRoute(routeId, 'cover');
+    if (nextRoute !== 'not-found') invalidHashAttempt = '';
 
     if (global.WS_SCROLL_MANAGER && prevRoute !== nextRoute) {
       global.WS_SCROLL_MANAGER.rememberScroll(prevRoute);
@@ -268,12 +272,12 @@
               });
               const isSup = isSupprLabel || isLt5Label || (v > 0 && v < 5) || (anyRowSup && v === 0);
               const vDisp = isSupprLabel ? (isEn ? 'suppr.' : 'supr.') : (isSup ? '<5' : String(v));
-              const h = isSup ? 14 : (row.status === 'VALIDATED' ? Math.max(8, Math.round((v / maxM) * 100)) : 6);
+              const h = isSup ? 0 : (row.status === 'VALIDATED' ? Math.max(8, Math.round((v / maxM) * 100)) : 6);
               const isPeak = !isSup && row.status === 'VALIDATED' && v === maxM;
               return `
                 <div class="month-mini-col" title="${esc(row.competency)}: ${esc(vDisp)} AIHs">
                   <span class="mono" style="font-size:10.5px; font-weight:700; color:${isPeak ? 'var(--viz-emerald)' : (isSup ? 'var(--muted)' : 'var(--text)')};">${esc(vDisp)}</span>
-                  <div class="month-mini-track"><div class="month-mini-bar ${isPeak ? 'peak' : ''}" style="height:${h}%;${isSup ? 'opacity:0.45; border-style:dashed;' : ''}"></div></div>
+                  <div class="month-mini-track">${isSup ? `<div class="r3-suppressed-col" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"></div>` : `<div class="month-mini-bar ${isPeak ? 'peak' : ''}" style="height:${h}%;"></div>`}</div>
                   <span class="month-mini-lbl mono">${esc(isEn ? row.shortEn : row.shortPt)}</span>
                 </div>
               `;
@@ -304,7 +308,7 @@
                 });
                 const cvSup = isSupprLabel || isLt5Label || (cvC > 0 && cvC < 5) || (anyAgeSup && cvC === 0);
                 const cvDisp = isSupprLabel ? (isEn ? 'suppr.' : 'supr.') : '&lt;5';
-                const cvBarW = cvSup ? 14 : Math.round((cvC / maxCapVAge) * 100);
+                const cvBarW = cvSup ? 0 : Math.round((cvC / maxCapVAge) * 100);
                 return `
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
@@ -312,7 +316,9 @@
                       <span class="mono">${allC.toLocaleString(isEn ? 'en-US' : 'pt-BR')} · Cap.V: ${cvSup ? `<span class="privacy-cell-suppressed">${cvDisp}</span>` : `<strong>${cvC}</strong> (${((cvC / Math.max(1, m.annualCapV)) * 100).toFixed(1)}%)`}</span>
                     </div>
                     <div class="bar-bg sm" style="margin-bottom:3px;"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${Math.round((allC / maxAllAge) * 100)}%; opacity:0.55;"></div></div>
-                    <div class="bar-bg sm"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${cvBarW}%;${cvSup ? 'opacity:0.45;' : ''}"></div></div>
+                    ${cvSup
+                      ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed — no magnitude bar shown' : 'Suprimido — sem barra de magnitude'}</span></div>`
+                      : `<div class="bar-bg sm"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${cvBarW}%;"></div></div>`}
                   </div>
                 `;
               }).join('')}
@@ -339,14 +345,16 @@
                 const pctTxt = (!sgSup && sg.pctOfChapterV !== null && sg.pctOfChapterV !== undefined)
                   ? ` (${isEn ? sg.pctOfChapterV : String(sg.pctOfChapterV).replace('.', ',')}%)`
                   : '';
-                const barW = sgSup ? 12 : Math.round((sgNum / Math.max(1, m.annualCapV)) * 100);
+                const barW = sgSup ? 0 : Math.round((sgNum / Math.max(1, m.annualCapV)) * 100);
                 return `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12px;">
                     <span>${esc(isEn ? sg.labelEn : sg.labelPt)}</span>
                     <strong class="mono">${esc(sgDisp)}${esc(pctTxt)}</strong>
                   </div>
-                  <div class="bar-bg sm"><div class="hbar-fill ${sg.subgroupKey === 'depressive_episodes' ? 'bar-indigo' : sg.subgroupKey === 'mood_disorders' ? 'bar-amber' : 'bar-teal'}" style="width:${barW}%;${sgSup ? 'opacity:0.45;' : ''}"></div></div>
+                  ${sgSup
+                    ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed — no magnitude bar shown' : 'Suprimido — sem barra de magnitude'}</span></div>`
+                    : `<div class="bar-bg sm"><div class="hbar-fill ${sg.subgroupKey === 'depressive_episodes' ? 'bar-indigo' : sg.subgroupKey === 'mood_disorders' ? 'bar-amber' : 'bar-teal'}" style="width:${barW}%;"></div></div>`}
                 </div>
               `; }).join('')}
             </div>
@@ -361,7 +369,7 @@
                 const cPct = (!cSup && c.pct !== null && c.pct !== undefined)
                   ? ` (${isEn ? c.pct : String(c.pct).replace('.', ',')}%)`
                   : '';
-                const cW = cSup ? 12 : Math.round((cNum / maxCat) * 100);
+                const cW = cSup ? 0 : Math.round((cNum / maxCat) * 100);
                 const isF01Alert = /^F0[0-3]/i.test(String(c.code || ''));
                 const alertHtml = isF01Alert
                   ? ` <span class="badge badge-warning" style="font-size:10px; padding:1px 6px;" title="${esc(isEn ? 'Age-diagnosis coding alert: F012 dementia billed in adolescents' : 'Alerta de codificação etária: demência F012 em adolescentes')}">⚠ ${isEn ? 'Coding alert (INCONSISTENCIA_PROVAVEL)' : 'Alerta codificação (INCONSISTENCIA_PROVAVEL)'}</span>`
@@ -371,7 +379,9 @@
                   <span><strong class="mono" style="color:var(--viz-cyan);">${esc(c.code)}</strong> · ${esc(isEn ? c.descEn : c.descPt)}${alertHtml}</span>
                   <span class="mono" style="white-space:nowrap;">${esc(cDisp)}${esc(cPct)}</span>
                 </div>
-                <div class="bar-bg sm"><div class="hbar-fill bar-cyan" style="width:${cW}%;${cSup ? 'opacity:0.45;' : ''}"></div></div>
+                ${cSup
+                  ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed — no magnitude bar shown' : 'Suprimido — sem barra de magnitude'}</span></div>`
+                  : `<div class="bar-bg sm"><div class="hbar-fill bar-cyan" style="width:${cW}%;"></div></div>`}
               `; }).join('')}
             </div>
           </div>
@@ -545,13 +555,12 @@
                     const vIsLabel = typeof rawV === 'string' && (rawV === '<5' || rawV === 'suppr.' || rawV === 'supr.');
                     const vSup = vIsLabel || (Number.isFinite(vNum) && vNum > 0 && vNum < 5);
                     const vTxt = vSup ? (rawV === 'suppr.' || rawV === 'supr.' ? (isEn ? 'suppr.' : 'supr.') : '<5') : String(Number.isFinite(vNum) ? vNum : 0);
-                    const hPct = vSup ? 14 : Math.max(8, Math.round(((Number.isFinite(vNum) ? vNum : 0) / maxYearCapV) * 100));
+                    const hPct = vSup ? 0 : Math.max(8, Math.round(((Number.isFinite(vNum) ? vNum : 0) / maxYearCapV) * 100));
                     const isPeak = !vSup && Number.isFinite(vNum) && vNum === maxYearCapV;
-                    const supStyle = vSup ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
                     return `
                       <div class="month-col" title="${yr.year}: ${vTxt} Cap. V (${yr.accepted_aihs} 0–17)">
                         <span class="month-val mono" style="font-size:10px; color:${isPeak ? 'var(--viz-emerald)' : 'var(--text)'};">${vTxt === '<5' ? '&lt;5' : esc(vTxt)}</span>
-                        <div class="month-bar-area"><div class="month-bar ${isPeak ? 'peak' : ''}" style="height:${hPct}%; ${supStyle}"></div></div>
+                        <div class="month-bar-area">${vSup ? `<div class="r3-suppressed-col" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"></div>` : `<div class="month-bar ${isPeak ? 'peak' : ''}" style="height:${hPct}%;"></div>`}</div>
                         <span class="month-lbl mono" style="font-size:10px;">${String(yr.year).slice(-2)}</span>
                       </div>
                     `;
@@ -586,7 +595,7 @@
                     : `${isEn ? Number(v).toFixed(1) : Number(v).toFixed(1).replace('.', ',')}%`;
                   const isRetSup = (flowD.in_munic_pct === null || flowD.in_munic_pct === undefined) && (flowD.in_munic_count === 'suppr.' || flowD.in_munic_count === 'supr.' || flowD.outside_munic_count === '<5');
                   const retTxt = isRetSup ? (isEn ? 'Aggregated (suppr.)' : 'Agregada (supr.)') : fmtFPct(flowD.in_munic_pct);
-                  const retW = isRetSup ? 14 : Math.max(0, Number(flowD.in_munic_pct || 0));
+                  const retW = isRetSup ? 0 : Math.max(0, Number(flowD.in_munic_pct || 0));
                   return `
                 <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
                   <div>
@@ -607,7 +616,9 @@
                   </div>
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:12px;"><span>${isEn ? 'Local Hospital Retention (MUNIC_MOV=314330)' : 'Retenção Local em Montes Claros (314330)'}</span><strong class="mono">${esc(retTxt)}</strong></div>
-                    <div class="bar-bg sm"><div class="hbar-fill bar-emerald" style="width:${retW}%;${isRetSup ? ' opacity:0.55; border:1px dashed var(--viz-emerald);' : ''}"></div></div>
+                    ${isRetSup
+                      ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed — no magnitude bar shown' : 'Suprimido — sem barra de magnitude'}</span></div>`
+                      : `<div class="bar-bg sm"><div class="hbar-fill bar-emerald" style="width:${retW}%;"></div></div>`}
                   </div>
                 </div>
                 <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
@@ -836,8 +847,8 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
-    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 201;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 239;
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 207;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 241;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -1629,8 +1640,7 @@
           ` : ''}
           <div style="display:flex; flex-direction:column; gap:9px;">
             ${spec.ageRows.map(r => {
-              const pct = r.suppressed ? 14 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
-              const supStyle = r.suppressed ? 'opacity:0.55; border:1px dashed var(--viz-amber); background:transparent;' : '';
+              const pct = r.suppressed ? 0 : (r.count > 0 ? Math.max(4, Math.round((r.count / maxAge) * 100)) : 0);
               const hasPct = r.pct !== null && r.pct !== undefined;
               const hasRate = r.rate100k !== null && r.rate100k !== undefined;
               const hasCi = r.ciLow !== null && r.ciLow !== undefined && r.ciHigh !== null && r.ciHigh !== undefined;
@@ -1646,7 +1656,9 @@
                     <span>${esc(r.lbl)}</span>
                     <span class="mono">${r.suppressed ? `<span class="privacy-cell-suppressed">${esc(fmtSup(r.display))}</span>` : `<strong>${esc(r.display)}</strong> AIHs${esc(extraMeta)}`}</span>
                   </div>
-                  <div class="bar-bg"><div class="hbar-fill ${r.suppressed ? '' : spec.barCls}" style="width:${pct}%; ${supStyle}"></div></div>
+                  ${r.suppressed
+                    ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed to protect small cells — no magnitude bar shown' : 'Suprimido para proteger pequenas células — sem barra de magnitude'}</span></div>`
+                    : `<div class="bar-bg"><div class="hbar-fill ${spec.barCls}" style="width:${pct}%;"></div></div>`}
                 </div>
               `;
             }).join('')}
@@ -1782,10 +1794,40 @@
     `;
   }
 
+  function renderNotFoundSection(ctx, rawHash) {
+    const { isEn, escapeHtml: esc } = ctx;
+    const safeHash = esc(String(rawHash || '').slice(0, 120));
+    return `
+      <div class="pub-shell">
+        <section class="pub-hero ws-neon-panel" id="wsNotFoundPage" role="alert" aria-live="assertive">
+          <p class="pub-kicker">${isEn ? 'Route Error · 404 Not Found' : 'Erro de Rota · 404 Não Encontrada'}</p>
+          <h2 class="pub-title">${isEn ? 'Page route not found' : 'Rota não encontrada'}</h2>
+          <p class="pub-lead">
+            ${isEn
+              ? `No observatory route matches <code style="background:var(--surface-alt); padding:2px 6px; border-radius:4px;">#${safeHash}</code>. Instead of redirecting silently, this page reports the invalid address explicitly.`
+              : `Nenhuma rota do observatório corresponde a <code style="background:var(--surface-alt); padding:2px 6px; border-radius:4px;">#${safeHash}</code>. Em vez de redirecionar silenciosamente, esta tela sinaliza o endereço inválido de forma explícita.`}
+          </p>
+          <div class="btn-row" style="margin-top:16px; justify-content:center;">
+            <button type="button" class="btn-primary" data-ws-route="cover">${isEn ? 'Back to Official Cover' : 'Voltar à Capa Oficial'}</button>
+            <button type="button" data-ws-route="overview/executive-summary">${isEn ? 'Executive Summary' : 'Resumo Executivo'}</button>
+            <button type="button" data-ws-route="research/niche-mental-health">${isEn ? 'Niche A · Mental Health' : 'Nicho A · Saúde Mental'}</button>
+            <button type="button" data-ws-route="research/niche-scorpionism">${isEn ? 'Niche B · Scorpionism' : 'Nicho B · Escorpionismo'}</button>
+            <button type="button" data-ws-route="research/niche-covid19">${isEn ? 'Niche C · COVID-19' : 'Nicho C · COVID-19'}</button>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
   function renderCustomDestination(ctx, routeId, mountEl) {
     const { isEn, escapeHtml: esc, snap } = ctx;
     const m = global.getSharedVerifiedMetrics(snap);
     const key = ((global.WS_ROUTE_INDEX[routeId] || {}).renderer || {}).key;
+
+    if (routeId === 'not-found') {
+      mountEl.innerHTML = renderNotFoundSection(ctx, invalidHashAttempt);
+      return;
+    }
 
     if (routeId === 'cover') {
       mountEl.innerHTML = renderCoverSection(ctx, m);
@@ -2056,7 +2098,7 @@
           <div class="sec-head">
             <div>
               <h2>${isEn ? 'Project Status & External Validation Progress' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
-              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (201 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (201 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
+              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (207 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (207 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED'}</span>
           </div>
@@ -2130,9 +2172,9 @@
                 const v = safeNumA(rawVal);
                 const isSup = isSuppr || rawVal === '<5' || (v > 0 && v < 5);
                 const vDisp = isSuppr ? (isEn ? 'suppr.' : 'supr.') : (isSup ? '<5' : String(v));
-                const h = isSup ? 14 : Math.max(8, Math.round((v / maxMA) * 100));
+                const h = isSup ? 0 : Math.max(8, Math.round((v / maxMA) * 100));
                 const isPk = !isSup && v === maxMA;
-                return `<div class="month-mini-col" title="${esc(row.competency)}: ${esc(vDisp)} AIHs"><span class="mono" style="font-size:10.5px; font-weight:700; color:${isPk ? 'var(--viz-emerald)' : 'var(--text)'};">${esc(vDisp)}</span><div class="month-mini-track"><div class="month-mini-bar ${isPk ? 'peak' : ''}" style="height:${h}%;${isSup ? 'opacity:0.45; border-style:dashed;' : ''}"></div></div><span class="month-mini-lbl mono">${esc(isEn ? row.shortEn : row.shortPt)}</span></div>`;
+                return `<div class="month-mini-col" title="${esc(row.competency)}: ${esc(vDisp)} AIHs"><span class="mono" style="font-size:10.5px; font-weight:700; color:${isPk ? 'var(--viz-emerald)' : 'var(--text)'};">${esc(vDisp)}</span><div class="month-mini-track">${isSup ? `<div class="r3-suppressed-col" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"></div>` : `<div class="month-mini-bar ${isPk ? 'peak' : ''}" style="height:${h}%;"></div>`}</div><span class="month-mini-lbl mono">${esc(isEn ? row.shortEn : row.shortPt)}</span></div>`;
               }).join('')}
             </div>
           </div>
@@ -2999,7 +3041,9 @@
     if (!ctx) return;
     const { isEn, escapeHtml: esc, state } = ctx;
     const nav = getNavState(state);
-    nav.activeRoute = global.WS_NAV_HELPERS.resolveRoute(nav.activeRoute, 'cover');
+    if (nav.activeRoute !== 'not-found') {
+      nav.activeRoute = global.WS_NAV_HELPERS.resolveRoute(nav.activeRoute, 'cover');
+    }
 
     const appEl = document.getElementById('wsAppShell');
     if (appEl) appEl.classList.toggle('sidebar-collapsed', Boolean(nav.sidebarCollapsed));
@@ -3640,25 +3684,53 @@
   });
 
   global.addEventListener('hashchange', () => {
-    const hashRoute = global.WS_NAV_HELPERS.parseHashRoute();
-    if (hashRoute) {
-      navigateTo(hashRoute, { skipHashUpdate: true });
+    const parsed = global.WS_NAV_HELPERS.parseRawHashRoute
+      ? global.WS_NAV_HELPERS.parseRawHashRoute()
+      : { raw: '', valid: true, route: global.WS_NAV_HELPERS.parseHashRoute() };
+    if (parsed.route) {
+      invalidHashAttempt = '';
+      navigateTo(parsed.route, { skipHashUpdate: true });
+    } else if (parsed.raw && !parsed.valid) {
+      invalidHashAttempt = parsed.raw;
+      navigateTo('not-found', { skipHashUpdate: true });
+    } else {
+      invalidHashAttempt = '';
+      navigateTo('cover', { skipHashUpdate: true });
     }
   });
 
   global.addEventListener('popstate', () => {
-    const hashRoute = global.WS_NAV_HELPERS.parseHashRoute();
-    navigateTo(hashRoute || 'cover', { skipHashUpdate: true });
+    const parsed = global.WS_NAV_HELPERS.parseRawHashRoute
+      ? global.WS_NAV_HELPERS.parseRawHashRoute()
+      : { raw: '', valid: true, route: global.WS_NAV_HELPERS.parseHashRoute() };
+    if (parsed.route) {
+      invalidHashAttempt = '';
+      navigateTo(parsed.route, { skipHashUpdate: true });
+    } else if (parsed.raw && !parsed.valid) {
+      invalidHashAttempt = parsed.raw;
+      navigateTo('not-found', { skipHashUpdate: true });
+    } else {
+      invalidHashAttempt = '';
+      navigateTo('cover', { skipHashUpdate: true });
+    }
   });
 
   function initWorkspaceFromUrlOrState() {
     const ctx = global.__getExperienceCtx ? global.__getExperienceCtx() : null;
     if (!ctx) return;
     const nav = getNavState(ctx.state);
-    const hashRoute = global.WS_NAV_HELPERS.parseHashRoute();
-    // Root URL without explicit #hash always opens official Cover (shared links never hijack visitors)
-    const startRoute = hashRoute || 'cover';
-    navigateTo(startRoute, { skipHashUpdate: !hashRoute });
+    const parsed = global.WS_NAV_HELPERS.parseRawHashRoute
+      ? global.WS_NAV_HELPERS.parseRawHashRoute()
+      : { raw: '', valid: true, route: global.WS_NAV_HELPERS.parseHashRoute() };
+    // Root URL without explicit #hash always opens official Cover; invalid #hash shows explicit Not-Found (R10)
+    if (parsed.raw && !parsed.valid) {
+      invalidHashAttempt = parsed.raw;
+      navigateTo('not-found', { skipHashUpdate: true });
+      return;
+    }
+    invalidHashAttempt = '';
+    const startRoute = parsed.route || 'cover';
+    navigateTo(startRoute, { skipHashUpdate: !parsed.route });
   }
 
   global.WS_NAV = {

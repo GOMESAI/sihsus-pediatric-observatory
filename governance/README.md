@@ -36,9 +36,9 @@ Learning only in prose is NOT learning. Every confirmed defect fixed in this rep
 - **Ma'at:** [`maat_privacy_auditor.md`](./subagents/maat_privacy_auditor.md) · [`maat_scientific_auditor.md`](./subagents/maat_scientific_auditor.md) · [`maat_ux_a11y_auditor.md`](./subagents/maat_ux_a11y_auditor.md)
 - **Thoth:** [`thoth_diary_keeper.md`](./subagents/thoth_diary_keeper.md) · [`thoth_evidence_publisher.md`](./subagents/thoth_evidence_publisher.md) · [`thoth_validation_liaison.md`](./subagents/thoth_validation_liaison.md)
 
-## Rules Index
+## Rules Index & Practical Guide
 
-See [`RULES.md`](./RULES.md) for the complete `R1–R12` permanent rule catalog with mechanical checks.
+See [`RULES.md`](./RULES.md) for the complete `R1–R12` permanent rule catalog with mechanical checks, and [`GOVERNANCE_GUIDE_PT_BR.md`](./GOVERNANCE_GUIDE_PT_BR.md) for the Portuguese operational hierarchy, role matrix, strengths/limits, and step-by-step execution flow.
 
 ## Reports Directory
 

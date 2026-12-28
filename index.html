@@ -344,7 +344,7 @@
         scheduleHeaders: ['Week / Stage', 'Engineering Focus', 'Stack', 'Planned Deliverables & Milestones'],
         scheduleRows: [
           { id: 'w1', label: 'Week 1', focus: 'Delimitation, Pilot & 12-Month Reference Config', tool: 'DATASUS · Python', meta: 'SIH/SUS dictionary, 10+3 fields, 2024 config & initial pilot baseline (later superseded by 132/132 CLI-gated series).' },
-          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 201 pytest tests.' },
+          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 207 pytest tests.' },
           { id: 'w3', label: 'Week 3 · Stage 2', focus: 'Month-by-Month Analytics & SQL Epidemiology', tool: 'SQL · Python', meta: 'Build sql/schema.sql, sql/epidemiological_queries.sql & src/annual_analytics.py: Jan–Dec peak, dominant age (15–17), F32/F329 ranking & IDENT audit.' },
           { id: 'w4', label: 'Week 4 · Stages 3 & 4', focus: 'BI Charts, Reproducibility, Security & Report', tool: 'Power BI · Streamlit · Report', meta: 'Integrate monthly chart & annual highlights in Panel/BI, publish docs/annual_2024_report.md, verify security-audit & SHA-256 manifest.' }
         ],
@@ -671,7 +671,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
           lead: 'Antes de qualquer conclusão quantitativa, todas as etapas devem verificar:',
           items: [
             '<strong>Delimitação clara:</strong> problema, população (0–17), território (Montes Claros/MG), período (2015–2025), fonte (SIH/SUS) e escopo apenas hospitalar.',
-            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (201 testes).',
+            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (207 testes).',
             '<strong>Rigor epidemiológico (Etapa 2):</strong> distinguir internações, AIHs (<code>IDENT</code>) e pacientes únicos; apurar evolução mês a mês, mês de pico, faixa etária dominante e CID-10 líder na faixa e no fechamento anual; nunca inferir tentativa de suicídio de <code>X60–X84</code>.',
             '<strong>BI, Segurança &amp; Integridade (Etapas 3 e 4):</strong> gráficos no Power BI e Painel Web, scanner estático defensivo (<code>security_guard.py</code>), manifesto SHA-256 (<code>PROJECT_INTEGRITY_MANIFEST.json</code>) e relatórios (<code>docs/annual_2024_report.md</code>) com limitações explícitas.'
           ]
@@ -708,7 +708,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         scheduleHeaders: ['Semana / Etapa', 'Foco de Engenharia', 'Stack', 'Entregáveis e Marcos Planejados'],
         scheduleRows: [
           { id: 'w1', label: 'Semana 1', focus: 'Delimitação, Piloto & Config 12 Meses', tool: 'DATASUS · Python', meta: 'Estudar SIH/SUS, validar 10+3 campos, configurar coorte anual 2024 em config/project_config.yaml e auditar 12/132 na matriz mantendo Modo 3 bloqueado.' },
-          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 201 testes pytest.' },
+          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 207 testes pytest.' },
           { id: 'w3', label: 'Semana 3 · Etapa 2', focus: 'Série Mensal, SQL & Fechamento Anual (AIHs)', tool: 'SQL · Python', meta: 'Estruturar sql/schema.sql, sql/epidemiological_queries.sql e src/annual_analytics.py: pico mensal, faixa dominante (15–17), F32/F329 e auditoria IDENT.' },
           { id: 'w4', label: 'Semana 4 · Etapas 3 e 4', focus: 'BI Mensal, Reprodutibilidade, Segurança & Relatório', tool: 'Power BI · Streamlit · Texto', meta: 'Integrar gráfico mês a mês e 4 destaques no Painel/BI, publicar docs/annual_2024_report.md, validar security-audit e manifesto SHA-256.' }
         ],
@@ -722,7 +722,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         routineBlocks: [
           { title: '1. Documentação Oficial & Arquitetura', pct: '35%', desc: 'Consultar dicionário do SIH/SUS, tabela CID-10 oficial e padrões de Python/SQL/Power BI atualizando docs/.' },
           { title: '2. Código, Modelagem SQL & Power BI', pct: '55%', desc: 'Desenvolver ETL Python + Pandas em src/, modelagem e consultas em sql/ e visuais no Power BI preservando dados brutos.' },
-          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (201 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
+          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (207 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
         ],
         rigorTitle: '🛡️ Lente de Rigor Epidemiológico',
         clearRigorBtn: 'Limpar checks',
@@ -782,12 +782,12 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         sourcesTitle: '📚 Fontes Oficiais & Stack Técnica',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Tabela Oficial CID-10', desc: 'Módulo de Morbidade Hospitalar (TabNet & Transferência de Arquivos <span class="mono">RD</span>) e tabelas CID-10 (DATASUS/OMS) para validar os 10 campos e cobertura de 2025.' },
-          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 201 testes automatizados (<span class="mono">pytest</span>).' },
+          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 207 testes automatizados (<span class="mono">pytest</span>).' },
           { title: 'SQLite Star Schema & Power BI (Etapa 2 e Etapa 3)', desc: 'Star Schema SQLite verificado (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) e pacote semântico Power BI (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Cola Rápida · Python, SQL, Pytest & Integridade',
         cheatSub: 'Comandos práticos e regras de ouro das Etapas 1 a 4:',
-        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (201 testes)
+        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (207 testes)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -1012,7 +1012,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           { id: 'w2-4', en: 'Apply strict 0–17 filter, create the 5 age strata, and map the 4 ICD-10 groups', pt: 'Aplicar filtro estrito de 0–17 anos, criar as 5 faixas etárias e os 4 grupos CID-10' },
           { id: 'w2-5', en: 'Document all cleaning rules & exclusion counts in docs/transformation_rules.md', pt: 'Documentar todas as regras de limpeza e contagens de exclusão em docs/transformation_rules.md' },
           { id: 'w2-6', en: 'Write and pass automated quality tests in tests/test_data_quality.py (pytest -v)', pt: 'Atualizar e aprovar testes automatizados em tests/test_data_quality.py (pytest -v)' },
-          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 201 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 201 testes pytest' }
+          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 207 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 207 testes pytest' }
         ]
       },
       {
@@ -2696,15 +2696,15 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               const rawV = m[metricKey];
               const sup = m.status === 'VALIDATED' && isSup(rawV);
               const vNum = typeof rawV === 'number' ? rawV : 0;
-              const pctH = m.status !== 'VALIDATED' ? 6 : (sup ? 14 : Math.max(8, Math.round((vNum / maxVal) * 100)));
+              const pctH = m.status !== 'VALIDATED' ? 6 : (sup ? 0 : Math.max(8, Math.round((vNum / maxVal) * 100)));
               const isPeak = m.status === 'VALIDATED' && !sup && vNum === maxVal && maxVal > 0;
-              const barCls = m.status !== 'VALIDATED' ? 'pending' : (sup ? 'pending' : (isPeak ? 'peak' : ''));
+              const barCls = m.status !== 'VALIDATED' ? 'pending' : (isPeak ? 'peak' : '');
               const dispVal = m.status !== 'VALIDATED' ? '—' : (sup ? (rawV === 'suppr.' ? (isEn ? 'suppr.' : 'supr.') : '<5') : vNum.toLocaleString(isEn ? 'en-US' : 'pt-BR'));
-              const tip = sup ? `${m.competency}: ${dispVal} (${isEn ? 'protected per LGPD/ECA' : 'protegido LGPD/ECA'})` : `${m.competency}: ${dispVal} AIHs (${m.status})`;
+              const tip = sup ? `${m.competency}: ${dispVal} (${isEn ? 'protected per LGPD/ECA; no magnitude bar shown' : 'protegido LGPD/ECA; sem barra de magnitude'})` : `${m.competency}: ${dispVal} AIHs (${m.status})`;
               return `
                 <div class="month-col" title="${escapeHtml(tip)}">
                   <span class="month-val mono">${escapeHtml(dispVal)}</span>
-                  <div class="month-bar-area"><div class="month-bar ${barCls}" style="height:${pctH}%"></div></div>
+                  <div class="month-bar-area">${sup ? `<div class="r3-suppressed-col" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"></div>` : `<div class="month-bar ${barCls}" style="height:${pctH}%"></div>`}</div>
                   <span class="month-lbl mono">${escapeHtml(isEn ? m.shortEn : m.shortPt)}</span>
                 </div>
               `;
@@ -3060,14 +3060,16 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                   ${curCfg.stages.map(([stLbl, stVal], idx) => {
                     const active = idx < simActiveCount;
                     const supSt = stVal === null || (typeof stVal === 'number' && stVal > 0 && stVal < 5);
-                    const barW = active ? (supSt ? 10 : Math.max(stVal > 0 ? 4 : 0, Math.round((Math.log10(stVal + 1) / Math.log10(stageRawMax + 1)) * 100))) : 0;
+                    const barW = active ? (supSt ? 0 : Math.max(stVal > 0 ? 4 : 0, Math.round((Math.log10(stVal + 1) / Math.log10(stageRawMax + 1)) * 100))) : 0;
                     return `
                       <div style="opacity:${active ? '1' : '0.4'};">
                         <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
                           <span>${escapeHtml(stLbl)}</span>
                           <span class="mono">${supSt ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `<strong>${fmtNum(stVal)}</strong>`} AIHs</span>
                         </div>
-                        <div class="bar-bg"><div class="hbar-fill ${supSt ? '' : curCfg.barCls}" style="width:${barW}%;${supSt ? ' background:rgba(148,163,184,0.45); border:1px dashed rgba(148,163,184,0.8);' : ''}"></div></div>
+                        ${supSt
+                          ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed to protect small cells — no magnitude bar shown' : 'Suprimido para proteger pequenas células — sem barra de magnitude'}</span></div>`
+                          : `<div class="bar-bg"><div class="hbar-fill ${curCfg.barCls}" style="width:${barW}%;"></div></div>`}
                       </div>
                     `;
                   }).join('')}
@@ -3085,7 +3087,9 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                       return `
                       <div>
                         <div style="display:flex; justify-content:space-between; font-size:11.5px;"><span>${escapeHtml(al)}</span><span class="mono">${supAge ? `<span class="privacy-cell-suppressed">${escapeHtml(supLbl)}</span>` : `<strong>${escapeHtml(ad)}</strong>`}</span></div>
-                        <div class="bar-bg"><div class="hbar-fill ${supAge ? '' : curCfg.barCls}" style="width:${supAge ? 10 : (av > 0 ? Math.max(5, Math.round((av / maxAgeMe) * 100)) : 0)}%;${supAge ? ' background:rgba(148,163,184,0.45); border:1px dashed rgba(148,163,184,0.8);' : ''}"></div></div>
+                        ${supAge
+                          ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed to protect small cells — no magnitude bar shown' : 'Suprimido para proteger pequenas células — sem barra de magnitude'}</span></div>`
+                          : `<div class="bar-bg"><div class="hbar-fill ${curCfg.barCls}" style="width:${av > 0 ? Math.max(5, Math.round((av / maxAgeMe) * 100)) : 0}%;"></div></div>`}
                       </div>
                     `; }).join('')}
                   </div>
@@ -3576,14 +3580,39 @@ python -m acquisition.cli sync-dashboard</pre>
                     : (opHarnessFeedback.code === 'scenario'
                       ? (isEn ? `Scenario switched to ${opHarnessScenario} at stage ${activeCutoff}/${maxOpStep}.` : `Cenário alterado para ${opHarnessScenario} na etapa ${activeCutoff}/${maxOpStep}.`)
                       : (isEn ? `Ready at stage ${activeCutoff}/${maxOpStep}. Use Step +1, Run All, or Reset.` : `Pronto na etapa ${activeCutoff}/${maxOpStep}. Use Avançar +1, Executar Todas ou Zerar.`)))));
+            const opPrivState = manifestObj.privacy_filter_applied
+              ? (isEn ? 'privacy filter applied' : 'filtro de privacidade aplicado')
+              : (isEn ? 'privacy filter NOT yet applied' : 'filtro de privacidade AINDA não aplicado');
+            const opBannerIsFinal = activeCutoff >= maxOpStep;
+            const opBannerFailed = sc.failAt >= 0 && activeCutoff > sc.failAt;
+            const opBannerBadge = activeCutoff === 0
+              ? 'badge-muted'
+              : (opBannerFailed
+                ? 'badge-rose'
+                : (!opBannerIsFinal
+                  ? 'badge-cyan'
+                  : (manifestObj.privacy_filter_applied ? sc.statusBadge : 'badge-warning')));
+            const opBannerNote = activeCutoff === 0
+              ? (isEn ? `Simulation idle (0/${maxOpStep} stages evaluated; ${opPrivState}). Use Step +1 or Run All.` : `Simulação parada (0/${maxOpStep} etapas avaliadas; ${opPrivState}). Use Avançar +1 ou Executar Todas.`)
+              : (opBannerFailed
+                ? (isEn ? sc.noteEn : sc.notePt)
+                : (!opBannerIsFinal
+                  ? (isEn
+                    ? `In progress: ${activeCutoff}/${maxOpStep} stages evaluated (${manifestObj.validation_status} · ${opPrivState}). Final PASS/FAIL is pending remaining stages.`
+                    : `Em execução: ${activeCutoff}/${maxOpStep} etapas avaliadas (${manifestObj.validation_status} · ${opPrivState}). Resultado final depende das etapas restantes.`)
+                  : (manifestObj.privacy_filter_applied
+                    ? (isEn ? sc.noteEn : sc.notePt)
+                    : (isEn
+                      ? `Completed ${activeCutoff}/${maxOpStep} stages without privacy gate applied (${opPrivState}).`
+                      : `Concluiu ${activeCutoff}/${maxOpStep} etapas sem filtro de privacidade aplicado (${opPrivState}).`))));
             return `
               <div class="btn-row" style="margin-bottom:10px;">
                 ${Object.entries(opScenarios).map(([k, info]) => `<button type="button" class="filter-btn ${opHarnessScenario === k ? 'active' : ''}" data-op-scenario="${k}">${escapeHtml(isEn ? info.lblEn : info.lblPt)}</button>`).join('')}
               </div>
               <div class="subcard" style="margin-bottom:12px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                  <span class="muted" style="color:var(--text);">${escapeHtml(isEn ? sc.noteEn : sc.notePt)}</span>
-                  <span class="badge ${sc.statusBadge} mono">${escapeHtml(manifestObj.validation_status)}</span>
+                  <span id="opBannerStatus" class="muted" style="color:var(--text);">${escapeHtml(opBannerNote)}</span>
+                  <span id="opBannerBadge" class="badge ${opBannerBadge} mono">${escapeHtml(manifestObj.validation_status)}</span>
                 </div>
                 <div class="btn-row" style="margin-top:10px; align-items:center;">
                   <button type="button" id="opNextStepBtn" class="btn-primary">${isEn ? 'Step +1 →' : 'Avançar +1 Etapa →'}</button>
@@ -4194,12 +4223,12 @@ python -m acquisition.cli sync-dashboard</pre>
                 ${histYr.map(y => {
                   const sup = isSupVal(y.chapter_v_aihs);
                   const v = typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0;
-                  const pctH = sup ? 14 : Math.max(8, Math.round((v / maxYrCv) * 100));
+                  const pctH = sup ? 0 : Math.max(8, Math.round((v / maxYrCv) * 100));
                   const isPk = !sup && v === maxYrCv;
                   return `
                     <div class="month-col" title="${y.year}: ${fmtNum(y.chapter_v_aihs)} Cap. V / ${fmtNum(y.accepted_aihs)} 0–17">
                       <span class="month-val mono">${analyticsMode === 'pct' ? fmtPct(y.chapter_v_share_pct, y.chapter_v_aihs) : fmtPub(y.chapter_v_aihs)}</span>
-                      <div class="month-bar-area"><div class="month-bar ${sup ? 'pending' : (isPk ? 'peak' : '')}" style="height:${pctH}%"></div></div>
+                      <div class="month-bar-area">${sup ? `<div class="r3-suppressed-col" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"></div>` : `<div class="month-bar ${isPk ? 'peak' : ''}" style="height:${pctH}%"></div>`}</div>
                       <span class="month-lbl mono">${y.year}</span>
                     </div>
                   `;
@@ -4450,14 +4479,16 @@ python -m acquisition.cli sync-dashboard</pre>
               ].map(item => {
                 const sup = isSupVal(item.cnt);
                 const pctStr = sup ? (isEn ? 'suppr.' : 'supr.') : fmtPct((Number(item.cnt) / totalRemaining) * 100);
-                const w = sup ? 10 : Math.round((Number(item.cnt) / totalRemaining) * 100);
+                const w = sup ? 0 : Math.round((Number(item.cnt) / totalRemaining) * 100);
                 return `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
                     <span>${escapeHtml(item.lbl)}</span>
                     <span class="mono">${analyticsMode === 'pct' ? `<strong>${escapeHtml(pctStr)}</strong> (${fmtPub(item.cnt)})` : `<strong>${fmtPub(item.cnt)}</strong> (${escapeHtml(pctStr)})`}</span>
                   </div>
-                  <div class="bar-bg sm"><div class="hbar-fill" style="width:${w}%; background:${sup ? 'rgba(148,163,184,0.5)' : item.cls};"></div></div>
+                  ${sup
+                    ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed to protect small cells — no magnitude bar shown' : 'Suprimido para proteger pequenas células — sem barra de magnitude'}</span></div>`
+                    : `<div class="bar-bg sm"><div class="hbar-fill" style="width:${w}%; background:${item.cls};"></div></div>`}
                 </div>
               `; }).join('')}
             </div>

@@ -13,3 +13,4 @@
 - [ ] (`2026-12-27`, Entry `87`, `R10`) Verify invalid `#hash` displays an explicit accessible Not-Found view; verify hero card and `.badge-indigo` AA contrast (`>=4.5:1`) in **both** Dark and Light themes (incl. `:hover`).
 - [ ] (`2026-12-27`, Entry `87`, `R11`) Verify mobile performance budget metrics (HTML KB, inline JS KB, infinite animations, `backdrop-filter`, `will-change`, `content-visibility: auto`, `prefers-reduced-motion`).
 - [ ] Verify PT/EN residue sweep (no `"1 periodos"`, `"mes -> year"`, or unlocalized labels) and zero fixed-seal content overlap on mobile.
+- [ ] (`2026-12-27`, Entry `88`, `R6/R10`) Always test `390px` Light theme with `transition: none` (avoid mid-transition dark-chip false readings) and always probe real `audit/harness-demo` (not `#operations/harness`) when visually capturing `#tab-harness`.

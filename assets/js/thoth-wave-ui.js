@@ -205,12 +205,56 @@
     };
   }
 
+  function monthSafetyForYear(niche, yr) {
+    const ms = (niche.monthly || []).filter(m => m.competency && m.competency.startsWith(yr + '-'));
+    if (ms.length === 12 && ms.every(m => Boolean(m.pre_pandemic))) return 'pre_pandemic';
+    if (ms.length === 12 && ms.every(m => !m.suppressed && !m.pre_pandemic)) return 'month';
+    const qs = (niche.quarterly || []).filter(q => q.quarter && q.quarter.startsWith(yr + '-'));
+    if (qs.length === 4 && qs.every(q => !q.suppressed && !q.pre_pandemic)) return 'quarter';
+    return 'year';
+  }
+
+  function safeMonthlyYears(niche) {
+    const years = Object.keys(niche.by_year || {}).sort();
+    return years.filter(y => monthSafetyForYear(niche, y) === 'month');
+  }
+
   function buildPoints(niche, st, isEn) {
     const years = Object.keys(niche.by_year).sort();
     if (st.scale === 'month') {
+      if (st.year !== 'ALL') {
+        const yrMode = monthSafetyForYear(niche, st.year);
+        if (yrMode === 'month' || yrMode === 'pre_pandemic') {
+          return (niche.monthly || [])
+            .filter(item => item.competency && item.competency.startsWith(st.year + '-'))
+            .filter(item => {
+              const mm = item.competency.slice(5, 7);
+              return mm >= st.monthFrom && mm <= st.monthTo;
+            })
+            .map(item => ({
+              label: item.competency,
+              count: item.count,
+              display: `${fmtS(item.display, isEn)} AIHs`,
+              suppressed: Boolean(item.suppressed),
+              prePandemic: Boolean(item.pre_pandemic),
+            }));
+        }
+        if (yrMode === 'quarter') {
+          return (niche.quarterly || [])
+            .filter(item => item.quarter && item.quarter.startsWith(st.year + '-') && quarterOverlaps(item.quarter, st.monthFrom, st.monthTo))
+            .map(item => ({
+              label: item.quarter,
+              count: item.count,
+              display: `${fmtS(item.display, isEn)} AIHs`,
+              suppressed: Boolean(item.suppressed),
+              prePandemic: Boolean(item.pre_pandemic),
+            }));
+        }
+      }
       if (niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'year') {
+        const isStudyC = Boolean(years.some(y => niche.by_year[y] && niche.by_year[y].structural_zero_pre_pandemic));
         return years
-          .filter(y => st.year === 'ALL' || y === st.year)
+          .filter(y => st.year === 'ALL' ? (!isStudyC || !niche.by_year[y].structural_zero_pre_pandemic) : y === st.year)
           .map(y => pointFromSlice(y, niche.by_year[y], st, isEn));
       }
       const useQuarter = niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'quarter';
@@ -235,17 +279,22 @@
         }));
     }
     if (st.scale === 'full') {
-      if (st.age !== 'ALL' && st.indicator === 'aih') {
-        const fpCell = (niche.full_period.age_strata || {})[st.age] || { count: 0, display: '0', suppressed: false };
-        return [{
-          label: '2015–2025',
-          count: fpCell.count,
-          display: `${fmtS(fpCell.display, isEn)} AIHs`,
-          suppressed: Boolean(fpCell.suppressed),
-          prePandemic: false,
-        }];
-      }
-      return [pointFromSlice('2015–2025', niche.full_period, st, isEn)];
+      // R6: Full-period mode displays the complete active annual series (never a collapsed 1-point stub)
+      const isStudyC = Boolean(years.some(y => niche.by_year[y] && niche.by_year[y].structural_zero_pre_pandemic));
+      const fullYears = isStudyC ? years.filter(y => !niche.by_year[y].structural_zero_pre_pandemic) : years;
+      return fullYears.map(y => {
+        if (st.age !== 'ALL' && st.indicator === 'aih') {
+          const cell = (niche.year_x_age.cells[y] || {})[st.age] || { count: 0, display: '0', suppressed: false };
+          return {
+            label: y,
+            count: cell.count,
+            display: `${fmtS(cell.display, isEn)} AIHs`,
+            suppressed: Boolean(cell.suppressed),
+            prePandemic: cell.status === 'structural_zero_pre_pandemic',
+          };
+        }
+        return pointFromSlice(y, niche.by_year[y], st, isEn);
+      });
     }
     const targetYears = st.year !== 'ALL' ? years.filter(y => y === st.year) : years;
     return targetYears.map(y => {
@@ -267,7 +316,7 @@
     const W = 720;
     const H = 180;
     const padL = 38;
-    const padR = 16;
+    const padR = 24;
     const laneTop = 18;
     const laneH = 14;
     const padT = 36;
@@ -321,15 +370,21 @@
       ? coords.filter(c => c.p.label === '2020' || c.p.label === '2020-03' || c.p.label === '2022' || c.p.label === '2022-01')
       : [];
     const hasLaneMarks = coords.some(c => c.p.suppressed || c.p.rateOmitted);
+    const allRateOmitted = points.length > 0 && points.every(p => p.rateOmitted);
 
     return `
       <svg class="ws-wave-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isEn ? 'Temporal hospitalization wave chart' : 'Gráfico de onda temporal de internações'}">
         ${hasLaneMarks ? `<rect x="${padL}" y="${laneTop}" width="${plotW}" height="${laneH}" rx="3" fill="rgba(250,204,21,0.06)" stroke="rgba(148,163,184,0.34)" stroke-dasharray="3 3" stroke-width="0.8" />` : ''}
         <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border-strong, #3b5384)" stroke-width="1" />
         <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--border-strong, #3b5384)" stroke-width="1" />
-        <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${Math.round(maxV * 10) / 10}</text>
-        <text x="${padL - 4}" y="${padT + plotH / 2 + 3}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${Math.round((maxV / 2) * 10) / 10}</text>
-        <text x="${padL - 4}" y="${padT + plotH}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">0</text>
+        ${allRateOmitted ? `
+          <text x="${padL - 10}" y="${laneTop + laneH / 2 + 3}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">—</text>
+          <text x="${padL + plotW / 2}" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" fill="var(--muted, #cbd5e1)">${isEn ? 'No annual resident rate published (occurrence basis ≠ resident denominator)' : 'Sem taxa anual residente publicada (base ocorrência ≠ denominador residente)'}</text>
+        ` : `
+          <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${Math.round(maxV * 10) / 10}</text>
+          <text x="${padL - 4}" y="${padT + plotH / 2 + 3}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${Math.round((maxV / 2) * 10) / 10}</text>
+          <text x="${padL - 4}" y="${padT + plotH}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">0</text>
+        `}
         ${markers.map(m => `
           <g aria-hidden="true">
             <line x1="${m.x}" y1="${padT}" x2="${m.x}" y2="${padT + plotH}" stroke="var(--thoth-yellow, #facc15)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
@@ -487,7 +542,10 @@
 
     const isAgeFiltered = st.age !== 'ALL';
     const isYearAggregatedMonth = st.scale === 'month' && niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'year';
-    if (isYearAggregatedMonth) {
+    const curMonthMode = (st.scale === 'month' && st.year !== 'ALL') ? monthSafetyForYear(niche, st.year) : null;
+    const safeMonthYrs = safeMonthlyYears(niche);
+    const hasSafeMonthlyRange = st.scale === 'month' && (curMonthMode === 'month' || curMonthMode === 'quarter' || curMonthMode === 'pre_pandemic' || !isYearAggregatedMonth);
+    if (isYearAggregatedMonth && !hasSafeMonthlyRange) {
       st.monthFrom = '01';
       st.monthTo = '12';
     }
@@ -495,7 +553,8 @@
       st.year = 'ALL';
     }
     const isMonthRangeFiltered = st.scale === 'month' && !isYearAggregatedMonth && (st.monthFrom !== '01' || st.monthTo !== '12');
-    const subTablesBlocked = isAgeFiltered || isMonthRangeFiltered;
+    const isSafeYearMonthRangeFiltered = st.scale === 'month' && isYearAggregatedMonth && (curMonthMode === 'month' || curMonthMode === 'quarter' || curMonthMode === 'pre_pandemic') && (st.monthFrom !== '01' || st.monthTo !== '12');
+    const subTablesBlocked = isAgeFiltered || isMonthRangeFiltered || isSafeYearMonthRangeFiltered;
     const blockedMsg = isAgeFiltered
       ? (isEn ? 'Not available for this filter combination (age-band slice)' : 'Indisponível para esta combinação de filtros (recorte por faixa etária)')
       : (isEn ? 'Not available for this filter combination (month-range slice)' : 'Indisponível para esta combinação de filtros (recorte de intervalo mensal)');
@@ -557,7 +616,7 @@
       filteredUniverseText = isEn
         ? `Age filter: ${st.age}`
         : `Filtro etário: ${STRATA_PT[st.age] || st.age}`;
-    } else if (isMonthRangeFiltered) {
+    } else if (isMonthRangeFiltered || isSafeYearMonthRangeFiltered) {
       const allSafe = points.length > 0 && points.every(p => !p.suppressed && p.count !== null);
       if (allSafe) {
         const sumM = points.reduce((acc, p) => acc + Number(p.count || 0), 0);
@@ -565,14 +624,18 @@
       } else {
         filteredNumeratorDisplay = isEn ? 'See monthly table' : 'Ver tabela mensal';
       }
-      filteredUniverseText = isEn
-        ? `Months ${st.monthFrom}–${st.monthTo}`
-        : `Meses ${st.monthFrom}–${st.monthTo}`;
+      filteredUniverseText = (curMonthMode === 'quarter' || (niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'quarter'))
+        ? (isEn
+          ? `Overlapping quarters: ${points.map(p => p.label).join(', ')} (range ${st.monthFrom}–${st.monthTo})`
+          : `Trimestres sobrepostos: ${points.map(p => p.label).join(', ')} (faixa ${st.monthFrom}–${st.monthTo})`)
+        : (isEn
+          ? `Months ${st.monthFrom}–${st.monthTo}`
+          : `Meses ${st.monthFrom}–${st.monthTo}`);
     }
     const cmpA = niche.by_year[st.cmpA];
     const cmpB = niche.by_year[st.cmpB];
     let cmpText = isEn ? 'Select two years to compare.' : 'Selecione dois anos para comparar.';
-    if (isMonthRangeFiltered) {
+    if (isMonthRangeFiltered || isSafeYearMonthRangeFiltered) {
       cmpText = blockedMsg;
     } else if (cmpA && cmpB) {
       const cellA = isAgeFiltered ? ((niche.year_x_age.cells[st.cmpA] || {})[st.age] || { count: null, display: 'supr.' }) : cmpA.total;
@@ -661,7 +724,7 @@
             </select>
           </label>
 
-          ${(st.scale === 'month' && !isYearAggregatedMonth) ? `
+          ${hasSafeMonthlyRange ? `
             <label style="font-size:12px; display:inline-flex; align-items:center; gap:4px;">
               <span class="muted">${isEn ? 'Months:' : 'Meses:'}</span>
               <select id="thothWaveMonthFromSel" aria-label="${isEn ? 'Start month' : 'Mês inicial'}" style="padding:4px 6px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);">
@@ -689,16 +752,41 @@
             </select>
           </label>
 
-          <button type="button" class="filter-btn ${st.playing ? 'active' : ''}" id="thothWavePlayBtn" ${reducedMotion ? `disabled title="${isEn ? 'Disabled by prefers-reduced-motion' : 'Desativado por prefers-reduced-motion'}"` : ''}>
+          <button type="button" class="filter-btn ${st.playing ? 'active' : ''}" id="thothWavePlayBtn" ${(reducedMotion || st.scale === 'full') ? `disabled style="opacity:0.45; cursor:not-allowed;" title="${isEn ? (st.scale === 'full' ? 'Static full-period series (switch to Year or Month to play wave)' : 'Disabled by prefers-reduced-motion') : (st.scale === 'full' ? 'Série completa estática (selecione Ano ou Mês para reproduzir)' : 'Desativado por prefers-reduced-motion')}"` : ''}>
             ${st.playing ? (isEn ? '⏸ Pause Wave' : '⏸ Pausar Onda') : (isEn ? '▶ Play Wave' : '▶ Reproduzir Onda')}
           </button>
         </div>
 
-        ${(st.scale === 'month' && niche.aggregated_for_privacy) ? `
+        ${(st.scale === 'full' && isStudyC) ? `
           <div class="ws-thoth-guardrail" style="margin-bottom:10px;">
             ${isEn
-              ? `<strong>Privacy Aggregation Active:</strong> Aggregated to protect small numbers (month → ${esc(niche.privacy_aggregation_level)}). Displaying ${niche.privacy_aggregation_level === 'year' ? 'annual' : 'quarterly'} series below.`
-              : `<strong>Agregação de Privacidade Ativa:</strong> Agregado para proteger números pequenos (mês → ${esc(niche.privacy_aggregation_level)}). Exibindo série ${niche.privacy_aggregation_level === 'year' ? 'anual' : 'trimestral'} segura abaixo.`}
+              ? '<strong>Active Period (2020–2025):</strong> Displaying the 6 active annual points. Years 2015–2019 are structural pre-pandemic zeros (excluded from active curve; never missing data).'
+              : '<strong>Período Ativo (2020–2025):</strong> Exibindo os 6 pontos anuais ativos. Os anos 2015–2019 são zeros estruturais pré-pandemia (fora da curva ativa; não representam ausência de dados).'}
+          </div>
+        ` : ''}
+
+        ${(st.scale === 'month' && niche.aggregated_for_privacy) ? `
+          <div class="ws-thoth-guardrail" style="margin-bottom:10px;">
+            ${curMonthMode === 'month'
+              ? (isEn
+                ? `<strong>Safe Monthly Series Active (${esc(st.year)}):</strong> All 12 months in ${esc(st.year)} meet ≥5 privacy criteria — displaying real monthly counts (AIH ≠ patient).`
+                : `<strong>Série Mensal Segura Ativa (${esc(st.year)}):</strong> Todos os 12 meses de ${esc(st.year)} atendem ao critério ≥5 — exibindo contagens mensais reais (AIH ≠ paciente).`)
+              : curMonthMode === 'quarter'
+                ? (isEn
+                  ? `<strong>Safe Quarterly Aggregation (${esc(st.year)}):</strong> Monthly cells in ${esc(st.year)} contain suppressed &lt;5 counts; displaying 4 safe quarters instead.${safeMonthYrs.length ? ` Full safe months available in:` : ''}`
+                  : `<strong>Agregação Trimestral Segura (${esc(st.year)}):</strong> Meses de ${esc(st.year)} contêm células &lt;5 suprimidas; exibindo 4 trimestres seguros.${safeMonthYrs.length ? ` Meses completos seguros disponíveis em:` : ''}`)
+                : curMonthMode === 'pre_pandemic'
+                  ? (isEn
+                    ? `<strong>Structural Pre-Pandemic Year (${esc(st.year)}):</strong> All 12 months are structural zero (before first COVID-19 case).${safeMonthYrs.length ? ` Active safe monthly years:` : ''}`
+                    : `<strong>Ano Estrutural Pré-Pandemia (${esc(st.year)}):</strong> Todos os 12 meses são zero estrutural (antes do primeiro caso de COVID-19).${safeMonthYrs.length ? ` Anos ativos com meses seguros:` : ''}`)
+                  : (st.year !== 'ALL'
+                    ? (isEn
+                      ? `<strong>Privacy Aggregation Active (${esc(st.year)}):</strong> ${esc(st.year)} contains suppressed monthly/quarterly cells — showing annual total instead.${safeMonthYrs.length ? ` Open real safe monthly series directly:` : ''}`
+                      : `<strong>Agregação de Privacidade Ativa (${esc(st.year)}):</strong> ${esc(st.year)} contém células mensais/trimestrais suprimidas — exibindo total anual.${safeMonthYrs.length ? ` Abrir série mensal real segura:` : ''}`)
+                    : (isEn
+                      ? `<strong>Privacy Aggregation Active:</strong> All-year view aggregates to ${esc(niche.privacy_aggregation_level)} to protect small cells (&lt;5).${safeMonthYrs.length ? ` Open real safe monthly series directly:` : ''}`
+                      : `<strong>Agregação de Privacidade Ativa:</strong> A visão geral agrega por ${niche.privacy_aggregation_level === 'year' ? 'ano' : 'trimestre'} para proteger pequenas células (&lt;5).${safeMonthYrs.length ? ` Abrir série mensal real segura:` : ''}`))}
+            ${(curMonthMode !== 'month' && safeMonthYrs.length) ? ` <span style="display:inline-flex; flex-wrap:wrap; gap:4px; margin-left:4px;">${safeMonthYrs.map(y => `<button type="button" class="filter-btn" style="padding:2px 8px; min-height:26px; font-size:11px;" data-wave-safe-year="${y}">${y}</button>`).join('')}</span>` : ''}
           </div>
         ` : ''}
 
@@ -706,7 +794,7 @@
           <div class="table-wrap" style="overflow-x:auto;">${renderWaveSvg(points, activeIdx, st, isEn, esc)}</div>
           <div id="thothWaveReadout" aria-live="polite" style="margin-top:8px; font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
             <span><strong style="color:var(--thoth-yellow, #facc15);">${esc(activePt.label)}</strong>: <strong class="mono">${esc(activePt.display)}</strong> ${activePt.ciLow !== null && activePt.ciLow !== undefined ? `(${ciLbl} ${fmtD(activePt.ciLow, isEn)}–${fmtD(activePt.ciHigh, isEn)})` : ''} ${activePt.prePandemic ? (isEn ? '(Pre-pandemic structural zero)' : '(Zero estrutural pré-pandemia)') : ''}</span>
-            <span class="muted">${isEn ? 'Unit: AIH (not patient)' : 'Unidade: AIH (não paciente)'}${st.indicator === 'rate' ? ` · ${isEn ? 'Yellow band = 95% CI' : 'Faixa amarela = IC 95%'}` : ''}</span>
+            <span class="muted">${isEn ? 'Unit: AIH (not patient)' : 'Unidade: AIH (não paciente)'}${(st.indicator === 'rate' && !(points.length > 0 && points.every(p => p.rateOmitted))) ? ` · ${isEn ? 'Yellow band = 95% CI' : 'Faixa amarela = IC 95%'}` : ''}</span>
           </div>
           ${st.monthResetNotice ? `<p class="muted" style="margin:6px 0 0; font-size:11.5px; color:var(--thoth-yellow, #facc15);">${isEn ? 'Monthly scale displays AIH volume for all ages 0–17y (previous rate/age filter reset).' : 'A escala mensal exibe volume de AIHs para todas as idades 0–17a (filtro anterior de taxa/faixa redefinido).'}</p>` : ''}
         </div>
@@ -726,7 +814,7 @@
         </div>
 
         <div class="ws-kpi-grid" style="margin-bottom:12px;">
-          <div class="kpi-tile"><p class="kpi-lbl">${isEn ? `Numerator (${st.year}${isAgeFiltered ? ` · ${st.age}` : ''})` : `Numerador (${st.year}${isAgeFiltered ? ` · ${STRATA_PT[st.age] || st.age}` : ''})`}</p><p class="kpi-num mono" id="thothKpiNumerator">${esc(filteredNumeratorDisplay)}</p><p class="muted">${esc(filteredUniverseText)}</p></div>
+          <div class="kpi-tile"><p class="kpi-lbl">${(() => { const yrLbl = st.year === 'ALL' ? (isStudyC ? '2020–2025' : (isEn ? 'All' : 'Todos')) : st.year; return isEn ? `Numerator (${yrLbl}${isAgeFiltered ? ` · ${st.age}` : ''})` : `Numerador (${yrLbl}${isAgeFiltered ? ` · ${STRATA_PT[st.age] || st.age}` : ''})`; })()}</p><p class="kpi-num mono" id="thothKpiNumerator">${esc(filteredNumeratorDisplay)}</p><p class="muted">${esc(filteredUniverseText)}</p></div>
           ${subTablesBlocked ? `
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'Proportion · Rate' : 'Proporção · Taxa'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
             <div class="kpi-tile"><p class="kpi-lbl">${isEn ? 'ICU · Death · Median LOS' : 'UTI · Óbito · Perm.'}</p><p class="muted" style="margin-top:6px; font-size:12px;">${esc(blockedMsg)}</p></div>
@@ -761,7 +849,7 @@
         ` : `
           <div class="grid-2" style="margin-bottom:12px; align-items:start;">
             <div class="subcard">
-              <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Sex & Residence→Occurrence Flow (${st.year})` : `Sexo & Fluxo Residência→Ocorrência (${st.year})`}</h4>
+              <h4 style="margin:0 0 8px; font-size:13px;">${(() => { const fYrLbl = st.year === 'ALL' ? (isStudyC ? '2020–2025' : (isEn ? 'All' : 'Todos')) : st.year; return isEn ? `Sex & Residence→Occurrence Flow (${fYrLbl})` : `Sexo & Fluxo Residência→Ocorrência (${fYrLbl})`; })()}</h4>
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                 <tbody>
                   <tr><td style="padding:4px 6px;">${isEn ? 'Male / Female / Unknown' : 'Masculino / Feminino / Ignorado'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.sex.male.display, isEn))} / ${esc(fmtS(slice.sex.female.display, isEn))} / ${esc(fmtS(slice.sex.unknown.display, isEn))}</td></tr>
@@ -799,7 +887,7 @@
         `}
 
         <details class="subcard" style="margin-bottom:12px;">
-          <summary style="cursor:pointer; font-weight:700; font-size:12.5px;">${isEn ? `Equivalent Accessible Wave Table (${points.length} periods)` : `Tabela Acessível Equivalente da Onda (${points.length} períodos)`}</summary>
+          <summary style="cursor:pointer; font-weight:700; font-size:12.5px;">${isEn ? `Equivalent Accessible Wave Table (${points.length} ${points.length === 1 ? 'period' : 'periods'})` : `Tabela Acessível Equivalente da Onda (${points.length} ${points.length === 1 ? 'período' : 'períodos'})`}</summary>
           <div style="overflow-x:auto; margin-top:8px;">
             <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
               <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Period' : 'Período'}</th><th style="text-align:right; padding:4px 6px;">${esc(indLabels[st.indicator])}</th>${st.indicator === 'rate' ? `<th style="text-align:right; padding:4px 6px;">${esc(ciLbl)}</th><th style="text-align:left; padding:4px 6px;">${isEn ? 'Denominator' : 'Denominador'}</th>` : ''}<th style="text-align:left; padding:4px 6px;">${isEn ? 'Status' : 'Estado'}</th></tr></thead>
@@ -975,6 +1063,22 @@
       });
     }
 
+    root.querySelectorAll('[data-wave-safe-year]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        st.scale = 'month';
+        st.year = btn.dataset.waveSafeYear;
+        st.indicator = 'aih';
+        st.age = 'ALL';
+        st.monthFrom = '01';
+        st.monthTo = '12';
+        st.playIdx = 0;
+        st.playing = false;
+        if (playTimer) { clearInterval(playTimer); playTimer = null; }
+        syncUrl(st);
+        rerenderFn();
+      });
+    });
+
     const mfSel = document.getElementById('thothWaveMonthFromSel');
     const mtSel = document.getElementById('thothWaveMonthToSel');
     if (mfSel) {
@@ -1108,9 +1212,11 @@
           'period,indicator,basis,numeric_value,value_display,ci95_low,ci95_high,suppressed,denominator_scope,suppression_rule,extraction_ref,version',
         ];
         const denomStr = studyId === 'study_a_pediatric_mh' ? 'IBGE_2022_MOC_97905' : 'IBGE_2022_MG_4517400';
-        const basisStr = studyId === 'study_a_pediatric_mh' ? 'resident_MOC_treated_in_MG' : (st.indicator === 'rate' && st.scale === 'full' ? 'resident_MG_treated_in_MG' : 'occurrence_in_MG');
         const relVer = (global.PROJECT_PROFILE_CONFIG && global.PROJECT_PROFILE_CONFIG.releaseVersion) || 'v5.7.1';
         pts.forEach(p => {
+          const basisStr = studyId === 'study_a_pediatric_mh'
+            ? 'resident_MOC_treated_in_MG'
+            : (p.rateOmitted ? 'omitted_occurrence_series' : 'occurrence_in_MG');
           const numVal = (!p.suppressed && p.count !== null && p.count !== undefined) ? String(p.count) : '';
           const ciL = (p.ciLow !== null && p.ciLow !== undefined) ? String(p.ciLow) : '';
           const ciH = (p.ciHigh !== null && p.ciHigh !== undefined) ? String(p.ciHigh) : '';

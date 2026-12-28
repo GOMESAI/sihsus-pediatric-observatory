@@ -736,10 +736,11 @@ def audit_built_artifacts(root: Path) -> Dict[str, Any]:
         violations.append({"rule": "R3", "code": "SM_SUPPRESSED_ON_ZERO_BASELINE", "detail": "renderSmallMultiples plots suppressed points at H - padY"})
     if "padT + plotH - 6" in wave_ui_js:
         violations.append({"rule": "R3", "code": "WAVE_SUPPRESSED_NEAR_ZERO_BASELINE", "detail": "renderWaveSvg plots suppressed/omitted points at padT + plotH - 6"})
-    if re.search(r"cvSup\s*\?\s*12\s*:", ws_js):
-        violations.append({"rule": "R3", "code": "FAKE_MAGNITUDE_BAR_12", "detail": "workspace-shell.js draws fixed 12% bar for suppressed band"})
-    if re.search(r"sSup\s*\?\s*14\s*:", html):
-        violations.append({"rule": "R3", "code": "FAKE_MAGNITUDE_BAR_14", "detail": "index.html Harness tab draws fixed 14% bar for suppressed band"})
+    # R3: Generic repo-wide gate blocking ANY fake fixed-width/height magnitude bar for suppressed cells (6..16%)
+    fake_bar_pat = re.compile(r"(?:sup|Sup|suppr|Suppr)\w*\s*\?\s*(?:6|8|10|12|14|15|16)\s*:")
+    for fname, content in (("index.html", html), ("workspace-shell.js", ws_js), ("thoth-wave-ui.js", wave_ui_js)):
+        for hit in fake_bar_pat.findall(content):
+            violations.append({"rule": "R3", "code": "FAKE_MAGNITUDE_BAR_GENERIC", "detail": f"{fname}: '{hit}' draws fake magnitude bar for suppressed cell"})
 
     # R4/R9: Justified complementary suppression check + strict invariant against false-pass entries
     just_report = build_justified_suppression_report(root)

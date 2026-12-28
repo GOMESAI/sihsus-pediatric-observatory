@@ -13,3 +13,4 @@
 - [ ] Verify `AIH ≠ patient`, `0–17` = *children and adolescents*, `X60–X84 ≠ confirmed suicide attempt`, `U07.1/U07.2 = 0`, and `2025-10..12` provisional caveats sit on the **same surface** as headline counts (`R8`).
 - [ ] (`2026-12-27`, Entry `87`, `R9`) Spot-check synthetic harness manifesto at `3/9` (`RUNNING`) — fail if any banner claims *"all 9 stages pass"* while `privacy_filter_applied: false` or `validation_status !== 'PASSED'`.
 - [ ] Verify intentional non-published occurrence rates (`by_year.rate_100k = null` in B/C) are labeled `omitted_occurrence_series` (not falsely presented as `<5` suppression).
+- [ ] (`2026-12-27`, Entry `88`, `R6/R9`) Confirm `scale='full'` shows `6` active points for C (`2020–2025`, pre-pandemic zeros distinct), safe monthly years (`A: 2025`, `C: 2021/2022`) contain zero `<5` values, and `#opBannerStatus` never displays premature PASS text while `privacy_filter_applied: false`.
