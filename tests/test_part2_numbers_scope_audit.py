@@ -149,7 +149,7 @@ def test_niche_parity_and_rate_scale_separation() -> None:
     assert "416 AIHs" in ws and "150 AIHs" in ws
 
     # B4: /10k and /100k equivalents & non-comparability warning
-    for tok in ("117.46/100k", "436.68/100k", "117,46/100 mil", "436,68/100 mil", "Scale: /10k (MOC)", "Base: /100 mil/ano (res. MG)"):
+    for tok in ("117.46/100k", "436.68/100k", "117,46/100 mil", "436,68/100 mil", "Scale: /100k (ref. /10k MOC)", "Base: /100 mil (ref. /10 mil MOC)", "Base: /100 mil/ano (res. MG)"):
         assert tok in ws, f"Missing scale clarity token in workspace-shell.js: {tok}"
     for tok in ("117,46", "436,68", "Equiv. `/100.000`", "Nota de escala"):
         assert tok in p1, f"Missing scale clarity token in SCIENTIFIC_REVALIDATION_P1.md: {tok}"

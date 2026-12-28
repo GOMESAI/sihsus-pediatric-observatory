@@ -837,7 +837,7 @@
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 196;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 222;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 224;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -1563,10 +1563,10 @@
     return `
       <div style="display:flex; flex-direction:column; gap:14px;">
         <section class="ws-niche-hero ${spec.accent}">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:14px;">
-            <div style="display:flex; align-items:center; gap:16px; min-width:0;">
+          <div class="ws-niche-hero-row">
+            <div class="ws-niche-hero-main">
               <div class="ws-niche-orb" style="width:68px; height:68px;" aria-hidden="true">${spec.iconHtml}</div>
-              <div>
+              <div class="ws-niche-hero-meta">
                 <div class="badges" style="margin-bottom:6px;">
                   <span class="badge ${isTech ? 'badge-indigo' : 'badge-cyan'}">${isTech ? (isEn ? 'TECHNICAL MODE' : 'MODO TÉCNICO') : (isEn ? 'EXECUTIVE MODE' : 'MODO EXECUTIVO')}</span>
                   <span class="badge ${spec.badgeCls} mono">${esc(spec.icdPill)}</span>
@@ -1577,7 +1577,7 @@
                 <p class="muted" style="margin:0; font-size:13px;">${esc(spec.codeLabel)} · ${esc(spec.territory)}</p>
               </div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <div class="ws-niche-hero-actions">
               <button type="button" class="ws-lens-inline-toggle" data-niche-lens-toggle="${isTech ? 'executive' : 'technical'}">
                 ${isTech ? (isEn ? 'Switch to Executive View' : 'Ver Modo Executivo') : (isEn ? 'Switch to Technical View' : 'Ver Modo Técnico')}
               </button>
@@ -1823,7 +1823,7 @@
               <button type="button" class="btn-primary" id="govPrintBtn">${isEn ? '🖨 Print / PDF (A4)' : '🖨 Imprimir / PDF (A4)'}</button>
             </div>
             <div class="ws-kpi-grid" style="margin-top:16px; position:relative;">
-              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Finding 1 · Mental Health (MOC 2024)' : 'Achado 1 · Saúde Mental (MOC 2024)'}</p><span class="badge badge-indigo mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /10k (MOC)' : 'Base: /10 mil (MOC)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '117.46 / 100k' : '117,46 / 100 mil'}</p><p class="muted">${isEn ? 'MOC res. treated in MG · =11.75/10k (CI95: 9.70–14.10/10k) · 15–17y: 43.67/10k (=436.68/100k)' : 'Res. MOC em MG · =11,75/10 mil (IC95: 9,70–14,10/10 mil) · 15–17a: 43,67/10 mil (=436,68/100 mil)'}</p></div>
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Finding 1 · Mental Health (MOC 2024)' : 'Achado 1 · Saúde Mental (MOC 2024)'}</p><span class="badge badge-indigo mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k (ref. /10k MOC)' : 'Base: /100 mil (ref. /10 mil MOC)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '117.46 / 100k' : '117,46 / 100 mil'}</p><p class="muted">${isEn ? 'MOC res. treated in MG · =11.75/10k (CI95: 9.70–14.10/10k) · 15–17y: 43.67/10k (=436.68/100k)' : 'Res. MOC em MG · =11,75/10 mil (IC95: 9,70–14,10/10 mil) · 15–17a: 43,67/10 mil (=436,68/100 mil)'}</p></div>
               <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'Finding 2 · Scorpionism (MG 2015–2025)' : 'Achado 2 · Escorpionismo (MG 2015–2025)'}</p><span class="badge badge-warning mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k/yr (MG res.)' : 'Base: /100 mil/ano (res. MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '11.04 / 100k/yr' : '11,04 / 100 mil/ano'}</p><p class="muted">${isEn ? 'MG res. treated in MG (n=5,485) · 11y cum. 121.42/100k (CI95: 118.23–124.68) · 2024 occ.: 416 AIHs' : 'Res. MG em MG (n=5.485) · acum. 11a: 121,42/100 mil (IC95: 118,23–124,68) · ocorr. 2024: 416 AIHs'}</p></div>
               <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'Finding 3 · COVID-19 (MG 2020–2025)' : 'Achado 3 · COVID-19 (MG 2020–2025)'}</p><span class="badge badge-teal mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k/yr (MG res.)' : 'Base: /100 mil/ano (res. MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '14.64 / 100k/yr' : '14,64 / 100 mil/ano'}</p><p class="muted">${isEn ? 'MG res. treated in MG (n=3,967) · 6y cum. 87.82/100k (CI95: 85.10–90.59) · 2024 occ.: 150 AIHs' : 'Res. MG em MG (n=3.967) · acum. 6a: 87,82/100 mil (IC95: 85,10–90,59) · ocorr. 2024: 150 AIHs'}</p></div>
               <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Denominator Source' : 'Fonte do Denominador'}</p><p class="kpi-num mono" style="font-size:18px;">IBGE 2022</p><p class="muted">${isEn ? 'MOC 97,905 · MG 4,517,400 (0–17y)' : 'MOC 97.905 · MG 4.517.400 (0–17a)'}</p></div>
@@ -3112,6 +3112,11 @@
             </div>
             <p class="ws-page-header-desc">${esc(isEn ? routeMeta.descEn : routeMeta.descPt)}</p>
           </div>
+          <aside class="ws-page-header-aside" aria-label="${isEn ? 'Scope guardrail' : 'Parâmetro de escopo'}">
+            <span class="ws-pha-k">${isEn ? 'Strict scope' : 'Escopo estrito'}</span>
+            <strong class="mono">${isEn ? '0–17y · AIH ≠ patient' : '0–17a · AIH ≠ paciente'}</strong>
+            <span class="ws-pha-s mono">DATASUS 2015–2025 · &lt;5</span>
+          </aside>
         `;
       }
     }
@@ -3193,7 +3198,7 @@
           en.target.dataset.icoOffscreen = en.isIntersecting ? 'false' : 'true';
         });
       }, { rootMargin: '60px 0px' });
-      document.querySelectorAll('.ico-slow-spin, .ico-scorpion-tail, .ico-synapse-flow').forEach(el => {
+      document.querySelectorAll('.ico-slow-spin, .ico-scorpion-tail, .ico-synapse-flow, .ico-shield-glow, .ico-pulse-node').forEach(el => {
         const host = el.closest('svg') || el;
         host.dataset.icoOffscreen = 'false';
         io.observe(host);

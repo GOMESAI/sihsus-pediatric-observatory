@@ -112,8 +112,8 @@
         },
         {
           id: 'research/niche-covid19',
-          en: 'C · COVID-19 (B34.2 / U07.1)',
-          pt: 'C · COVID-19 (B34.2 / U07.1)',
+          en: 'C · COVID-19 (B34.2 · U07.1/U07.2)',
+          pt: 'C · COVID-19 (B34.2 · U07.1/U07.2)',
           descEn: 'Isolated Study C (0–17y, MG statewide): B34.2 COVID-19 & WHO U07.1/U07.2 audit (2020–2025 active · 72/72m · 2015–2019=0 control).',
           descPt: 'Estudo C isolado (0–17a, MG estadual): B34.2 COVID-19 & auditoria U07.1/U07.2 (janela ativa 2020–2025 · 72/72m · 2015–2019=0 controle).',
           lens: 'both',
@@ -340,8 +340,8 @@
           id: 'docs/build-journal',
           en: 'Build Journal & AI Provenance',
           pt: 'Diário de Construção & Uso de IA',
-          descEn: '1st-person diary (1–85), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
-          descPt: 'Diário em 1ª pessoa (1–85), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
+          descEn: '1st-person diary (1–86), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
+          descPt: 'Diário em 1ª pessoa (1–86), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
           lens: 'both',
           renderer: { type: 'custom', key: 'build-journal' },
           keywords: 'build journal provenance dio itau prompt engineering human in the loop icmje credit oneforma fiocruz a2'
