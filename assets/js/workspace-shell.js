@@ -836,8 +836,8 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
-    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 196;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 224;
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 201;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 239;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -2056,7 +2056,7 @@
           <div class="sec-head">
             <div>
               <h2>${isEn ? 'Project Status & External Validation Progress' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
-              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (196 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (196 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
+              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (201 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (201 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED'}</span>
           </div>
@@ -2160,6 +2160,7 @@
       const maxAllA = Math.max(1, ...AGE_ORDER.map(a => safeNumD(m.annualAgeTotalsAll[a])));
       const maxCvA = Math.max(1, ...AGE_ORDER.map(a => safeNumD((m.annualAgeTotalsCapV || {})[a])));
       const histAgeAll = ((m.histEpidemio || {}).chapter_v_by_age || {}).age_totals || {};
+      const histMerged04 = (((m.histEpidemio || {}).chapter_v_by_age || {}).merged_bands || {})['0 to 4 years'];
       const semBlocks = (((m.histEpidemio || {}).cid10_semantic || {}).blocks_summary) || [];
       const dispCellD = c => {
         if (c && typeof c === 'object') {
@@ -2194,15 +2195,17 @@
                 </tbody>
               </table>
             </div>
-            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+            <p class="muted" style="margin:12px 0 6px; font-size:11.5px;">${isEn ? 'Bar scale note: Top faded bar scales to 2024 All 0–17 maximum; bottom solid bar scales independently to 2024 Chapter V maximum. Compare exact counts in the table above.' : 'Nota de escala das barras: Barra superior translúcida usa o máximo de 2024 Geral 0–17; barra inferior sólida usa o máximo de 2024 Cap. V (escalas independentes). Compare valores exatos na tabela acima.'}</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
               ${AGE_ORDER.map((a, idx) => {
                 const allN = safeNumD(m.annualAgeTotalsAll[a]);
                 const rawCv = (m.annualAgeTotalsCapV || {})[a];
                 const cvN = safeNumD(rawCv);
                 const cvSup = rawCv === '<5' || rawCv === 'suppr.' || rawCv === 'supr.' || (cvN > 0 && cvN < 5);
-                return `<div><div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;"><span>${esc(isEn ? a : AGE_PT[a])}</span><span class="mono">${allN.toLocaleString(locD)} / Cap.V: ${cvSup ? (isEn ? 'suppr.' : 'supr.') : cvN.toLocaleString(locD)}</span></div><div class="bar-bg sm" style="margin-bottom:2px;"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${Math.round((allN / maxAllA) * 100)}%; opacity:0.5;"></div></div><div class="bar-bg sm"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${cvSup ? 12 : Math.round((cvN / maxCvA) * 100)}%;"></div></div></div>`;
+                return `<div><div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;"><span>${esc(isEn ? a : AGE_PT[a])}</span><span class="mono">${allN.toLocaleString(locD)} / Cap.V: ${cvSup ? (isEn ? 'suppr.' : 'supr.') : cvN.toLocaleString(locD)}</span></div><div class="bar-bg sm" style="margin-bottom:2px;"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${Math.round((allN / maxAllA) * 100)}%; opacity:0.5;"></div></div>${cvSup ? `<div class="r3-suppressed-lane" role="img" aria-label="${isEn ? 'suppressed to protect small cells (no magnitude shown)' : 'suprimido para proteger pequenas células (sem magnitude)'}"><span>${isEn ? 'Suppressed to protect small cells — no magnitude bar shown' : 'Suprimido para proteger pequenas células — sem barra de magnitude'}</span></div>` : `<div class="bar-bg sm"><div class="hbar-fill ${AGE_COLORS[idx]}" style="width:${Math.round((cvN / maxCvA) * 100)}%;"></div></div>`}</div>`;
               }).join('')}
             </div>
+            ${histMerged04 != null ? `<p class="muted" style="margin:10px 0 0; font-size:11.5px;">${isEn ? `Safe merged band (2015–2025 Cap. V · R1/R5): <strong>0 to 4 years = ${esc(String(histMerged04))} AIHs</strong> (reconciles with 29 + 227 + 440 = 715; individual &lt;1y and 1–4y bands stay merged across all surfaces).` : `Faixa agregada segura (2015–2025 Cap. V · R1/R5): <strong>0 a 4 anos = ${esc(String(histMerged04))} AIHs</strong> (reconcilia com 29 + 227 + 440 = 715; &lt;1a e 1–4a permanecem agregadas em todas as superfícies).`}</p>` : ''}
           </div>
 
           ${semBlocks.length ? `

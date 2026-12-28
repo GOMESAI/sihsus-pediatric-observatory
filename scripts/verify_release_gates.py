@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
 from acquisition.services.security_guard import PIPELINE_RELEASE_VERSION, audit_repository_security
 from src.audit_inventory import VERSION as INVENTORY_VERSION
 from src.privacy_filter import audit_public_artifact_privacy, find_global_snapshot_leaks, find_interval_leaks
+from src.suppression_authority import audit_built_artifacts
 
 IGNORE_DIRS = {".git", "data", "logs", "__pycache__", ".venv", "venv", ".pytest_cache", "node_modules"}
 
@@ -225,6 +226,12 @@ def check_small_cell_and_derivation(root: Path) -> list[str]:
                 _scan_json_lt5(json.loads(jp.read_text(encoding="utf-8")), str(jp.relative_to(root)))
             except Exception as exc:
                 errs.append(f"Invalid JSON in {jp.relative_to(root)}: {exc}")
+
+    # R1/R2/R3/R4/R5/R7: Single Suppression Authority audit across ALL built client artifacts
+    if (root / "assets/js/thoth-wave-data.js").is_file() and (root / "assets/js/bc-series-data.js").is_file():
+        sa_audit = audit_built_artifacts(root)
+        for v in sa_audit.get("violations", []):
+            errs.append(f"SuppressionAuthority [{v['rule']}:{v['code']}]: {v['detail']}")
 
     # Verify fail-closed diary PDF safety gate and bilingual PDF exports
     from scripts.export_diary_pdf import audit_diary_safety

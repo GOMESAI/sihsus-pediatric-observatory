@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1.0",
+  "producer": "Ptah Subagent 2 (Suppression Engineer) — src/suppression_authority.py",
+  "verifier": "Ma'at Subagent 1 (Privacy Auditor) — independent re-run required",
+  "passed": true,
+  "violation_count": 0,
+  "violations": [],
+  "coupled_solver_m1_m2": "passed",
+  "merged_subband_feasible_bounds": {
+    "M1": {
+      "< 1 year": [
+        0,
+        14
+      ],
+      "1 to 4 years": [
+        5,
+        19
+      ]
+    },
+    "M2": {
+      "< 1 year": [
+        5,
+        14
+      ],
+      "1 to 4 years": [
+        5,
+        14
+      ]
+    }
+  },
+  "justified_suppression_summary": {
+    "justified_count": 105,
+    "unjustified_count": 0,
+    "omitted_occurrence_rate_count": 17
+  },
+  "reconciliation_r7": {
+    "study_a_pediatric_mh": 715,
+    "study_b_scorpionism": 5515,
+    "study_c_covid19": 3992
+  }
+}

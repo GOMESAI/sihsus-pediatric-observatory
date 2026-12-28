@@ -970,6 +970,39 @@ def run_thoth_wave_engine(
         a_wave["by_year"][y_k]["raca_completeness_pct"] = None
         a_wave["by_year"][y_k]["raca_cor_aggregated_to"] = "2015-2025"
     a_wave["residence_x_occurrence"] = build_moc_residence_occurrence_summary(a_res_df, a_occ_df, a_res_audit, a_occ_audit)
+    # R1/R2/R5 canonical sync: merge Study A full-period '< 1 year' + '1 to 4 years' into safe '0 to 4 years' band
+    # so thoth-wave-data.js matches DEFAULT_HARNESS_SNAPSHOT and blocks cross-surface split-band contradiction.
+    _sa_fp_age = a_wave["full_period"]["age_strata"]
+    _sa_0_4_n = int((a_res_df["FAIXA_ETARIA"].isin(["< 1 year", "1 to 4 years"])).sum())
+    _sa_merge_note = (
+        f"Merged into safe 0–4 years band (n={_sa_0_4_n}) to match DEFAULT_HARNESS_SNAPSHOT "
+        "and eliminate cross-surface contradiction (R1/R2/R5)."
+    )
+    if _sa_0_4_n >= 5:
+        for _b in ("< 1 year", "1 to 4 years"):
+            _sa_merged_entry = {
+                "count": None,
+                "display": "suppr.",
+                "suppressed": True,
+                "state": "MERGED_TO_SAFE_BAND",
+                "merged_into": "0 to 4 years",
+                "merged_display": str(_sa_0_4_n),
+                "justification": _sa_merge_note,
+            }
+            _sa_fp_age[_b] = dict(_sa_merged_entry)
+            a_wave["year_x_age"]["col_totals"][_b] = dict(_sa_merged_entry)
+        a_wave["full_period"]["age_strata_merged"] = {
+            "0 to 4 years": {
+                "count": _sa_0_4_n,
+                "display": str(_sa_0_4_n),
+                "suppressed": False,
+                "state": "VALUE",
+                "merged_from": ["< 1 year", "1 to 4 years"],
+            },
+            "5 to 9 years": {**_sa_fp_age["5 to 9 years"], "state": "VALUE"},
+            "10 to 14 years": {**_sa_fp_age["10 to 14 years"], "state": "VALUE"},
+            "15 to 17 years": {**_sa_fp_age["15 to 17 years"], "state": "VALUE"},
+        }
 
     b_wave = _build_niche_wave(b_df, mg_occ_univ_yr, pop_mg, active_years_span=11, resident_mg_only_rates=True, series_basis="occurrence_in_MG")
     b_raca_blocks, b_raca_full = _build_raca_cor_blocks(b_df, "B")
