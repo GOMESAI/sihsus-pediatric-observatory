@@ -837,7 +837,7 @@
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 196;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 222;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 224;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -1175,23 +1175,65 @@
           <span class="badge ${isTech ? 'badge-indigo' : 'badge-cyan'}">${isTech ? (isEn ? 'ACTIVE: TECHNICAL' : 'ATIVO: TÉCNICO') : (isEn ? 'ACTIVE: EXECUTIVE' : 'ATIVO: EXECUTIVO')}</span>
         </div>
 
-        <h1 class="ws-cover-title">${titleHtml}</h1>
-        <p class="ws-cover-sub">${esc(isTech
-          ? (isEn ? cfg.subtitleEn : cfg.subtitlePt)
-          : (isEn
-            ? 'Clear, verified public data in pediatric public health on hospital admissions of children and adolescents in Brazil’s SUS — strict ages 0–17, with rigorous child-privacy protection and transparent methodological limits.'
-            : 'Dados públicos verificados e claros em saúde pediátrica sobre internações hospitalares de crianças e adolescentes no SUS — faixa estrita de 0 a 17 anos, com proteção rigorosa da privacidade infantil e limites metodológicos transparentes.'))}</p>
-        <p class="ws-cover-prose">
-          ${isEn
-            ? 'A Mental Health — Montes Claros · B Scorpionism — MG · C COVID-19 — MG · 2015–2025 · strict 0–17 years (one official DATASUS/SIH-SUS repository, zero mixed denominators).'
-            : 'A Saúde Mental — Montes Claros · B Escorpionismo — MG · C COVID-19 — MG · 2015–2025 · recorte estrito de 0 a 17 anos (mesmo repositório oficial DATASUS/SIH-SUS, sem misturar denominadores).'}
-        </p>
+        <div class="ws-cover-desktop-grid">
+          <div class="ws-cover-primary">
+            <h1 class="ws-cover-title">${titleHtml}</h1>
+            <p class="ws-cover-sub">${esc(isTech
+              ? (isEn ? cfg.subtitleEn : cfg.subtitlePt)
+              : (isEn
+                ? 'Clear, verified public data in pediatric public health on hospital admissions of children and adolescents in Brazil’s SUS — strict ages 0–17, with rigorous child-privacy protection and transparent methodological limits.'
+                : 'Dados públicos verificados e claros em saúde pediátrica sobre internações hospitalares de crianças e adolescentes no SUS — faixa estrita de 0 a 17 anos, com proteção rigorosa da privacidade infantil e limites metodológicos transparentes.'))}</p>
 
-        <div class="ws-cover-quick-actions" role="navigation" aria-label="${isEn ? 'Quick audience shortcuts' : 'Atalhos rápidos por público'}">
-          <button type="button" class="ws-quick-pill is-cyan" data-ws-route="overview/executive-summary">📘 ${isEn ? 'Executive Summary' : 'Resumo Executivo'}</button>
-          <button type="button" class="ws-quick-pill is-indigo" data-ws-route="overview/government-brief">🏛 ${isEn ? 'Government Brief (<60s)' : 'Resumo para Governo (<60s)'}</button>
-          <button type="button" class="ws-quick-pill is-emerald" data-ws-route="overview/public-plain">👨‍👩‍👧 ${isEn ? 'For Families & Public' : 'Para Famílias e Público'}</button>
-          <button type="button" class="ws-quick-pill is-cyan" data-scroll-target="unifiedNicheSection">🧭 ${isEn ? 'Explore Niches A · B · C ↓' : 'Explorar Nichos A · B · C ↓'}</button>
+            <nav class="ws-niche-chip-group" aria-label="${isEn ? 'Research niches and geographic scopes' : 'Nichos de pesquisa e escopos geográficos'}">
+              <div class="ws-niche-chips">
+                <a class="ws-niche-chip is-a" href="#unifiedNicheSection" data-chip-focus="A">
+                  <span class="ws-chip-letter" aria-hidden="true">A</span>
+                  <span class="ws-chip-text">${isEn ? 'Mental Health' : 'Saúde Mental'}</span>
+                  <span class="ws-chip-scope">${isEn ? 'Montes Claros/MG' : 'Montes Claros/MG'}</span>
+                </a>
+                <a class="ws-niche-chip is-b" href="#unifiedNicheSection" data-chip-focus="B">
+                  <span class="ws-chip-letter" aria-hidden="true">B</span>
+                  <span class="ws-chip-text">${isEn ? 'Scorpionism' : 'Escorpionismo'}</span>
+                  <span class="ws-chip-scope">Minas Gerais</span>
+                </a>
+                <a class="ws-niche-chip is-c" href="#unifiedNicheSection" data-chip-focus="C">
+                  <span class="ws-chip-letter" aria-hidden="true">C</span>
+                  <span class="ws-chip-text">COVID-19</span>
+                  <span class="ws-chip-scope">Minas Gerais</span>
+                </a>
+              </div>
+              <p class="ws-niche-shared-note">
+                ${isEn
+                  ? '2015–2025 · strict 0–17 age band · same official DATASUS/SIH-SUS repository · denominators never mixed'
+                  : '2015–2025 · faixa estrita de 0 a 17 anos · mesmo repositório oficial DATASUS/SIH-SUS · denominadores nunca misturados'}
+              </p>
+            </nav>
+
+            <nav class="ws-cover-quick-actions" aria-label="${isEn ? 'Quick audience shortcuts' : 'Atalhos rápidos por público'}">
+              <button type="button" class="ws-quick-pill is-cyan" data-ws-route="overview/executive-summary">📘 ${isEn ? 'Executive Summary' : 'Resumo Executivo'}</button>
+              <button type="button" class="ws-quick-pill is-indigo" data-ws-route="overview/government-brief">🏛 ${isEn ? 'Government Brief (<60s)' : 'Resumo para Governo (<60s)'}</button>
+              <button type="button" class="ws-quick-pill is-emerald" data-ws-route="overview/public-plain">👨‍👩‍👧 ${isEn ? 'For Families & Public' : 'Para Famílias e Público'}</button>
+              <button type="button" class="ws-quick-pill is-cyan" data-scroll-target="unifiedNicheSection">🧭 ${isEn ? 'Explore Niches A · B · C ↓' : 'Explorar Nichos A · B · C ↓'}</button>
+            </nav>
+          </div>
+
+          <aside class="ws-cover-rail" aria-label="${isEn ? 'Observatory status and data scope' : 'Estado e escopo do observatório'}">
+            <div class="ws-rail-stat">
+              <span class="ws-rail-k">${isEn ? 'Processed Files' : 'Competências Processadas'}</span>
+              <strong class="mono">132 / 132</strong>
+              <span class="ws-rail-s">DATASUS · RDMG 2015–2025</span>
+            </div>
+            <div class="ws-rail-stat">
+              <span class="ws-rail-k">${isEn ? 'Strict Age Band' : 'Faixa Etária Estrita'}</span>
+              <strong class="mono">0–17 ${isEn ? 'yrs' : 'anos'}</strong>
+              <span class="ws-rail-s">${isEn ? 'Children & adolescents · AIH ≠ patient' : 'Crianças e adolescentes · AIH ≠ paciente'}</span>
+            </div>
+            <div class="ws-rail-stat">
+              <span class="ws-rail-k">${isEn ? 'Seal & Privacy' : 'Selo & Privacidade'}</span>
+              <strong class="mono">${isEn ? 'IN DEVELOPMENT' : 'em desenvolvimento'}</strong>
+              <span class="ws-rail-s">${isEn ? 'Small cells <5 (0–4) · M1+M2 shield' : 'Pequenas células <5 (0–4) · escudo M1+M2'}</span>
+            </div>
+          </aside>
         </div>
 
         <div class="ws-flow-strip" role="region" aria-label="${isEn ? 'Shared Repository Flow' : 'Fluxo do Repositório Único'}">
@@ -1521,10 +1563,10 @@
     return `
       <div style="display:flex; flex-direction:column; gap:14px;">
         <section class="ws-niche-hero ${spec.accent}">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:14px;">
-            <div style="display:flex; align-items:center; gap:16px; min-width:0;">
-              <div class="ws-niche-orb" style="width:68px; height:68px;">${spec.iconHtml}</div>
-              <div>
+          <div class="ws-niche-hero-row">
+            <div class="ws-niche-hero-main">
+              <div class="ws-niche-orb" style="width:68px; height:68px;" aria-hidden="true">${spec.iconHtml}</div>
+              <div class="ws-niche-hero-meta">
                 <div class="badges" style="margin-bottom:6px;">
                   <span class="badge ${isTech ? 'badge-indigo' : 'badge-cyan'}">${isTech ? (isEn ? 'TECHNICAL MODE' : 'MODO TÉCNICO') : (isEn ? 'EXECUTIVE MODE' : 'MODO EXECUTIVO')}</span>
                   <span class="badge ${spec.badgeCls} mono">${esc(spec.icdPill)}</span>
@@ -1535,7 +1577,7 @@
                 <p class="muted" style="margin:0; font-size:13px;">${esc(spec.codeLabel)} · ${esc(spec.territory)}</p>
               </div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <div class="ws-niche-hero-actions">
               <button type="button" class="ws-lens-inline-toggle" data-niche-lens-toggle="${isTech ? 'executive' : 'technical'}">
                 ${isTech ? (isEn ? 'Switch to Executive View' : 'Ver Modo Executivo') : (isEn ? 'Switch to Technical View' : 'Ver Modo Técnico')}
               </button>
@@ -1781,7 +1823,7 @@
               <button type="button" class="btn-primary" id="govPrintBtn">${isEn ? '🖨 Print / PDF (A4)' : '🖨 Imprimir / PDF (A4)'}</button>
             </div>
             <div class="ws-kpi-grid" style="margin-top:16px; position:relative;">
-              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Finding 1 · Mental Health (MOC 2024)' : 'Achado 1 · Saúde Mental (MOC 2024)'}</p><span class="badge badge-indigo mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /10k (MOC)' : 'Base: /10 mil (MOC)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '117.46 / 100k' : '117,46 / 100 mil'}</p><p class="muted">${isEn ? 'MOC res. treated in MG · =11.75/10k (CI95: 9.70–14.10/10k) · 15–17y: 43.67/10k (=436.68/100k)' : 'Res. MOC em MG · =11,75/10 mil (IC95: 9,70–14,10/10 mil) · 15–17a: 43,67/10 mil (=436,68/100 mil)'}</p></div>
+              <div class="kpi-tile accent-indigo"><p class="kpi-lbl">${isEn ? 'Finding 1 · Mental Health (MOC 2024)' : 'Achado 1 · Saúde Mental (MOC 2024)'}</p><span class="badge badge-indigo mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k (ref. /10k MOC)' : 'Base: /100 mil (ref. /10 mil MOC)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '117.46 / 100k' : '117,46 / 100 mil'}</p><p class="muted">${isEn ? 'MOC res. treated in MG · =11.75/10k (CI95: 9.70–14.10/10k) · 15–17y: 43.67/10k (=436.68/100k)' : 'Res. MOC em MG · =11,75/10 mil (IC95: 9,70–14,10/10 mil) · 15–17a: 43,67/10 mil (=436,68/100 mil)'}</p></div>
               <div class="kpi-tile accent-amber"><p class="kpi-lbl">${isEn ? 'Finding 2 · Scorpionism (MG 2015–2025)' : 'Achado 2 · Escorpionismo (MG 2015–2025)'}</p><span class="badge badge-warning mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k/yr (MG res.)' : 'Base: /100 mil/ano (res. MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '11.04 / 100k/yr' : '11,04 / 100 mil/ano'}</p><p class="muted">${isEn ? 'MG res. treated in MG (n=5,485) · 11y cum. 121.42/100k (CI95: 118.23–124.68) · 2024 occ.: 416 AIHs' : 'Res. MG em MG (n=5.485) · acum. 11a: 121,42/100 mil (IC95: 118,23–124,68) · ocorr. 2024: 416 AIHs'}</p></div>
               <div class="kpi-tile accent-emerald"><p class="kpi-lbl">${isEn ? 'Finding 3 · COVID-19 (MG 2020–2025)' : 'Achado 3 · COVID-19 (MG 2020–2025)'}</p><span class="badge badge-teal mono" style="font-size:10px; margin-bottom:4px;">${isEn ? 'Scale: /100k/yr (MG res.)' : 'Base: /100 mil/ano (res. MG)'}</span><p class="kpi-num mono" style="font-size:21px;">${isEn ? '14.64 / 100k/yr' : '14,64 / 100 mil/ano'}</p><p class="muted">${isEn ? 'MG res. treated in MG (n=3,967) · 6y cum. 87.82/100k (CI95: 85.10–90.59) · 2024 occ.: 150 AIHs' : 'Res. MG em MG (n=3.967) · acum. 6a: 87,82/100 mil (IC95: 85,10–90,59) · ocorr. 2024: 150 AIHs'}</p></div>
               <div class="kpi-tile accent-cyan"><p class="kpi-lbl">${isEn ? 'Denominator Source' : 'Fonte do Denominador'}</p><p class="kpi-num mono" style="font-size:18px;">IBGE 2022</p><p class="muted">${isEn ? 'MOC 97,905 · MG 4,517,400 (0–17y)' : 'MOC 97.905 · MG 4.517.400 (0–17a)'}</p></div>
@@ -3070,6 +3112,11 @@
             </div>
             <p class="ws-page-header-desc">${esc(isEn ? routeMeta.descEn : routeMeta.descPt)}</p>
           </div>
+          <aside class="ws-page-header-aside" aria-label="${isEn ? 'Scope guardrail' : 'Parâmetro de escopo'}">
+            <span class="ws-pha-k">${isEn ? 'Strict scope' : 'Escopo estrito'}</span>
+            <strong class="mono">${isEn ? '0–17y · AIH ≠ patient' : '0–17a · AIH ≠ paciente'}</strong>
+            <span class="ws-pha-s mono">DATASUS 2015–2025 · &lt;5</span>
+          </aside>
         `;
       }
     }
@@ -3118,6 +3165,46 @@
   function bindWorkspaceEvents(ctx) {
     const { state } = ctx;
     const nav = getNavState(state);
+
+    /* Cover A/B/C niche chips: scroll smoothly to #unifiedNicheSection and focus the target niche CTA/row link */
+    document.querySelectorAll('[data-chip-focus]').forEach(chip => {
+      chip.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        const key = chip.dataset.chipFocus;
+        const section = document.getElementById('unifiedNicheSection');
+        if (!section) return;
+        e.preventDefault();
+        const target = section.querySelector(`[data-uc-card="${key}"] .uc-cta`) ||
+          section.querySelector(`tr.is-${key.toLowerCase()} .uc-row-link`) ||
+          section;
+        const reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        try { target.focus({ preventScroll: true }); } catch (_) {}
+      });
+    });
+
+    /* Pause SVG icon rotations off-screen & when tab is hidden (GPU/battery-friendly mobile parity) */
+    if (!global.__WS_VIS_BOUND__) {
+      global.__WS_VIS_BOUND__ = true;
+      document.documentElement.dataset.tabHidden = document.hidden ? 'true' : 'false';
+      document.addEventListener('visibilitychange', () => {
+        document.documentElement.dataset.tabHidden = document.hidden ? 'true' : 'false';
+      });
+    }
+    if (typeof global.IntersectionObserver === 'function') {
+      if (global.__WS_ICO_IO__) global.__WS_ICO_IO__.disconnect();
+      const io = new global.IntersectionObserver(entries => {
+        entries.forEach(en => {
+          en.target.dataset.icoOffscreen = en.isIntersecting ? 'false' : 'true';
+        });
+      }, { rootMargin: '60px 0px' });
+      document.querySelectorAll('.ico-slow-spin, .ico-scorpion-tail, .ico-synapse-flow, .ico-shield-glow, .ico-pulse-node').forEach(el => {
+        const host = el.closest('svg') || el;
+        host.dataset.icoOffscreen = 'false';
+        io.observe(host);
+      });
+      global.__WS_ICO_IO__ = io;
+    }
 
     /* Unified Niche Component (Stage 1): 1 semantic <a> per niche, AT-safe selection/drag guards */
     document.querySelectorAll('[data-uc-nav]').forEach(link => {
