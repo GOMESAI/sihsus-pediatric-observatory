@@ -2,11 +2,11 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.1",
-  "release_date": "2026-12-29T13:24:46+00:00",
+  "release_date": "2026-12-29T14:03:20+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "da210e82ededca8cace170254a58a76483d6bb4f",
+  "git_commit": "787b6dd4d8e11dbcf1f22d4a1dd72dc9478f93cd",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 248,
+  "artifact_count": 249,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -171,7 +171,7 @@
     {
       "path": "assets/js/navigation-schema.js",
       "size_bytes": 31238,
-      "sha256": "4cf5f420432540e9b60a9dba7057c8ea0e65870c9d8fd267a099c67a20754a41"
+      "sha256": "929aa71a9458cc7af5bd4ce213ac14d75bbe5f589fd11410ee1c0007b1f5c4fd"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -181,7 +181,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7263,
-      "sha256": "78ffa8fcdf9c94a0f5d574f4df8a9edf833485a3b0efdcab7d873a435f9e45fb"
+      "sha256": "cc258fd3f75bf263b1deb539b97a085ec42898dfebe4bb06cdb77fe41a647ff9"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -216,7 +216,7 @@
     {
       "path": "assets/js/workspace-shell.js",
       "size_bytes": 356027,
-      "sha256": "0d1b6ac32e38ade6ba3ab288ef840bb8ebba8d61539e7859dfebb3bdab133649"
+      "sha256": "b19a4564f06a7cd265ee25c5a62bcd88f6382f9218015a5c8ad1cb442ff42f73"
     },
     {
       "path": "AUTHORS.md",
@@ -344,14 +344,19 @@
       "sha256": "b2a33205d17fa42619bbc311373610399b5f134be19ce4ce01debfa73fad9687"
     },
     {
+      "path": "docs/architecture/project-tree-bilingual.pdf",
+      "size_bytes": 1597487,
+      "sha256": "f878c1f5b24f40ce93cc837245eb1c2aec2b09069e15500cd0f22be3fdcebafb"
+    },
+    {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 409905,
-      "sha256": "d77e6af545fd5508d2958d167c05562ccf016941fa011a5d5e4462651bcd4106"
+      "size_bytes": 415261,
+      "sha256": "c16f157cf1be2842f0159b84894bec773ac1b59a11edb5f439f459b8f01388af"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
-      "size_bytes": 17618,
-      "sha256": "4c97850eaa7fdf8efb11b5ed9ca411f2161704cd6cdc6af5b1eba16f08c22148"
+      "size_bytes": 17633,
+      "sha256": "19fcb2d68176be439d3f86c4c10f233c2a78ba9641203f8f7495b80dd3bc31a6"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -400,13 +405,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 10914888,
-      "sha256": "5cc893eed966e559e765dc9a687ea9c002ff1b7c2340d8923689543508f8e952"
+      "size_bytes": 11025202,
+      "sha256": "5f2a53c520a1669dd89165c9b71363b457e343b0f554f6de6133da91334d119b"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 10706102,
-      "sha256": "a1de20850ca66071a7a3b5993c1f8cc17d80b68ebaa7e6c07e3b4e69e9d1ce62"
+      "size_bytes": 10804425,
+      "sha256": "548cf5b5fc566934831005ef56d4e073d836cbe34349fa0239f7a3d786bf4c17"
     },
     {
       "path": "docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md",
@@ -750,13 +755,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 23944,
-      "sha256": "38a824cff20cdcb4933ce44933ad47eb7084c59be3c619e47210da20b443348a"
+      "size_bytes": 24732,
+      "sha256": "ea9e5b0d0d66373f0259e102995a7ffa101004eef43ce6517c4b307b4ab46ed6"
     },
     {
       "path": "README.pt-BR.md",
-      "size_bytes": 24990,
-      "sha256": "d850a34a2940e47cbab6cd388c382c45eac9824083f7fb551e417308fe91131c"
+      "size_bytes": 25860,
+      "sha256": "040cc720a4ac82683fe41aafdffc57b2ad13eb42e1f007bb629d18692a655cef"
     },
     {
       "path": "requirements.lock",
@@ -775,8 +780,8 @@
     },
     {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 44838,
-      "sha256": "a4b4ee431ec7b9980e890b2b0af5c6cf2c8dfbbf7fa4accbe3c9f422a95b0673"
+      "size_bytes": 45828,
+      "sha256": "9127d32304e508428c5db066568288d8ba822e2111c29b31729eb40d152ca288"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -1066,7 +1071,7 @@
     {
       "path": "tests/test_mobile_darkprint_epi_search.py",
       "size_bytes": 4492,
-      "sha256": "b60f7d52d75192423c9872d03840e5d39625c224664b1ba8a51545caed108e76"
+      "sha256": "32787895d17224ded04223e8a6c8c71161249835d2217e3d6bd352f676c118d8"
     },
     {
       "path": "tests/test_niche_hub_and_symbols.py",
@@ -1126,7 +1131,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 5714,
-      "sha256": "cc652ef87c40701b6e87782afdfc6c425b6361d36f1707a92db183cef249953f"
+      "sha256": "4b9ec338dbbe3b7f78e5af469b185c9083ef9cea4fa8be90435445673baa6c91"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -1156,7 +1161,7 @@
     {
       "path": "tests/test_part5_text_science_and_final_audit.py",
       "size_bytes": 10910,
-      "sha256": "32fdec2c23f33dc46998c0f798053d1bc0d11411ecb9a7a88e7a97e43598b125"
+      "sha256": "471f15277c11d4455b07f55a6ad88d693073598b3732acc781d85e78ab6bcc0a"
     },
     {
       "path": "tests/test_platform_redesign.py",
@@ -1185,8 +1190,8 @@
     },
     {
       "path": "tests/test_r6_r9_r10_stage2.py",
-      "size_bytes": 8646,
-      "sha256": "ae587fc16f8b1b8203a7b825931a37d893320f6d9eb6086c834f0a40648305b8"
+      "size_bytes": 8765,
+      "sha256": "203f698be4de92dfbd6f6dd6acd1a564934185f6477275c8e0a0b9c055d3e75b"
     },
     {
       "path": "tests/test_r7_r8_stage3.py",
@@ -1216,7 +1221,7 @@
     {
       "path": "tests/test_tabnetbd_reconciliation.py",
       "size_bytes": 5458,
-      "sha256": "c79ecccabe31185ef550adff17638536f75883f68f82809c250c43f3ae025c2a"
+      "sha256": "97b4579fe46ab7a700b847742689c20dbccadc0ea0f3537b88a9d4c0c7655ad2"
     },
     {
       "path": "tests/test_terminologia_etaria_eca.py",
