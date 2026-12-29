@@ -3,10 +3,10 @@
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
 **Sobre mim (`2026-12-26`):** Sou **Gabriel Gomes da Silva** (`GOMESAI`), Técnico em Enfermagem servidor público na `UNIMONTES` (`CTI` e `Bloco Cirúrgico`, `mar/2020–atual`; atuação em Enfermagem desde `2016`), em transição para Engenharia e Ciência de Dados aplicadas à saúde pública. Curso **Análise e Desenvolvimento de Sistemas** (`Unigranrio | Afya` EAD, `dez/2026–jul/2029`, aulas `fev/2027`) e atuo como **Anotador/Avaliador de IA e Tradutor PT-BR** na `OneForma` (`out/2026–atual`, vínculo ativo), após projeto concluído na `Outlier AI` (`jul–dez/2026`). Meu perfil reúne **`13` certificados · `3` cursos · `8` experiências profissionais · `2` projetos GitHub · `25` competências** · Português (nativo) · Inglês (`A2`, básico) — [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) *(detalhamento completo na **Entrada `73`**; e-mail pessoal e preferências privadas de recrutador omitidos por minimização LGPD)*.  
 **Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação) · [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) (*validação externa **em progresso** desde `23/12/2026`, atualização **semanal** via Google Forms*).  
-**Download Bilíngue em PDF (Auditado · Entradas `1–92` · `1–81` aprovadas · Selo `IN DEVELOPMENT`):**  
+**Download Bilíngue em PDF (Auditado · Entradas `1–92` · `1–92` aprovadas · Selo Global `IN DEVELOPMENT`):**  
 - **[⬇️ Português (PT-BR) — Diário Cronológico Completo (PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf)**  
 - **[⬇️ English (EN Companion + Complete Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
-*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed. **Status de revisão:** Entradas **`1–81` revisadas e aprovadas por mim em `27/12/2026`**, com selo da Tríade aplicado ao final de cada entrada; as **Entradas `82–92`** permanecem sem selo de aprovação até minha revisão. O selo global da Tríade permanece em **`IN DEVELOPMENT`** enquanto a validação externa iniciada em `23/12/2026` segue em progresso.)*
+*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed. **Status de revisão:** Entradas **`1–81` revisadas e aprovadas por mim em `27/12/2026`** e **Entradas `82–92` revisadas e aprovadas por mim em `29/12/2026`**, com selo da Tríade aplicado ao final de cada entrada. O selo global da Tríade no observatório permanece em **`IN DEVELOPMENT`** enquanto a validação externa iniciada em `23/12/2026` segue em progresso.)*
 
 > **Regra de Integridade Narrativa & Proveniência:** Este diário preserva a perspectiva real de um estudante em transição para Engenharia e Ciência de Dados em Saúde, sem inventar datas, citações ou conhecimentos não documentados. Cada registro distingue explicitamente:
 > - **`[Registro original do autor]`** — decisões, descobertas ou pedidos registrados diretamente por mim ao longo do projeto;
@@ -1504,7 +1504,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **O que NÃO foi alterado:** zero mudanças em datasets, cálculos Python, taxas, denominadores, privacidade `<5`, selo dos PDFs do diário (`28px` aprovado) ou `APPROVED_THROUGH_ENTRY = 81`.
 * **Estado:** branch local `feat/frame-centered-header-neon-readme-v2` (**sem merge e sem push**), aguardando minha revisão do pacote de evidências da Etapa 2 (gravação curta da órbita neon, zoom `200%`, `320px`, `reduced-motion`, testes e auditoria de `Ma'at`) antes de autorizar publicação.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `82/84` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `82/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1529,7 +1529,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 * **Modelo de ameaças e garantia não absoluta (Amendment G):** a supressão protege as superfícies públicas **atuais** contra derivação interna; **não** apaga microdados abertos do DATASUS/TabNetBD, **não** remove os `26` commits históricos pré-`2026-12-20` nem cópias/forks de terceiros, e **não** promete risco matemático zero contra cruzamento com bases auxiliares externas.
 * **Estado:** branch local `fix/p0-privacy-max-suppression` (**sem commit, sem merge e sem push**), aguardando minha revisão e autorização explícita para commit, merge em `main` e publicação no GitHub.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `83/84` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `83/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1542,7 +1542,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   3. **Subtítulo e contagem SSOT:** `assets/js/navigation-schema.js` atualizado para `1–84`; referências ativas de testes atualizadas de `194`/`195` para **`196`** (`pytest`), incluindo `docs/BUILD_JOURNAL.md:78`, `README*.md`, `docs/AI_DISCLOSURE_AND_PROVENANCE.md`, `workspace-shell.js`, `index.html` e testes correspondentes.
 * **O que NÃO mudou:** zero alterações em dados epidemiológicos, regras de privacidade `<5 = 0–4`, números seguros, visual/neon ou histórico Git anterior. `APPROVED_THROUGH_ENTRY = 81` permanece intacto (Entradas `82`, `83` e `84` sem selo até minha auditoria) e o selo global segue em **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `84/85` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `84/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1559,7 +1559,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   3. **Auditoria cega de `Ma'at` (Etapa 1):** Rodada 1 aplicou **`VETO`** por `MAAT-S1-01` (P1 `WCAG 1.4.3`: hover pastel claro sob texto branco nos CTAs), `MAAT-S1-02` (P2: `tCav` do Nicho A dizia *"residentes fora de MG"* em vez de **`res. de MOC internados fora de MG ausentes`**) e `MAAT-S1-03` (P2: capturas PT-BR/claro ausentes). Corrigidos no código e blindados com testes de regressão; capturadas 6 novas vistas `v4` reais do `index.html` (EN Dark `1440`, PT-BR Claro `1440` + hover sólido Card B `≥6,12:1`, PT-BR Técnico `1440`, `overview/executive-summary` `1440` e `390px` real PT-BR Executivo e Técnico). Rodada 2 levantou o veto com **`APPROVE STAGE 1`** (`0 P0`, `0 P1`, `0 P2`).
 * **Verificação e o que NÃO mudou:** `196` testes `pytest` passando, `7/7` release gates, `222` artefatos SHA-256 conferidos em `HEAD` (`0` divergências CRLF/LF), zero alteração em dados, taxas, denominadores, privacidade `<5` ou validação externa (em curso desde `23/12/2026`). `APPROVED_THROUGH_ENTRY = 81` permanece intacto (Entradas `82–85` aguardam minha revisão) e o selo segue **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `85/85` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `85/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1579,7 +1579,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   3. **Sincronia pré-merge (`MAAT-MS1-01`, `05`, `12`):** registrados `.agent/rules/maat-permanent-prevention-protocol.md` e `docs/MAAT_PERMANENT_PROTOCOL.md` em `PROJECT_INTEGRITY_MANIFEST.json` (**`222 → 224`**), sincronizados `assets/js/project-profile.js` (`manifestArtifactCount: 224`, `diaryEntryCount: 86`), fallback `224` em `workspace-shell.js`, subtítulo `1–86` em `navigation-schema.js`, `README.md`, `README.pt-BR.md`, testes SSOT/pendência (`triad-pending-bar == 5`) e esta Entrada `86` com regeneração dos PDFs bilíngues PT/EN.
 * **Limites não verificados e o que NÃO mudou:** painel ao vivo no GitHub Pages (webview desconectado nesta sessão), throttling real de CPU/FPS em Android intermediário e leitor de tela físico (NVDA/VoiceOver/TalkBack). Zero alterações em dados, taxas, IC, denominadores, `RACA_COR`, privacidade `<5 = 0–4` (`M1+M2`), validação externa em curso (`23/12/2026`) ou selo real. **`APPROVED_THROUGH_ENTRY = 81`** permanece intacto (Entradas `82–86` pendentes de revisão); selo mantido em **`IN DEVELOPMENT`**. Branch local apenas (**sem merge em `main` e sem push** até minha autorização explícita).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `86/86` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `86/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1607,7 +1607,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **Etapa 4 (`P2`):** orçamento mobile de performance (`706 KB` HTML, `694 KB` JS inline, `17` animações infinitas, `80` sombras, `4` `backdrop-filter`, `7` `will-change`).
   * **Não verificados:** painel ao vivo no GitHub Pages (webview desconectado nesta sessão), throttling real de CPU/FPS em iPhone/Android físico e leitor de tela físico. **`APPROVED_THROUGH_ENTRY = 81`** permanece intacto (Entradas `82–87` pendentes); selo mantido em **`IN DEVELOPMENT`**. Branch local apenas (**sem merge e sem push**).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `87/87` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `87/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1633,7 +1633,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **Etapa 4 (`P2`):** orçamento mobile de performance (`706 KB` HTML, `694 KB` JS inline, `17` animações infinitas, `80` sombras, `4` `backdrop-filter`, `7` `will-change`).
   * **Não verificados:** painel ao vivo no GitHub Pages (webview desconectado), throttling real de CPU/FPS em celular físico (iPhone 15 Pro Max / Android) e leitor de tela físico. **`APPROVED_THROUGH_ENTRY = 81`** permanece intacto (Entradas `82–88` pendentes); selo mantido em **`IN DEVELOPMENT`**. Branch local apenas (**sem merge e sem push**).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `88/88` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `88/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1663,7 +1663,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **Etapa 4 (`P2`):** orçamento mobile de performance (`706 KB` HTML, `694 KB` JS inline, `17` animações infinitas, `80` sombras, `4` `backdrop-filter`, `7` `will-change`, split JS, `content-visibility: auto`, DPR cap) + ressalvas `P3` (`MAAT-TR-S3-07/08/10`).
   * **Diferidos pós-merge / hardware físico:** verificação ao vivo no GitHub Pages (somente após conclusão de todas as etapas e autorização final), throttling real de CPU/FPS em celular físico e leitor de tela físico (NVDA/VoiceOver/TalkBack). **`APPROVED_THROUGH_ENTRY = 81`** permanece intacto (Entradas `82–89` pendentes); selo mantido em **`IN DEVELOPMENT`**. Branch local apenas (**sem merge e sem push**).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `89/89` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `89/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1693,7 +1693,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **Ressalvas `P3` abertas (não bloqueantes):** `MAAT-TR-S3-07` (máscara cruzada `115` vs `suppr.` no JSON anual `2024`; sem vazamento `1–4`), `MAAT-TR-S4-07` (polimento de separadores em Card 5/6, tick `323.5` e `cmpText` em `wave_b`, `value_display` CSV RFC 4180 com `numeric_value` bruto), `MAAT-TR-S4-08` (altura CSS dos ticks SVG de `comparativeAbcCard` em `320px` 1×), `MAAT-TR-S4-09` (`git_commit` pré-commit no manifesto e chamada direta opcional de `check_perf_budget.py` em `ci.yml`), `MAAT-TR-S4-10` (casos-limite latentes `@-webkit-keyframes` / `re.I` / `animation-play-state` no verificador `R11`) e futura modularização opcional do `index.html`.
   * **`APPROVED_THROUGH_ENTRY = 81`** permanece intacto (Entradas `82–90` pendentes); selo mantido em **`IN DEVELOPMENT`**. Branch local apenas (**sem merge e sem push**).
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `90/90` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `90/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1720,7 +1720,7 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 
 * **Limites & Não Verificado:** throttling físico de GPU/FPS em celular real e leitor de tela físico seguem não verificados; `APPROVED_THROUGH_ENTRY = 81` permanece intacto (`82–91` pendentes) e selo global **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `91/91` pendente de revisão do autor (sem selo de aprovação).*
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `91/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.
 
 ---
 
@@ -1744,4 +1744,6 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 
 * **Limites & Próximo Passo (`R12`):** branch local `fix/mobile-overflow-darkprint-epi-filter` (**sem merge em `main` e sem push** até minha autorização explícita). Throttling físico de GPU/FPS e diálogo nativo de impressão em iPhone/Android reais seguem como verificação final em aparelho. **`APPROVED_THROUGH_ENTRY = 81`** intacto (`82–92` pendentes); selo **`IN DEVELOPMENT`**.
 
-> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `92/92` pendente de revisão do autor (sem selo de aprovação).*
+* **Rechecagem Direta Pós-Publicação (`2026-12-29` · `99b8163` · `CI #109` / `CodeQL #94` / `Pages #74` verdes · `Code Scanning: 0 Open`):** `[Registro original do autor]` Realizei a rechecagem direta no **celular (iPhone 15 Pro Max)** e no **PC** após a publicação em `main` e **confirmei o funcionamento do download/impressão por tema ativo** (`@media print` + `color-scheme`), além de constatar **melhora clara na fluidez geral da capa, principalmente no modo Técnico**. Após auditar as **Entradas `82–92`**, aprovei a liberação do selo de revisão do autor neste intervalo (`1–92` aprovadas no diário; **o selo global do observatório permanece `IN DEVELOPMENT`** enquanto a validação externa iniciada em `23/12/2026` segue em andamento). *(Ainda não verificados em hardware físico: aparelhos Android e leitores de tela reais — VoiceOver/TalkBack/NVDA.)*
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · `TRIAD OF JUDGES • SIH/SUS • AIH ≠ PATIENT` · `PTAH • MA'AT • THOTH` — **Entrada `92/92` Revisado e Aprovado pelo autor** *(aprovada em `29/12/2026`; auditoria interna — não substitui revisão por pares)*.

@@ -97,7 +97,7 @@ def test_bilingual_diary_pdfs_and_safety_gate() -> None:
     assert "Hoje conferi meu observatório contra o TabNetBD" in pt_html
     assert "Today I cross-checked my observatory against TabNetBD" not in pt_html
     assert "Today I cross-checked my observatory against TabNetBD" in en_html
-    assert pt_html.count('class="triad-seal-pill"') == 81
-    assert en_html.count('class="triad-seal-pill"') == 81
-    assert pt_html.count('class="triad-pending-bar"') == 11
-    assert en_html.count('class="triad-pending-bar"') == 11
+    assert pt_html.count('class="triad-seal-pill"') == 92
+    assert en_html.count('class="triad-seal-pill"') == 92
+    assert pt_html.count('class="triad-pending-bar"') == 0
+    assert en_html.count('class="triad-pending-bar"') == 0

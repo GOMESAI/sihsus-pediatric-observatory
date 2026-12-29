@@ -148,11 +148,11 @@ def test_r3_menu_especial_no_fake_10pct_bar_and_no_2024_typo() -> None:
 
     # MAAT-TR-S2-05: SSOT parity across README*, BUILD_JOURNAL, and diary header
     assert "`247` SHA-256 artifacts" in readme
-    assert "Entries `82–92` await review" in readme
-    assert "Entries `82–92` pending review" in readme
+    assert "Entries `1–92` are reviewed and approved" in readme
+    assert "Entries `1–92` approved by author" in readme
     assert "`247` artefatos SHA-256" in readme_pt
-    assert "Entradas `82–92`" in readme_pt
+    assert "Entradas `1–92` do diário foram revisadas e aprovadas" in readme_pt
     assert "`227` automated checks" in bj
     assert "`92` entradas" in bj
     assert "Entradas `1–92`" in diary
-    assert "Entradas `82–92`" in diary
+    assert "Entradas `82–92` revisadas e aprovadas" in diary
