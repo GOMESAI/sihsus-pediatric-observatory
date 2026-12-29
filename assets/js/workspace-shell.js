@@ -1103,7 +1103,7 @@
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 227;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 248;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 249;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';

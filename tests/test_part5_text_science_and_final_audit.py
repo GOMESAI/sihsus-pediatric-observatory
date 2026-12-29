@@ -108,7 +108,7 @@ def test_cover_hero_dedup_flow_and_mobile_framing() -> None:
     assert 'ws-niche-card' not in wcss
     assert 'ws-summary-abc' not in wcss
     assert 'manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 219' not in ws
-    assert 'manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 248' in ws
+    assert 'manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 249' in ws
 
     # Stage 1: Unified component reused on Cover AND overview/executive-summary (single source of truth)
     assert "function renderModeSummaryPanel(" in ws

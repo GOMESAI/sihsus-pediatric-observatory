@@ -147,12 +147,13 @@ def test_r3_menu_especial_no_fake_10pct_bar_and_no_2024_typo() -> None:
     assert "Sex & Residence→Occurrence Flow (${fYrLbl})" in ui
 
     # MAAT-TR-S2-05: SSOT parity across README*, BUILD_JOURNAL, and diary header
-    assert "`248` SHA-256 artifacts" in readme
-    assert "Entries `1–93` are reviewed and approved" in readme
+    assert "`249` SHA-256 artifacts" in readme
+    assert "are reviewed and approved by the author" in readme
+    assert "[Diary Entries `1–93`](./docs/AUTHOR_DEVELOPMENT_DIARY.md)" in readme
     assert "Entries `1–93` approved by author" in readme
-    assert "`248` artefatos SHA-256" in readme_pt
-    assert "Entradas `1–93` do diário foram revisadas e aprovadas" in readme_pt
+    assert "`249` artefatos SHA-256" in readme_pt
+    assert "[Entradas `1–93`](./docs/AUTHOR_DEVELOPMENT_DIARY.md) do diário foram revisadas e aprovadas" in readme_pt
     assert "`227` automated checks" in bj
-    assert "`93` entradas" in bj
-    assert "Entradas `1–93`" in diary
-    assert "Entradas `82–92` revisadas e aprovadas" in diary
+    assert "`94` entradas" in bj
+    assert "Entradas `1–94`" in diary
+    assert "Entradas `82–93` revisadas e aprovadas" in diary
