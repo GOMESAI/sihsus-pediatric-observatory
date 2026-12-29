@@ -2929,6 +2929,12 @@
                 ·
                 <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="${repoBlob}/docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Validation History ↗' : 'Histórico de Validação ↗'}</a>
               </p>
+              <p style="margin:6px 0 0; font-size:12px; line-height:1.45; color:var(--muted);">
+                ${isEn
+                  ? 'Correction note (Entry 92): v5.7.1 dark-mode print & CID-10/competency search issues reported by Alexandre da Silva Macedo (Stringhini Varejo Inteligente — authorized technical acknowledgment, not peer review/endorsement) were fixed in b8d238e/99b8163 and re-verified live on 2026-12-29. '
+                  : 'Nota de correção (Entrada 92): os ajustes de impressão em modo escuro e filtro CID-10/competência (v5.7.1), apontados por Alexandre da Silva Macedo (Stringhini Varejo Inteligente — agradecimento técnico autorizado, ≠ revisão por pares/endosso), foram corrigidos em b8d238e/99b8163 e reconferidos ao vivo em 29/12/2026. '}
+                <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="${repoBlob}/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Details in Entry 92 ↗' : 'Detalhes na Entrada 92 ↗'}</a>
+              </p>
             </div>
             <div class="thoth-diary-bar">
               <a class="btn-primary" style="text-decoration:none; padding:7px 12px; border-radius:8px;" href="${repoBlob}/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Read docs/AUTHOR_DEVELOPMENT_DIARY.md (Consolidated) ↗' : 'Ler docs/AUTHOR_DEVELOPMENT_DIARY.md (Diário Completo) ↗'}</a>
