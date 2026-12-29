@@ -1103,7 +1103,7 @@
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 227;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 247;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 248;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -1572,7 +1572,7 @@
         <div class="ws-portal-card exec ws-neon-panel is-emerald-tone" style="--neon-delay:-6.4s;">
           <div>
             <h3 style="font-size:16px; margin:0 0 4px;">${isEn ? 'Development diary and external validation' : 'Diário de desenvolvimento e validação externa'}</h3>
-            <p class="muted" style="margin:0; font-size:12.5px; line-height:1.55;">${isEn ? 'Transparent development history, bilingual PDF diary editions, and external validation in progress since 2026-12-23, updated weekly.' : 'Histórico transparente do desenvolvimento, versões bilíngues do diário em PDF e validação externa em andamento desde 23/12/2026, com atualização semanal.'}</p>
+            <p class="muted" style="margin:0; font-size:12.5px; line-height:1.55;">${isEn ? 'Transparent development history, bilingual PDF diary editions, and external validation in progress since 2026-12-23 (N=11 anonymized responses, 2A: 9 · 2B: 2 · 2C: 0).' : 'Histórico transparente do desenvolvimento, versões bilíngues do diário em PDF e validação externa em andamento desde 23/12/2026 (N=11 respostas anonimizadas, 2A: 9 · 2B: 2 · 2C: 0).'}</p>
           </div>
           <button type="button" style="min-height:44px; justify-content:center;" data-ws-route="docs/build-journal">
             ${isEn ? 'Open diary and validation →' : 'Abrir diário e validação →'}
@@ -2918,14 +2918,22 @@
               <p class="muted" style="margin:8px 0 0; font-size:11.5px;"><strong>${isEn ? 'Skills (25):' : 'Competências (25):'}</strong> ${isEn ? 'Analytical skills, Prompt Engineering, Git, Pytest, Power BI, Pandas, SQL, Python, Text/Audio Transcription, AI Prompt Analysis, Proofreading, Nursing/ICU/Surgical/Emergency/Home Care, Customer Service, Leadership, Sales & Strategic Planning.' : 'Habilidades analíticas, Engenharia de prompts, Git, Pytest, Power BI, Pandas, SQL, Python, Transcrição de texto/áudio, Análise de prompts, Revisão, Enfermagem/CTI/Bloco/Pronto-socorro/Home care, Atendimento, Liderança, Vendas e Planejamento estratégico.'}</p>
             </details>
             <div class="callout" style="margin-top:12px;">
-              <p class="callout-title">${isEn ? 'External Validation — In Progress (Started 2026-12-23 · Weekly Updates)' : 'Validação Externa — Em Progresso (Início: 23/12/2026 · Atualização Semanal)'}</p>
+              <p class="callout-title">${isEn ? 'External Validation — In Progress (Started 2026-12-23 · N=11 as of 2026-12-29 · Weekly Updates)' : 'Validação Externa — Em Progresso (Início: 23/12/2026 · N=11 em 29/12/2026 · Atualização Semanal)'}</p>
               <p style="margin:0; font-size:12.5px; line-height:1.5;">
                 ${isEn
-                  ? 'Professional external validation is ongoing since 2026-12-23 with weekly updates of new responses received via Google Forms (anonymized, authorized synthesis only; raw spreadsheet stays private). Sending an invitation is not validation, approval, or institutional endorsement. '
-                  : 'O processo de validação externa profissional está em andamento desde 23/12/2026, com atualização semanal das novas validações recebidas pelo Google Forms (somente síntese anonimizada e autorizada; planilha bruta privada). Envio de convite ≠ validação, aprovação ou endosso institucional. '}
+                  ? 'Ongoing since 2026-12-23 with weekly anonymized updates from Google Forms (N=11 responses 2026-12-23–28: 2A: 9 · 2B: 2 · 2C: 0 data-science gap; 1 open Track 2B <5/privacy clarification flag). Raw spreadsheet stays private; not peer review or institutional endorsement. '
+                  : 'Em andamento desde 23/12/2026, com atualização semanal anonimizada via Google Forms (N=11 respostas de 23–28/12/2026: 2A: 9 · 2B: 2 · 2C: 0 lacuna em ciência de dados; 1 sinal aberto na trilha 2B sobre <5/privacidade). Planilha bruta privada; não constitui revisão por pares ou endosso institucional. '}
                 <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="https://docs.google.com/forms/d/e/1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg/viewform" target="_blank" rel="noopener noreferrer">${isEn ? 'Open Google Form (Respondents) ↗' : 'Abrir Google Forms (Validador) ↗'}</a>
                 ·
+                <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="${repoBlob}/docs/EXTERNAL_VALIDATION_RESULTS_2026_12_29.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Anonymized Results (N=11) ↗' : 'Síntese Anonimizada (N=11) ↗'}</a>
+                ·
                 <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="${repoBlob}/docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Validation History ↗' : 'Histórico de Validação ↗'}</a>
+              </p>
+              <p style="margin:6px 0 0; font-size:12px; line-height:1.45; color:var(--muted);">
+                ${isEn
+                  ? 'Correction note (Entry 92): v5.7.1 dark-mode print & CID-10/competency search issues reported by Alexandre da Silva Macedo (Stringhini Varejo Inteligente — authorized technical acknowledgment, not peer review/endorsement) were fixed in b8d238e/99b8163 and re-verified live on 2026-12-29. '
+                  : 'Nota de correção (Entrada 92): os ajustes de impressão em modo escuro e filtro CID-10/competência (v5.7.1), apontados por Alexandre da Silva Macedo (Stringhini Varejo Inteligente — agradecimento técnico autorizado, ≠ revisão por pares/endosso), foram corrigidos em b8d238e/99b8163 e reconferidos ao vivo em 29/12/2026. '}
+                <a style="color:var(--link-accent, #34d399); font-weight:600; text-decoration:none;" href="${repoBlob}/docs/AUTHOR_DEVELOPMENT_DIARY.md" target="_blank" rel="noopener noreferrer">${isEn ? 'Details in Entry 92 ↗' : 'Detalhes na Entrada 92 ↗'}</a>
               </p>
             </div>
             <div class="thoth-diary-bar">

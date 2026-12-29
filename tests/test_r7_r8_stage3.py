@@ -144,8 +144,8 @@ def test_r3_mini_legends_and_pt_en_sweep() -> None:
     # MAAT-TR-S3-09: hide base YYYY=100 while Absolute AIHs mode is active
     assert "isIdx ? ' · base 2015=100' : ''" in ws
     assert "isIdx ? ' · base 2020=100' : ''" in ws
-    # MAAT-TR-S3-05: BUILD_JOURNAL end date matches Entry 89 (2026-12-28)
-    assert "`2026-12-07` to `2026-12-28`" in bj
+    # MAAT-TR-S3-05: BUILD_JOURNAL end date matches latest Entry 93 (2026-12-29)
+    assert "`2026-12-07` to `2026-12-29`" in bj
 
 
 def test_search_index_counter_parity_formula() -> None:
