@@ -1000,8 +1000,8 @@
           </div>
           <span class="badge badge-cyan mono">n=${totalCapV.toLocaleString(isEn ? 'en-US' : 'pt-BR')}</span>
         </div>
-        <div class="tbl-wrap">
-          <table class="tbl">
+        <div class="table-wrap hscroll-scroller">
+          <table class="data-table" style="min-width:580px;">
             <thead>
               <tr>
                 <th>${isEn ? 'Block' : 'Bloco'}</th>
@@ -1045,7 +1045,7 @@
               const rules = rulesCatalog.filter(r => r.level === ckey);
               return `
                 <div class="subcard" style="padding:10px 12px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                     <span class="badge ${badgeCls}">${esc(clbl)}</span>
                     <span class="mono">${fmtCell(rawCnt)} AIHs Cap.V ${xShow ? `· ${fmtCell(rawXCnt)} X60–X84` : ''}</span>
                   </div>
@@ -1102,8 +1102,8 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
-    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 223;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 245;
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 227;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 247;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -1947,7 +1947,7 @@
         ${spec.bcFull ? `
           <section class="q-card">
             <p class="q-eyebrow">${isEn ? 'Annual Time Series & Coding · 2015–2025 (Accessible Table)' : 'Série Temporal Anual & Codificação · 2015–2025 (Tabela Acessível)'}</p>
-            <div style="overflow-x:auto;">
+            <div class="table-wrap hscroll-scroller" style="overflow-x:auto;">
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
                 <thead>
                   <tr>
@@ -1992,7 +1992,7 @@
 
           <section class="q-card">
             <p class="q-eyebrow">${isEn ? 'Clinical Severity by Age & Territorial Flow (<5 2D Safe)' : 'Gravidade Clínica por Idade & Fluxo Territorial (<5 Seguro 2D)'}</p>
-            <div style="overflow-x:auto;">
+            <div class="table-wrap hscroll-scroller" style="overflow-x:auto;">
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12.5px;">
                 <thead>
                   <tr>
@@ -2375,7 +2375,7 @@
           <div class="sec-head">
             <div>
               <h2>${isEn ? 'Project Status & External Validation Progress' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
-              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (223 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (223 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
+              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (227 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (227 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED'}</span>
           </div>
@@ -2598,7 +2598,7 @@
         <div class="q-card glow">
           <p class="q-eyebrow">${isEn ? 'Methodological Safeguards · 60-Second Manager Bridge' : 'Salvaguardas Metodológicas · Ponte de Universos (60s)'}</p>
           <h2 style="margin-bottom:12px;">${isEn ? 'Universes, Case Definitions & Data Limitations' : 'Universos, Definições de Caso & Limitações dos Dados'}</h2>
-          <div style="overflow-x:auto; margin-bottom:14px;">
+          <div class="table-wrap hscroll-scroller" style="overflow-x:auto; margin-bottom:14px;">
             <table class="data-table" id="p05UniverseBridgeTable" style="width:100%; border-collapse:collapse; font-size:12px;">
               <thead>
                 <tr>
@@ -2879,7 +2879,7 @@
             <p class="muted">${isEn ? 'LinkedIn snapshot (2026-12-26): 13 certificates (4 Sovrano AI, 6 DIO, 1 OneForma Project Echo, 1 Fiocruz Mental Health, +1 prior Jul 2026 freelance cert detailed in the full diary), 3 courses, 8 roles, 2 degrees, 2 GitHub projects & 25 skills. Personal email and recruiter-only fields are intentionally omitted (LGPD minimization).' : 'Snapshot LinkedIn (26/12/2026): 13 certificados (4 Sovrano AI, 6 DIO, 1 OneForma Project Echo, 1 Fiocruz Saúde Mental e +1 certificação concluída em jul/2026 detalhada no diário completo), 3 cursos, 8 experiências, 2 formações, 2 projetos GitHub e 25 competências. E-mail pessoal e preferências privadas de recrutador foram omitidos (minimização LGPD).'}</p>
             <details class="subcard" style="margin-top:10px; padding:10px 12px;">
               <summary style="cursor:pointer; font-weight:700; font-size:13px; color:var(--link-accent, #34d399);">${isEn ? 'Expand Full Author Profile (Education, Experience, 13 Certs, Courses & Projects)' : 'Abrir Perfil Técnico Completo do Autor (Formação, Experiências, 13 Certificados, Cursos & Projetos)'}</summary>
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:10px; font-size:12.5px; line-height:1.5;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:10px; margin-top:10px; font-size:12.5px; line-height:1.5;">
                 <div>
                   <strong>${isEn ? 'Education (2)' : 'Formação Acadêmica (2)'}</strong>
                   <ul style="margin:4px 0 0; padding-left:18px;">
@@ -3173,7 +3173,7 @@
           </section>
           <article class="pub-card is-indigo">
             <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Canonical repository documents' : 'Documentos canônicos no GitHub'}</h3><p class="pub-sec-sub">${isEn ? 'All links checked automatically by verify_release_gates.py' : 'Links verificados automaticamente por verify_release_gates.py'}</p></div></div>
-            <div class="exec-sixq-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+            <div class="exec-sixq-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));">
               ${docsList.map(([path, desc], idx) => `<a class="exec-sixq-card" href="${repoBase}/${path}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:inherit;"><div class="ws-num-head"><span class="ws-num-badge">${String(idx + 1).padStart(2, '0')}</span><span class="exec-sixq-label mono" style="text-transform:none; font-size:11px;">${esc(path)} ↗</span></div><p class="exec-sixq-body">${esc(desc)}</p></a>`).join('')}
             </div>
           </article>
@@ -3198,7 +3198,7 @@
         <article class="pub-card is-cyan">
           <div class="pub-sec-head"><span class="pub-num">01</span><div><h3 class="pub-sec-title">${isEn ? 'Backup & export flows' : 'Fluxos de exportação e backup'}</h3><p class="pub-sec-sub">${isEn ? 'Local browser workspace vs. versioned public artifacts' : 'Bancada local do navegador vs. artefatos públicos versionados'}</p></div></div>
           <ul class="pub-list" style="margin-bottom:14px;">
-            <li>${isEn ? 'Use <strong>Tools → Export JSON Backup</strong> in the topbar to download your local checklists and diary notes, or <strong>Import JSON</strong> to restore them.' : 'Use <strong>Ferramentas → Exportar Backup JSON</strong> na barra superior para salvar seus checklists e anotações locais, ou <strong>Importar JSON</strong> para restaurá-los.'}</li>
+            <li>${isEn ? 'Use <strong>Tools → Export Local Backup JSON</strong> in the topbar to download your local checklists and diary notes, or <strong>Import JSON</strong> to restore them.' : 'Use <strong>Ferramentas → Exportar Backup Local JSON</strong> na barra superior para salvar seus checklists e anotações locais, ou <strong>Importar JSON</strong> para restaurá-los.'}</li>
             <li>${isEn ? 'Analytical Parquet/CSV exports for Power BI stay locally inside gitignored <code>data/warehouse/powerbi_export/</code>.' : 'Exportações analíticas Parquet/CSV para Power BI permanecem locais em <code>data/warehouse/powerbi_export/</code> (fora do Git).'}</li>
           </ul>
           <div class="btn-row">
@@ -3361,8 +3361,9 @@
                 <button type="button" class="ws-tools-item" data-ws-proxy="wsLensExecBtn">📘 ${isEn ? 'Mode: Executive' : 'Modo: Executivo'}</button>
                 <button type="button" class="ws-tools-item" data-ws-proxy="wsLensTechBtn">🛠 ${isEn ? 'Mode: Technical' : 'Modo: Técnico'}</button>
                 <div class="ws-tools-sep"></div>
-                <button type="button" class="ws-tools-item" data-ws-proxy="printPdfBtn">🖨️ ${isEn ? 'Print / Export PDF (A4)' : 'Imprimir / Exportar PDF (A4)'}</button>
-                <button type="button" class="ws-tools-item" data-ws-proxy="exportJsonBtn">⬇ ${isEn ? 'Export Backup JSON' : 'Exportar Backup JSON'}</button>
+                <button type="button" class="ws-tools-item" data-ws-proxy="printPdfBtn">🖨️ ${isEn ? 'Print / Export PDF (active theme)' : 'Imprimir / Exportar PDF (tema atual)'}</button>
+                <button type="button" class="ws-tools-item" data-ws-proxy="exportJsonBtn">⬇ ${isEn ? 'Export Public JSON Aggregates' : 'Exportar Agregados Públicos JSON'}</button>
+                <button type="button" class="ws-tools-item" data-ws-proxy="exportBackupBtn">💾 ${isEn ? 'Export Local Backup JSON' : 'Exportar Backup Local JSON'}</button>
                 <button type="button" class="ws-tools-item" data-ws-proxy="importJsonBtn">⬆ ${isEn ? 'Import Backup JSON' : 'Importar Backup JSON'}</button>
                 <div class="ws-tools-sep"></div>
                 <button type="button" class="ws-tools-item" style="color:var(--viz-rose);" data-ws-proxy="resetBtn">↺ ${isEn ? 'Restore Defaults (Click 2×)' : 'Restaurar Padrão (2× cliques)'}</button>

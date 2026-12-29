@@ -235,6 +235,7 @@
   <div id="wsSearchModalWrap"></div>
 
   <script src="assets/js/security-sanitize.js?v=5.7.1"></script>
+  <script src="assets/js/epi-safe-search.js?v=5.7.1"></script>
   <script>
     const STORAGE_KEY_V3 = 'sih_sus_montes_claros_painel_v3';
     const STORAGE_KEY_V2 = 'sih_sus_montes_claros_painel_v2';
@@ -307,7 +308,7 @@
           lead: 'Before drawing any quantitative conclusion, every step must verify:',
           items: [
             '<strong>Clear delimitation:</strong> problem, population (0–17), territory (Montes Claros/MG), period (2015–2025), source (SIH/SUS), and hospital-only care scope.',
-            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (223 tests).',
+            '<strong>Reproducible ETL &amp; Analytical Expansion (Stage 1):</strong> Python + Pandas pipeline driven by <code>config/project_config.yaml</code>, documented in <code>docs/transformation_rules.md</code> and <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidating 12-month cohorts (<code>src/annual_analytics.py</code>), Chapter V × Age, secondary diagnoses (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Groups A–C), and <code>DIAS_PERM</code> without double-counting, tested with <code>pytest</code> (227 tests).',
             '<strong>Epidemiological Rigor (Stage 2):</strong> Distinguish hospitalizations, AIHs (<code>IDENT</code>), and unique patients; compute month-by-month evolution, peak month, dominant age stratum, and leading Chapter V pathology accurately; never infer suicide attempts from <code>X60–X84</code>.',
             '<strong>BI, Security &amp; Integrity (Stages 3 &amp; 4):</strong> Interactive Power BI / Web charts, defensive static scanner (<code>security_guard.py</code>), SHA-256 artifact manifest (<code>PROJECT_INTEGRITY_MANIFEST.json</code>), and technical reports (<code>docs/annual_2024_report.md</code>) with explicit limitations.'
           ]
@@ -344,7 +345,7 @@
         scheduleHeaders: ['Week / Stage', 'Engineering Focus', 'Stack', 'Planned Deliverables & Milestones'],
         scheduleRows: [
           { id: 'w1', label: 'Week 1', focus: 'Delimitation, Pilot & 12-Month Reference Config', tool: 'DATASUS · Python', meta: 'SIH/SUS dictionary, 10+3 fields, 2024 config & initial pilot baseline (later superseded by 132/132 CLI-gated series).' },
-          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 223 pytest tests.' },
+          { id: 'w2', label: 'Week 2 · Stage 1', focus: 'Data Engineering / Data Quality (Top Priority)', tool: 'Python · Pandas · Pytest', meta: 'Run src/transform_clean.py across RDMG2401..2412 (5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 227 pytest tests.' },
           { id: 'w3', label: 'Week 3 · Stage 2', focus: 'Month-by-Month Analytics & SQL Epidemiology', tool: 'SQL · Python', meta: 'Build sql/schema.sql, sql/epidemiological_queries.sql & src/annual_analytics.py: Jan–Dec peak, dominant age (15–17), F32/F329 ranking & IDENT audit.' },
           { id: 'w4', label: 'Week 4 · Stages 3 & 4', focus: 'BI Charts, Reproducibility, Security & Report', tool: 'Power BI · Streamlit · Report', meta: 'Integrate monthly chart & annual highlights in Panel/BI, publish docs/annual_2024_report.md, verify security-audit & SHA-256 manifest.' }
         ],
@@ -358,7 +359,7 @@
         routineBlocks: [
           { title: '1. Official Docs & Data Architecture', pct: '35%', desc: 'Review SIH/SUS dictionaries, ICD-10 tables, and Python/SQL/Power BI patterns while updating docs/.' },
           { title: '2. Hands-On Coding, SQL & BI Execution', pct: '55%', desc: 'Implement Python + Pandas ETL in src/, SQL models/queries in sql/, and Power BI visuals keeping raw files untouched.' },
-          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (223 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
+          { title: '3. Rigor, Quality Tests & Incremental Logs', pct: '10%', desc: 'Run pytest (227 tests), verify the 8 rigor rules, 8 reproducibility/integrity artifacts & SHA-256 manifest, and log progress.' }
         ],
         rigorTitle: '🛡️ Epidemiological Rigor Lens',
         clearRigorBtn: 'Clear checks',
@@ -418,12 +419,12 @@
         sourcesTitle: '📚 Official Sources & Technical Stack',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Official ICD-10 Tables', desc: 'Hospital Morbidity module (TabNet & File Transfer <span class="mono">RD</span> microdata) and WHO/DATASUS ICD-10 tables to validate the 10 fields and 2025 coverage.' },
-          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 223 automated <span class="mono">pytest</span> checks.' },
+          { title: 'Python + Pandas, DuckDB & Security (Stages 1 & 4)', desc: 'Config-driven ETL, Neutral Bronze, Menu Especial & analytical pipeline (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) and 227 automated <span class="mono">pytest</span> checks.' },
           { title: 'SQLite Star Schema & Power BI (Stage 2 & Stage 3)', desc: 'Verified SQLite Star Schema (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) and Power BI semantic package (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Quick Reference · Python, SQL, Pytest & Integrity',
         cheatSub: 'Practical commands and guardrails across Stages 1 to 4:',
-        cheatBody: `# Setup, Security Audit & Reproducibility Tests (223 tests)
+        cheatBody: `# Setup, Security Audit & Reproducibility Tests (227 tests)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -671,7 +672,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
           lead: 'Antes de qualquer conclusão quantitativa, todas as etapas devem verificar:',
           items: [
             '<strong>Delimitação clara:</strong> problema, população (0–17), território (Montes Claros/MG), período (2015–2025), fonte (SIH/SUS) e escopo apenas hospitalar.',
-            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (223 testes).',
+            '<strong>ETL reproduzível &amp; Expansão Analítica (Etapa 1):</strong> pipeline Python + Pandas guiado por <code>config/project_config.yaml</code>, documentado em <code>docs/transformation_rules.md</code> e <code>docs/EPIDEMIOLOGICAL_EXPANSION.md</code>, consolidando coortes de 12 meses (<code>src/annual_analytics.py</code>), Cap. V × Idade, diagnósticos secundários (<code>DIAGSEC1..9</code>), <code>X60–X84</code> (Grupos A–C) e <code>DIAS_PERM</code> sem dupla contagem, validado por <code>pytest</code> (227 testes).',
             '<strong>Rigor epidemiológico (Etapa 2):</strong> distinguir internações, AIHs (<code>IDENT</code>) e pacientes únicos; apurar evolução mês a mês, mês de pico, faixa etária dominante e CID-10 líder na faixa e no fechamento anual; nunca inferir tentativa de suicídio de <code>X60–X84</code>.',
             '<strong>BI, Segurança &amp; Integridade (Etapas 3 e 4):</strong> gráficos no Power BI e Painel Web, scanner estático defensivo (<code>security_guard.py</code>), manifesto SHA-256 (<code>PROJECT_INTEGRITY_MANIFEST.json</code>) e relatórios (<code>docs/annual_2024_report.md</code>) com limitações explícitas.'
           ]
@@ -708,7 +709,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         scheduleHeaders: ['Semana / Etapa', 'Foco de Engenharia', 'Stack', 'Entregáveis e Marcos Planejados'],
         scheduleRows: [
           { id: 'w1', label: 'Semana 1', focus: 'Delimitação, Piloto & Config 12 Meses', tool: 'DATASUS · Python', meta: 'Estudar SIH/SUS, validar 10+3 campos, configurar coorte anual 2024 em config/project_config.yaml e auditar 12/132 na matriz mantendo Modo 3 bloqueado.' },
-          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 223 testes pytest.' },
+          { id: 'w2', label: 'Semana 2 · Etapa 1', focus: 'Data Engineering / Data Quality (Prioridade máxima)', tool: 'Python · Pandas · Pytest', meta: 'Executar src/transform_clean.py em RDMG2401..2412 (5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e passar 227 testes pytest.' },
           { id: 'w3', label: 'Semana 3 · Etapa 2', focus: 'Série Mensal, SQL & Fechamento Anual (AIHs)', tool: 'SQL · Python', meta: 'Estruturar sql/schema.sql, sql/epidemiological_queries.sql e src/annual_analytics.py: pico mensal, faixa dominante (15–17), F32/F329 e auditoria IDENT.' },
           { id: 'w4', label: 'Semana 4 · Etapas 3 e 4', focus: 'BI Mensal, Reprodutibilidade, Segurança & Relatório', tool: 'Power BI · Streamlit · Texto', meta: 'Integrar gráfico mês a mês e 4 destaques no Painel/BI, publicar docs/annual_2024_report.md, validar security-audit e manifesto SHA-256.' }
         ],
@@ -722,7 +723,7 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         routineBlocks: [
           { title: '1. Documentação Oficial & Arquitetura', pct: '35%', desc: 'Consultar dicionário do SIH/SUS, tabela CID-10 oficial e padrões de Python/SQL/Power BI atualizando docs/.' },
           { title: '2. Código, Modelagem SQL & Power BI', pct: '55%', desc: 'Desenvolver ETL Python + Pandas em src/, modelagem e consultas em sql/ e visuais no Power BI preservando dados brutos.' },
-          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (223 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
+          { title: '3. Rigor, Testes Pytest & Registros', pct: '10%', desc: 'Rodar pytest (227 testes), checar os 8 pontos de rigor, os 8 pilares de reprodutibilidade/integridade SHA-256 e registrar avanços.' }
         ],
         rigorTitle: '🛡️ Lente de Rigor Epidemiológico',
         clearRigorBtn: 'Limpar checks',
@@ -782,12 +783,12 @@ Metric Label: "Hospitalizations / Recorded AIHs" (never "unique patients")`,
         sourcesTitle: '📚 Fontes Oficiais & Stack Técnica',
         sourcesList: [
           { title: 'DATASUS / SIH/SUS & Tabela Oficial CID-10', desc: 'Módulo de Morbidade Hospitalar (TabNet & Transferência de Arquivos <span class="mono">RD</span>) e tabelas CID-10 (DATASUS/OMS) para validar os 10 campos e cobertura de 2025.' },
-          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 223 testes automatizados (<span class="mono">pytest</span>).' },
+          { title: 'Python + Pandas, DuckDB & Segurança (Etapas 1 e 4)', desc: 'Pipeline ETL, Camada Bronze neutra, Menu Especial e expansão analítica (<span class="mono">core/</span>, <span class="mono">studies/</span>, <span class="mono">src/sql_warehouse.py</span>, <span class="mono">acquisition/services/security_guard.py</span>) e 227 testes automatizados (<span class="mono">pytest</span>).' },
           { title: 'SQLite Star Schema & Power BI (Etapa 2 e Etapa 3)', desc: 'Star Schema SQLite verificado (<span class="mono">src/sql_warehouse.py</span>, <span class="mono">sql/schema.sql</span>, <span class="mono">sql/views_powerbi.sql</span>, <span class="mono">SQL == Python</span>) e pacote semântico Power BI (<span class="mono">bi/dax_measures.dax</span>, <span class="mono">bi/power_query_m/load_star_schema.pq</span>).' }
         ],
         cheatTitle: '⚡ Cola Rápida · Python, SQL, Pytest & Integridade',
         cheatSub: 'Comandos práticos e regras de ouro das Etapas 1 a 4:',
-        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (223 testes)
+        cheatBody: `# Ambiente, Auditoria & Testes de Reprodutibilidade (227 testes)
 pip install -r requirements.txt
 pytest -v
 python -m acquisition.cli security-audit
@@ -1012,7 +1013,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
           { id: 'w2-4', en: 'Apply strict 0–17 filter, create the 5 age strata, and map the 4 ICD-10 groups', pt: 'Aplicar filtro estrito de 0–17 anos, criar as 5 faixas etárias e os 4 grupos CID-10' },
           { id: 'w2-5', en: 'Document all cleaning rules & exclusion counts in docs/transformation_rules.md', pt: 'Documentar todas as regras de limpeza e contagens de exclusão em docs/transformation_rules.md' },
           { id: 'w2-6', en: 'Write and pass automated quality tests in tests/test_data_quality.py (pytest -v)', pt: 'Atualizar e aprovar testes automatizados em tests/test_data_quality.py (pytest -v)' },
-          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 223 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 223 testes pytest' }
+          { id: 'w2-7', en: 'Consolidate all 12 months of 2024 (RDMG2401..2412, 5,281 unique N_AIHs), Cap. V × Age, DIAGSEC1..9, X60–X84, DIAS_PERM & pass 227 pytest tests', pt: 'Consolidar os 12 meses de 2024 (RDMG2401..2412, 5.281 N_AIHs únicos), Cap. V × Idade, DIAGSEC1..9, X60–X84, DIAS_PERM e aprovar 227 testes pytest' }
         ]
       },
       {
@@ -1065,7 +1066,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
       { id: 'rep-4', enTitle: '4. Organized Source & SQL Code', enDesc: 'Modular scripts in src/ and relational SQL in sql/', ptTitle: '4. Código Organizado (Python & SQL)', ptDesc: 'Scripts modulares em src/ e modelagem/queries em sql/' },
       { id: 'rep-5', enTitle: '5. Execution Instructions', enDesc: 'README.md step-by-step commands tested from a clean setup', ptTitle: '5. Instruções de Execução', ptDesc: 'Comandos passo a passo do README.md testados do zero' },
       { id: 'rep-6', enTitle: '6. Pinned Dependencies', enDesc: 'requirements.txt complete and verified in clean virtualenv', ptTitle: '6. Dependências Utilizadas', ptDesc: 'requirements.txt completo e verificado em ambiente virtual limpo' },
-      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 223 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 223 verificações Pytest passando com pytest -v' },
+      { id: 'rep-7', enTitle: '7. Quality Verification Tests', enDesc: 'tests/ & 227 Pytest checks passing with pytest -v', ptTitle: '7. Testes de Qualidade', ptDesc: 'tests/ e 227 verificações Pytest passando com pytest -v' },
       { id: 'rep-8', enTitle: '8. Security Audit & SHA-256 Manifest', enDesc: 'security-audit clean & PROJECT_INTEGRITY_MANIFEST.json synced', ptTitle: '8. Auditoria de Segurança & Manifesto SHA-256', ptDesc: 'security-audit limpo e PROJECT_INTEGRITY_MANIFEST.json sincronizado' }
     ];
 
@@ -3063,7 +3064,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
                     const barW = active ? (supSt ? 0 : Math.max(stVal > 0 ? 4 : 0, Math.round((Math.log10(stVal + 1) / Math.log10(stageRawMax + 1)) * 100))) : 0;
                     return `
                       <div style="opacity:${active ? '1' : '0.4'};">
-                        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                        <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:12px; margin-bottom:2px;">
                           <span>${escapeHtml(stLbl)}</span>
                           <span class="mono">${supSt ? '<span class="privacy-cell-suppressed">&lt;5</span>' : `<strong>${fmtNum(stVal)}</strong>`} AIHs</span>
                         </div>
@@ -3168,7 +3169,7 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               <div style="display:flex; flex-direction:column; gap:8px;">
                 ${bcData.questions.map(q => `
                   <div style="padding:8px 10px; border:1px solid var(--border); border-radius:8px;">
-                    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
                       <strong style="font-size:12.5px;">${escapeHtml(q.id)} · ${escapeHtml(isEn ? q.question_en : q.question_pt)}</strong>
                       <span class="badge ${q.sihsus_answerable === 'not_answerable' ? 'badge-warning' : 'badge-cyan'}">${q.sihsus_answerable === 'not_answerable' ? (isEn ? 'NOT ANSWERABLE HERE' : 'NÃO RESPONDÍVEL AQUI') : (isEn ? 'ANSWERED (SIH/SUS)' : 'RESPONDIDA (SIH/SUS)')}</span>
                     </div>
@@ -3271,8 +3272,8 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               const done = isRealLog || i < harnessDemoStep;
               const current = !isRealLog && harnessDemoRunning && i === harnessDemoStep;
               return `
-                <div class="subcard" style="flex-direction:row; justify-content:space-between; align-items:center; padding:8px 12px; opacity:${done || current ? '1' : '0.45'};">
-                  <span class="mono" style="font-size:12px;">${escapeHtml(txt)}</span>
+                <div class="subcard" style="flex-direction:row; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:center; padding:8px 12px; opacity:${done || current ? '1' : '0.45'};">
+                  <span class="mono" style="font-size:12px; min-width:0; overflow-wrap:anywhere;">${escapeHtml(txt)}</span>
                   <span class="badge ${isFailedOrIncomplete && i === steps.length - 1 && done ? 'badge-danger' : done ? 'badge-success' : current ? 'badge-warning' : 'badge-muted'}">
                     ${isFailedOrIncomplete && i === steps.length - 1 && done ? snap.validation_status : done ? 'PASS' : current ? 'RUNNING' : 'IDLE'}
                   </span>
@@ -3294,12 +3295,22 @@ Rótulo: "Internações / AIHs registradas" (nunca "pacientes únicos")`,
               : 'Apenas execuções reais verificadas são marcadas como validadas; as demais competências permanecem pendentes sem declarar completude 2015–2025.'}
           </p>
           <div class="btn-row">
-            <span class="badge badge-success mono">${isEn ? 'Validated' : 'Validadas'}: ${cov.counts.AVAILABLE_VALIDATED} (${escapeHtml((cov.validated_competencies || []).join(', '))})</span>
+            ${(() => {
+              const vc = Array.isArray(cov.validated_competencies) ? cov.validated_competencies : [];
+              const covRange = vc.length > 1 ? `${vc[0]} → ${vc[vc.length - 1]}` : (vc[0] || '—');
+              return `<span class="badge badge-success mono">${isEn ? 'Validated' : 'Validadas'}: ${cov.counts.AVAILABLE_VALIDATED} (${escapeHtml(covRange)})</span>`;
+            })()}
             <span class="badge badge-muted mono">${isEn ? 'Unvalidated' : 'Não validadas'}: ${cov.counts.AVAILABLE_UNVALIDATED}</span>
             <span class="badge badge-danger mono">${isEn ? 'Integrity fail' : 'Falha integridade'}: ${cov.counts.INTEGRITY_FAILED}</span>
             <span class="badge badge-danger mono">${isEn ? 'Missing' : 'Ausentes'}: ${cov.counts.MISSING_FILE}</span>
             <span class="badge badge-warning mono">${isEn ? 'Pending verification' : 'Pendentes'}: ${cov.counts.PENDING_VERIFICATION}</span>
           </div>
+          ${Array.isArray(cov.validated_competencies) && cov.validated_competencies.length ? `
+            <details class="subcard" style="margin-top:8px; padding:8px 10px;">
+              <summary style="cursor:pointer; font-weight:600; font-size:12px;">${isEn ? `Show all ${cov.validated_competencies.length} validated competencies` : `Ver lista das ${cov.validated_competencies.length} competências validadas`}</summary>
+              <p class="mono muted cov-months-list">${escapeHtml(cov.validated_competencies.join(', '))}</p>
+            </details>
+          ` : ''}
         </div>
 
         ${showResults ? `
@@ -4031,7 +4042,7 @@ python -m acquisition.cli sync-dashboard</pre>
             <div style="margin:10px 0;">
               <div class="muted" style="font-size:11.5px; margin-bottom:4px;">${isEn ? 'Local full-record CLI inspection command:' : 'Comando CLI para inspeção local completa:'}</div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <code style="padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); font-size:12px; flex:1 1 260px;">${escapeHtml(rec.localCliCommand || '')}</code>
+                <code style="padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); font-size:12px; flex:1 1 220px; min-width:0; overflow-wrap:anywhere;">${escapeHtml(rec.localCliCommand || '')}</code>
                 <button type="button" id="epiModalCopyCliBtn">${isEn ? 'Copy CLI Command' : 'Copiar Comando CLI'}</button>
               </div>
             </div>
@@ -4132,28 +4143,10 @@ python -m acquisition.cli sync-dashboard</pre>
       const visibleExplorer = epiFilter.showAll ? filteredExplorer : filteredExplorer.slice(0, 25);
 
       const ageColsFiltered = epiFilter.age === 'all' ? ageCols : ageCols.filter(a => a === epiFilter.age);
-      const cidMatchesSubgroup = (sgKey, q) => {
-        if (!q) return true;
-        if (/\bf3[23]\d?\b/i.test(q) || /depressiv/i.test(q)) return sgKey === 'depressive_episodes';
-        if (/\bf3[01489]\d?\b/i.test(q) || /mood|humor|afect|afetiv/i.test(q)) return sgKey === 'mood_disorders';
-        if (/\bf([012456789]\d)\d?\b/i.test(q) || /\b(x60|x84|y10|y34|t36|t50)\b/i.test(q)) return sgKey === 'mental_behavioral_disorders';
-        return false;
-      };
-      const cidMatchesBlock = (blockCode, q) => {
-        if (!q) return true;
-        const b = String(blockCode || '').toUpperCase();
-        if (foldStr(b).includes(q)) return true;
-        if (/depressiv/i.test(q) && b === 'F30-F39') return true;
-        if (/\b(x60|x84|y10|y34|t36|t50)\b/i.test(q)) return false;
-        const m = q.match(/\bf(\d{2})/);
-        if (!m) return false;
-        const num = Number(m[1]);
-        const rng = b.match(/^F(\d{2})(?:-F(\d{2}))?$/);
-        if (!rng) return false;
-        const lo = Number(rng[1]);
-        const hi = rng[2] ? Number(rng[2]) : lo;
-        return num >= lo && num <= hi;
-      };
+      const epiSS = window.EPI_SAFE_SEARCH || {};
+      const cidMatchesSubgroup = (sgKey, q) => epiSS.cidMatchesSubgroup ? epiSS.cidMatchesSubgroup(sgKey, q) : !q;
+      const cidMatchesBlock = (blockCode, q) => epiSS.cidMatchesBlock ? epiSS.cidMatchesBlock(blockCode, q, foldStr) : !q;
+      const buildSafeAggSearchHtml = (rawQuery) => epiSS.buildSafeAggSearchHtml ? epiSS.buildSafeAggSearchHtml({ query: rawQuery, snap, isEn, escapeHtml, foldStr, isSupVal, fmtPct }) : '';
       const matchedSubgroups = qLower
         ? subgroups.filter(sg => foldStr(`${sg.subgroupKey || ''} ${sg.labelEn || ''} ${sg.labelPt || ''}`).includes(qLower) || cidMatchesSubgroup(sg.subgroupKey, qLower))
         : subgroups;
@@ -4219,7 +4212,9 @@ python -m acquisition.cli sync-dashboard</pre>
                 </div>
                 <span class="badge ${historical.full_series_complete ? 'badge-success' : 'badge-warning'} mono">${historical.months_validated}/132 VALIDATED</span>
               </div>
-              <div class="month-chart-wrap" style="grid-template-columns:repeat(${Math.max(1, histYr.length)},minmax(28px,1fr)); gap:6px; margin-bottom:12px;">
+              <div class="table-wrap">
+              <table class="data-table" role="presentation" style="min-width:0; border:none;"><tbody><tr><td style="border:none; padding:0;">
+              <div class="month-chart-wrap hist-year-grid" style="grid-template-columns:repeat(${Math.max(1, histYr.length)},minmax(28px,1fr)); gap:6px; margin-bottom:12px;">
                 ${histYr.map(y => {
                   const sup = isSupVal(y.chapter_v_aihs);
                   const v = typeof y.chapter_v_aihs === 'number' ? y.chapter_v_aihs : 0;
@@ -4233,6 +4228,8 @@ python -m acquisition.cli sync-dashboard</pre>
                     </div>
                   `;
                 }).join('')}
+              </div>
+              </td></tr></tbody></table>
               </div>
               ${histPand.length ? `
                 <div class="grid-3" style="margin-bottom:12px;">
@@ -4482,7 +4479,7 @@ python -m acquisition.cli sync-dashboard</pre>
                 const w = sup ? 0 : Math.round((Number(item.cnt) / totalRemaining) * 100);
                 return `
                 <div>
-                  <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                  <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:12px; margin-bottom:2px;">
                     <span>${escapeHtml(item.lbl)}</span>
                     <span class="mono">${analyticsMode === 'pct' ? `<strong>${escapeHtml(pctStr)}</strong> (${fmtPub(item.cnt)})` : `<strong>${fmtPub(item.cnt)}</strong> (${escapeHtml(pctStr)})`}</span>
                   </div>
@@ -4704,7 +4701,7 @@ python -m acquisition.cli sync-dashboard</pre>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
                 ${losSubgroups.length ? losSubgroups.map(r => `
                   <div>
-                    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                    <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:12px; margin-bottom:2px;">
                       <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)} (n=${fmtPub(r.valid_los_count)})</span>
                       <span class="mono">${r.mean_days !== null ? `${escapeHtml(String(r.mean_days))} d` : (isSupVal(r.valid_los_count) ? `<span class="privacy-cell-suppressed">${isEn ? 'suppr.' : 'supr.'}</span>` : (Number(r.valid_los_count || 0) === 0 ? 'N/A (n=0)' : '—'))}</span>
                     </div>
@@ -4718,7 +4715,7 @@ python -m acquisition.cli sync-dashboard</pre>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
                 ${losSubgroups.length ? losSubgroups.map(r => `
                   <div>
-                    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                    <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:12px; margin-bottom:2px;">
                       <span>${escapeHtml(isEn ? r.labelEn : r.labelPt)}</span>
                       <span class="mono">${r.median_days !== null ? `${escapeHtml(String(r.median_days))} d [${escapeHtml(String(r.min_days ?? '—'))}–${escapeHtml(String(r.max_days ?? '—'))}] sd=${escapeHtml(String(r.std_days ?? '—'))}` : 'N/A'}</span>
                     </div>
@@ -4835,12 +4832,14 @@ python -m acquisition.cli sync-dashboard</pre>
               </div>
               <div class="epi-filter-field">
                 <label for="epiFilterQuery">${isEn ? 'ICD-10 / Competency Search' : 'Buscar CID-10 / Competência'}</label>
-                <div style="display:flex; gap:6px;">
-                  <input id="epiFilterQuery" type="text" value="${escapeHtml(epiFilter.query)}" placeholder="${isEn ? 'e.g. F32, F20, F33, X60–X84' : 'ex.: F32, F20, F33, X60–X84'}" />
+                <div class="epi-filter-query-row" style="display:flex; gap:6px;">
+                  <input id="epiFilterQuery" type="text" value="${escapeHtml(epiFilter.query)}" placeholder="${isEn ? 'e.g. F32, F20, X60–X84, 2024-01' : 'ex.: F32, F20, X60–X84, 2024-01'}" />
+                  <button type="button" id="epiFilterApplyBtn" class="btn-primary" style="white-space:nowrap; flex-shrink:0; padding:7px 12px;">${isEn ? 'Apply' : 'Aplicar'}</button>
                   <button type="button" id="epiFilterResetBtn" class="btn" style="white-space:nowrap; flex-shrink:0; padding:7px 12px;" title="${isEn ? 'Reset filters' : 'Limpar filtros'}">↺ ${isEn ? 'Reset' : 'Limpar'}</button>
                 </div>
               </div>
             </div>
+            <div id="epiAggSearchResults">${buildSafeAggSearchHtml(epiFilter.query)}</div>
             <p class="muted" style="margin:8px 0 0; font-size:11.5px;">${isEn ? 'Privacy note: Sex (SEXO) is reported only in the aggregate factorial profile (never cross-tabbed with ICD-10 × age × year here) to avoid <5 re-identification cells (LGPD Art. 14 / ECA).' : 'Nota de privacidade: Sexo (SEXO) é exibido apenas no perfil fatorial agregado (sem cruzamento livre com CID-10 × idade × ano aqui) para evitar células <5 reidentificáveis (LGPD Art. 14 / ECA).'}</p>
             <div class="table-wrap" style="margin-top:6px;">
               <table class="responsive-cards" id="epiExplorerTable">
@@ -4920,22 +4919,59 @@ python -m acquisition.cli sync-dashboard</pre>
       if (plausSel) plausSel.addEventListener('change', () => { epiResetNotice = false; epiFilter.plausibility = plausSel.value; epiFilter.showAll = false; renderAnalytics(); });
       if (ageSel) ageSel.addEventListener('change', () => { epiResetNotice = false; epiFilter.age = ageSel.value; epiFilter.showAll = false; renderAnalytics(); });
       if (yearSel) yearSel.addEventListener('change', () => { epiResetNotice = false; epiFilter.year = yearSel.value; epiFilter.showAll = false; renderAnalytics(); });
+      const applyBtn = document.getElementById('epiFilterApplyBtn');
+      if (applyBtn && qInp) {
+        applyBtn.addEventListener('click', () => {
+          if (epiQueryTimer) { clearTimeout(epiQueryTimer); epiQueryTimer = null; }
+          epiResetNotice = false;
+          epiFilter.query = qInp.value;
+          epiFilter.showAll = false;
+          renderAnalytics();
+        });
+      }
       if (qInp) {
+        let isImeComposing = false;
+        qInp.addEventListener('compositionstart', () => { isImeComposing = true; });
+        qInp.addEventListener('compositionend', () => {
+          isImeComposing = false;
+          epiFilter.query = qInp.value;
+          const resBox = document.getElementById('epiAggSearchResults');
+          if (publicModeAgg && resBox) resBox.innerHTML = buildSafeAggSearchHtml(qInp.value);
+        });
+        qInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (epiQueryTimer) { clearTimeout(epiQueryTimer); epiQueryTimer = null; }
+            epiResetNotice = false;
+            epiFilter.query = qInp.value;
+            epiFilter.showAll = false;
+            renderAnalytics();
+            const nxt = document.getElementById('epiFilterQuery');
+            if (nxt) nxt.focus();
+          }
+        });
         qInp.addEventListener('input', () => {
           const val = qInp.value;
+          epiResetNotice = false;
+          epiFilter.query = val;
+          epiFilter.showAll = false;
+          if (publicModeAgg) {
+            // Update safe aggregate results in-place without detaching #epiFilterQuery or closing mobile keyboard
+            const resBox = document.getElementById('epiAggSearchResults');
+            if (resBox && !isImeComposing) resBox.innerHTML = buildSafeAggSearchHtml(val);
+            return;
+          }
           const caret = qInp.selectionStart;
           if (epiQueryTimer) clearTimeout(epiQueryTimer);
           epiQueryTimer = setTimeout(() => {
-            epiResetNotice = false;
-            epiFilter.query = val;
-            epiFilter.showAll = false;
+            if (isImeComposing) return;
             renderAnalytics();
             const nxt = document.getElementById('epiFilterQuery');
             if (nxt) {
               nxt.focus();
               if (caret !== null) try { nxt.setSelectionRange(caret, caret); } catch (e) {}
             }
-          }, 180);
+          }, 220);
         });
       }
       if (rstFilterBtn) {
@@ -4943,7 +4979,7 @@ python -m acquisition.cli sync-dashboard</pre>
           if (epiQueryTimer) { clearTimeout(epiQueryTimer); epiQueryTimer = null; }
           epiFilter = { dim: 'all', plausibility: 'all', age: 'all', year: 'all', query: '', showAll: false };
           analyticsMode = 'count';
-          analyticsScope = 'historical';
+          analyticsScope = hasHistorical ? 'historical' : (hasAnnual ? 'annual' : 'single');
           annualChartMetric = 'chapter_v_aihs';
           epiModalAlertId = null;
           epiResetNotice = true;

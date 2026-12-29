@@ -1602,6 +1602,26 @@ details.readme-section-details:not([open]) > summary::after {
     break-inside: avoid;
     page-break-inside: avoid;
   }
+
+  .ws-neon-panel::after,
+  .pub-hero::after,
+  .pub-card::after {
+    display: none !important;
+    animation: none !important;
+  }
+
+  html[data-theme="dark"] .q-card,
+  html[data-theme="dark"] .kpi-tile,
+  html[data-theme="dark"] .ws-portal-card,
+  html[data-theme="dark"] details.readme-section-details,
+  html[data-theme="dark"] .pub-hero,
+  html[data-theme="dark"] .pub-card {
+    background: #0e1729 !important;
+    color: #f8fafc !important;
+    border-color: #203154 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
 }
 
 /* Part 4 (B10) — Accessibility Helpers */
@@ -3939,5 +3959,111 @@ html[data-tab-hidden="true"] .ws-flow-arrow,
   .ws-triad-orbit,
   .ws-flow-arrow {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Framing, Wrapping, Table Scroll & Safe Aggregated Search (Entry 92)
+   Fixes live 320px/390px overflows across all 50 routes & internal modules.
+   ========================================================================== */
+.tbl-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tbl {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.tbl th,
+.tbl td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.table-wrap .data-table td.mono,
+.table-wrap .data-table th.mono,
+.num-nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cov-months-list {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.epi-agg-results {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.epi-agg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.epi-agg-chip {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .badge:not(.ws-save-pill) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+    flex-shrink: 1;
+    text-align: left;
+    line-height: 1.3;
+  }
+  .sec-head,
+  .sec-head > div,
+  .card h2,
+  .card h3,
+  .card p,
+  .q-card h2,
+  .q-card h3,
+  .q-card p,
+  .kpi-lbl,
+  .kpi-num,
+  .kpi-value,
+  #epiActiveFilterBanner,
+  .epi-audit-modal code,
+  .btn-row > span,
+  .btn-row > code {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .hist-year-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .month-lbl {
+    white-space: normal;
+    font-size: 9px;
+  }
+  .epi-filter-query-row {
+    flex-wrap: wrap;
+  }
+  .epi-filter-query-row input {
+    flex: 1 1 160px;
+    min-width: 0;
   }
 }
