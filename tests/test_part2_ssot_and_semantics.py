@@ -12,7 +12,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert ver == "5.7.1"
     assert official_en == "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)"
 
-    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (227), diary count (92)
+    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (227), diary count (93)
     cff = Path("CITATION.cff").read_text(encoding="utf-8")
     assert f'title: "{official_en}"' in cff
     assert f"version: {ver}" in cff
@@ -24,7 +24,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert f"releaseVersion: 'v{ver}'" in profile
     assert "automatedTestCount: 227" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 92" in profile
+    assert "diaryEntryCount: 93" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme
@@ -68,7 +68,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     # 4. Build Journal & AI Disclosure aligned (no stale 63/96 test claims or v5.3.0 header)
     bj = Path("docs/BUILD_JOURNAL.md").read_text(encoding="utf-8")
     assert "`v1.0` → `v5.7.1`" in bj
-    assert "`92` Diary Entries" in bj
+    assert "`93` Diary Entries" in bj
     assert "`96` automated checks" not in bj
     assert "`96` testes `pytest`" not in bj
 

@@ -89,4 +89,4 @@ def test_epi_safe_search_isolation_and_no_input_detach() -> None:
     assert "ql.replace(/\\./g, '')" in ss
     assert "Math.min(a, b)" in ss
     assert 'role="presentation"' in html
-    assert "manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 247" in (ROOT / "assets/js/workspace-shell.js").read_text(encoding="utf-8")
+    assert "manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 248" in (ROOT / "assets/js/workspace-shell.js").read_text(encoding="utf-8")

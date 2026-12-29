@@ -114,10 +114,45 @@ def test_diary_pdf_links_mirrored_and_btn_primary_anchor_contrast() -> None:
     assert val_hist.exists()
     vh_txt = val_hist.read_text(encoding="utf-8")
     assert audit_public_artifact_privacy(vh_txt) == []
-    for forbidden in ("gmail.com", "thenrique", "luanaoliveira", "luana oliveira", "thiago"):
-        assert forbidden not in vh_txt.lower(), f"Third-party PII leaked in validation history: {forbidden}"
-        assert forbidden not in diary.lower(), f"Third-party PII leaked in diary: {forbidden}"
+    assert "gmail.com" not in vh_txt.lower(), "Third-party email domain leaked in validation history"
+    assert "gmail.com" not in diary.lower(), "Third-party email domain leaked in diary"
+    # Salted SHA-256 token/bigram guard (avoids storing plaintext third-party handles in public test code)
+    import hashlib
+    import re as _re_priv
+
+    _salt = "sihsus-ext-val-2026-12-23:"
+    _blocked_digests = {
+        "b14937da53ef51d0b1138cd6437adc80000fb6a09ade92d681598ce52538c571",
+        "e9440fe24b69cb8371e6da4906b236ae415987182406b29bbe9603c90fbf3e6e",
+        "4d5088ac11abbfa1dba6c74277f204d6c7df1e723c98bb23c0ec1ada50eb3a25",
+        "d6d0b025856fbb06f31b50a47e9fbf13e00c4145677084888e9a0e98fd96ff49",
+    }
+    for _lbl, _doc in (("validation history", vh_txt), ("diary", diary)):
+        _toks = _re_priv.findall(r"[a-z0-9]+", _doc.lower())
+        _candidates = set(_toks) | {f"{a} {b}" for a, b in zip(_toks, _toks[1:])}
+        for _cand in _candidates:
+            assert hashlib.sha256((_salt + _cand).encode("utf-8")).hexdigest() not in _blocked_digests, (
+                f"Blocked third-party identifier detected in {_lbl}"
+            )
     assert "I am happy with how this started. I will prospect more people" in diary
     assert "23/12/2026" in shell_js and "atualização semanal" in shell_js.lower()
     assert "23/12/2026" in idx_html and "atualização semanal" in idx_html.lower()
     assert "1FAIpQLSdxMTLv3DZppzmZZSYXt80HifvO1scMXPoePrMcpS7bWxoyUg" in vh_txt
+
+    # Verify 2026-12-29 anonymized Google Forms synthesis (N=11; 2A:9, 2B:2, 2C:0; zero emails/birth-date/names)
+    val_res = Path("docs/EXTERNAL_VALIDATION_RESULTS_2026_12_29.md")
+    assert val_res.exists()
+    vr_txt = val_res.read_text(encoding="utf-8")
+    assert audit_public_artifact_privacy(vr_txt) == []
+    assert "gmail.com" not in vr_txt.lower()
+    assert "1997" not in vr_txt
+    _vr_toks = _re_priv.findall(r"[a-z0-9]+", vr_txt.lower())
+    for _cand in set(_vr_toks) | {f"{a} {b}" for a, b in zip(_vr_toks, _vr_toks[1:])}:
+        assert hashlib.sha256((_salt + _cand).encode("utf-8")).hexdigest() not in _blocked_digests, (
+            "Blocked third-party identifier detected in validation results"
+        )
+    assert "N = 11" in vr_txt and "`2C`" in vr_txt and "`0`" in vr_txt
+    assert "`73` cartões de pergunta" in vr_txt
+    assert "IN DEVELOPMENT" in vr_txt
+    assert "EXTERNAL_VALIDATION_RESULTS_2026_12_29.md" in vh_txt
+    assert "EXTERNAL_VALIDATION_RESULTS_2026_12_29.md" in diary
