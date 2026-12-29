@@ -11,4 +11,4 @@
 - [ ] No release, merge, or stage closes without a first-person diary diff documenting exact files, tests, verdicts, and an explicit **Known Defects** section.
 - [ ] (`2026-12-27`, Entry `87`, `R12`) Record judge self-indictments, vetoes, and any `R12` stage-authority suspension/reinstatement honestly with zero blame-shifting.
 - [ ] Run `audit_diary_safety()` (`0` findings) and regenerate both PT & EN PDFs before updating `PROJECT_INTEGRITY_MANIFEST.json`.
-- [ ] Keep `APPROVED_THROUGH_ENTRY = 92` immutable until Gabriel explicitly approves later entries (`1–81`: `2026-12-27`; `82–92`: `2026-12-29`).
+- [ ] Keep `APPROVED_THROUGH_ENTRY = 93` immutable until Gabriel explicitly approves later entries (`1–81`: `2026-12-27`; `82–93`: `2026-12-29`).

@@ -4,7 +4,7 @@
 **Período coberto pelas respostas:** `23/12/2026` → `28/12/2026` (`America/Sao_Paulo`, `BRT`, `UTC-03`)  
 **Data da extração somente leitura:** `29/12/2026` (paridade exata verificada: `11` respostas no Google Forms == `11` linhas de dados na planilha `Respostas ao formulário 1`)  
 **Status do Selo Global:** **`IN DEVELOPMENT`** (`em desenvolvimento` — travado por `Ma'at`; validação externa **em progresso**, **não concluída**).  
-**Documentos relacionados:** [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md) (*Entrada `93` — pendente de revisão do autor*) · [BUILD_JOURNAL.md](./BUILD_JOURNAL.md).
+**Documentos relacionados:** [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) · [AUTHOR_DEVELOPMENT_DIARY.md](./AUTHOR_DEVELOPMENT_DIARY.md) (*Entrada `93` aprovada pelo autor em `29/12/2026`; selo global permanece `IN DEVELOPMENT`*) · [BUILD_JOURNAL.md](./BUILD_JOURNAL.md).
 
 > **Aviso Científico e de Governança (`R8` / `R9`):** Este documento apresenta uma **amostra de conveniência não representativa** (`N = 11` respostas recebidas via convite orgânico). **NÃO** constitui revisão por pares (*peer review*), validação clínica/estatística concluída, certificação de segurança nem endosso institucional (hospitais, instituições de ensino, secretarias de saúde ou demais organizações). No painel, `AIH ≠ paciente único`, o recorte `0–17 anos` abrange crianças e adolescentes e nenhuma leitura implica incidência, prevalência, risco individual ou causalidade.
 
