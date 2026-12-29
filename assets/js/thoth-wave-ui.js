@@ -382,11 +382,17 @@
         ${allRateOmitted ? `
           <text x="${padL - 10}" y="${laneTop + laneH / 2 + 3}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">—</text>
           <text x="${padL + plotW / 2}" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" fill="var(--muted, #cbd5e1)">${isEn ? 'No annual resident rate published (occurrence basis ≠ resident denominator)' : 'Sem taxa anual residente publicada (base ocorrência ≠ denominador residente)'}</text>
-        ` : `
-          <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${Math.round(maxV * 10) / 10}</text>
-          <text x="${padL - 4}" y="${padT + plotH / 2 + 3}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${Math.round((maxV / 2) * 10) / 10}</text>
-          <text x="${padL - 4}" y="${padT + plotH}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">0</text>
-        `}
+        ` : (() => {
+          const isIntInd = st.indicator === 'aih';
+          const midVal = isIntInd ? Math.round(maxV / 2) : (Math.round((maxV / 2) * 10) / 10);
+          const midY = isIntInd ? (padT + plotH - (midVal / maxV) * plotH + 3) : (padT + plotH / 2 + 3);
+          const topTxt = isIntInd ? fmtS(String(Math.round(maxV)), isEn) : String(Math.round(maxV * 10) / 10);
+          const midTxt = isIntInd ? fmtS(String(midVal), isEn) : String(midVal);
+          return `
+          <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${topTxt}</text>
+          <text x="${padL - 4}" y="${midY}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">${midTxt}</text>
+          <text x="${padL - 4}" y="${padT + plotH}" text-anchor="end" font-size="8.5" fill="var(--muted, #cbd5e1)">0</text>`;
+        })()}
         ${markers.map(m => `
           <g aria-hidden="true">
             <line x1="${m.x}" y1="${padT}" x2="${m.x}" y2="${padT + plotH}" stroke="var(--thoth-yellow, #facc15)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
@@ -647,7 +653,8 @@
       if (ca !== null && cb !== null) {
         const diff = cb - ca;
         const pct = ca > 0 ? ((diff / ca) * 100).toFixed(1) : 'N/A';
-        cmpText = `${st.cmpA} (${cellA.display}) → ${st.cmpB} (${cellB.display}): ${diff >= 0 ? '+' : ''}${diff} AIHs (${pct === 'N/A' ? 'N/A' : (diff >= 0 ? '+' : '') + fmtD(pct, isEn) + '%'})`;
+        const diffFmt = `${diff >= 0 ? '+' : '-'}${Math.abs(diff).toLocaleString(isEn ? 'en-US' : 'pt-BR')}`;
+        cmpText = `${st.cmpA} (${fmtS(cellA.display, isEn)}) → ${st.cmpB} (${fmtS(cellB.display, isEn)}): ${diffFmt} AIHs (${pct === 'N/A' ? 'N/A' : (diff >= 0 ? '+' : '') + fmtD(pct, isEn) + '%'})`;
       } else {
         cmpText = `${st.cmpA} (${fmtS(cellA.display, isEn)}) → ${st.cmpB} (${fmtS(cellB.display, isEn)}): ${isEn ? 'Suppressed (<5) comparison protected' : 'Comparação protegida por supressão (<5)'}`;
       }

@@ -152,3 +152,21 @@ def test_search_index_counter_parity_formula() -> None:
     si = (ROOT / "assets/js/search-index.js").read_text(encoding="utf-8")
     assert "const total = groups.reduce((acc, g) => acc + g.items.length, 0);" in si
     assert "total: suggested.length" in si
+
+
+def test_comparative_meta_label_and_wave_integer_ticks() -> None:
+    ws = (ROOT / "assets/js/workspace-shell.js").read_text(encoding="utf-8")
+    ui = (ROOT / "assets/js/thoth-wave-ui.js").read_text(encoding="utf-8")
+
+    # Live audit fix (final_step_53.png): AIH counts are never mislabeled as population Denominators
+    assert "cfg.denominatorLabel ||" in ws
+    assert "Total AIHs (never summed):" in ws
+    assert "Totais em AIHs (nunca somados):" in ws
+    assert "Index bases (=100):" in ws
+    assert "Bases do índice (=100):" in ws
+
+    # MAAT-TR-S4-07: localized Card 6 total_aihs, integer wave Y-ticks for aih, formatted cmpText
+    assert "n.toLocaleString(loc)" in ws
+    assert "const isIntInd = st.indicator === 'aih';" in ui
+    assert "const diffFmt = `${diff >= 0 ? '+' : '-'}${Math.abs(diff).toLocaleString(" in ui
+    assert "cmpText = `${st.cmpA} (${fmtS(cellA.display, isEn)})" in ui

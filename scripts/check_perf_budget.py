@@ -8,6 +8,7 @@ must be reported separately as unverified until run on real hardware.
 
 from __future__ import annotations
 
+from html.parser import HTMLParser
 import json
 import re
 import sys
@@ -65,12 +66,66 @@ def _iter_css_blocks(css: str, header_re: re.Pattern[str]) -> list[tuple[str, st
     return out
 
 
+class _TagContentExtractor(HTMLParser):
+    """Stdlib HTMLParser collecting inline <script> (without src) and <style> bodies (no tag regex)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self._active: str | None = None
+        self._buf: list[str] = []
+        self.inline_scripts: list[str] = []
+        self.styles: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        if t == "script":
+            has_src = any((k or "").lower() == "src" for k, _v in attrs)
+            if not has_src:
+                self._active = "script"
+                self._buf = []
+        elif t == "style":
+            self._active = "style"
+            self._buf = []
+
+    def handle_data(self, data: str) -> None:
+        if self._active is not None:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if self._active == t:
+            body = "".join(self._buf)
+            if t == "script":
+                self.inline_scripts.append(body)
+            elif t == "style":
+                self.styles.append(body)
+            self._active = None
+            self._buf = []
+
+
+def extract_inline_scripts(html_text: str) -> list[str]:
+    """Return raw bodies of all inline <script> tags (excluding tags with a src attribute)."""
+    parser = _TagContentExtractor()
+    parser.feed(html_text)
+    parser.close()
+    return parser.inline_scripts
+
+
+def extract_inline_styles(text: str) -> list[str]:
+    """Return raw bodies of all <style> elements using stdlib HTMLParser."""
+    parser = _TagContentExtractor()
+    parser.feed(text)
+    parser.close()
+    return parser.styles
+
+
 def find_stroke_dashoffset_keyframes(css: str) -> list[str]:
-    """Parse full brace-balanced @keyframes blocks and return names animating stroke-dashoffset."""
+    """Parse full brace-balanced @keyframes (incl. vendor-prefixed/uppercase) for stroke-dashoffset."""
     hits: list[str] = []
-    for header, body in _iter_css_blocks(css, re.compile(r"@keyframes\s+([A-Za-z0-9_-]+)\s*\{")):
+    hdr_re = re.compile(r"@(?:-\w+-)?keyframes\s+([A-Za-z0-9_-]+)\s*\{", re.I)
+    for header, body in _iter_css_blocks(css, hdr_re):
         if re.search(r"\bstroke-dashoffset\s*:", body, re.I):
-            m = re.search(r"@keyframes\s+([A-Za-z0-9_-]+)", header)
+            m = re.search(r"@(?:-\w+-)?keyframes\s+([A-Za-z0-9_-]+)", header, re.I)
             if m:
                 hits.append(m.group(1))
     return hits
@@ -91,21 +146,38 @@ def _find_backdrop_filter_selectors(css: str) -> set[str]:
     return sels
 
 
+_VIRION_DISABLE_RE = re.compile(
+    r"(?:animation(?:-name)?\s*:\s*none\b|animation-play-state\s*:\s*paused\b|animation-duration\s*:\s*0(?:\.0+)?m?s\b)",
+    re.I,
+)
+
+
 def _check_mobile_768_block(ws_css: str, required_bf_selectors: set[str]) -> tuple[bool, bool, list[str]]:
-    """Inspect brace-balanced @media (max-width: 768px) blocks for backdrop-filter neutralization & virion spin."""
-    mobile_blocks = _iter_css_blocks(ws_css, re.compile(r"@media\s*\(\s*max-width\s*:\s*768px\s*\)\s*\{", re.I))
+    """Inspect brace-balanced mobile @media blocks for backdrop-filter neutralization & virion spin."""
+    mobile_768_blocks = _iter_css_blocks(ws_css, re.compile(r"@media\s*\(\s*max-width\s*:\s*768px\s*\)\s*\{", re.I))
     neutralized: set[str] = set()
-    virion_disabled = False
-    for _hdr, body in mobile_blocks:
+    for _hdr, body in mobile_768_blocks:
         for rm in re.finditer(r"([^{}]+)\{([^{}]*)\}", body):
             sel_text, decls = rm.group(1).strip(), rm.group(2)
             parts = {p.strip() for p in sel_text.split(",") if p.strip()}
             if re.search(r"(?:-webkit-)?backdrop-filter\s*:\s*none\b", decls, re.I):
                 neutralized.update(parts)
-            if ".ico-slow-spin" in parts and re.search(r"animation(?:-name)?\s*:\s*none\b", decls, re.I):
+
+    # Guard .ico-slow-spin across all mobile breakpoints (<=768, <=600, <=480) & disable forms (MAAT-TR-S4-10)
+    all_mobile_blocks = _iter_css_blocks(
+        ws_css,
+        re.compile(r"@media\s*\(\s*max-width\s*:\s*(?:768|600|480)px\s*\)\s*\{", re.I),
+    )
+    virion_disabled = False
+    for _hdr, body in all_mobile_blocks:
+        for rm in re.finditer(r"([^{}]+)\{([^{}]*)\}", body):
+            sel_text, decls = rm.group(1).strip(), rm.group(2)
+            parts = {p.strip() for p in sel_text.split(",") if p.strip()}
+            if ".ico-slow-spin" in parts and _VIRION_DISABLE_RE.search(decls):
                 virion_disabled = True
+
     missing = sorted(required_bf_selectors - neutralized)
-    return (len(mobile_blocks) > 0 and len(missing) == 0), (not virion_disabled), missing
+    return (len(mobile_768_blocks) > 0 and len(missing) == 0), (not virion_disabled), missing
 
 
 def _count_prop(clean_css: str, prop_re: str, skip_prefix: str | None = None) -> int:
@@ -121,8 +193,8 @@ def _count_prop(clean_css: str, prop_re: str, skip_prefix: str | None = None) ->
 def measure_budget(root: Path = ROOT) -> dict:
     html_p = root / "index.html"
     html = html_p.read_text(encoding="utf-8")
-    scripts = list(re.finditer(r"<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", html, re.I))
-    inline_js_bytes = sum(len(m.group(1).encode("utf-8")) for m in scripts)
+    inline_scripts = extract_inline_scripts(html)
+    inline_js_bytes = sum(len(s.encode("utf-8")) for s in inline_scripts)
 
     css_files = sorted((root / "assets/css").glob("*.css"))
     css_bytes = sum(p.stat().st_size for p in css_files)
@@ -148,11 +220,11 @@ def measure_budget(root: Path = ROOT) -> dict:
         dashoffset_names.extend(find_stroke_dashoffset_keyframes(raw))
         bf_selectors.update(_find_backdrop_filter_selectors(raw))
 
-    # Also scan <style> blocks and inline style="..." in HTML/JS for active backdrop-filter / will-change
+    # Also scan <style> blocks (via HTMLParser) and inline style="..." in HTML/JS for active backdrop-filter / will-change
     for p in [html_p] + js_files:
         txt = p.read_text(encoding="utf-8")
-        for sm in re.finditer(r"<style[^>]*>([\s\S]*?)</style>", txt, re.I):
-            sc = _strip_css_comments(sm.group(1))
+        for style_body in extract_inline_styles(txt):
+            sc = _strip_css_comments(style_body)
             backdrop += _count_prop(sc, r"(?:-webkit-)?backdrop-filter\s*:\s*([^;}]+)", "none")
             will_change += _count_prop(sc, r"will-change\s*:\s*([^;}]+)", "auto")
         for st_val in re.findall(r'style\s*=\s*"([^"]*)"', txt, re.I):

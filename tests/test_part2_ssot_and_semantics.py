@@ -12,7 +12,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert ver == "5.7.1"
     assert official_en == "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)"
 
-    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (219), diary count (90)
+    # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (223), diary count (91)
     cff = Path("CITATION.cff").read_text(encoding="utf-8")
     assert f'title: "{official_en}"' in cff
     assert f"version: {ver}" in cff
@@ -22,16 +22,16 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     manifest = json.loads(Path("PROJECT_INTEGRITY_MANIFEST.json").read_text(encoding="utf-8"))
     assert f"officialTitle: '{official_en}'" in profile
     assert f"releaseVersion: 'v{ver}'" in profile
-    assert "automatedTestCount: 219" in profile
+    assert "automatedTestCount: 223" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 90" in profile
+    assert "diaryEntryCount: 91" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme
     assert f"**Current Real State (`v{ver}`):**" in readme
     assert "?v=5.4.0" not in readme
     assert "102` automated `pytest`" not in readme
-    assert "`219` automated `pytest`" in readme
+    assert "`223` automated `pytest`" in readme
     assert "Peak Prevalence Months" not in readme
     assert "Quantum Research Workspace" not in readme
     assert "Quantum Workspace" not in readme
@@ -49,13 +49,13 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert "104 pytest" not in html
     assert "104 testes" not in html
     assert "104 Pytest" not in html
-    assert "219 pytest" in html
-    assert "219 testes" in html
-    for stale in ("196 tests", "196 automated", "196 Pytest", "196 verificações", "207 pytest", "207 testes", "207 Pytest", "213 pytest", "213 testes", "213 Pytest", "213 tests", "213 automated", "213 verificações"):
+    assert "223 pytest" in html
+    assert "223 testes" in html
+    for stale in ("196 tests", "196 automated", "196 Pytest", "196 verificações", "207 pytest", "207 testes", "207 Pytest", "213 pytest", "213 testes", "213 Pytest", "213 tests", "213 automated", "213 verificações", "219 pytest", "219 testes", "219 Pytest", "219 tests", "219 automated", "219 verificações"):
         assert stale not in html, f"Stale test count in index.html: {stale}"
         assert stale not in readme, f"Stale test count in README.md: {stale}"
     readme_pt = Path("README.pt-BR.md").read_text(encoding="utf-8")
-    for stale in ("196 tests", "196 automated", "196 Pytest", "196 verificações", "207 pytest", "207 testes", "207 Pytest", "213 pytest", "213 testes", "213 Pytest", "213 tests", "213 automated", "213 verificações"):
+    for stale in ("196 tests", "196 automated", "196 Pytest", "196 verificações", "207 pytest", "207 testes", "207 Pytest", "213 pytest", "213 testes", "213 Pytest", "213 tests", "213 automated", "213 verificações", "219 pytest", "219 testes", "219 Pytest", "219 tests", "219 automated", "219 verificações"):
         assert stale not in readme_pt, f"Stale test count in README.pt-BR.md: {stale}"
 
     # 3. Scientific semantics fixed in annual 2024 report
@@ -68,13 +68,13 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     # 4. Build Journal & AI Disclosure aligned (no stale 63/96 test claims or v5.3.0 header)
     bj = Path("docs/BUILD_JOURNAL.md").read_text(encoding="utf-8")
     assert "`v1.0` → `v5.7.1`" in bj
-    assert "`90` Diary Entries" in bj
+    assert "`91` Diary Entries" in bj
     assert "`96` automated checks" not in bj
     assert "`96` testes `pytest`" not in bj
 
     aid = Path("docs/AI_DISCLOSURE_AND_PROVENANCE.md").read_text(encoding="utf-8")
     assert "`63` automated `pytest`" not in aid
-    assert "`219` automated `pytest`" in aid
+    assert "`223` automated `pytest`" in aid
 
     # 5. Zero live broken old Pages URL in tracked public docs/UI
     for rel in ("README.md", "PROJECT_METADATA.json", "CITATION.cff", "index.html", "assets/js/project-profile.js", "assets/js/workspace-shell.js"):

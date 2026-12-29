@@ -6,6 +6,8 @@ from scripts.check_perf_budget import (
     _check_mobile_768_block,
     _find_backdrop_filter_selectors,
     _strip_css_comments,
+    extract_inline_scripts,
+    extract_inline_styles,
     find_stroke_dashoffset_keyframes,
     measure_budget,
 )
@@ -101,3 +103,45 @@ def test_stage3_p3_cleanups_maat_s3_08_and_s3_10() -> None:
     assert "Number(c.valid_los_count ?? 0).toLocaleString(loc)" in ws_js
     assert "if (/^\\d+$/.test(s)) return Number(s).toLocaleString(isEn ? 'en-US' : 'pt-BR');" in wave_ui
     assert "sumM.toLocaleString(isEn ? 'en-US' : 'pt-BR')" in wave_ui
+
+
+def test_r11_htmlparser_extractors_no_bad_tag_regex() -> None:
+    # Closes CodeQL alert #5 (py/bad-tag-filter): zero <script>/<style> filtering regexes
+    src = (ROOT / "scripts/check_perf_budget.py").read_text(encoding="utf-8")
+    assert "from html.parser import HTMLParser" in src
+    assert 're.finditer(r"<script' not in src
+    assert 're.finditer(r"<style' not in src
+
+    sample = (
+        '<script src="ext.js"></script>'
+        '<script type="text/javascript">const a = 1; const cmp = a < 2;</script>'
+        '<SCRIPT>console.log("ok");</SCRIPT >'
+        '<style>body { color: red; }</style>'
+    )
+    scripts = extract_inline_scripts(sample)
+    assert len(scripts) == 2
+    assert "const cmp = a < 2;" in scripts[0]
+    assert 'console.log("ok");' in scripts[1]
+    assert extract_inline_styles(sample) == ["body { color: red; }"]
+
+
+def test_r11_keyframes_and_mobile_guard_edge_cases() -> None:
+    # MAAT-TR-S4-10: vendor-prefixed/uppercase @keyframes and alternate mobile animation disables
+    kf_vendor = "@-webkit-keyframes vendorDash { 0% { opacity: 0; } 100% { stroke-dashoffset: 4; } }"
+    kf_upper = "@KEYFRAMES UPPERDASH { from { opacity: 1; } to { STROKE-DASHOFFSET: 0; } }"
+    assert find_stroke_dashoffset_keyframes(kf_vendor) == ["vendorDash"]
+    assert find_stroke_dashoffset_keyframes(kf_upper) == ["UPPERDASH"]
+
+    for bad_css in (
+        "@media (max-width: 768px) { .ico-slow-spin { animation-play-state: paused !important; } }",
+        "@media (max-width: 600px) { .ico-slow-spin { animation-duration: 0s; } }",
+        "@media (max-width: 480px) { .ico-slow-spin { animation: none !important; } }",
+    ):
+        _bf_ok, vir_ok, _missing = _check_mobile_768_block(bad_css, set())
+        assert vir_ok is False, f"Failed to catch disabled mobile virion in: {bad_css}"
+
+
+def test_ci_workflow_invokes_perf_budget_gate_directly() -> None:
+    # MAAT-TR-S4-09(c): direct R11 gate invocation in GitHub Actions CI
+    ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "run: python scripts/check_perf_budget.py" in ci

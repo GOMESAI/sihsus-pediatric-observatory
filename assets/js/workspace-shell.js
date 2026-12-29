@@ -197,7 +197,7 @@
         <span><strong>${isEn ? 'Population:' : 'População:'}</strong> ${esc(cfg.population)}</span>
         <span><strong>${isEn ? 'Period:' : 'Período:'}</strong> ${esc(cfg.period)}</span>
         <span><strong>${isEn ? 'Unit:' : 'Unidade:'}</strong> ${esc(cfg.unit)}</span>
-        <span><strong>${isEn ? 'Denominator:' : 'Denominador:'}</strong> ${esc(cfg.denominator)}</span>
+        <span><strong>${esc(cfg.denominatorLabel || (isEn ? 'Denominator:' : 'Denominador:'))}</strong> ${esc(cfg.denominator)}</span>
       </div>
     `;
   }
@@ -302,9 +302,12 @@
           population: isEn ? 'A: MOC res. (0–17y) · B/C: MG occ. (0–17y)' : 'A: res. MOC (0–17a) · B/C: ocorr. MG (0–17a)',
           period: isEn ? '2015–2025 (11y · 2025-10..12 prov.)' : '2015–2025 (11a · 2025-10..12 prov.)',
           unit: unitTag,
+          denominatorLabel: isIdx
+            ? (isEn ? 'Index bases (=100):' : 'Bases do índice (=100):')
+            : (isEn ? 'Total AIHs (never summed):' : 'Totais em AIHs (nunca somados):'),
           denominator: isIdx
             ? (isEn ? 'A: 2015=42 · B: 2015=349 · C: 2020=537' : 'A: 2015=42 · B: 2015=349 · C: 2020=537')
-            : (isEn ? 'A=715 · B=5,515 · C=3,992 (never summed)' : 'A=715 · B=5.515 · C=3.992 (nunca somados)')
+            : (isEn ? 'A=715 · B=5,515 · C=3,992' : 'A=715 · B=5.515 · C=3.992')
         })}
 
         <div class="ws-comp-svg-wrap">
@@ -677,7 +680,7 @@
             if (raw === 'suppr.' || raw === 'supr.') return isEn ? 'suppr.' : 'supr.';
             if (raw === '<5') return '<5';
             const n = safeNum(raw);
-            return ((n > 0 && n < 5) || (hasSupNeighbor && n === 0)) ? '<5' : String(n);
+            return ((n > 0 && n < 5) || (hasSupNeighbor && n === 0)) ? '<5' : n.toLocaleString(loc);
           };
           const rawUiY = (surv.undetermined_intent_y10_y34 || {}).total_aihs;
           const uiY = safeNum(rawUiY);
@@ -1099,7 +1102,7 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
-    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 219;
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 223;
     const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 245;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
@@ -2372,7 +2375,7 @@
           <div class="sec-head">
             <div>
               <h2>${isEn ? 'Project Status & External Validation Progress' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
-              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (219 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (219 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
+              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (223 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (223 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED'}</span>
           </div>

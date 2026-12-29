@@ -3,10 +3,10 @@
 **Autor:** Gabriel Gomes da Silva (`GOMESAI`)  
 **Sobre mim (`2026-12-26`):** Sou **Gabriel Gomes da Silva** (`GOMESAI`), Técnico em Enfermagem servidor público na `UNIMONTES` (`CTI` e `Bloco Cirúrgico`, `mar/2020–atual`; atuação em Enfermagem desde `2016`), em transição para Engenharia e Ciência de Dados aplicadas à saúde pública. Curso **Análise e Desenvolvimento de Sistemas** (`Unigranrio | Afya` EAD, `dez/2026–jul/2029`, aulas `fev/2027`) e atuo como **Anotador/Avaliador de IA e Tradutor PT-BR** na `OneForma` (`out/2026–atual`, vínculo ativo), após projeto concluído na `Outlier AI` (`jul–dez/2026`). Meu perfil reúne **`13` certificados · `3` cursos · `8` experiências profissionais · `2` projetos GitHub · `25` competências** · Português (nativo) · Inglês (`A2`, básico) — [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) · [GitHub](https://github.com/GOMESAI) *(detalhamento completo na **Entrada `73`**; e-mail pessoal e preferências privadas de recrutador omitidos por minimização LGPD)*.  
 **Documentos Relacionados:** [BUILD_JOURNAL.md](./BUILD_JOURNAL.md) (síntese executiva) · [DIARY_SYNC_PROTOCOL.md](./DIARY_SYNC_PROTOCOL.md) (protocolo permanente pós-validação) · [EXTERNAL_VALIDATION_HISTORY_2026_12_23.md](./EXTERNAL_VALIDATION_HISTORY_2026_12_23.md) (*validação externa **em progresso** desde `23/12/2026`, atualização **semanal** via Google Forms*).  
-**Download Bilíngue em PDF (Auditado · Entradas `1–90` · `1–81` aprovadas · Selo `IN DEVELOPMENT`):**  
+**Download Bilíngue em PDF (Auditado · Entradas `1–91` · `1–81` aprovadas · Selo `IN DEVELOPMENT`):**  
 - **[⬇️ Português (PT-BR) — Diário Cronológico Completo (PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf)**  
 - **[⬇️ English (EN Companion + Complete Record · PDF)](./exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf)**  
-*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed. **Status de revisão:** Entradas **`1–81` revisadas e aprovadas por mim em `27/12/2026`**, com selo da Tríade aplicado ao final de cada entrada; as **Entradas `82–90`** permanecem sem selo de aprovação até minha revisão. O selo global da Tríade permanece em **`IN DEVELOPMENT`** enquanto a validação externa iniciada em `23/12/2026` segue em progresso.)*
+*(Atualização automática junto ao diário via `python -m acquisition.cli export-diary-pdf --lang both` com gate anti-oráculo/LGPD/ECA fail-closed. **Status de revisão:** Entradas **`1–81` revisadas e aprovadas por mim em `27/12/2026`**, com selo da Tríade aplicado ao final de cada entrada; as **Entradas `82–91`** permanecem sem selo de aprovação até minha revisão. O selo global da Tríade permanece em **`IN DEVELOPMENT`** enquanto a validação externa iniciada em `23/12/2026` segue em progresso.)*
 
 > **Regra de Integridade Narrativa & Proveniência:** Este diário preserva a perspectiva real de um estudante em transição para Engenharia e Ciência de Dados em Saúde, sem inventar datas, citações ou conhecimentos não documentados. Cada registro distingue explicitamente:
 > - **`[Registro original do autor]`** — decisões, descobertas ou pedidos registrados diretamente por mim ao longo do projeto;
@@ -1694,3 +1694,30 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
   * **`APPROVED_THROUGH_ENTRY = 81`** permanece intacto (Entradas `82–90` pendentes); selo mantido em **`IN DEVELOPMENT`**. Branch local apenas (**sem merge e sem push**).
 
 > **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `90/90` pendente de revisão do autor (sem selo de aprovação).*
+
+---
+
+### Entrada 91 — `2026-12-28` · Pós-Push `c6be38f`: Correção do Alerta CodeQL `#5` (*High*), Rótulo `"Totais em AIHs"`, Fechamento `MAAT-TR-S4-07/-09(c)/-10` e `4` Novas Validações (`223` Testes)
+
+* **Proveniência:** `[Registro original do autor]` + `[Registro técnico verificado]` — *auditoria externa guiada e revisada por mim, Gabriel Gomes da Silva (não substitui revisão por pares nem endosso institucional)*.
+* **Base publicada auditada:** merge `c6be38fe8aabb7087292d479403682705539322c` (`main` = `origin/main`, árvore idêntica a `d7ef96c`), `CI #106` (`success`), `CodeQL #91` (`success`), `pages-build-deployment #71` (`success`), `245/245` blobs SHA-256 com `mismatches=0`, `0` erros de console/HTTP no painel ao vivo em `1440px` e `390px`.
+
+* **Achados da auditoria final de paridade e correções aplicadas (`Ptah` → `Thoth` → auditoria independente `Ma'at` pendente):**
+  1. **Alerta CodeQL `#5` (*High* — `"Bad HTML filtering regexp"` em `scripts/check_perf_budget.py`):** substituídas as regexes de `<script>` e `<style>` por um extrator nativo **`html.parser.HTMLParser`** (`_TagContentExtractor`, `extract_inline_scripts`, `extract_inline_styles`), eliminando `py/bad-tag-filter` sem novas dependências e com maior fidelidade de parsing (preserva comparações `<` dentro de JS).
+  2. **Correção científica no card comparativo `2015–2025` (`assets/js/workspace-shell.js`):** na inspeção visual ao vivo em `390px` (`final_step_53.png`), identifiquei que o rótulo genérico `"Denominador:"` precedia `A=715 · B=5.515 · C=3.992` (que são totais de AIHs, não denominadores populacionais). `chartMetaBarHtml` ganhou `cfg.denominatorLabel` e passou a exibir **`Totais em AIHs (nunca somados):`** / **`Total AIHs (never summed):`** no modo absoluto e **`Bases do índice (=100):`** / **`Index bases (=100):`** no modo indexado.
+  3. **Fechamento das ressalvas `P3` `MAAT-TR-S4-07`, `-09(c)` e `-10`:**
+     - `MAAT-TR-S4-07`: `dispMaskedCount` agora aplica `.toLocaleString(loc)` (Card 6 `467/5.281` / `467/5,281`); eixo Y do explorador de ondas (`thoth-wave-ui.js`) usa ticks inteiros exatos quando `st.indicator === 'aih'` (eliminando `323.5`); `cmpText` agora formata ambos os valores e o delta com separador de milhar.
+     - `MAAT-TR-S4-09(c)`: adicionado passo direto **`python scripts/check_perf_budget.py`** em `.github/workflows/ci.yml`. *(Nota sobre `MAAT-TR-S4-09(b)`: `git_commit` no manifesto permanece o SHA base pré-commit por restrição determinística de auto-referência do JSON comitado.)*
+     - `MAAT-TR-S4-10`: `find_stroke_dashoffset_keyframes` passou a suportar `re.I` e `@-webkit-keyframes`; `_check_mobile_768_block` passou a bloquear também `animation-play-state: paused`, `animation-duration: 0s` e regras em `max-width: 600px` / `480px` que desabilitem `.ico-slow-spin`.
+  4. **Quatro novas validações automatizadas (`219 → 223` testes `pytest`):**
+     - `test_r11_htmlparser_extractors_no_bad_tag_regex` (`tests/test_r11_mobile_perf_budget.py`)
+     - `test_r11_keyframes_and_mobile_guard_edge_cases` (`tests/test_r11_mobile_perf_budget.py`)
+     - `test_ci_workflow_invokes_perf_budget_gate_directly` (`tests/test_r11_mobile_perf_budget.py`)
+     - `test_comparative_meta_label_and_wave_integer_ticks` (`tests/test_r7_r8_stage3.py`)
+  5. **Sincronia SSOT (`223` testes / `245` artefatos / `91` entradas):** atualizados `index.html` (incluindo trava negativa contra `219` obsoleto em `test_part2_ssot_and_semantics.py`), `README.md`, `README.pt-BR.md`, `BUILD_JOURNAL.md`, `AI_DISCLOSURE_AND_PROVENANCE.md`, `project-profile.js`, `navigation-schema.js`, `workspace-shell.js`, `scripts/export_diary_pdf.py` e `tests/test_tabnetbd_reconciliation.py` (`10` entradas pendentes `82–91`).
+
+* **Auditoria Independente (`Ma'at`):** **`PASS WITH NON-BLOCKING CAVEATS`** (**`P0=0 | P1=0 | P2=0 | P3=6`**, zero bloqueadores). Confirmados em disco o fechamento do Alerta CodeQL `#5` (`_TagContentExtractor` sem regexes de filtro HTML e sem novos padrões ReDoS/XSS), a preservação de `dispMaskedCount` (`<5` / `suppr.`), o fallback `"Denominator:"` / `"Denominador:"` nos demais cards, a posição exata de `midY`, e a consistência SSOT (`223` testes / `91` entradas / `245` artefatos / `APPROVED_THROUGH_ENTRY = 81` / selo **`IN DEVELOPMENT`**). Ressalvas `P3` não bloqueantes registradas para endurecimento futuro opcional: `MAAT-TR-P5-01` (flush em `close()`/`style='...'`), `-02` (`@media screen and ...`), `-03` (`maxV === 1` / guarda `!suppressed`), `-04` (literal duplicado em lista negativa) e `-06` (`git_commit` pré-commit). Execuções CLI permanecem *reportadas pelo executor / não reexecutadas no subagente somente leitura*.
+
+* **Limites & Não Verificado:** throttling físico de GPU/FPS em celular real e leitor de tela físico seguem não verificados; `APPROVED_THROUGH_ENTRY = 81` permanece intacto (`82–91` pendentes) e selo global **`IN DEVELOPMENT`**.
+
+> **Selo da Tríade (`IN DEVELOPMENT`)** · *Entrada `91/91` pendente de revisão do autor (sem selo de aprovação).*
