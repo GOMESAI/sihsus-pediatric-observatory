@@ -147,12 +147,12 @@ def test_r3_menu_especial_no_fake_10pct_bar_and_no_2024_typo() -> None:
     assert "Sex & Residence→Occurrence Flow (${fYrLbl})" in ui
 
     # MAAT-TR-S2-05: SSOT parity across README*, BUILD_JOURNAL, and diary header
-    assert "`243` SHA-256 artifacts" in readme
-    assert "Entries `82–89` await review" in readme
-    assert "Entries `82–89` pending review" in readme
-    assert "`243` artefatos SHA-256" in readme_pt
-    assert "Entradas `82–89`" in readme_pt
-    assert "`213` automated checks" in bj
-    assert "`89` entradas" in bj
-    assert "Entradas `1–89`" in diary
-    assert "Entradas `82–89`" in diary
+    assert "`245` SHA-256 artifacts" in readme
+    assert "Entries `82–90` await review" in readme
+    assert "Entries `82–90` pending review" in readme
+    assert "`245` artefatos SHA-256" in readme_pt
+    assert "Entradas `82–90`" in readme_pt
+    assert "`219` automated checks" in bj
+    assert "`90` entradas" in bj
+    assert "Entradas `1–90`" in diary
+    assert "Entradas `82–90`" in diary

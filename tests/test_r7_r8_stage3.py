@@ -95,7 +95,7 @@ def test_r7_r8_comparative_abc_chart_and_series_integrity() -> None:
     # Shape + dash differentiation for grayscale/forced-colors (color never alone)
     assert "stroke-dasharray=\"7 4\"" in ws
     assert "stroke-dasharray=\"2.5 3\"" in ws
-    assert 'font-size="13.5"' in ws
+    assert 'font-size="15.5"' in ws
     assert ".ws-comp-svg" in css
     assert "html[data-theme=\"light\"] .ws-comp-svg .comp-line-a" in css
 

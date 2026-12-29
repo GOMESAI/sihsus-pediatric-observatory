@@ -532,22 +532,27 @@ html, body {
 .ico-slow-spin {
   transform-origin: 24px 24px;
   transform-box: view-box;
-  will-change: transform;
   animation: icoSlowSpin 16s linear infinite;
+}
+svg:not([data-ico-offscreen="true"]) .ico-slow-spin {
+  will-change: transform;
 }
 html[data-tab-hidden="true"] .ico-slow-spin,
 html[data-tab-hidden="true"] .ico-scorpion-tail,
 html[data-tab-hidden="true"] .ico-synapse-flow,
 html[data-tab-hidden="true"] .ico-pulse-node,
+html[data-tab-hidden="true"] .ico-pulse-stroke,
 html[data-tab-hidden="true"] .ico-amber-sweep,
 html[data-tab-hidden="true"] .ico-shield-glow,
 svg[data-ico-offscreen="true"] .ico-slow-spin,
 svg[data-ico-offscreen="true"] .ico-scorpion-tail,
 svg[data-ico-offscreen="true"] .ico-synapse-flow,
 svg[data-ico-offscreen="true"] .ico-pulse-node,
+svg[data-ico-offscreen="true"] .ico-pulse-stroke,
 svg[data-ico-offscreen="true"] .ico-amber-sweep,
 svg[data-ico-offscreen="true"] .ico-shield-glow {
   animation-play-state: paused !important;
+  will-change: auto !important;
 }
 .ico-amber-sweep { animation: icoAmberSweep 4.2s ease-in-out infinite; }
 .ico-shield-glow { animation: icoShieldGlow 5.5s ease-in-out infinite; }
@@ -1657,9 +1662,7 @@ details.readme-section-details:not([open]) > summary::after {
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid rgba(56, 189, 248, 0.38);
-  background: rgba(8, 22, 46, 0.56);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 22, 46, 0.88);
   color: #e0f2fe;
   cursor: pointer;
   text-align: left;
@@ -1719,7 +1722,6 @@ html[data-theme="light"] .ws-triad-seal-btn {
   color: #38bdf8;
   filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.45));
   animation: wsTriadGlow 4.2s ease-in-out infinite;
-  will-change: opacity, transform;
 }
 html[data-theme="light"] .ws-triad-seal-svg {
   color: #0284c7;
@@ -1728,17 +1730,14 @@ html[data-theme="light"] .ws-triad-seal-svg {
 .ws-triad-orbit {
   transform-origin: 80px 80px;
   animation: wsTriadSpin 24s linear infinite;
-  will-change: transform;
 }
 .ws-triad-ecg {
   stroke-dasharray: 12 18;
-  animation: wsTriadEcg 2.6s linear infinite;
-  will-change: opacity, stroke-dashoffset;
+  opacity: 0.9;
 }
 .ws-triad-synapse {
   stroke-dasharray: 14 28;
-  animation: wsTriadSynapse 3.4s linear infinite;
-  will-change: stroke-dashoffset, opacity;
+  opacity: 0.72;
 }
 @keyframes wsTriadGlow {
   0%, 100% { opacity: 0.82; transform: scale(1); }
@@ -1747,16 +1746,6 @@ html[data-theme="light"] .ws-triad-seal-svg {
 @keyframes wsTriadSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
-}
-@keyframes wsTriadEcg {
-  0% { stroke-dashoffset: 30; opacity: 0.72; }
-  50% { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0.72; }
-}
-@keyframes wsTriadSynapse {
-  0% { stroke-dashoffset: 42; opacity: 0.35; }
-  50% { opacity: 0.95; }
-  100% { stroke-dashoffset: 0; opacity: 0.35; }
 }
 .ws-triad-seal-meta {
   display: flex;
@@ -1944,7 +1933,6 @@ html[data-theme="light"] .ws-triad-seal-meta .mono {
   pointer-events: none;
   z-index: 2;
   opacity: 1.0;
-  animation: wsNeonOrbit 9s linear infinite;
   animation-delay: var(--neon-delay);
   will-change: auto;
 }
@@ -1977,10 +1965,6 @@ html[data-theme="light"] .ws-neon-panel.is-niche-b::after {
   }
   .ws-neon-panel.is-niche-b::after {
     opacity: 0.86;
-  }
-  .ws-portal-card {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 280px;
   }
 }
 
@@ -3879,3 +3863,81 @@ html[data-theme="light"] .ws-comp-svg .comp-zero-dot { fill: #f8fafc; stroke: #4
 html[data-theme="light"] .ws-comp-svg .comp-axis-txt { fill: #334155; }
 html[data-theme="light"] .ws-comp-svg .comp-grid { stroke: rgba(15, 23, 42, 0.14); }
 html[data-theme="light"] .ws-comp-svg .comp-axis { stroke: #64748b; }
+
+/* ==========================================================================
+   Stage 4 (R11): Mobile Performance Budget, Off-Screen Pause & Containment
+   Keeps .ws-neon-panel::after orbit & .ico-slow-spin active on mobile when
+   visible while eliminating off-screen churn, mobile backdrop-filter readback,
+   non-composited loops, and redundant multi-layer mobile shadows.
+   ========================================================================== */
+#tab-guide,
+#tab-checklist,
+#tab-notes,
+#tab-deliverables,
+.readme-section-details {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+html[data-tab-hidden="true"] .ws-neon-panel::after,
+html[data-tab-hidden="true"] .pub-hero::after,
+html[data-tab-hidden="true"] .pub-card::after,
+html[data-tab-hidden="true"] .ws-triad-seal-svg,
+html[data-tab-hidden="true"] .ws-triad-seal-img,
+html[data-tab-hidden="true"] .ws-triad-orbit,
+html[data-tab-hidden="true"] .ws-flow-arrow,
+[data-perf-offscreen="true"]::after,
+[data-perf-offscreen="true"] .ws-triad-seal-svg,
+[data-perf-offscreen="true"] .ws-triad-seal-img,
+[data-perf-offscreen="true"] .ws-triad-orbit,
+.ws-flow-arrow[data-perf-offscreen="true"],
+.ws-triad-seal-img[data-perf-offscreen="true"],
+.ws-triad-seal-svg[data-perf-offscreen="true"] {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 768px) {
+  /* Remove expensive mobile GPU backdrop-filter readbacks (covers EVERY backdrop-filter selector) */
+  .ws-drawer-backdrop,
+  .ws-search-backdrop,
+  .epi-audit-modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(2, 6, 23, 0.86);
+  }
+
+  /* Keep continuous neon orbit & rotating COVID-19 virion active; pause secondary ambient loops */
+  .ws-triad-seal-svg,
+  .ws-triad-seal-img,
+  .ws-triad-orbit,
+  .ws-flow-arrow,
+  .ico-pulse-stroke,
+  .ico-amber-sweep {
+    animation: none !important;
+  }
+
+  /* Simplify heavy 4-layer blurred box-shadows on mobile scroll surfaces */
+  .pub-hero,
+  .pub-card,
+  .exec-sixq-card,
+  .exec-sixq-item,
+  .ws-triad-seal-btn {
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.28);
+  }
+  .ws-triad-seal-svg,
+  .ws-triad-seal-img {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-neon-panel::after,
+  .pub-hero::after,
+  .pub-card::after,
+  .ws-triad-seal-svg,
+  .ws-triad-seal-img,
+  .ws-triad-orbit,
+  .ws-flow-arrow {
+    animation: none !important;
+  }
+}

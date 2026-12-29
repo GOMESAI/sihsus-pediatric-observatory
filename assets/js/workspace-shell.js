@@ -236,7 +236,7 @@
       };
     });
 
-    const W = 760, H = 268, padL = 56, padR = 22, padT = 22, padB = 36;
+    const W = 760, H = 278, padL = 62, padR = 22, padT = 22, padB = 38;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const rawVals = isIdx
@@ -314,7 +314,7 @@
             ${yTicks.map(tv => {
               const yy = yOf(tv);
               return `<line class="comp-grid" x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="rgba(148,163,184,0.22)" stroke-width="1" ${tv === 100 && isIdx ? 'stroke-dasharray="4 3"' : ''} />
-                <text class="comp-axis-txt mono" x="${padL - 8}" y="${yy + 4.5}" text-anchor="end" font-size="13.5" fill="var(--muted)">${esc(String(tv))}</text>`;
+                <text class="comp-axis-txt mono" x="${padL - 8}" y="${yy + 5}" text-anchor="end" font-size="15.5" fill="var(--muted)">${esc(String(tv))}</text>`;
             }).join('')}
             <line class="comp-axis" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1.2" />
             <line class="comp-axis" x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1.2" />
@@ -326,7 +326,7 @@
               const vA = isIdx ? r.aIdx : r.aAbs;
               const vB = isIdx ? r.bIdx : r.bAbs;
               const vC = isIdx ? r.cIdx : (r.cPre ? null : r.cAbs);
-              const parts = [`<text class="comp-axis-txt mono" x="${x}" y="${H - 10}" text-anchor="middle" font-size="13.5" fill="var(--text)">${esc(r.year.slice(2))}</text>`];
+              const parts = [`<text class="comp-axis-txt mono" x="${x}" y="${H - 10}" text-anchor="middle" font-size="15.5" fill="var(--text)">${esc(r.year.slice(2))}</text>`];
               if (vB !== null) {
                 const yb = yOf(vB);
                 parts.push(`<rect class="comp-dot-b" x="${x - 3.6}" y="${yb - 3.6}" width="7.2" height="7.2" fill="#f59e0b" stroke="var(--surface)" stroke-width="1"><title>${esc(`B ${r.year}: ${isIdx ? fmtI(vB) + ' (2015=100)' : fmtN(vB) + ' AIHs (occ. MG)'}`)}</title></rect>`);
@@ -653,15 +653,18 @@
                 : `${m.annualAccepted.toLocaleString(loc)} / ${m.annualAccepted.toLocaleString(loc)} válidas`
             })}
             <div style="display:flex; flex-direction:column; gap:8px;">
-              ${losRows.map(c => `
+              ${losRows.map(c => {
+                const fmtLosD = v => (v === null || v === undefined ? 'N/A' : (isEn ? String(v) : String(v).replace('.', ',')));
+                const nValidLos = Number(c.valid_los_count ?? 0).toLocaleString(loc);
+                return `
                 <div>
                   <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
-                    <span>${esc(isEn ? c.labelEn : c.labelPt)} (n=${esc(String(c.valid_los_count ?? 0))})</span>
-                    <span class="mono"><strong>${esc(String(c.mean_days ?? 'N/A'))}d</strong> (${isEn ? 'med' : 'med'} ${esc(String(c.median_days ?? 'N/A'))}d)</span>
+                    <span>${esc(isEn ? c.labelEn : c.labelPt)} (n=${esc(nValidLos)})</span>
+                    <span class="mono"><strong>${esc(fmtLosD(c.mean_days))}d</strong> (${isEn ? 'med' : 'med'} ${esc(fmtLosD(c.median_days))}d)</span>
                   </div>
                   <div class="bar-bg sm"><div class="hbar-fill ${c.barCls}" style="width:${Math.round((Number(c.mean_days || 0) / maxLos) * 100)}%;"></div></div>
-                </div>
-              `).join('')}
+                </div>`;
+              }).join('')}
             </div>
           </div>
         </div>
@@ -1096,8 +1099,8 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
-    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 213;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 243;
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 219;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 245;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -2369,7 +2372,7 @@
           <div class="sec-head">
             <div>
               <h2>${isEn ? 'Project Status & External Validation Progress' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
-              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (213 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (213 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
+              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (219 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (219 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED'}</span>
           </div>
@@ -3514,13 +3517,26 @@
       if (global.__WS_ICO_IO__) global.__WS_ICO_IO__.disconnect();
       const io = new global.IntersectionObserver(entries => {
         entries.forEach(en => {
-          en.target.dataset.icoOffscreen = en.isIntersecting ? 'false' : 'true';
+          const off = en.isIntersecting ? 'false' : 'true';
+          en.target.dataset.perfOffscreen = off;
+          if (en.target.tagName && en.target.tagName.toLowerCase() === 'svg') {
+            en.target.dataset.icoOffscreen = off;
+          }
         });
       }, { rootMargin: '60px 0px' });
-      document.querySelectorAll('.ico-slow-spin, .ico-scorpion-tail, .ico-synapse-flow, .ico-shield-glow, .ico-pulse-node').forEach(el => {
-        const host = el.closest('svg') || el;
+      const icoHosts = new Set();
+      document.querySelectorAll('.ico-slow-spin, .ico-scorpion-tail, .ico-synapse-flow, .ico-shield-glow, .ico-pulse-node, .ico-pulse-stroke, .ico-amber-sweep').forEach(el => {
+        icoHosts.add(el.closest('svg') || el);
+      });
+      icoHosts.forEach(host => {
         host.dataset.icoOffscreen = 'false';
+        host.dataset.perfOffscreen = 'false';
         io.observe(host);
+      });
+      document.querySelectorAll('.ws-neon-panel, .pub-hero, .pub-card, .ws-triad-seal-btn, .ws-triad-seal-img, .ws-triad-seal-svg, .ws-flow-arrow, .thoth-diary-bar').forEach(el => {
+        if (icoHosts.has(el)) return;
+        el.dataset.perfOffscreen = 'false';
+        io.observe(el);
       });
       global.__WS_ICO_IO__ = io;
     }

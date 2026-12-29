@@ -2,11 +2,11 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.1",
-  "release_date": "2026-12-28T23:40:02+00:00",
+  "release_date": "2026-12-29T00:50:54+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "d79e0ec78840cb2c52445871c92bb9f8e09c3573",
+  "git_commit": "9e6ae56f48192aa5b18e3fce77f49dac497271aa",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
-  "artifact_count": 243,
+  "artifact_count": 245,
   "artifacts": [
     {
       "path": ".agent/rules/diary-sync-protocol.md",
@@ -145,8 +145,8 @@
     },
     {
       "path": "assets/css/design-system.css",
-      "size_bytes": 18791,
-      "sha256": "b307de07290dae1dde89021d7520a263f784af3c2d5087f6ea05c5d3d396c70f"
+      "size_bytes": 19077,
+      "sha256": "0fd1a3b9581bd115ab6b7371237599739ca246e5c4738b18c35682badd8143fc"
     },
     {
       "path": "assets/css/index-core.css",
@@ -155,8 +155,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 92646,
-      "sha256": "8091b818057a0e72cef28c3ab25abab7c12f90db1918b0c9c71416304ffabf70"
+      "size_bytes": 94545,
+      "sha256": "40253f92d021f4068f178c0a2425644d550c82f4398e1f6cb95adc8e07bc13e8"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -166,7 +166,7 @@
     {
       "path": "assets/js/navigation-schema.js",
       "size_bytes": 31228,
-      "sha256": "df900002926f43fb65a6749f873522d08b9f6fb90c773776ecd9de83fa18a442"
+      "sha256": "1abf788f508c78cfe722edf753b30ab48509d65664339781f8d4bb3d980dd120"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -176,7 +176,7 @@
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7263,
-      "sha256": "41a5698be63d44718fcf6014c5910dff28006d27035814413363f6671e525e37"
+      "sha256": "255672937ac756a4efee5e8e490dd28311565e16312bb6ba6d402aa91fad33f3"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -200,18 +200,18 @@
     },
     {
       "path": "assets/js/thoth-wave-ui.js",
-      "size_bytes": 82816,
-      "sha256": "c595a41f0095f70dc99eeb5607ce67698a777dcf7bc481eef7a310a615a901b3"
+      "size_bytes": 82950,
+      "sha256": "63b98a2e1359d4ebc9bed6750d91f3a2ea017e9780b7d87a3ac5401f1999e8d1"
     },
     {
       "path": "assets/js/triad-seal.js",
-      "size_bytes": 13795,
-      "sha256": "92b5fc39fbd439e970392b53d0fc416c61409e2fe7e412c87d81fb19933bcdc5"
+      "size_bytes": 14089,
+      "sha256": "490f969e91abbbdae7f3ce6fb80b0d625e9716229e4a96a6ad26b498b38fc496"
     },
     {
       "path": "assets/js/workspace-shell.js",
-      "size_bytes": 353065,
-      "sha256": "d34847bc7238382a01c248838adab3dcf9d3d507a4680370bbd727cc71c3ef25"
+      "size_bytes": 353897,
+      "sha256": "96ae4c168fc4dffcb68c7b14f5945ca817df855cf99b40f46f8c7d6c2ffe49f5"
     },
     {
       "path": "AUTHORS.md",
@@ -331,7 +331,7 @@
     {
       "path": "docs/AI_DISCLOSURE_AND_PROVENANCE.md",
       "size_bytes": 5555,
-      "sha256": "e5adf3b27103428fd37bfe736761c1829d7f39915392169ee9ce943e61a736f3"
+      "sha256": "00bc91e623a0c9ff073585509f614e580b82f94d5c5c6fc0d7c76d402e3a8f55"
     },
     {
       "path": "docs/annual_2024_report.md",
@@ -340,13 +340,13 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 381632,
-      "sha256": "26a94e783df5a93d1c82b74736af56d6218d4961e4748768ae0fdcc56f3023da"
+      "size_bytes": 389443,
+      "sha256": "0171c8879c0741b966ac269bfab8383da5105cee589b1f8a03a11802f611d499"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
       "size_bytes": 17196,
-      "sha256": "b2b19e27f12e81ade28aba63212619316ac3d401d17e1556f8d2e7e72bcb906f"
+      "sha256": "92040eab00e3da628c0764c2c76d94e63926f26700069ef3013ee5d69d37b44d"
     },
     {
       "path": "docs/CID10_SEMANTIC_AND_F01_REPORT.md",
@@ -395,13 +395,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 9948559,
-      "sha256": "70e4389459f0ef2d5f3aa622ba00399e1e50354a42223c24d789c6f6b2bb2683"
+      "size_bytes": 10167684,
+      "sha256": "651bc48d8bcfea6c4def4980738e3edc19c1e95ba60df00da313b6c87a1c27e0"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 9818917,
-      "sha256": "8c763ce20d9bf899ee62c154c76584772158a56e1f93e553cd43df897ae2edfc"
+      "size_bytes": 10009301,
+      "sha256": "30900f2e66af2382772a773fd195885a4c3463af0c274ae308897d1df47d72af"
     },
     {
       "path": "docs/EXTERNAL_VALIDATION_HISTORY_2026_12_23.md",
@@ -660,8 +660,8 @@
     },
     {
       "path": "governance/subagents/maat_ux_a11y_auditor.md",
-      "size_bytes": 2477,
-      "sha256": "1690bfb02250b13e2f4a12f2dccd81a78365149b646e4ee625271d08097da93a"
+      "size_bytes": 2881,
+      "sha256": "63b36f9518be10e5d41423f162321c2e749afe5801d72a97c9b1160bbfd80ec6"
     },
     {
       "path": "governance/subagents/ptah_data_pipeline.md",
@@ -670,8 +670,8 @@
     },
     {
       "path": "governance/subagents/ptah_frontend_perf.md",
-      "size_bytes": 3021,
-      "sha256": "0cd0315f9fef93197ef7920fa4f905260c515ca415a9fd0004eb38f66eed59f4"
+      "size_bytes": 3771,
+      "sha256": "15becaf89ba4a99d11e6ed5e633e881da8b6d378cde47e5651b4d64d40a1a169"
     },
     {
       "path": "governance/subagents/ptah_suppression.md",
@@ -696,7 +696,7 @@
     {
       "path": "index.html",
       "size_bytes": 709784,
-      "sha256": "3508b61e9dbb49b3833e85ea4104199c0720a9f8395e001dbd77c75ca9511fc6"
+      "sha256": "8adba4983b5a2749841a979cf43b4a94a7a54e66732792edbb7c7ff046d4661e"
     },
     {
       "path": "INTELLECTUAL_PROPERTY.md",
@@ -741,12 +741,12 @@
     {
       "path": "README.md",
       "size_bytes": 23574,
-      "sha256": "a2206ce58fc552f44b52c117fe214b753930ee3f8994dd31774271092dacf454"
+      "sha256": "cdf3683fd40ce4bf0d8117b696aa8100df39b08aeabc744fb8fb94c21d519ac5"
     },
     {
       "path": "README.pt-BR.md",
       "size_bytes": 24640,
-      "sha256": "7dd7449dd73ccc6c6fd52d54848d796c95597638c2574d834ff3d30fdc4e863a"
+      "sha256": "738e479ef575999a538205528492c8a14e20fb76cacfbfbb3a19526b36a7259d"
     },
     {
       "path": "requirements.lock",
@@ -759,9 +759,14 @@
       "sha256": "35f1474b8bc6eecaa2de80cd8ce621933bb982ff3765ac9975a6e1dad27244fd"
     },
     {
+      "path": "scripts/check_perf_budget.py",
+      "size_bytes": 12168,
+      "sha256": "26ef364fcd627726e67414ed476a3b07b3d29b0069d1d573a196cb6fb17bb144"
+    },
+    {
       "path": "scripts/export_diary_pdf.py",
-      "size_bytes": 39437,
-      "sha256": "0783ec421fd5eaadcad86ab1b7121943ac9e82790cb1e9abebb908cd04566cf7"
+      "size_bytes": 41136,
+      "sha256": "6d5e625cc066b8e6c588506436f7e1447677d822e3c1dfc7429bfe884e642049"
     },
     {
       "path": "scripts/sync_bc_2015_2025_payload.py",
@@ -1101,12 +1106,12 @@
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
       "size_bytes": 9300,
-      "sha256": "732a52c1d42461d18c3936ac465f87a405b05513b04263825af897b537cccc7c"
+      "sha256": "1994d1dc6fc6de934fdfd9d30379f908b42987a88470a1ae8edbef9fd17617ae"
     },
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
-      "size_bytes": 5150,
-      "sha256": "70dd889614f7207c98171060f6d65a26a1905ce2ef562e5b0bc7748ffa6c1f03"
+      "size_bytes": 5338,
+      "sha256": "bb61fd5642881645a39c426ecd78b9fda3617b2e71d4a4eef0dbbb0ae57423cb"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -1136,7 +1141,7 @@
     {
       "path": "tests/test_part5_text_science_and_final_audit.py",
       "size_bytes": 10910,
-      "sha256": "f3610bcb9c167e92d039c0fbfda15dc8b7efbe2c82a630beac9d4cb4a6fa9906"
+      "sha256": "93a872e7a5b6442259d31fc457fdf4b7250bacad93ab0d020afd5281321abe20"
     },
     {
       "path": "tests/test_platform_redesign.py",
@@ -1154,6 +1159,11 @@
       "sha256": "4f38dd252b6e0703e32e5c27bdbd7cb00c8ccff6c9a0eaf9e7f638e6e8e8f666"
     },
     {
+      "path": "tests/test_r11_mobile_perf_budget.py",
+      "size_bytes": 5297,
+      "sha256": "4afb5081dafb42677461fd387fd48597c0744c9e276fe4ced2f5e37b90b3b3de"
+    },
+    {
       "path": "tests/test_r1_r5_suppression_integrity.py",
       "size_bytes": 5438,
       "sha256": "f1dfd190fb33679c8d2b737d1c03076e59ad331f96f55f68e0e2459a6519d78e"
@@ -1161,12 +1171,12 @@
     {
       "path": "tests/test_r6_r9_r10_stage2.py",
       "size_bytes": 8571,
-      "sha256": "dbcda9e6baaf057642ddb86993ee794f4e74327c6b584309dd888d4b2b8e6490"
+      "sha256": "5a6826ba66680318a16a0515bf86c84ccbffd808169d76b0572c6cc81d00da88"
     },
     {
       "path": "tests/test_r7_r8_stage3.py",
       "size_bytes": 7028,
-      "sha256": "c7a2be72eb3fabeeb2bf7355faf8b68052aeb5b4709a1656c534b64f330d24f2"
+      "sha256": "fe4666302982798bf2532658e80f712fb6f0903b39ad7878e5c9b721020806a9"
     },
     {
       "path": "tests/test_residence_classification.py",
@@ -1191,7 +1201,7 @@
     {
       "path": "tests/test_tabnetbd_reconciliation.py",
       "size_bytes": 5458,
-      "sha256": "fe6b430d23bb2f2ddf213df2a571934e81196cc3889e6075cd4a08b617ff796a"
+      "sha256": "5599363495026a9bfa9430f92f6bb87778976ad37515db2cf03f7adc8c6c91d2"
     },
     {
       "path": "tests/test_terminologia_etaria_eca.py",

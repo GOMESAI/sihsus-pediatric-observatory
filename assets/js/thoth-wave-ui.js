@@ -119,7 +119,9 @@
 
   function fmtS(d, isEn) {
     if (isEn && d === 'supr.') return 'suppr.';
-    return String(d);
+    const s = String(d);
+    if (/^\d+$/.test(s)) return Number(s).toLocaleString(isEn ? 'en-US' : 'pt-BR');
+    return s;
   }
 
   function fmtBrl(v, isEn) {
@@ -620,7 +622,7 @@
       const allSafe = points.length > 0 && points.every(p => !p.suppressed && p.count !== null);
       if (allSafe) {
         const sumM = points.reduce((acc, p) => acc + Number(p.count || 0), 0);
-        filteredNumeratorDisplay = sumM < 5 ? '<5' : String(sumM);
+        filteredNumeratorDisplay = sumM < 5 ? '<5' : sumM.toLocaleString(isEn ? 'en-US' : 'pt-BR');
       } else {
         filteredNumeratorDisplay = isEn ? 'See monthly table' : 'Ver tabela mensal';
       }
