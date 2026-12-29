@@ -1,0 +1,1168 @@
+{
+  "schema_version": "1.1.0",
+  "producer": "Ptah Subagent 2 (Suppression Engineer) — src/suppression_authority.py",
+  "verifier": "Ma'at Subagent 1 (Privacy Auditor) — independent re-run required",
+  "threshold": 5,
+  "large_suppression_threshold": 20,
+  "lt5_includes_zero": true,
+  "justified_count": 105,
+  "unjustified_count": 0,
+  "omitted_occurrence_rate_count": 17,
+  "justified_suppressions": [
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.full_period.age_strata.< 1 year",
+      "state": "MERGED_TO_SAFE_BAND",
+      "protected_cell": "study_a_pediatric_mh.year_x_age[<1y, 1–4y] (<5 across 2015–2025; R5 parity with DEFAULT_HARNESS_SNAPSHOT)",
+      "derivation_equation": "Sub-bands '< 1 year' and '1 to 4 years' merged into '0 to 4 years' = 19 to avoid split-band cross-surface contradiction.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.full_period.age_strata.1 to 4 years",
+      "state": "MERGED_TO_SAFE_BAND",
+      "protected_cell": "study_a_pediatric_mh.year_x_age[<1y, 1–4y] (<5 across 2015–2025; R5 parity with DEFAULT_HARNESS_SNAPSHOT)",
+      "derivation_equation": "Sub-bands '< 1 year' and '1 to 4 years' merged into '0 to 4 years' = 19 to avoid split-band cross-surface contradiction.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.full_period.flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.full_period.flow.diff_mun (protects '<5' primary series)",
+      "derivation_equation": "715 - same_mun = diff_mun; exposing 'same_mun' recovers 'diff_mun' directly.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.full_period.flow.diff_mun",
+      "state": "SUPPRESSED_PRIMARY_SUM_UPGRADE",
+      "protected_cell": "study_a_pediatric_mh.by_year[2015..].flow.diff_mun (<5 in 11 active years)",
+      "derivation_equation": "sum(by_year.flow.diff_mun) contains 11 primary '<5' entries; masked at full-period margin to prevent cross-year interval narrowing (M1+M2).",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.full_period.icu.yes",
+      "state": "SUPPRESSED_PRIMARY_SUM_UPGRADE",
+      "protected_cell": "study_a_pediatric_mh.by_year[2015..].icu.yes (<5 in 11 active years)",
+      "derivation_equation": "sum(by_year.icu.yes) contains 11 primary '<5' entries; masked at full-period margin to prevent cross-year interval narrowing (M1+M2).",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.full_period.icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.full_period.icu.yes (protects '<5' primary series)",
+      "derivation_equation": "715 - no = yes; exposing 'no' recovers 'yes' directly.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2015].age_strata.15 to 17 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2015].age_strata.< 1 year (<5)",
+      "derivation_equation": "42 - known_cells - 15 to 17 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2015].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2015].flow.diff_mun (<5)",
+      "derivation_equation": "42 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2015].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2015].icu.yes (<5)",
+      "derivation_equation": "42 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2016",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2016].age_strata.15 to 17 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2016].age_strata.< 1 year, 1 to 4 years, 10 to 14 years (<5)",
+      "derivation_equation": "25 - known_cells - 15 to 17 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2016",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2016].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2016].flow.diff_mun (<5)",
+      "derivation_equation": "25 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2016",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2016].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2016].icu.yes (<5)",
+      "derivation_equation": "25 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2017",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2017].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2017].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "14 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2017",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2017].age_strata.15 to 17 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2017].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "14 - known_cells - 15 to 17 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2017",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2017].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2017].flow.diff_mun (<5)",
+      "derivation_equation": "14 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2017",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2017].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2017].icu.yes (<5)",
+      "derivation_equation": "14 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2018",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2018].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2018].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "44 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2018",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2018].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2018].flow.diff_mun (<5)",
+      "derivation_equation": "44 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2018",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2018].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2018].icu.yes (<5)",
+      "derivation_equation": "44 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2019",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2019].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2019].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "42 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2019",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2019].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2019].flow.diff_mun (<5)",
+      "derivation_equation": "42 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2019",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2019].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2019].icu.yes (<5)",
+      "derivation_equation": "42 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2020].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2020].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "44 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2020].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2020].flow.diff_mun (<5)",
+      "derivation_equation": "44 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2020].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2020].icu.yes (<5)",
+      "derivation_equation": "44 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2021].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2021].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "75 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2021].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2021].flow.diff_mun (<5)",
+      "derivation_equation": "75 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2021].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2021].icu.yes (<5)",
+      "derivation_equation": "75 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2022",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2022].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2022].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "95 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2022",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2022].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2022].flow.diff_mun (<5)",
+      "derivation_equation": "95 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2022",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2022].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2022].icu.yes (<5)",
+      "derivation_equation": "95 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2023",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2023].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2023].flow.diff_mun (<5)",
+      "derivation_equation": "94 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2023",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2023].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2023].icu.yes (<5)",
+      "derivation_equation": "94 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2024].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2024].age_strata.< 1 year, 1 to 4 years (<5)",
+      "derivation_equation": "115 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2024].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2024].flow.diff_mun (<5)",
+      "derivation_equation": "115 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2024].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2024].icu.yes (<5)",
+      "derivation_equation": "115 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2025",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2025].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2025].age_strata.< 1 year, 1 to 4 years, 5 to 9 years (<5)",
+      "derivation_equation": "125 - known_cells - 10 to 14 years = < 1 year (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2025",
+      "dimension": "flow",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2025].flow.same_mun",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2025].flow.diff_mun (<5)",
+      "derivation_equation": "125 - known_cells - same_mun = diff_mun (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2025",
+      "dimension": "icu",
+      "suppressed_cell": "study_a_pediatric_mh.by_year[2025].icu.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh.by_year[2025].icu.yes (<5)",
+      "derivation_equation": "125 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "year_x_age.col_totals",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.year_x_age.col_totals.< 1 year",
+      "state": "MERGED_TO_SAFE_BAND",
+      "protected_cell": "study_a_pediatric_mh.year_x_age (cross-year <5 protection & R5 parity)",
+      "derivation_equation": "Merged into '0 to 4 years' = 19; matches full_period.age_strata.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "year_x_age.col_totals",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_a_pediatric_mh.year_x_age.col_totals.1 to 4 years",
+      "state": "MERGED_TO_SAFE_BAND",
+      "protected_cell": "study_a_pediatric_mh.year_x_age (cross-year <5 protection & R5 parity)",
+      "derivation_equation": "Merged into '0 to 4 years' = 19; matches full_period.age_strata.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015-Q2",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2015-Q2]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2015-04', '2015-05', '2015-06'] / quarterly ['2015-Q1']",
+      "derivation_equation": "Q = M1+M2+M3 and year 2015 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015-Q3",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2015-Q3]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2015-07'] / quarterly ['2015-Q1']",
+      "derivation_equation": "Q = M1+M2+M3 and year 2015 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2016-Q4",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2016-Q4]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2016-10', '2016-12'] / quarterly ['2016-Q1', '2016-Q3']",
+      "derivation_equation": "Q = M1+M2+M3 and year 2016 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2019-Q2",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2019-Q2]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2019-04', '2019-05', '2019-06'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2019 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2019-Q3",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2019-Q3]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2019-07', '2019-08', '2019-09'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2019 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020-Q3",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2020-Q3]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2020-07', '2020-09'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2020 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020-Q4",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2020-Q4]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2020-10', '2020-11', '2020-12'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2020 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021-Q1",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2021-Q1]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2021-03'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2021 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021-Q2",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2021-Q2]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2021-04'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2021 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024-Q1",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2024-Q1]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2024-03'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2024 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024-Q2",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2024-Q2]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "year 2024 coupled M1+M2 quarter slack",
+      "derivation_equation": "Q = M1+M2+M3 and year 2024 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024-Q4",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_a_pediatric_mh.quarterly[2024-Q4]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "year 2024 coupled M1+M2 quarter slack",
+      "derivation_equation": "Q = M1+M2+M3 and year 2024 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015-08",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2015-08]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2015-Q3 siblings ['2015-07', '2015-09']",
+      "derivation_equation": "Quarter 2015-Q3 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015-09",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2015-09]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2015-Q3 siblings ['2015-07', '2015-08']",
+      "derivation_equation": "Quarter 2015-Q3 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2015-10",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2015-10]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2015-Q4 siblings ['2015-11', '2015-12']",
+      "derivation_equation": "Quarter 2015-Q4 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2016-11",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2016-11]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2016-Q4 siblings ['2016-10', '2016-12']",
+      "derivation_equation": "Quarter 2016-Q4 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2018-05",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2018-05]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2018-Q2 siblings ['2018-04', '2018-06']",
+      "derivation_equation": "Quarter 2018-Q2 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2018-12",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2018-12]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2018-Q4 siblings ['2018-10', '2018-11']",
+      "derivation_equation": "Quarter 2018-Q4 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2019-02",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2019-02]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2019-Q1 siblings ['2019-01', '2019-03']",
+      "derivation_equation": "Quarter 2019-Q1 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2019-12",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2019-12]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2019-Q4 siblings ['2019-10', '2019-11']",
+      "derivation_equation": "Quarter 2019-Q4 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020-01",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2020-01]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2020-Q1 siblings ['2020-02', '2020-03']",
+      "derivation_equation": "Quarter 2020-Q1 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020-06",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2020-06]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2020-Q2 siblings ['2020-04', '2020-05']",
+      "derivation_equation": "Quarter 2020-Q2 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2020-08",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2020-08]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2020-Q3 siblings ['2020-07', '2020-09']",
+      "derivation_equation": "Quarter 2020-Q3 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021-01",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2021-01]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2021-Q1 siblings ['2021-02', '2021-03']",
+      "derivation_equation": "Quarter 2021-Q1 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021-02",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2021-02]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2021-Q1 siblings ['2021-01', '2021-03']",
+      "derivation_equation": "Quarter 2021-Q1 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2021-06",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2021-06]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2021-Q2 siblings ['2021-04']",
+      "derivation_equation": "Quarter 2021-Q2 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2022-02",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2022-02]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2022-Q1 siblings ['2022-03']",
+      "derivation_equation": "Quarter 2022-Q1 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2022-04",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2022-04]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2022-Q2 siblings ['2022-05', '2022-06']",
+      "derivation_equation": "Quarter 2022-Q2 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2023-01",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2023-01]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2023-Q1 siblings ['2023-03']",
+      "derivation_equation": "Quarter 2023-Q1 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2023-09",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2023-09]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2023-Q3 siblings ['2023-08']",
+      "derivation_equation": "Quarter 2023-Q3 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2023-10",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2023-10]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2023-Q4 siblings ['2023-11']",
+      "derivation_equation": "Quarter 2023-Q4 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2023-11",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2023-11]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2023-Q4 siblings ['2023-10']",
+      "derivation_equation": "Quarter 2023-Q4 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024-04",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2024-04]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "cross-quarter 2024 M1+M2 link (quarters [], months ['2024-03'])",
+      "derivation_equation": "Year 2024 = sum(quarters) couples 2024-Q2 with suppressed '2024-03' (<5); masking 2024-04 preserves cross-quarter M1+M2 slack.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "2024-11",
+      "dimension": "monthly",
+      "suppressed_cell": "study_a_pediatric_mh.monthly[2024-11]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "cross-quarter 2024 M1+M2 link (quarters [], months ['2024-03'])",
+      "derivation_equation": "Year 2024 = sum(quarters) couples 2024-Q4 with suppressed '2024-03' (<5); masking 2024-11 preserves cross-quarter M1+M2 slack.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "residence_x_occurrence",
+      "suppressed_cell": "study_a_pediatric_mh.residence_x_occurrence.resident_treated_in_moc",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh cross-boundary residence<->occurrence <5 cells",
+      "derivation_equation": "Blocks cross-subtraction between resident cohort (715) and hospital occurrence cohort (851).",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "residence_x_occurrence",
+      "suppressed_cell": "study_a_pediatric_mh.residence_x_occurrence.occurrence_moc_resident",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh cross-boundary residence<->occurrence <5 cells",
+      "derivation_equation": "Blocks cross-subtraction between resident cohort (715) and hospital occurrence cohort (851).",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "full_period",
+      "dimension": "residence_x_occurrence",
+      "suppressed_cell": "study_a_pediatric_mh.residence_x_occurrence.occurrence_other_MG_resident",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_a_pediatric_mh cross-boundary residence<->occurrence <5 cells",
+      "derivation_equation": "Blocks cross-subtraction between resident cohort (715) and hospital occurrence cohort (851).",
+      "justified": true
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2015",
+      "dimension": "death",
+      "suppressed_cell": "study_b_scorpionism.by_year[2015].death.yes",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_b_scorpionism.by_year[2024..].death.yes (<5, 1 protected years)",
+      "derivation_equation": "Coupled column constraint (col residual 19) + row total 349 requires secondary year suppression for M2 [0,4] slack.",
+      "justified": true
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2015",
+      "dimension": "death",
+      "suppressed_cell": "study_b_scorpionism.by_year[2015].death.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_b_scorpionism.by_year[2015].death.yes -> study_b_scorpionism.by_year[2024].death.yes (<5)",
+      "derivation_equation": "Row 349 - no recovers 'yes', breaking coupled cross-year M1+M2 protection for 'yes' (<5 in ['2024']).",
+      "justified": true
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2018",
+      "dimension": "death",
+      "suppressed_cell": "study_b_scorpionism.by_year[2018].death.yes",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_b_scorpionism.by_year[2024..].death.yes (<5, 1 protected years)",
+      "derivation_equation": "Coupled column constraint (col residual 19) + row total 512 requires secondary year suppression for M2 [0,4] slack.",
+      "justified": true
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2018",
+      "dimension": "death",
+      "suppressed_cell": "study_b_scorpionism.by_year[2018].death.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_b_scorpionism.by_year[2018].death.yes -> study_b_scorpionism.by_year[2024].death.yes (<5)",
+      "derivation_equation": "Row 512 - no recovers 'yes', breaking coupled cross-year M1+M2 protection for 'yes' (<5 in ['2024']).",
+      "justified": true
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2024",
+      "dimension": "death",
+      "suppressed_cell": "study_b_scorpionism.by_year[2024].death.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_b_scorpionism.by_year[2024].death.yes (<5)",
+      "derivation_equation": "416 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2020",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_c_covid19.by_year[2020].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2025..].age_strata.10 to 14 years (<5, 1 protected years)",
+      "derivation_equation": "Coupled column constraint (col residual 100) + row total 537 requires secondary year suppression for M2 [0,4] slack.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2020",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_c_covid19.by_year[2020].age_strata.15 to 17 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2025..].age_strata.15 to 17 years (<5, 1 protected years)",
+      "derivation_equation": "Coupled column constraint (col residual 74) + row total 537 requires secondary year suppression for M2 [0,4] slack.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2023",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_c_covid19.by_year[2023].age_strata.5 to 9 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2023].age_strata.10 to 14 years -> study_c_covid19.by_year[2025].age_strata.10 to 14 years (<5)",
+      "derivation_equation": "Row 177 - 5 to 9 years recovers '10 to 14 years', breaking coupled cross-year M1+M2 protection for '10 to 14 years' (<5 in ['2025']).",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2023",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_c_covid19.by_year[2023].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2025..].age_strata.10 to 14 years (<5, 1 protected years)",
+      "derivation_equation": "Coupled column constraint (col residual 100) + row total 177 requires secondary year suppression for M2 [0,4] slack.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2023",
+      "dimension": "death",
+      "suppressed_cell": "study_c_covid19.by_year[2023].death.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2023].death.yes (<5)",
+      "derivation_equation": "177 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2024",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_c_covid19.by_year[2024].age_strata.5 to 9 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2024].age_strata.10 to 14 years -> study_c_covid19.by_year[2025].age_strata.10 to 14 years (<5)",
+      "derivation_equation": "Row 150 - 5 to 9 years recovers '10 to 14 years', breaking coupled cross-year M1+M2 protection for '10 to 14 years' (<5 in ['2025']).",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2024",
+      "dimension": "age_strata",
+      "suppressed_cell": "study_c_covid19.by_year[2024].age_strata.10 to 14 years",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2025..].age_strata.10 to 14 years (<5, 1 protected years)",
+      "derivation_equation": "Coupled column constraint (col residual 100) + row total 150 requires secondary year suppression for M2 [0,4] slack.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2024",
+      "dimension": "death",
+      "suppressed_cell": "study_c_covid19.by_year[2024].death.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2024].death.yes (<5)",
+      "derivation_equation": "150 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2025",
+      "dimension": "death",
+      "suppressed_cell": "study_c_covid19.by_year[2025].death.no",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_c_covid19.by_year[2025].death.yes (<5)",
+      "derivation_equation": "95 - known_cells - no = yes (row complementary protection under M1+M2)",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2020-Q2",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_c_covid19.quarterly[2020-Q2]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly [] / quarterly ['2020-Q1']",
+      "derivation_equation": "Q = M1+M2+M3 and year 2020 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2025-Q2",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_c_covid19.quarterly[2025-Q2]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2025-04', '2025-05', '2025-06'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2025 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2025-Q3",
+      "dimension": "quarterly",
+      "suppressed_cell": "study_c_covid19.quarterly[2025-Q3]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "monthly ['2025-07'] / quarterly []",
+      "derivation_equation": "Q = M1+M2+M3 and year 2025 = Q1+Q2+Q3+Q4 coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2020-04",
+      "dimension": "monthly",
+      "suppressed_cell": "study_c_covid19.monthly[2020-04]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "cross-quarter 2020 M1+M2 link (quarters ['2020-Q1'], months ['2020-01', '2020-02', '2020-03'])",
+      "derivation_equation": "Year 2020 = sum(quarters) couples 2020-Q2 with suppressed '2020-Q1' (<5); masking 2020-04 preserves cross-quarter M1+M2 slack.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2023-04",
+      "dimension": "monthly",
+      "suppressed_cell": "study_c_covid19.monthly[2023-04]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2023-Q2 siblings ['2023-05']",
+      "derivation_equation": "Quarter 2023-Q2 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2023-05",
+      "dimension": "monthly",
+      "suppressed_cell": "study_c_covid19.monthly[2023-05]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2023-Q2 siblings ['2023-04']",
+      "derivation_equation": "Quarter 2023-Q2 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2023-07",
+      "dimension": "monthly",
+      "suppressed_cell": "study_c_covid19.monthly[2023-07]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2023-Q3 siblings ['2023-08']",
+      "derivation_equation": "Quarter 2023-Q3 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2024-09",
+      "dimension": "monthly",
+      "suppressed_cell": "study_c_covid19.monthly[2024-09]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2024-Q3 siblings ['2024-07', '2024-08']",
+      "derivation_equation": "Quarter 2024-Q3 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2025-09",
+      "dimension": "monthly",
+      "suppressed_cell": "study_c_covid19.monthly[2025-09]",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "quarter 2025-Q3 siblings ['2025-07']",
+      "derivation_equation": "Quarter 2025-Q3 = sum(3 months) coupled M1+M2 protection.",
+      "justified": true
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "full_period",
+      "dimension": "bc.outcomesByAge",
+      "suppressed_cell": "study_b_scorpionism.outcomesByAge[5 to 9 years].deathDisplay",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_b_scorpionism.outcomesByAge '<5' neighbor in deathDisplay",
+      "derivation_equation": "Column total - sum(other strata) protects '<5' cell in deathDisplay.",
+      "justified": true
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "full_period",
+      "dimension": "bc.outcomesByAge",
+      "suppressed_cell": "study_b_scorpionism.outcomesByAge[10 to 14 years].deathDisplay",
+      "state": "SUPPRESSED_COMPLEMENTARY",
+      "protected_cell": "study_b_scorpionism.outcomesByAge '<5' neighbor in deathDisplay",
+      "derivation_equation": "Column total - sum(other strata) protects '<5' cell in deathDisplay.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "historical_132m_snapshot",
+      "dimension": "chapter_v_by_age.age_totals",
+      "suppressed_cell": "DEFAULT_HARNESS_SNAPSHOT.hist.age_totals.< 1 year",
+      "state": "MERGED_TO_SAFE_BAND",
+      "protected_cell": "Merged into safe '0 to 4 years' band (n=19) / subgroup '<5' cells",
+      "derivation_equation": "Matches THOTH_WAVES.full_period.age_strata (R5) and protects subgroup '<5' entries.",
+      "justified": true
+    },
+    {
+      "study": "study_a_pediatric_mh",
+      "period": "historical_132m_snapshot",
+      "dimension": "chapter_v_by_age.age_totals",
+      "suppressed_cell": "DEFAULT_HARNESS_SNAPSHOT.hist.age_totals.1 to 4 years",
+      "state": "MERGED_TO_SAFE_BAND",
+      "protected_cell": "Merged into safe '0 to 4 years' band (n=19) / subgroup '<5' cells",
+      "derivation_equation": "Matches THOTH_WAVES.full_period.age_strata (R5) and protects subgroup '<5' entries.",
+      "justified": true
+    }
+  ],
+  "unjustified_suppressions": [],
+  "omitted_rates_not_suppressed": [
+    {
+      "study": "study_b_scorpionism",
+      "period": "2015",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2016",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2017",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2018",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2019",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2020",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2021",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2022",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2023",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2024",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_b_scorpionism",
+      "period": "2025",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2020",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2021",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2022",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2023",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2024",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    },
+    {
+      "study": "study_c_covid19",
+      "period": "2025",
+      "state": "OMITTED_DENOMINATOR_MISMATCH",
+      "reason": "Annual bar is MG occurrence count (RDMG*.dbc); IBGE 2022 resident denominator is never divided into occurrence numerators."
+    }
+  ]
+}

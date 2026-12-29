@@ -560,6 +560,17 @@ html[data-theme="light"] .terminal-box {
   pointer-events: none;
 }
 
+html[data-tab-hidden="true"] .thoth-diary-bar::before,
+.thoth-diary-bar[data-perf-offscreen="true"]::before {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .thoth-diary-bar::before {
+    animation: none !important;
+  }
+}
+
 html[data-theme="light"] .thoth-diary-bar {
   border-color: rgba(14, 116, 144, 0.24);
   background:

@@ -171,6 +171,12 @@
     `;
 
     const openBtn = document.getElementById('wsTriadSealEvidenceBtn');
+    if (global.__WS_ICO_IO__ && typeof global.__WS_ICO_IO__.observe === 'function') {
+      host.querySelectorAll('.ws-triad-seal-btn, .ws-triad-seal-img, .ws-triad-seal-svg').forEach(el => {
+        el.dataset.perfOffscreen = 'false';
+        global.__WS_ICO_IO__.observe(el);
+      });
+    }
     if (openBtn) {
       openBtn.addEventListener('click', () => {
         modalOpen = true;

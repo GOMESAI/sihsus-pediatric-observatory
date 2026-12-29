@@ -255,12 +255,14 @@ def generate_project_integrity_manifest(
         "bi/",
         "tests/",
         "docs/",
+        "governance/",
         "manifests/",
         "scripts/",
     )
     include_root_files = {
         "LICENSE",
         "README.md",
+        "README.pt-BR.md",
         "CHANGELOG.md",
         "CITATION.cff",
         "index.html",

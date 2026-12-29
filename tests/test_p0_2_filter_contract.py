@@ -13,7 +13,7 @@ def test_p0_2_thoth_wave_ui_enforces_single_filter_contract() -> None:
     # 2. Age or month-range filter blocks incompatible sub-surfaces instead of showing whole-year totals
     assert "const isAgeFiltered = st.age !== 'ALL';" in ui
     assert "const isMonthRangeFiltered = st.scale === 'month' && !isYearAggregatedMonth && (st.monthFrom !== '01' || st.monthTo !== '12');" in ui
-    assert "const subTablesBlocked = isAgeFiltered || isMonthRangeFiltered;" in ui
+    assert "const subTablesBlocked = isAgeFiltered || isMonthRangeFiltered || isSafeYearMonthRangeFiltered;" in ui
     assert "Not available for this filter combination" in ui
     assert "Indisponível para esta combinação de filtros" in ui
     # 3. Numerator KPI reads exact year_x_age / full_period.age_strata when age-filtered
@@ -23,7 +23,7 @@ def test_p0_2_thoth_wave_ui_enforces_single_filter_contract() -> None:
     assert "const isYearAggregatedMonth = st.scale === 'month' && niche.aggregated_for_privacy && niche.privacy_aggregation_level === 'year';" in ui
     assert "if (st.scale === 'month') {\n          st.indicator = 'aih';\n          st.age = 'ALL';" in ui
     assert "else if (st.scale === 'full') {\n          st.year = 'ALL';" in ui
-    assert "if (isMonthRangeFiltered) {\n      cmpText = blockedMsg;" in ui
+    assert "if (isMonthRangeFiltered || isSafeYearMonthRangeFiltered) {\n      cmpText = blockedMsg;" in ui
     assert "isAgeFiltered ? ((niche.year_x_age.cells[st.cmpA]" in ui
 
 
