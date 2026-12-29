@@ -5,6 +5,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg: #060b17;
   --surface: #0e1729;
   --surface-alt: #0b1222;
@@ -70,6 +71,7 @@
 }
 
 html[data-theme="light"] {
+  color-scheme: light;
   --bg: #f3f6fc;
   --surface: #ffffff;
   --surface-alt: #f8faff;

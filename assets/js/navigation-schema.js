@@ -340,8 +340,8 @@
           id: 'docs/build-journal',
           en: 'Build Journal & AI Provenance',
           pt: 'Diário de Construção & Uso de IA',
-          descEn: '1st-person diary (1–91), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
-          descPt: 'Diário em 1ª pessoa (1–91), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
+          descEn: '1st-person diary (1–92), bilingual PDFs, author snapshot, ICMJE/CRediT AI disclosure, and ongoing external validation (since 2026-12-23).',
+          descPt: 'Diário em 1ª pessoa (1–92), PDFs bilíngues, perfil do autor, declaração ICMJE/CRediT e validação externa em progresso (desde 23/12/2026).',
           lens: 'both',
           renderer: { type: 'custom', key: 'build-journal' },
           keywords: 'build journal provenance dio itau prompt engineering human in the loop icmje credit oneforma fiocruz a2'

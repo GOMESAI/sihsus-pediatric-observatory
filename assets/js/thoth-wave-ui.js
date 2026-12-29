@@ -878,13 +878,15 @@
           <div class="grid-2" style="margin-bottom:12px; align-items:start;">
             <div class="subcard">
               <h4 style="margin:0 0 8px; font-size:13px;">${(() => { const fYrLbl = st.year === 'ALL' ? (isStudyC ? '2020–2025' : (isEn ? 'All' : 'Todos')) : st.year; return isEn ? `Sex & Residence→Occurrence Flow (${fYrLbl})` : `Sexo & Fluxo Residência→Ocorrência (${fYrLbl})`; })()}</h4>
+              <div class="table-wrap hscroll-scroller">
               <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                 <tbody>
-                  <tr><td style="padding:4px 6px;">${isEn ? 'Male / Female / Unknown' : 'Masculino / Feminino / Ignorado'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.sex.male.display, isEn))} / ${esc(fmtS(slice.sex.female.display, isEn))} / ${esc(fmtS(slice.sex.unknown.display, isEn))}</td></tr>
-                  <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Aggregated (complementary suppression <5)' : 'Agregado (supressão complementar <5)') : esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
-                  <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)') : esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Male / Female / Unknown' : 'Masculino / Feminino / Ignorado'}</td><td class="mono num-nowrap" style="text-align:right; padding:4px 6px;">${esc(fmtS(slice.sex.male.display, isEn))} / ${esc(fmtS(slice.sex.female.display, isEn))} / ${esc(fmtS(slice.sex.unknown.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Same Municipality' : 'Mesmo Município'}</td><td class="mono num-nowrap" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Aggregated (complementary suppression <5)' : 'Agregado (supressão complementar <5)') : esc(fmtS(slice.flow.same_mun.display, isEn))}</td></tr>
+                  <tr><td style="padding:4px 6px;">${isEn ? 'Different Municipality' : 'Outro Município'}</td><td class="mono num-nowrap" style="text-align:right; padding:4px 6px;">${flowBothSuppressed ? (isEn ? 'Suppressed (<5)' : 'Suprimido (<5)') : esc(fmtS(slice.flow.diff_mun.display, isEn))}</td></tr>
                 </tbody>
               </table>
+              </div>
               <p class="muted" style="margin:10px 0 0; font-size:11.5px; line-height:1.5;">
                 ${isEn
                   ? 'Reading note: same vs. different municipality compares residence against hospital location. Race/color alongside describes AIHs with recorded values only — no race-specific population denominator is applied.'
@@ -893,18 +895,20 @@
             </div>
             <div class="subcard">
               <h4 style="margin:0 0 8px; font-size:13px;">${isEn ? `Recorded Race/Color (${racaPeriodTag} · ${racaCompDisplay})` : `Raça/Cor Registrada (${racaPeriodTag} · ${racaCompDisplay})`}</h4>
-              <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
-                <thead><tr><th style="text-align:left; padding:3px 6px;">${isEn ? 'Category' : 'Categoria'}</th><th style="text-align:right; padding:3px 6px;">AIHs</th><th style="text-align:right; padding:3px 6px;">${isEn ? '% Total' : '% Total'}</th><th style="text-align:right; padding:3px 6px;">${isEn ? '% Known' : '% Conhec.'}</th></tr></thead>
+              <div class="table-wrap hscroll-scroller">
+              <table class="data-table" style="width:100%; min-width:300px; border-collapse:collapse; font-size:12px;">
+                <thead><tr><th style="text-align:left; padding:3px 6px;">${isEn ? 'Category' : 'Categoria'}</th><th class="num-nowrap" style="text-align:right; padding:3px 6px;">AIHs</th><th class="num-nowrap" style="text-align:right; padding:3px 6px;">${isEn ? '% Total' : '% Total'}</th><th class="num-nowrap" style="text-align:right; padding:3px 6px;">${isEn ? '% Known' : '% Conhec.'}</th></tr></thead>
                 <tbody>
                   ${Object.entries(racaMap).map(([rk, rv]) => {
                     const isMiss = rk === 'Missing/Unknown';
                     const pctTot = (!rv.suppressed && rv.count !== null && racaTotalCount > 0) ? `${fmtD(((rv.count / racaTotalCount) * 100).toFixed(1), isEn)}%` : (rv.suppressed ? fmtS(rv.display, isEn) : '—');
                     const missCell = racaMap['Missing/Unknown'];
                     const pctKnown = isMiss ? '—' : ((!rv.suppressed && rv.count !== null && racaKnownDenom > 0 && missCell && !missCell.suppressed) ? `${fmtD(((rv.count / racaKnownDenom) * 100).toFixed(1), isEn)}%` : (rv.suppressed ? fmtS(rv.display, isEn) : '—'));
-                    return `<tr><td style="padding:3px 6px;">${esc(isEn ? rk : (RACA_PT[rk] || rk))}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(fmtS(rv.display, isEn))}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(pctTot)}</td><td class="mono" style="text-align:right; padding:3px 6px;">${esc(pctKnown)}</td></tr>`;
+                    return `<tr><td style="padding:3px 6px; white-space:nowrap;">${esc(isEn ? rk : (RACA_PT[rk] || rk))}</td><td class="mono num-nowrap" style="text-align:right; padding:3px 6px;">${esc(fmtS(rv.display, isEn))}</td><td class="mono num-nowrap" style="text-align:right; padding:3px 6px;">${esc(pctTot)}</td><td class="mono num-nowrap" style="text-align:right; padding:3px 6px;">${esc(pctKnown)}</td></tr>`;
                   }).join('')}
                 </tbody>
               </table>
+              </div>
               <p class="muted" style="margin:8px 0 0; font-size:11px; line-height:1.45;">
                 ${isEn
                   ? 'Disjoint safe aggregation applied (RACACOR.CNV, 03=Brown/04=Yellow) so all published cells are ≥5 without annual sparsity leaks.'
@@ -916,7 +920,7 @@
 
         <details class="subcard" style="margin-bottom:12px;">
           <summary style="cursor:pointer; font-weight:700; font-size:12.5px;">${isEn ? `Equivalent Accessible Wave Table (${points.length} ${points.length === 1 ? 'period' : 'periods'})` : `Tabela Acessível Equivalente da Onda (${points.length} ${points.length === 1 ? 'período' : 'períodos'})`}</summary>
-          <div style="overflow-x:auto; margin-top:8px;">
+          <div class="table-wrap hscroll-scroller" style="overflow-x:auto; margin-top:8px;">
             <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
               <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Period' : 'Período'}</th><th style="text-align:right; padding:4px 6px;">${esc(indLabels[st.indicator])}</th>${st.indicator === 'rate' ? `<th style="text-align:right; padding:4px 6px;">${esc(ciLbl)}</th><th style="text-align:left; padding:4px 6px;">${isEn ? 'Denominator' : 'Denominador'}</th>` : ''}<th style="text-align:left; padding:4px 6px;">${isEn ? 'Status' : 'Estado'}</th></tr></thead>
               <tbody>
@@ -951,7 +955,7 @@
                   <span class="badge badge-cyan">${isEn ? 'Completeness' : 'Completude'} ${rxo.munic_res_completeness_pct === null || rxo.munic_res_completeness_pct === undefined ? '—' : `${fmtD(rxo.munic_res_completeness_pct, isEn)}%`}</span>
                 </div>
                 <p class="muted" style="margin:0 0 8px; font-size:11.5px;">${esc(isEn ? rxo.cross_surface_note_en : rxo.cross_surface_note_pt)}</p>
-                <div style="overflow-x:auto;">
+                <div class="table-wrap hscroll-scroller" style="overflow-x:auto;">
                   <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                     <thead><tr><th style="text-align:left; padding:4px 6px;">${isEn ? 'Definition' : 'Definição'}</th><th style="text-align:right; padding:4px 6px;">AIHs</th><th style="text-align:left; padding:4px 6px;">${isEn ? 'Note' : 'Observação'}</th></tr></thead>
                     <tbody>
@@ -978,7 +982,7 @@
                 ${esc(isEn ? rxo.single_year_disclosure_note_en : rxo.single_year_disclosure_note_pt)}
                 <strong>${esc(isEn ? ' Limitation:' : ' Limitação:')}</strong> ${esc(isEn ? rxo.labels.limitation_outside_mg.en : rxo.labels.limitation_outside_mg.pt)}
               </p>
-              <div style="overflow-x:auto;">
+              <div class="table-wrap hscroll-scroller" style="overflow-x:auto;">
                 <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px;">
                   <thead>
                     <tr>
@@ -1030,7 +1034,7 @@
                     : (isEn ? 'NOT ANSWERABLE HERE' : 'NÃO RESPONDÍVEL AQUI'));
                 return `
                   <article style="padding:8px 10px; border:1px solid var(--border); border-radius:8px;">
-                    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:4px;">
+                    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
                       <strong style="font-size:12.5px;">${esc(q.id)} · ${esc(isEn ? q.question_en : q.question_pt)}</strong>
                       <span class="badge ${tierCls}">${tierLbl}</span>
                     </div>

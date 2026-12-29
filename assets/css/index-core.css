@@ -438,6 +438,11 @@
       padding: 4px;
       cursor: pointer;
       flex: 1;
+      min-width: 0;
+    }
+    .check-item span {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .check-item input[type="checkbox"] {
       margin-top: 2px;
@@ -466,6 +471,11 @@
       padding-bottom: 10px;
       margin-bottom: 8px;
       border-bottom: 1px solid var(--border);
+    }
+    .sec-head > div {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     label.field-lbl {
@@ -741,7 +751,7 @@
       margin: 12mm;
     }
     @media print {
-      :root, html[data-theme="dark"], html[data-theme="light"] {
+      html[data-theme="light"] {
         --bg: #ffffff !important;
         --surface: #ffffff !important;
         --surface-alt: #f8fafc !important;
@@ -756,12 +766,43 @@
         --danger-soft: #fef2f2 !important;
         --shadow: none !important;
       }
+      :root, html[data-theme="dark"] {
+        --bg: #060b17 !important;
+        --surface: #0e1729 !important;
+        --surface-alt: #0b1222 !important;
+        --surface-elevated: #132038 !important;
+        --border: #203154 !important;
+        --text: #f8fafc !important;
+        --muted: #cbd5e1 !important;
+        --primary: #166534 !important;
+        --primary-text: #ffffff !important;
+        --shadow: none !important;
+      }
       html, body {
-        background: #ffffff !important;
-        color: #0f172a !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        background: var(--bg) !important;
+        color: var(--text) !important;
         font-size: 10.5pt !important;
         overflow: visible !important;
         padding: 0 !important;
+      }
+      html[data-theme="dark"] .card,
+      html[data-theme="dark"] .subcard,
+      html[data-theme="dark"] .q-card,
+      html[data-theme="dark"] blockquote,
+      html[data-theme="dark"] .callout {
+        background: var(--surface) !important;
+        color: var(--text) !important;
+        border-color: #203154 !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      html[data-theme="light"] .card,
+      html[data-theme="light"] .subcard,
+      html[data-theme="light"] blockquote,
+      html[data-theme="light"] .callout {
+        border-color: #cbd5e1 !important;
       }
       .container {
         max-width: 100% !important;
@@ -780,7 +821,6 @@
       }
       .card, .subcard, blockquote, .callout {
         box-shadow: none !important;
-        border-color: #cbd5e1 !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -834,7 +874,7 @@
         display: table-cell !important;
         width: auto !important;
         padding: 6px 8px !important;
-        border-bottom: 1px solid #cbd5e1 !important;
+        border-bottom: 1px solid var(--border) !important;
         overflow-wrap: break-word !important;
         word-break: normal !important;
       }
