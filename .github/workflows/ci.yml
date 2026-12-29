@@ -34,5 +34,8 @@ jobs:
       - name: Run automated pytest suite
         run: pytest -q -p no:cacheprovider
 
+      - name: Run R11 mobile performance budget gate
+        run: python scripts/check_perf_budget.py
+
       - name: "Run unified release gates (7/7 controls: SSOT+Lock, UI Hygiene, <5/Derivation, Privacy, Security, Links, SHA-256)"
         run: python scripts/verify_release_gates.py

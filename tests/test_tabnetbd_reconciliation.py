@@ -99,5 +99,5 @@ def test_bilingual_diary_pdfs_and_safety_gate() -> None:
     assert "Today I cross-checked my observatory against TabNetBD" in en_html
     assert pt_html.count('class="triad-seal-pill"') == 81
     assert en_html.count('class="triad-seal-pill"') == 81
-    assert pt_html.count('class="triad-pending-bar"') == 9
-    assert en_html.count('class="triad-pending-bar"') == 9
+    assert pt_html.count('class="triad-pending-bar"') == 10
+    assert en_html.count('class="triad-pending-bar"') == 10
