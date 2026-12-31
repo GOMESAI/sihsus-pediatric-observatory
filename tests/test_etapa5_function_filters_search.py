@@ -38,5 +38,5 @@ def test_etapa5_global_search_combobox_aria_debounce_and_dedup() -> None:
     assert 'role="option" aria-selected="${focused}"' in ws
     assert 'id="wsGuideStatus" role="status" aria-live="polite"' in ws
     assert "debounce = setTimeout(" in ws
-    assert "}, 120);" in ws  # exact guide debounce, not any timer
+    assert "}, 70);" in ws  # exact guide debounce, not any timer
     assert "seenRoutes.has(doc.routeId)" in si

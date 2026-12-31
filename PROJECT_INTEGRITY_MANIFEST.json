@@ -225,8 +225,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 108979,
-      "sha256": "0805594c6f8063e3c1e8a0abcfc037e257ac5d5fc0b31b3c5caf55efb7c9ea59"
+      "size_bytes": 108866,
+      "sha256": "de0d16402b8cae695ff393e1ea54c940dcd464305a32aa4f1fb4994c9d147acc"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -1050,8 +1050,8 @@
     },
     {
       "path": "tests/test_etapa5_function_filters_search.py",
-      "size_bytes": 2127,
-      "sha256": "60963094febaac35f71a00538eb84ade5ca0b88d8e01b43750cf9a297503bbec"
+      "size_bytes": 2126,
+      "sha256": "2636dfbd1fb2c796b2a311c9714babab7344f5284f2ed508c84c8301bc17348d"
     },
     {
       "path": "tests/test_etapa6_a11y_ci_and_closure.py",
@@ -1231,7 +1231,7 @@
     {
       "path": "tests/test_tabnetbd_reconciliation.py",
       "size_bytes": 5458,
-      "sha256": "0c1112727946fb59939b3ec928c3054705a06b238bd413bfc0a580068380f3a2"
+      "sha256": "043a4445d057a11a8c2772eb4a30b78bca06aea16d039e34214db13a97a91a6a"
     },
     {
       "path": "tests/test_terminologia_etaria_eca.py",

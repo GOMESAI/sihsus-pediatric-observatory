@@ -4308,8 +4308,6 @@ html[data-theme="light"] .ws-guide-tabs button.active { color: #0f172a; }
 @media (max-width: 640px) { .ws-guide-short { display: block; } }
 /* Ma'at veto V1-V3 fixes 2026-12-31 */
 html[data-theme="light"] .ws-guide-segmented button.active { color: var(--viz-cyan); background: var(--surface-alt); }
-.ws-guide-btn.is-dragging { will-change: transform; }
-.ws-guide-btn { box-shadow: 0 6px 16px rgba(2,6,23,.38); }
 @media (max-width: 640px) {
   .ws-guide-suggestions { flex-wrap: wrap; overflow-x: visible; }
   .ws-guide-suggestions button { flex: 0 1 auto; }
