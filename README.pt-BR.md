@@ -15,7 +15,7 @@
 [![DATASUS](https://img.shields.io/badge/DATASUS-2015--2025_(132%2F132)-16a34a?style=for-the-badge)](#7-revisão-bibliográfica-e-fontes-oficiais-verificadas)
 [![Selo](https://img.shields.io/badge/Selo-em_desenvolvimento-d97706?style=for-the-badge)](#9-governança-segurança-autoria-e-histórico)
 
-**Mapa e histórico:** [Mapa de arquitetura — árvore completa bilíngue do projeto (PDF, 33 págs.)](docs/architecture/project-tree-bilingual.pdf) — estrutura num olhar · [Diário de desenvolvimento (Entradas 1–95)](docs/AUTHOR_DEVELOPMENT_DIARY.md) — decisões datadas e histórico de construção.
+**Mapa e histórico:** [Mapa de arquitetura — árvore completa bilíngue do projeto (PDF, 33 págs.)](docs/architecture/project-tree-bilingual.pdf) — estrutura num olhar · [Diário de desenvolvimento (Entradas 1–96)](docs/AUTHOR_DEVELOPMENT_DIARY.md) — decisões datadas e histórico de construção.
 
 <br />
 

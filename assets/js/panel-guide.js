@@ -405,6 +405,9 @@
   let saveTimer = null;
   let highlightedEl = null;
   let lastBucket = null;
+  let cachedInsets = null;
+  let dragRaf = 0;
+  let pendingPos = null;
 
   function loadPrefs() {
     try {
@@ -495,6 +498,7 @@
   /* Read env(safe-area-inset-*) through a probe element (custom properties
      do not reliably resolve env() when read back). */
   function safeInsets() {
+    if (cachedInsets) return cachedInsets;
     if (!doc.body) return normalizeInsets(null);
     const probe = doc.createElement('div');
     probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;'
@@ -507,12 +511,13 @@
       bottom: parseFloat(cs.paddingBottom), left: parseFloat(cs.paddingLeft)
     });
     probe.remove();
+    cachedInsets = insets;
     return insets;
   }
 
   function applyPos() {
     if (!btnEl || !pos) return;
-    btnEl.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+    btnEl.style.transform = `translate3d(${Math.round(pos.x)}px, ${Math.round(pos.y)}px, 0)`;
   }
 
   function persistPosBucket(bucket) {
@@ -550,10 +555,14 @@
   function bindButton() {
     let drag = null;
     btnEl.addEventListener('pointerdown', (e) => {
+      if (drag || e.isPrimary === false) return;
       if (e.button !== undefined && e.button !== 0) return;
+      btnEl.classList.remove('is-snapping');
+      try { btnEl.setPointerCapture(e.pointerId); } catch (err) {}
       drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, origX: pos.x, origY: pos.y, moved: false, insets: safeInsets() };
     });
     btnEl.addEventListener('pointermove', (e) => {
+      if (e.getCoalescedEvents) { const c = e.getCoalescedEvents(); if (c.length) e = c[c.length - 1]; }
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.startX;
       const dy = e.clientY - drag.startY;
@@ -563,8 +572,13 @@
         try { btnEl.setPointerCapture(e.pointerId); } catch (err) {}
       }
       if (drag.moved) {
-        pos = clampPosition({ x: drag.origX + dx, y: drag.origY + dy }, global.innerWidth, global.innerHeight, BTN_SIZE, drag.insets);
-        applyPos();
+        pendingPos = clampPosition({ x: drag.origX + dx, y: drag.origY + dy }, global.innerWidth, global.innerHeight, BTN_SIZE, drag.insets);
+        if (!dragRaf) {
+          dragRaf = global.requestAnimationFrame(() => {
+            dragRaf = 0;
+            if (pendingPos) { pos = pendingPos; pendingPos = null; applyPos(); }
+          });
+        }
       }
     });
     const endDrag = (e) => {
@@ -572,10 +586,14 @@
       const wasDrag = drag.moved;
       const dragInsets = drag.insets;
       drag = null;
+      if (dragRaf) { global.cancelAnimationFrame(dragRaf); dragRaf = 0; }
+      if (pendingPos) { pos = pendingPos; pendingPos = null; }
       btnEl.classList.remove('is-dragging');
       if (wasDrag) {
         pos = snapPosition(pos, global.innerWidth, global.innerHeight, BTN_SIZE, dragInsets);
+        if (!reducedMotion()) btnEl.classList.add('is-snapping');
         applyPos();
+        setTimeout(() => btnEl.classList.remove('is-snapping'), 190);
         persistPos();
         suppressClick = true;
         setTimeout(() => { suppressClick = false; }, 350);
@@ -603,6 +621,7 @@
     btnEl.addEventListener('blur', () => { if (pos) persistPos(); });
 
     global.addEventListener('resize', () => {
+      cachedInsets = null;
       if (!pos) return;
       const bucket = screenBucket(global.innerWidth);
       if (lastBucket && bucket !== lastBucket) {
@@ -1086,7 +1105,7 @@
           else input.removeAttribute('aria-controls');
           input.setAttribute('aria-activedescendant', combo.activeDescendant);
           positionPanel();
-        }, 120);
+        }, 70);
       });
       input.addEventListener('keydown', (e) => {
         const hits = dialogWrapEl.querySelectorAll('.ws-guide-hit');

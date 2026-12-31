@@ -21,8 +21,12 @@
       .trim();
   }
 
+  let cachedIndex = null;
+  let cachedKey = null;
   function buildSearchIndex(ctx) {
     const { isEn, state, snap } = ctx;
+    const key = (isEn ? 'en' : 'pt');
+    if (cachedIndex && cachedKey === key && cachedIndex.snapRef === snap) return cachedIndex.docs;
     const docs = [];
     const routes = global.WS_ROUTE_INDEX || {};
 
@@ -291,6 +295,8 @@
       );
     }
 
+    cachedIndex = { docs, snapRef: snap };
+    cachedKey = key;
     return docs;
   }
 

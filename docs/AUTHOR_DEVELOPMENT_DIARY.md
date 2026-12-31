@@ -1813,3 +1813,15 @@ Toda alteração futura neste repositório que acione qualquer dos **13 gatilhos
 
 > **Entrada `95/95` · Pendente de revisão do autor (sem selo de aprovação)**
 
+
+---
+
+### Entrada 96 — `2026-12-31` · Otimização do Ícone Flutuante e do Guia do Painel — Fim do Tremor, Futurismo Leve
+
+* **Proveniência:** `[Registro original do autor]` + `[Registro técnico verificado]` — eu relatei ao vivo, no aparelho, que o ícone móvel da Tríade ficava trêmulo e com delay ao mover, e que a tela do painel ficou com leve delay; pedi revisão e otimização começando pelo ícone, e organização mais futurista com hiper-realismo leve e mais intuitiva dentro do Guia do painel.
+* **Causa encontrada:** o botão global do painel carrega `transition: all .15s`, que lutava com o `transform` do arrasto a cada `pointermove`, produzindo tremor e atraso perceptível. Some-se a leitura de safe-area por elemento sonda a cada gesto e a aplicação de posição sem coalescência por frame.
+* **Correção de performance:** transição desligada no botão flutuante e reativada só no snap curto de `.18s`; arrasto com `translate3d`, coalescência por `requestAnimationFrame` e último evento coalescido, `will-change` contido só durante o arrasto, safe-area em cache invalidado no resize, sombras contidas, zero blur, zero persistência ou re-render no `pointermove`, busca com debounce menor e resultados com rolagem contida.
+* **Visual:** gradientes estáticos leves, segmented em cápsula, resultados e chips com profundidade sutil, input em 16px sem zoom no iOS. Selo real intacto, nunca redesenhado; sem linguagem de IA; guardrails de supressão inalterados, resultado só título e categoria.
+* **Limites honestos:** prova no aparelho segue pendente da minha conferência; nada aqui declara fluidez validada em produção. Publicado com minha aprovação explícita em 31/12/2026 para teste no aparelho. `APPROVED_THROUGH_ENTRY = 93` intacto, selo global em `IN DEVELOPMENT`.
+
+> **Entrada `96/96` · Pendente de revisão do autor (sem selo de aprovação)**

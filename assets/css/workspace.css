@@ -4232,3 +4232,85 @@ html[data-theme="light"] .ws-guide-tabs button.active {
 }
 
 .ws-guide-head { position: sticky; top: -14px; z-index: 2; background: var(--surface); padding: 6px 0; }
+
+/* Guia do painel — performance + futurismo leve (2026-12-31)
+   Causa do tremor: button global tem transition:all .15s, lutando com o
+   transform do arrasto a cada pointermove. Aqui transition é desligada,
+   só volta no snap curto. Sem blur, sombras contidas, gradientes estáticos. */
+.ws-guide-btn {
+  transition: none;
+  contain: layout style;
+  background: radial-gradient(circle at 32% 28%, rgba(125,211,252,.28), var(--surface) 62%);
+}
+.ws-guide-btn.is-dragging {
+}
+.ws-guide-btn.is-snapping { transition: transform .18s cubic-bezier(.22,.9,.28,1); }
+.ws-guide-btn-seal img { filter: none; }
+.ws-guide-pop {
+  background:
+    linear-gradient(165deg, rgba(56,189,248,.10), transparent 42%),
+    linear-gradient(180deg, var(--surface), var(--surface));
+  border-color: rgba(56,189,248,.35);
+  border-radius: 20px;
+}
+.ws-guide-head { background: transparent; }
+.ws-guide-title { letter-spacing: -.01em; }
+.ws-guide-segmented, .ws-guide-tabs {
+  border-radius: 14px; padding: 3px; gap: 3px;
+  background: var(--surface-alt);
+}
+.ws-guide-segmented button, .ws-guide-tabs button {
+  border-radius: 11px; transition: background-color .12s ease, color .12s ease;
+}
+.ws-guide-segmented button.active, .ws-guide-tabs button.active {
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  text-decoration: none;
+}
+.ws-guide-pop input[type="text"] {
+  border-radius: 14px; font-size: 16px;
+}
+.ws-guide-suggestions button {
+  transition: border-color .12s ease, background-color .12s ease;
+  background: linear-gradient(180deg, rgba(56,189,248,.10), transparent), var(--surface-alt);
+}
+.ws-guide-hit {
+  border-radius: 14px;
+  transition: border-color .12s ease, background-color .12s ease;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), transparent), var(--surface-alt);
+}
+.ws-guide-hit:hover, .ws-guide-hit.focused { background: linear-gradient(180deg, rgba(56,189,248,.14), transparent), var(--surface-alt); }
+.ws-guide-results { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.ws-guide-backdrop { background: rgba(2,6,23,.48); }
+@media (prefers-reduced-motion: reduce) {
+  .ws-guide-btn.is-snapping { transition: none; }
+}
+
+.ws-guide-btn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ws-guide-btn.is-dragging { transition: none; }
+.ws-guide-btn.is-dragging .ws-guide-btn-seal img { animation-play-state: paused; }
+.ws-guide-hit { position: relative; padding-right: 34px; }
+.ws-guide-hit::after { content: "›"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--viz-cyan); font-size: 20px; font-weight: 700; }
+.ws-guide-hit-cat { display: none; }
+.ws-guide-segmented { background: transparent; border-color: transparent; }
+.ws-guide-segmented button { border: 1px solid var(--border); border-radius: 11px; font-size: 13px; }
+.ws-guide-segmented button.active { background: var(--surface-alt); color: var(--viz-cyan); }
+@media (max-width: 640px) {
+  .ws-guide-short { display: none; }
+  .ws-guide-suggestions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .ws-guide-suggestions::-webkit-scrollbar { display: none; }
+  .ws-guide-suggestions button { flex: 0 0 auto; }
+}
+/* Ma'at veto fixes */
+.ws-guide-tabs button.active { color: #0f172a; }
+html[data-theme="light"] .ws-guide-tabs button.active { color: #0f172a; }
+.ws-guide-head { background: var(--surface); }
+.ws-guide-hit-cat { display: block; }
+@media (max-width: 640px) { .ws-guide-short { display: block; } }
+/* Ma'at veto V1-V3 fixes 2026-12-31 */
+html[data-theme="light"] .ws-guide-segmented button.active { color: var(--viz-cyan); background: var(--surface-alt); }
+.ws-guide-btn.is-dragging { will-change: transform; }
+.ws-guide-btn { box-shadow: 0 6px 16px rgba(2,6,23,.38); }
+@media (max-width: 640px) {
+  .ws-guide-suggestions { flex-wrap: wrap; overflow-x: visible; }
+  .ws-guide-suggestions button { flex: 0 1 auto; }
+}

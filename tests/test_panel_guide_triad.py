@@ -497,3 +497,22 @@ def test_maat_listbox_valid_children_and_options_not_tabbable() -> None:
     assert results.index('aria-hidden="true"') < results.index('role="option"')
     # Focus trap excludes tabindex="-1" buttons (options) from the Tab cycle.
     assert 'button:not([disabled]):not([tabindex="-1"])' in GUIDE
+
+
+def test_drag_performance_no_transition_raf_coalesced() -> None:
+    """Tremor/delay regression: global button transition:all must not fight
+    the drag transform; pointermove coalesces through rAF + translate3d,
+    safe-area insets are cached, snap transition is short and opt-in."""
+    css = (ROOT / "assets/css/workspace.css").read_text(encoding="utf-8")
+    tail = css[css.rindex("Guia do painel — performance"):]
+    assert ".ws-guide-btn {\n  transition: none;" in tail
+    assert ".ws-guide-btn.is-dragging { transition: none; }" in tail
+    assert ".ws-guide-btn.is-snapping { transition: transform .18s" in tail
+    assert "backdrop-filter" not in tail
+    assert "translate3d(${Math.round(pos.x)}px" in GUIDE
+    assert "requestAnimationFrame" in GUIDE and "getCoalescedEvents" in GUIDE
+    assert "cachedInsets" in GUIDE
+    # pointermove itself never persists or re-renders the dialog.
+    move = GUIDE[GUIDE.index("pointermove"):]
+    move = move[: move.index("const endDrag")]
+    assert "savePrefs" not in move and "renderDialog" not in move
