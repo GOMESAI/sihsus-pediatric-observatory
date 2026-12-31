@@ -2,9 +2,9 @@
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
   "version": "5.7.1",
-  "release_date": "2026-12-31T16:33:34+00:00",
+  "release_date": "2026-12-31T19:51:03+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "080c6dcb47c74c13325d0f83c9989acfa16eaafc",
+  "git_commit": "unavailable",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 251,
   "artifacts": [
@@ -106,12 +106,12 @@
     {
       "path": "README.md",
       "size_bytes": 24747,
-      "sha256": "abaeb7640074a9fee646176812dee0d9a0876b13af9961c3cdab3cff3cef8619"
+      "sha256": "af46454b73e3eaee3e01c2ff2bb319b5466181d031bbbf1d77a19c45628c4f8d"
     },
     {
       "path": "README.pt-BR.md",
       "size_bytes": 25876,
-      "sha256": "72701428f6b5423dc6e44c2fc1c2ffa0db0bb583e0e93b39fdbbde30cfc218ce"
+      "sha256": "b9fba64e4d4fb4e5a035c8ac6e04d19fac56e4b1eb6a10d1a0e766b69742a89b"
     },
     {
       "path": "SECURITY.md",
@@ -605,13 +605,13 @@
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_EN.pdf",
-      "size_bytes": 11025202,
-      "sha256": "5f2a53c520a1669dd89165c9b71363b457e343b0f554f6de6133da91334d119b"
+      "size_bytes": 2860402,
+      "sha256": "129049b4e21e9d6abbd1ee2dc4e6d27f54a191648e1b8be134fbb4e061945030"
     },
     {
       "path": "docs/exports/AUTHOR_DEVELOPMENT_DIARY_CHRONOLOGICAL_PT.pdf",
-      "size_bytes": 10804425,
-      "sha256": "548cf5b5fc566934831005ef56d4e073d836cbe34349fa0239f7a3d786bf4c17"
+      "size_bytes": 2805026,
+      "sha256": "7a97a4ebf39ad24c195bed4a0d21a2b7c3af4c022b6939042fe71d16dfffa3b8"
     },
     {
       "path": "docs/historical_2015_2025_report.md",
