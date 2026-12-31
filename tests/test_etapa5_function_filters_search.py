@@ -25,13 +25,18 @@ def test_etapa5_lens_switch_preserves_active_route() -> None:
 
 
 def test_etapa5_global_search_combobox_aria_debounce_and_dedup() -> None:
-    """P1-12/P1-14: Search modal has combobox/listbox/option ARIA, live count, 140ms debounce & route dedup."""
-    ws = (ROOT / "assets" / "js" / "workspace-shell.js").read_text(encoding="utf-8")
+    """P1-12/P1-14: Guia do painel pop-up (sole search surface) has combobox/listbox/option ARIA, live count, debounce & route dedup."""
+    ws = (ROOT / "assets" / "js" / "panel-guide.js").read_text(encoding="utf-8")
     si = (ROOT / "assets" / "js" / "search-index.js").read_text(encoding="utf-8")
     assert 'role="combobox"' in ws
-    assert 'aria-controls="wsSearchResultsList"' in ws
-    assert 'role="listbox"' in ws
-    assert 'role="option"' in ws
-    assert 'id="wsSearchStatus"' in ws
-    assert "__wsSearchDebounce" in ws
+    # aria-controls/expanded exist only while the listbox is in the DOM.
+    assert "controls: hasListbox ? 'wsGuideResults' : null" in ws
+    assert 'aria-expanded="${combo.expanded}"' in ws
+    assert "combo.controls ? `aria-controls=" in ws
+    assert "input.removeAttribute('aria-controls')" in ws
+    assert 'id="wsGuideResults" role="listbox"' in ws
+    assert 'role="option" aria-selected="${focused}"' in ws
+    assert 'id="wsGuideStatus" role="status" aria-live="polite"' in ws
+    assert "debounce = setTimeout(" in ws
+    assert "}, 120);" in ws  # exact guide debounce, not any timer
     assert "seenRoutes.has(doc.routeId)" in si

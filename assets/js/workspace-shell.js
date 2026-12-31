@@ -8,10 +8,6 @@
   'use strict';
 
   let toolsOpen = false;
-  let searchOpen = false;
-  let searchQuery = '';
-  let searchFocusIdx = -1;
-  let lastFocusedBeforeSearch = null;
   let lastFocusedBeforeDrawer = null;
   let drawerOpen = false;
   let activePipelineIdx = 0;
@@ -40,6 +36,9 @@
         lastExecRoute: 'overview/executive-summary',
         lastTechRoute: 'engineering/architecture'
       };
+    }
+    if (state.nav.lens !== 'executive' && state.nav.lens !== 'technical') {
+      state.nav.lens = 'executive';
     }
     if (!Array.isArray(state.nav.expandedFolders)) {
       state.nav.expandedFolders = ['cat-overview', 'cat-research'];
@@ -120,7 +119,9 @@
 
     drawerOpen = false;
     toolsOpen = false;
-    searchOpen = false;
+    if (global.WS_PANEL_GUIDE && global.WS_PANEL_GUIDE.view() === 'panel') {
+      global.WS_PANEL_GUIDE.closeAll(false);
+    }
     if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(false);
 
     if (!opts || !opts.skipHashUpdate) {
@@ -1102,8 +1103,8 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
     const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
-    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 227;
-    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 249;
+    const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 246;
+    const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 251;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
     const shellCls = isTech ? 'is-tech' : 'is-exec';
     const neonCls = options.useNeon ? ` ws-neon-panel ${isTech ? 'is-tech-tone' : ''}` : '';
@@ -2375,7 +2376,7 @@
           <div class="sec-head">
             <div>
               <h2>${isEn ? 'Project Status & External Validation Progress' : 'Situação Atual, Modos (1–3) & Cobertura 2015–2025'}</h2>
-              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (227 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (227 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
+              <p class="muted">${isEn ? 'Honest separation between internal deterministic checks (246 pytest, 7/7 gates), ongoing external validation (since 2026-12-23), and Power BI .pbix visual authoring.' : 'Separação honesta entre checagens internas (246 pytest, 7/7 gates), validação externa em progresso (desde 23/12/2026) e diagramação do .pbix.'}</p>
             </div>
             <span class="badge ${m.mode3Locked ? 'badge-warning' : 'badge-success'} mono">MODE 3: ${m.mode3Locked ? 'YAML LOCKED' : 'CLI GATED'}</span>
           </div>
@@ -3280,48 +3281,6 @@
     if (colBtn) colBtn.addEventListener('click', () => article.querySelectorAll('details.readme-section-details').forEach(d => { d.open = false; }));
   }
 
-  function renderSearchModalHtml(ctx) {
-    if (!searchOpen || !global.WS_SEARCH) return '';
-    const { isEn, escapeHtml: esc } = ctx;
-    const res = global.WS_SEARCH.searchProject(ctx, searchQuery);
-    let flatIdx = -1;
-    const activeDescId = searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '';
-
-    return `
-      <div class="ws-search-backdrop" id="wsSearchBackdrop" role="dialog" aria-modal="true" aria-label="${isEn ? 'Global Project Search' : 'Busca Global do Projeto'}">
-        <div class="ws-search-modal">
-          <div class="ws-search-head">
-            <span aria-hidden="true">🔍</span>
-            <input id="wsSearchInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="wsSearchResultsList" aria-activedescendant="${esc(activeDescId)}" aria-label="${isEn ? 'Search query' : 'Termo de busca'}" value="${esc(searchQuery)}" placeholder="${isEn ? 'Search destinations, README, weeks, fields, CID-10, metrics...' : 'Buscar destinos, README, semanas, campos, CID-10, métricas...'}" autocomplete="off" />
-            <button type="button" id="wsSearchCloseBtn" aria-label="${isEn ? 'Close search' : 'Fechar busca'}">Esc</button>
-          </div>
-          <p id="wsSearchStatus" class="muted" role="status" aria-live="polite" style="margin:0; padding:6px 14px 0; font-size:11.5px;">${isEn ? `${res.total} result(s)` : `${res.total} resultado(s)`}</p>
-          <div class="ws-search-results" id="wsSearchResultsList" role="listbox" aria-label="${isEn ? 'Search results' : 'Resultados da busca'}">
-            ${res.total === 0
-              ? `<p class="muted" style="padding:18px; text-align:center;">${isEn ? `No matches found for "${esc(searchQuery)}". Try COD_IDADE, F329, Mode 3, Week 2, or SHA-256.` : `Nenhum resultado para "${esc(searchQuery)}". Tente COD_IDADE, F329, Modo 3, Semana 2 ou SHA-256.`}</p>`
-              : res.groups.map(g => `
-                <div>
-                  <p class="q-eyebrow" style="margin:4px 0 6px;">${esc(g.catLabel)}</p>
-                  <div style="display:flex; flex-direction:column; gap:6px;">
-                    ${g.items.map(hit => {
-                      flatIdx += 1;
-                      const isFocused = flatIdx === searchFocusIdx;
-                      return `
-                        <button type="button" id="wsSearchOpt-${flatIdx}" role="option" aria-selected="${isFocused ? 'true' : 'false'}" class="ws-search-hit ${isFocused ? 'focused' : ''}" data-search-route="${esc(hit.routeId)}" data-search-idx="${flatIdx}">
-                          <strong>${global.WS_SEARCH.highlightEscaped(hit.title, res.query, esc)}</strong>
-                          <span class="muted" style="font-size:12px;">${global.WS_SEARCH.highlightEscaped(hit.excerpt, res.query, esc)}</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-              `).join('')}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
   function renderWorkspaceShell() {
     const ctx = global.__getExperienceCtx ? global.__getExperienceCtx() : null;
     if (!ctx) return;
@@ -3349,10 +3308,6 @@
             </button>
           </div>
           <div class="ws-top-actions">
-            <button type="button" id="wsSearchTriggerBtn" class="ws-search-trigger" aria-label="${isEn ? 'Search project (Ctrl+K)' : 'Buscar no projeto (Ctrl+K)'}">
-              <span><span aria-hidden="true">🔍</span> <span class="ws-search-label">${isEn ? 'Search project...' : 'Buscar no projeto...'}</span></span>
-              <span class="ws-kbd" aria-hidden="true">Ctrl K</span>
-            </button>
             <div class="ws-lens-switch" role="group" aria-label="${isEn ? 'Reading lens' : 'Modo de leitura'}">
               <button type="button" id="wsLensExecBtn" class="${nav.lens === 'executive' ? 'active' : ''}">${isEn ? 'Executive' : 'Executivo'}</button>
               <button type="button" id="wsLensTechBtn" class="${nav.lens === 'technical' ? 'active' : ''}">${isEn ? 'Technical' : 'Técnico'}</button>
@@ -3482,9 +3437,10 @@
       }
     }
 
-    // 5. Search Modal
-    const searchWrap = document.getElementById('wsSearchModalWrap');
-    if (searchWrap) searchWrap.innerHTML = renderSearchModalHtml(ctx);
+    // 5. Guia do painel (floating Triad guide; mounted once, outside rewritten nodes)
+    if (global.WS_PANEL_GUIDE && typeof global.WS_PANEL_GUIDE.mount === 'function') {
+      global.WS_PANEL_GUIDE.mount(ctx);
+    }
 
     if (global.WS_TRIAD_SEAL && typeof global.WS_TRIAD_SEAL.mount === 'function') {
       global.WS_TRIAD_SEAL.mount(ctx, nav.activeRoute);
@@ -3773,8 +3729,8 @@
 
     const langEn = document.getElementById('wsLangEnBtn');
     const langPt = document.getElementById('wsLangPtBtn');
-    if (langEn) langEn.addEventListener('click', () => { searchQuery = ''; searchFocusIdx = -1; document.getElementById('langEnBtn')?.click(); });
-    if (langPt) langPt.addEventListener('click', () => { searchQuery = ''; searchFocusIdx = -1; document.getElementById('langPtBtn')?.click(); });
+    if (langEn) langEn.addEventListener('click', () => { document.getElementById('langEnBtn')?.click(); });
+    if (langPt) langPt.addEventListener('click', () => { document.getElementById('langPtBtn')?.click(); });
 
     const themeBtn = document.getElementById('wsThemeBtn');
     if (themeBtn) themeBtn.addEventListener('click', () => { document.getElementById('themeBtn')?.click(); });
@@ -3816,73 +3772,6 @@
       });
     });
 
-    // Search trigger & modal controls
-    const srBtn = document.getElementById('wsSearchTriggerBtn');
-    if (srBtn) {
-      srBtn.addEventListener('click', () => openSearchModal());
-    }
-    const srBack = document.getElementById('wsSearchBackdrop');
-    if (srBack) {
-      srBack.addEventListener('click', e => {
-        if (e.target === srBack) closeSearchModal();
-      });
-    }
-    const srClose = document.getElementById('wsSearchCloseBtn');
-    if (srClose) srClose.addEventListener('click', closeSearchModal);
-
-    const srInp = document.getElementById('wsSearchInput');
-    if (srInp) {
-      srInp.addEventListener('input', () => {
-        const nextVal = srInp.value;
-        if (global.__wsSearchDebounce) clearTimeout(global.__wsSearchDebounce);
-        global.__wsSearchDebounce = setTimeout(() => {
-          searchQuery = nextVal;
-          searchFocusIdx = -1;
-          renderWorkspaceShell();
-          const fresh = document.getElementById('wsSearchInput');
-          if (fresh) {
-            fresh.focus();
-            fresh.setSelectionRange(fresh.value.length, fresh.value.length);
-          }
-        }, 140);
-      });
-      srInp.addEventListener('keydown', e => {
-        const hits = document.querySelectorAll('.ws-search-hit');
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          searchFocusIdx = Math.min(hits.length - 1, searchFocusIdx + 1);
-          hits.forEach((h, i) => {
-            const sel = i === searchFocusIdx;
-            h.classList.toggle('focused', sel);
-            h.setAttribute('aria-selected', sel ? 'true' : 'false');
-          });
-          srInp.setAttribute('aria-activedescendant', searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '');
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          searchFocusIdx = Math.max(0, searchFocusIdx - 1);
-          hits.forEach((h, i) => {
-            const sel = i === searchFocusIdx;
-            h.classList.toggle('focused', sel);
-            h.setAttribute('aria-selected', sel ? 'true' : 'false');
-          });
-          srInp.setAttribute('aria-activedescendant', searchFocusIdx >= 0 ? `wsSearchOpt-${searchFocusIdx}` : '');
-        } else if (e.key === 'Enter') {
-          const picked = hits[Math.max(0, searchFocusIdx)];
-          if (picked && picked.dataset.searchRoute) {
-            e.preventDefault();
-            navigateTo(picked.dataset.searchRoute);
-          }
-        } else if (e.key === 'Escape') {
-          e.preventDefault();
-          closeSearchModal();
-        }
-      });
-    }
-
-    document.querySelectorAll('[data-search-route]').forEach(btn => {
-      btn.addEventListener('click', () => navigateTo(btn.dataset.searchRoute));
-    });
-
     // Interactive chart metric / comparative mode / pipeline / walkthrough buttons inside customStage
     document.querySelectorAll('[data-ws-comp-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3909,22 +3798,17 @@
   }
 
   function openSearchModal() {
-    const active = document.activeElement;
-    lastFocusedBeforeSearch = (active && active.id) ? active.id : 'wsSearchTriggerBtn';
-    searchOpen = true;
-    searchFocusIdx = -1;
-    if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(true);
-    renderWorkspaceShell();
-    const inp = document.getElementById('wsSearchInput');
-    if (inp) setTimeout(() => inp.focus(), 20);
+    if (drawerOpen) {
+      drawerOpen = false;
+      renderWorkspaceShell();
+    }
+    toolsOpen = false;
+    document.getElementById('wsToolsMenu')?.classList.add('hidden');
+    if (global.WS_PANEL_GUIDE) global.WS_PANEL_GUIDE.openPanel('search');
   }
 
   function closeSearchModal() {
-    searchOpen = false;
-    if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(false);
-    renderWorkspaceShell();
-    const targetId = lastFocusedBeforeSearch || 'wsSearchTriggerBtn';
-    setTimeout(() => document.getElementById(targetId)?.focus(), 20);
+    if (global.WS_PANEL_GUIDE) global.WS_PANEL_GUIDE.closeAll(true);
   }
 
   function trapFocusInDialog(e, rootEl) {
@@ -3954,17 +3838,19 @@
     const tag = (e.target && e.target.tagName) || '';
     const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
     if (e.key === 'Tab') {
-      if (searchOpen) trapFocusInDialog(e, document.getElementById('wsSearchBackdrop'));
-      else if (drawerOpen) trapFocusInDialog(e, document.getElementById('wsMobileDrawer'));
+      const guideTrapped = global.WS_PANEL_GUIDE && global.WS_PANEL_GUIDE.isOpen()
+        ? global.WS_PANEL_GUIDE.trapTab(e) : false;
+      if (!guideTrapped && drawerOpen) trapFocusInDialog(e, document.getElementById('wsMobileDrawer'));
       return;
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (searchOpen) closeSearchModal();
-      else openSearchModal();
+      const guideView = global.WS_PANEL_GUIDE ? global.WS_PANEL_GUIDE.view() : null;
+      if (guideView === 'panel') closeSearchModal();
+      else if (!guideView) openSearchModal();
     } else if (!typing && e.key === '/') {
       e.preventDefault();
-      openSearchModal();
+      if (!global.WS_PANEL_GUIDE || !global.WS_PANEL_GUIDE.isOpen()) openSearchModal();
     } else if (e.key === 'Escape') {
       const sealModal = document.getElementById('wsTriadSealModal');
       if (sealModal && !sealModal.classList.contains('hidden')) {
@@ -3974,8 +3860,9 @@
           sealModal.classList.add('hidden');
           document.getElementById('wsTriadSealEvidenceBtn')?.focus();
         }
-      } else if (searchOpen) closeSearchModal();
-      else if (drawerOpen) {
+      } else if (global.WS_PANEL_GUIDE && global.WS_PANEL_GUIDE.isOpen()) {
+        global.WS_PANEL_GUIDE.handleEscape();
+      } else if (drawerOpen) {
         drawerOpen = false;
         if (global.WS_SCROLL_MANAGER) global.WS_SCROLL_MANAGER.setDrawerScrollLock(false);
         renderWorkspaceShell();
@@ -4044,7 +3931,7 @@
     openSearchModal,
     closeSearchModal
   };
-  global.__clearWorkspaceSearch = function () { searchQuery = ''; searchFocusIdx = -1; };
+  global.__clearWorkspaceSearch = function () { if (global.WS_PANEL_GUIDE && global.WS_PANEL_GUIDE.clearSearch) global.WS_PANEL_GUIDE.clearSearch(); };
   global.__renderWorkspaceShell = renderWorkspaceShell;
   global.__initWorkspace = initWorkspaceFromUrlOrState;
   global.__goTab = function (tabId) {

@@ -149,7 +149,8 @@ def test_b6_search_multitoken_language_pure_and_resets_on_lang_switch() -> None:
 
     # Language switch clears search query in both workspace-shell.js and index.html
     assert "global.__clearWorkspaceSearch = function ()" in ws
-    assert "searchQuery = ''; searchFocusIdx = -1;" in ws
+    assert "WS_PANEL_GUIDE.clearSearch" in ws
+    assert "function clearSearch()" in _read("assets/js/panel-guide.js")
     assert "window.__clearWorkspaceSearch()" in html
 
 

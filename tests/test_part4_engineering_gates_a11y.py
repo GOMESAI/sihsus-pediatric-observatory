@@ -108,10 +108,16 @@ def test_b10_no_article_role_button_single_h1_skip_link_and_dialog_focus_trap() 
     assert 'class="skip-to-content"' in html
     assert '<h1 id="headerTitle"></h1>' not in html
     assert "headerEl.innerHTML = '';" in ws
-    assert 'aria-label="${isEn ? \'Search project (Ctrl+K)\' : \'Buscar no projeto (Ctrl+K)\'}"' in ws
-    assert 'role="dialog" aria-modal="true"' in ws
+    guide = _read("assets/js/panel-guide.js")
+    assert "openLabel: 'Abrir busca e tour guiado da Tríade'" in guide
+    assert "btnEl.setAttribute('aria-label', c.openLabel)" in guide
+    assert 'aria-haspopup="dialog"' in guide
+    assert 'role="dialog" aria-modal="true"' in guide  # welcome/panel are modal
+    assert 'role="dialog" aria-modal="false"' in guide  # tour is non-modal
+    assert "if (view === 'tour') return false;" in guide  # no Tab trap in tour
     assert "function trapFocusInDialog(" in ws
-    assert "lastFocusedBeforeSearch" in ws
+    assert "WS_PANEL_GUIDE.trapTab(e)" in ws
+    assert "setTimeout(() => btnEl.focus(), 20)" in guide  # focus returns to Triad button
     assert "lastFocusedBeforeDrawer" in ws
     assert "lastFocusBeforeAuditModal" in html
     assert "el.setAttribute('role', 'region')" in sm
