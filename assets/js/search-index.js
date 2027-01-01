@@ -42,6 +42,19 @@
       });
     }
 
+    // 0. Plain-language definition the guide chip asks for ("O que é AIH?").
+    // Title + category only reach the guide pop-up; displayText stays here.
+    addDoc(
+      'overview/executive-summary',
+      'cat-overview',
+      'Overview', 'Visão Geral',
+      'What is an AIH? Hospital Admission Authorization',
+      'O que é AIH? Autorização de Internação Hospitalar',
+      'AIH is the Hospital Admission Authorization record in SIH/SUS; it counts an admission, never a unique patient.',
+      'AIH é o registro de Autorização de Internação Hospitalar no SIH/SUS; conta uma internação, nunca um paciente único.',
+      'aih autorizacao internacao hospitalar hospital admission authorization definicao definition'
+    );
+
     // 1. All directory routes & descriptions (keywords NOT appended to displayText!)
     Object.values(routes).forEach(r => {
       docs.push({
@@ -306,10 +319,12 @@
 
   function tokenizeQuery(qFold) {
     const tokens = qFold
-      .split(/[\s,;/()]+/)
+      .split(/[\s,;/()?!]+/)
       .map(t => t.replace(/^[:.]+|[:.]+$/g, ''))
       .filter(Boolean);
-    return tokens;
+    const filler = new Set(['o', 'que', 'e', 'eh', 'what', 'is', 'an', 'a', 'the', 'define', 'defina', 'significa']);
+    const kept = tokens.filter(t => !filler.has(t));
+    return kept.length ? kept : tokens;
   }
 
   function tokenMatches(hay, hayCompact, tok) {

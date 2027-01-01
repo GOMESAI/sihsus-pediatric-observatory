@@ -25,11 +25,11 @@ def test_html_parity_classic_scripts_and_csp() -> None:
     for expected in (
         'http-equiv="Content-Security-Policy"',
         'href="assets/css/design-system.css?v=5.7.1"',
-        'href="assets/css/workspace.css?v=5.7.1"',
+        'href="assets/css/workspace.css?v=5.7.2"',
         'src="assets/js/project-profile.js?v=5.7.1"',
         'src="assets/js/navigation-schema.js?v=5.7.1"',
         'src="assets/js/scroll-manager.js?v=5.7.1"',
-        'src="assets/js/search-index.js?v=5.7.1"',
+        'src="assets/js/search-index.js?v=5.7.2"',
         'src="assets/js/workspace-shell.js?v=5.7.1"',
         'id="wsAppShell"',
         'id="wsTopbar"',

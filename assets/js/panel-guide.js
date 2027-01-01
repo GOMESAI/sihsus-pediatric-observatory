@@ -191,6 +191,19 @@
     };
   }
 
+  /* Deterministic question normalization: chips ask in plain language
+     ("O que é AIH?"), the index stores terms ("AIH"). Strip accents,
+     punctuation and interrogative filler only; never invent synonyms. */
+  function normalizeSearchQuery(raw) {
+    const folded = String(raw || '').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[?!.,;:()\"']/g, ' ');
+    const filler = new Set(['o', 'que', 'e', 'eh', 'what', 'is', 'an', 'a', 'the', 'define', 'defina', 'significa']);
+    const tokens = folded.split(/\s+/).filter(Boolean);
+    const kept = tokens.filter((t) => !filler.has(t));
+    return (kept.length ? kept : tokens).join(' ');
+  }
+
   function suggestionsForLens(lens, isEn) {
     if (validateLens(lens) === 'technical') {
       return isEn
@@ -213,6 +226,7 @@
       shortLine: 'Encontre seções e termos ou reveja o passo a passo.',
       searchLabel: 'Buscar seção, tema ou termo',
       tabSearch: 'Buscar',
+      searchButton: 'Buscar',
       tabTour: 'Tour',
       exec: 'Executivo',
       tech: 'Técnico',
@@ -263,6 +277,7 @@
       shortLine: 'Find sections and terms or review the step by step.',
       searchLabel: 'Search section, topic or term',
       tabSearch: 'Search',
+      searchButton: 'Search',
       tabTour: 'Tour',
       exec: 'Executive',
       tech: 'Technical',
@@ -377,7 +392,7 @@
     popupPlacement, resultCountText, sanitizePrefs, welcomeKind,
     normalizeInsets, compactWelcomeLens, applySkipWelcome,
     filtersWouldAdjustFor, tourCardPlacement, comboboxAttrs,
-    searchHitView, suggestionsForLens, COPY, TOURS
+    searchHitView, suggestionsForLens, normalizeSearchQuery, COPY, TOURS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = pure;
   if (!global || !global.document) return;
@@ -655,7 +670,7 @@
     }
     let res;
     try {
-      res = global.WS_SEARCH.searchProject(ctxRef, query);
+      res = global.WS_SEARCH.searchProject(ctxRef, normalizeSearchQuery(query));
     } catch (e) {
       return { status: 'unavailable', groups: [], total: 0, res: null };
     }
@@ -727,9 +742,12 @@
           ${tab === 'search' ? `
             <div role="tabpanel" id="wsGuidePanelSearch" aria-labelledby="wsGuideTabSearch">
               <label class="ws-guide-search-label" for="wsGuideSearchInput">${esc(c.searchLabel)}</label>
-              <input id="wsGuideSearchInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="${combo.expanded}"
-                ${combo.controls ? `aria-controls="${combo.controls}"` : ''} aria-activedescendant="${combo.activeDescendant}"
-                value="${esc(query)}" placeholder="${esc(c.searchLabel)}" autocomplete="off" />
+              <div class="ws-guide-search-row">
+                <input id="wsGuideSearchInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="${combo.expanded}"
+                  ${combo.controls ? `aria-controls="${combo.controls}"` : ''} aria-activedescendant="${combo.activeDescendant}"
+                  value="${esc(query)}" placeholder="${esc(c.searchLabel)}" autocomplete="off" enterkeyhint="search" />
+                <button type="button" id="wsGuideSearchBtn" class="ws-guide-search-btn${query.trim() ? ' is-active' : ''}" data-guide-search-submit aria-label="${esc(c.searchButton)}">${esc(c.searchButton)}</button>
+              </div>
               <div class="ws-guide-suggestions">
                 ${suggestions.map((s) => `<button type="button" data-guide-suggestion="${esc(s)}">${esc(s)}</button>`).join('')}
               </div>
@@ -1090,22 +1108,29 @@
     const input = doc.getElementById('wsGuideSearchInput');
     if (input) {
       let debounce = null;
+      const runSearch = () => {
+        if (debounce) { clearTimeout(debounce); debounce = null; }
+        query = input.value;
+        focusIdx = -1;
+        const search = computeSearch();
+        const wrap = doc.getElementById('wsGuideResultsWrap');
+        if (wrap) { wrap.innerHTML = searchResultsHtml(search); bindResultEvents(); }
+        const combo = comboboxAttrs(search.status === 'results', focusIdx);
+        input.setAttribute('aria-expanded', String(combo.expanded));
+        if (combo.controls) input.setAttribute('aria-controls', combo.controls);
+        else input.removeAttribute('aria-controls');
+        input.setAttribute('aria-activedescendant', combo.activeDescendant);
+        const btn = doc.getElementById('wsGuideSearchBtn');
+        if (btn) btn.classList.toggle('is-active', Boolean(query.trim()));
+        positionPanel();
+      };
+      const submitBtn = doc.getElementById('wsGuideSearchBtn');
+      if (submitBtn) submitBtn.addEventListener('click', runSearch);
       input.addEventListener('input', () => {
-        const value = input.value;
+        const btn = doc.getElementById('wsGuideSearchBtn');
+        if (btn) btn.classList.toggle('is-active', Boolean(input.value.trim()));
         if (debounce) clearTimeout(debounce);
-        debounce = setTimeout(() => {
-          query = value;
-          focusIdx = -1;
-          const search = computeSearch();
-          const wrap = doc.getElementById('wsGuideResultsWrap');
-          if (wrap) { wrap.innerHTML = searchResultsHtml(search); bindResultEvents(); }
-          const combo = comboboxAttrs(search.status === 'results', focusIdx);
-          input.setAttribute('aria-expanded', String(combo.expanded));
-          if (combo.controls) input.setAttribute('aria-controls', combo.controls);
-          else input.removeAttribute('aria-controls');
-          input.setAttribute('aria-activedescendant', combo.activeDescendant);
-          positionPanel();
-        }, 70);
+        debounce = setTimeout(runSearch, 70);
       });
       input.addEventListener('keydown', (e) => {
         const hits = dialogWrapEl.querySelectorAll('.ws-guide-hit');
@@ -1121,11 +1146,10 @@
           input.setAttribute('aria-activedescendant', focusIdx >= 0 ? `wsGuideOpt-${focusIdx}` : '');
           if (hits[focusIdx]) hits[focusIdx].scrollIntoView({ block: 'nearest' });
         } else if (e.key === 'Enter') {
-          const picked = hits[Math.max(0, focusIdx)];
-          if (picked && picked.dataset.guideRoute) {
-            e.preventDefault();
-            chooseResult(picked.dataset.guideRoute);
-          }
+          e.preventDefault();
+          const picked = focusIdx >= 0 ? hits[focusIdx] : null;
+          if (picked && picked.dataset.guideRoute) chooseResult(picked.dataset.guideRoute);
+          else runSearch();
         }
       });
     }

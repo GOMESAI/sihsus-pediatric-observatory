@@ -516,3 +516,42 @@ def test_drag_performance_no_transition_raf_coalesced() -> None:
     move = GUIDE[GUIDE.index("pointermove"):]
     move = move[: move.index("const endDrag")]
     assert "savePrefs" not in move and "renderDialog" not in move
+
+
+def test_chip_o_que_e_aih_encontra_definicao() -> None:
+    """Regressao 2026-12-31 (foto Gabriel): chip 'O que é AIH?' retornava
+    Nada encontrado. Normalizacao deterministica + definicao no indice."""
+    script = """
+        global.window = global;
+        const g = require('./assets/js/panel-guide.js');
+        require('./assets/js/search-index.js');
+        const ctx = { isEn: false, state: {}, snap: {} };
+        const chip = g.suggestionsForLens('executive', false)[3];
+        const res = global.WS_SEARCH.searchProject(ctx, g.normalizeSearchQuery(chip));
+        const direct = global.WS_SEARCH.searchProject(ctx, chip);
+        const titles = res.groups.flatMap((x) => x.items.map((i) => i.title));
+        console.log(JSON.stringify({
+          chip, norm: g.normalizeSearchQuery(chip),
+          en: g.normalizeSearchQuery('What is an AIH?'),
+          total: res.total, directTotal: direct.total, titles,
+          excerptLeak: JSON.stringify(res.groups[0].items[0]).includes('excerpt')
+        }));
+    """
+    r = _node(script)
+    assert r["chip"] == "O que é AIH?"
+    assert r["norm"] == "aih" and r["en"] == "aih"
+    assert r["total"] >= 1 and r["directTotal"] >= 1
+    assert any("O que é AIH?" in t for t in r["titles"]), r["titles"]
+
+
+def test_botao_buscar_ativo_e_enter_executam_busca() -> None:
+    """Gabriel 2026-12-31: nao tinha Buscar ativo. Botao explicito ao lado
+    do campo + Enter executam a busca; estado ativo visual com texto."""
+    assert 'id="wsGuideSearchBtn"' in GUIDE
+    assert "data-guide-search-submit" in GUIDE
+    assert "searchButton: 'Buscar'" in GUIDE
+    assert "searchButton: 'Search'" in GUIDE
+    assert "submitBtn.addEventListener('click', runSearch)" in GUIDE
+    assert "else runSearch();" in GUIDE  # Enter sem foco em resultado
+    assert "is-active" in GUIDE and "is-active" in CSS
+    assert 'enterkeyhint="search"' in GUIDE

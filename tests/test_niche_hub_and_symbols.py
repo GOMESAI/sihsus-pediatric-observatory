@@ -60,8 +60,10 @@ def test_v520_cache_busting_lens_portal_and_per_niche_sandbox_order() -> None:
 
     asset_refs = re.findall(r'(?:href|src)="(assets/[^"]+)"', html)
     assert len(asset_refs) >= 8
+    guide_assets = ("assets/css/workspace.css", "assets/js/search-index.js", "assets/js/panel-guide.js")
     for ref in asset_refs:
-        assert ref.endswith("?v=5.7.1"), f"Asset missing v5.7.1 cache-busting query string: {ref}"
+        expected = "?v=5.7.2" if ref.split("?")[0] in guide_assets else "?v=5.7.1"
+        assert ref.endswith(expected), f"Asset missing {expected} cache-busting query string: {ref}"
 
     for marker in ("data-cover-lens", "data-niche-lens-toggle", "ws-method-highlight", "data-open-niche-sandbox"):
         assert marker in shell_js, f"Missing v5.2.0 UX marker in workspace-shell.js: {marker}"

@@ -4148,6 +4148,15 @@ html[data-theme="light"] .ws-guide-tabs button.active {
   border: 1px solid var(--border); border-radius: 10px;
   background: var(--surface-alt); color: var(--text); font-size: 15px;
 }
+.ws-guide-search-row { display: flex; gap: 8px; align-items: stretch; }
+.ws-guide-search-row input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.ws-guide-search-btn {
+  flex: 0 0 auto; min-height: 44px; padding: 8px 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-alt);
+  color: var(--text); font-weight: 700; cursor: pointer;
+}
+.ws-guide-search-btn.is-active { background: var(--viz-cyan); color: #0f172a; border-color: var(--viz-cyan); }
+html[data-theme="light"] .ws-guide-search-btn.is-active { color: #ffffff; }
 .ws-guide-suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
 .ws-guide-suggestions button { min-height: 44px; padding: 6px 12px; border-radius: 999px; }
 .ws-guide-status { margin: 6px 0; font-size: 12.5px; color: var(--muted); }
@@ -4308,6 +4317,8 @@ html[data-theme="light"] .ws-guide-tabs button.active { color: #0f172a; }
 @media (max-width: 640px) { .ws-guide-short { display: block; } }
 /* Ma'at veto V1-V3 fixes 2026-12-31 */
 html[data-theme="light"] .ws-guide-segmented button.active { color: var(--viz-cyan); background: var(--surface-alt); }
+.ws-guide-btn.is-dragging { will-change: transform; }
+.ws-guide-btn { box-shadow: 0 6px 16px rgba(2,6,23,.38); }
 @media (max-width: 640px) {
   .ws-guide-suggestions { flex-wrap: wrap; overflow-x: visible; }
   .ws-guide-suggestions button { flex: 0 1 auto; }
