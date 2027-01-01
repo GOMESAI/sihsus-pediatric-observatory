@@ -250,8 +250,8 @@
     },
     {
       "path": "assets/js/panel-guide.js",
-      "size_bytes": 59307,
-      "sha256": "d25fb0625cd9514935c1a2a4eb221971b452d615496cea74cc3bbb6f0267ca87"
+      "size_bytes": 60886,
+      "sha256": "fc24f3172a0e0f32d3c7ab416b67e040c41c52a4e95567bfe97eb7ca91a1ccec"
     },
     {
       "path": "assets/js/project-profile.js",
@@ -1130,8 +1130,8 @@
     },
     {
       "path": "tests/test_panel_guide_triad.py",
-      "size_bytes": 26919,
-      "sha256": "23b6817dea3d9bd46cf59515abbe16c7b7e5081064086fd97ec527da56c2cd35"
+      "size_bytes": 28407,
+      "sha256": "aca3eb4ab4a143f092b4b0eb68c378c54a8e7f1ff9a4218263634127512b6270"
     },
     {
       "path": "tests/test_part2_numbers_scope_audit.py",

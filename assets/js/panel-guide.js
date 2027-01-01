@@ -882,6 +882,8 @@
   }
 
   function applyTourHighlight() {
+    /* Tour is non-modal: no welcome/panel backdrop may darken it. */
+    doc.querySelectorAll('.ws-guide-backdrop').forEach((el) => el.remove());
     clearHighlight();
     if (view !== 'tour' || tourConfirmSwitch) { positionTourCard(); return; }
     const step = TOURS[tourLens][tourIdx];
@@ -949,12 +951,26 @@
     renderDialog(tab === 'search' && !mobile ? '#wsGuideSearchInput' : '#wsGuideTitle');
   }
 
+  function cleanupGuideOverlay() {
+    /* Live failure 2027-01-01: darkening/highlight survived tour end.
+       Sweep the whole document, not only the tracked nodes, so a stale
+       backdrop/card/highlight can never leave the page unreadable. */
+    clearHighlight();
+    doc.querySelectorAll('.ws-guide-highlight, .ws-guide-arrived')
+      .forEach((el) => el.classList.remove('ws-guide-highlight', 'ws-guide-arrived'));
+    doc.querySelectorAll('.ws-guide-backdrop, .ws-guide-tour-card, .ws-guide-pop')
+      .forEach((el) => el.remove());
+    if (dialogWrapEl) dialogWrapEl.innerHTML = '';
+    if (doc.body) doc.body.style.overflow = '';
+  }
+
   function closeAll(returnFocus) {
     view = null;
     tourConfirmSwitch = false;
     notice = '';
     setScrollLock(false);
     renderDialog(null);
+    cleanupGuideOverlay();
     if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
     if (returnFocus && btnEl) setTimeout(() => btnEl.focus(), 20);
   }
@@ -976,15 +992,33 @@
     renderDialog('#wsGuideTitle');
   }
 
+  function returnToProjectStart() {
+    /* Tour end (finish, skip or close) always lands back at the project
+       start: cover route, top of page, current lens preserved. */
+    if (global.WS_NAV && typeof global.WS_NAV.navigateTo === 'function') {
+      global.WS_NAV.navigateTo('cover', { preserveLens: true });
+    }
+    global.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    setTimeout(() => {
+      const title = doc.querySelector('#wsPageHeader h1, #wsMain h1, #wsMain h2');
+      if (title) {
+        title.setAttribute('tabindex', '-1');
+        title.focus({ preventScroll: true });
+      }
+    }, 30);
+  }
+
   function endTour(status) {
     markTour(tourLens, status);
-    closeAll(true);
+    closeAll(false);
+    returnToProjectStart();
   }
 
   function skipWelcome() {
     prefs = applySkipWelcome(prefs, stateLens());
     savePrefs();
-    closeAll(true);
+    closeAll(false);
+    returnToProjectStart();
   }
 
   function chooseResult(routeId) {
@@ -1037,6 +1071,7 @@
         const other = last === 'technical' ? 'executive' : 'technical';
         if (action === 'close') {
           if (view === 'tour') endTour('skipped');
+          else if (view === 'welcome') skipWelcome();
           else closeAll(true);
         } else if (action === 'clear-search') {
           query = ''; focusIdx = -1; renderDialog('#wsGuideSearchInput');

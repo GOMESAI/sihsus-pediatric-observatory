@@ -555,3 +555,28 @@ def test_botao_buscar_ativo_e_enter_executam_busca() -> None:
     assert "else runSearch();" in GUIDE  # Enter sem foco em resultado
     assert "is-active" in GUIDE and "is-active" in CSS
     assert 'enterkeyhint="search"' in GUIDE
+
+
+def test_tour_end_returns_to_project_start() -> None:
+    """Gabriel 2027-01-01: tour final ficava embaixo. Concluir, pular ou
+    fechar retorna a capa/topo, preservando modo, sem foco no botao flutuante."""
+    assert "function returnToProjectStart()" in GUIDE
+    assert "global.WS_NAV.navigateTo('cover', { preserveLens: true })" in GUIDE
+    assert "global.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })" in GUIDE
+    assert "closeAll(false);\n    returnToProjectStart();" in GUIDE
+    assert "else if (action === 'tour-finish') endTour('completed');" in GUIDE
+    assert "else if (action === 'tour-skip') endTour('skipped');" in GUIDE
+    assert "if (view === 'tour') endTour('skipped');" in GUIDE
+
+
+def test_tour_end_cleans_overlay_darkening() -> None:
+    """Live 2027-01-01: spotlight/escurecimento >15s apos concluir, x,
+    Pular tour e Pular por agora. Cleanup varre documento inteiro."""
+    assert "function cleanupGuideOverlay()" in GUIDE
+    assert "doc.querySelectorAll('.ws-guide-backdrop, .ws-guide-tour-card, .ws-guide-pop')" in GUIDE
+    assert "doc.querySelectorAll('.ws-guide-highlight, .ws-guide-arrived')" in GUIDE
+    assert "doc.body.style.overflow = ''" in GUIDE
+    assert "cleanupGuideOverlay();" in GUIDE
+    assert "doc.querySelectorAll('.ws-guide-backdrop').forEach((el) => el.remove());" in GUIDE
+    assert "else if (view === 'welcome') skipWelcome();" in GUIDE
+    assert "closeAll(false);\n    returnToProjectStart();" in GUIDE
