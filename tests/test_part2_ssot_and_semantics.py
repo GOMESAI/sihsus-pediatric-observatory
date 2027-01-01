@@ -9,7 +9,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     meta = json.loads(Path("PROJECT_METADATA.json").read_text(encoding="utf-8"))
     ver = meta["version"]
     official_en = meta["project_name"]
-    assert ver == "5.7.1"
+    assert ver == "5.7.2"
     assert official_en == "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)"
 
     # 1. CITATION.cff, project-profile.js & README agree on version, title, test count (246), diary count (95)
@@ -24,7 +24,7 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     assert f"releaseVersion: 'v{ver}'" in profile
     assert "automatedTestCount: 246" in profile
     assert f"manifestArtifactCount: {manifest['artifact_count']}" in profile
-    assert "diaryEntryCount: 96" in profile
+    assert "diaryEntryCount: 95" in profile
 
     readme = Path("README.md").read_text(encoding="utf-8")
     assert f"**Release:** `v{ver}`" in readme
@@ -96,5 +96,5 @@ def test_part2_ssot_titles_semantics_and_legacy_bridge() -> None:
     ws = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
     assert "Quantum Research Workspace" not in ws
     assert "|| 'v5.6.0'" not in ws
-    assert "v5.7.1" in ws
-    assert re.search(r"releaseVersion:\s*'v5\.7\.1'", profile)
+    assert "v5.7.2" in ws
+    assert re.search(r"releaseVersion:\s*'v5\.7\.2'", profile)

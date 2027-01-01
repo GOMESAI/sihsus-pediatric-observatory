@@ -7,7 +7,7 @@ import re
 
 def test_bc_series_data_js_exists_loaded_and_privacy_safe() -> None:
     idx = Path("index.html").read_text(encoding="utf-8")
-    assert 'assets/js/bc-series-data.js?v=5.7.1' in idx
+    assert 'assets/js/bc-series-data.js?v=5.7.2' in idx
 
     js = Path("assets/js/bc-series-data.js").read_text(encoding="utf-8")
     m = re.search(r"global\.BC_SERIES_2015_2025\s*=\s*(\{.*\});", js, re.S)

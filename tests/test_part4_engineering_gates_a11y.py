@@ -83,8 +83,8 @@ def test_b9_css_extracted_security_sanitizer_wired_and_csp_hardened() -> None:
     html = _read("index.html")
     assert Path("assets/css/index-core.css").exists()
     assert Path("assets/js/security-sanitize.js").exists()
-    assert 'href="assets/css/index-core.css?v=5.7.1"' in html
-    assert 'src="assets/js/security-sanitize.js?v=5.7.1"' in html
+    assert 'href="assets/css/index-core.css?v=5.7.2"' in html
+    assert 'src="assets/js/security-sanitize.js?v=5.7.2"' in html
     assert "<style>" not in html, "Inline <style> block should be extracted to assets/css/index-core.css"
 
     # Hardened CSP directives

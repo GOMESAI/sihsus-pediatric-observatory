@@ -1,10 +1,10 @@
 {
   "project_name": "SIH/SUS Pediatric Hospitalization Observatory (0–17y, 2015–2025)",
   "creator": "Gabriel Gomes da Silva",
-  "version": "5.7.1",
-  "release_date": "2026-12-31T19:59:34+00:00",
+  "version": "5.7.2",
+  "release_date": "2026-12-31T16:33:34+00:00",
   "repository": "https://github.com/GOMESAI/sihsus-pediatric-observatory",
-  "git_commit": "unavailable",
+  "git_commit": "080c6dcb47c74c13325d0f83c9989acfa16eaafc",
   "integrity_scope_note": "Cryptographic SHA-256 checksums provide verifiable evidence of artifact integrity and provenance; static checksums do not prevent public repository cloning or confer legal patent rights.",
   "artifact_count": 251,
   "artifacts": [
@@ -106,12 +106,12 @@
     {
       "path": "README.md",
       "size_bytes": 24747,
-      "sha256": "af46454b73e3eaee3e01c2ff2bb319b5466181d031bbbf1d77a19c45628c4f8d"
+      "sha256": "856e56219991753b0f1a2d9af5852dca21de270314fb9e9a7cc06769c4cb1681"
     },
     {
       "path": "README.pt-BR.md",
       "size_bytes": 25876,
-      "sha256": "b9fba64e4d4fb4e5a035c8ac6e04d19fac56e4b1eb6a10d1a0e766b69742a89b"
+      "sha256": "4c842571f600088bddaa7843e640d97952e5425d6da2cc75ec43257bc9572a24"
     },
     {
       "path": "SECURITY.md",
@@ -225,8 +225,8 @@
     },
     {
       "path": "assets/css/workspace.css",
-      "size_bytes": 108866,
-      "sha256": "de0d16402b8cae695ff393e1ea54c940dcd464305a32aa4f1fb4994c9d147acc"
+      "size_bytes": 105043,
+      "sha256": "55d8a4e2fbb344e814a02d38be317f6e991bfb67d14eac2bc7e94c574885b371"
     },
     {
       "path": "assets/js/bc-series-data.js",
@@ -241,7 +241,7 @@
     {
       "path": "assets/js/navigation-schema.js",
       "size_bytes": 31238,
-      "sha256": "4a3940faa612f4ce2159b116e3dae49ce6f9cc8c48a2520828a1df07c0584a95"
+      "sha256": "7a7c91948a0fd94da3142b995beeb1f3f9f225ee04cc7617c208e09e7dc1ecbc"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -250,13 +250,13 @@
     },
     {
       "path": "assets/js/panel-guide.js",
-      "size_bytes": 57735,
-      "sha256": "3cebba0855076f9497e1e89f38ee183648ff4ebbdc9e1ebe01d6b793d2c01be5"
+      "size_bytes": 56802,
+      "sha256": "472c21a22152b1669c1f734c7add88f4a50b0164732de819018ac6d9b546c40b"
     },
     {
       "path": "assets/js/project-profile.js",
       "size_bytes": 7263,
-      "sha256": "0546eed134212ac1bbf8307b299e38d2f57d91562db435ccfb34797c08df3039"
+      "sha256": "26e144b797ef64a18c1803a4446aa1faf4d6c24e8c5de1f5e66862e4008487bb"
     },
     {
       "path": "assets/js/scroll-manager.js",
@@ -265,8 +265,8 @@
     },
     {
       "path": "assets/js/search-index.js",
-      "size_bytes": 23856,
-      "sha256": "4439d5ea53463b4b41bc6afdf93026209eabca2c539a25a3547d1069f67bf666"
+      "size_bytes": 23605,
+      "sha256": "63e7c820aef6ead4948b1a1354e9e29ea97fa3000c56ec190d61df6585c25e47"
     },
     {
       "path": "assets/js/security-sanitize.js",
@@ -390,8 +390,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 421952,
-      "sha256": "c6949c0f9f7df239f0897527aa39973525685b2fc8c196a2e39b38fe3ecbec6c"
+      "size_bytes": 420053,
+      "sha256": "b712317404859dca8cf0432b06677744987ced6d8b3402b5e05fcf6a913217c6"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
@@ -1050,8 +1050,8 @@
     },
     {
       "path": "tests/test_etapa5_function_filters_search.py",
-      "size_bytes": 2126,
-      "sha256": "2636dfbd1fb2c796b2a311c9714babab7344f5284f2ed508c84c8301bc17348d"
+      "size_bytes": 2127,
+      "sha256": "60963094febaac35f71a00538eb84ade5ca0b88d8e01b43750cf9a297503bbec"
     },
     {
       "path": "tests/test_etapa6_a11y_ci_and_closure.py",
@@ -1130,8 +1130,8 @@
     },
     {
       "path": "tests/test_panel_guide_triad.py",
-      "size_bytes": 25020,
-      "sha256": "fa8227440a34915aea27c582d3c22d74e190578c23c1214af7ee150b771a6faa"
+      "size_bytes": 23956,
+      "sha256": "0ebcfa7058842303f0ff04f766ee079ddffbcbf70e71e04130d063d62447485b"
     },
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
@@ -1141,7 +1141,7 @@
     {
       "path": "tests/test_part2_ssot_and_semantics.py",
       "size_bytes": 5908,
-      "sha256": "366d6a6c1719cf7615e76d08fa59d282614cff818064e34e105c3e4570c4f2d3"
+      "sha256": "5d83fcb2061249c981297bcad404a3fb07d1551993795be53225346747af2acb"
     },
     {
       "path": "tests/test_part3_real_function_controls.py",
@@ -1231,7 +1231,7 @@
     {
       "path": "tests/test_tabnetbd_reconciliation.py",
       "size_bytes": 5458,
-      "sha256": "043a4445d057a11a8c2772eb4a30b78bca06aea16d039e34214db13a97a91a6a"
+      "sha256": "0c1112727946fb59939b3ec928c3054705a06b238bd413bfc0a580068380f3a2"
     },
     {
       "path": "tests/test_terminologia_etaria_eca.py",

@@ -1102,7 +1102,7 @@
     const options = opts || {};
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const icons = global.NICHE_ICONS || {};
-    const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
+    const verLabel = esc(cfg.releaseVersion || 'v5.7.2');
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 246;
     const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 251;
     const panelId = options.idAttr ? esc(options.idAttr) : 'unifiedNicheSection';
@@ -1426,7 +1426,7 @@
       : (isEn ? `Pending confirmation · Earliest Git commit: ${cfg.firstGitCommitDate}` : `Concepção pendente · Primeiro commit Git: ${cfg.firstGitCommitDate}`);
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 'N/A';
     const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 'N/A';
-    const verLabel = esc(cfg.releaseVersion || 'v5.7.1');
+    const verLabel = esc(cfg.releaseVersion || 'v5.7.2');
     const titleHtml = isEn
       ? '<span class="ws-title-accent">SIH/SUS</span> Pediatric Hospitalization Observatory'
       : 'Observatório Pediátrico de Internações <span class="ws-title-accent">SIH/SUS</span>';
@@ -2785,7 +2785,7 @@
       const repoBlob = 'https://github.com/GOMESAI/sihsus-pediatric-observatory/blob/main';
       const cfg = global.PROJECT_PROFILE_CONFIG || {};
       const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 'N/A';
-      const verTag = esc(cfg.releaseVersion || 'v5.7.1');
+      const verTag = esc(cfg.releaseVersion || 'v5.7.2');
       const milestones = [
         ['1 · 2026-11-28 → 12-07', isEn ? 'Pre-Git Author Record · Retrospective' : 'Pré-Git (Autor) · Retrospectivo', 'badge-muted', isEn ? 'Smartphone Draft → Desktop & GitHub' : 'Rascunho no Celular → PC & GitHub', isEn ? 'Initial study spreadsheet started on smartphone (Nov 28), migrated to desktop (Dec 3), published to GitHub (Dec 7) alongside DIO/Itaú Java+IA (22%).' : 'Planilha inicial no smartphone (28/11), migração ao PC (03/12) e primeiros commits no GitHub (07/12), conectado ao bootcamp Itaú + DIO (22%).', 'overview/executive-summary'],
         ['2 · 2026-12-08 → 12-09', isEn ? 'Git-Verified Historical' : 'Histórico Verificado (Git)', 'badge-cyan', isEn ? 'Extraction Harness & 407-AIH Pilot' : 'Extraction Harness & Piloto (407 AIHs)', isEn ? 'Replaced manual Excel workflow with modular Python ETL + controlled DATASUS FTP pilot (RDMG2401.dbc: 122,143 -> 407 AIHs) and human review.' : 'Substituição de planilhas por pipeline Python modular + coleta controlada do piloto (RDMG2401.dbc: 122.143 -> 407 AIHs) com homologação humana.', 'audit/harness-demo'],
@@ -2834,7 +2834,7 @@
           </div>
 
           <div class="q-card">
-            <h3>${isEn ? `Ten Auditable Turning Points (Pre-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.7.1')})` : `Dez Marcos Decisórios em Ordem Cronológica (Pré-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.7.1')})`}</h3>
+            <h3>${isEn ? `Ten Auditable Turning Points (Pre-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.7.2')})` : `Dez Marcos Decisórios em Ordem Cronológica (Pré-Git → ${esc((global.PROJECT_PROFILE_CONFIG || {}).releaseVersion || 'v5.7.2')})`}</h3>
             <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
               ${milestones.map(([dt, provLbl, provCls, tt, desc, targetRoute]) => `
                 <div class="subcard" style="padding:10px 12px;">

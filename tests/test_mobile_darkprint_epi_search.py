@@ -63,7 +63,7 @@ def test_epi_safe_search_isolation_and_no_input_detach() -> None:
     ss = (ROOT / "assets/js/epi-safe-search.js").read_text(encoding="utf-8")
 
     # Loaded cleanly as external module so index.html stays inside R11 ceiling
-    assert 'src="assets/js/epi-safe-search.js?v=5.7.1"' in html
+    assert 'src="assets/js/epi-safe-search.js?v=5.7.2"' in html
     assert "window.EPI_SAFE_SEARCH" in html
     assert 'id="epiAggSearchResults"' in html
     assert 'id="epiFilterApplyBtn"' in html

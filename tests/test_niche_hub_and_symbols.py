@@ -39,7 +39,7 @@ def test_three_symmetric_niche_routes_and_zero_stale_fallbacks() -> None:
     shell_js = Path("assets/js/workspace-shell.js").read_text(encoding="utf-8")
     html = Path("index.html").read_text(encoding="utf-8")
 
-    assert 'src="assets/js/niche-icons.js?v=5.7.1"' in html
+    assert 'src="assets/js/niche-icons.js?v=5.7.2"' in html
     assert "img-src 'self' data:;" in html
 
     for rid in ("research/niche-mental-health", "research/niche-scorpionism", "research/niche-covid19"):
@@ -62,7 +62,7 @@ def test_v520_cache_busting_lens_portal_and_per_niche_sandbox_order() -> None:
     assert len(asset_refs) >= 8
     guide_assets = ("assets/css/workspace.css", "assets/js/search-index.js", "assets/js/panel-guide.js")
     for ref in asset_refs:
-        expected = "?v=5.7.2" if ref.split("?")[0] in guide_assets else "?v=5.7.1"
+        expected = "?v=5.7.2"
         assert ref.endswith(expected), f"Asset missing {expected} cache-busting query string: {ref}"
 
     for marker in ("data-cover-lens", "data-niche-lens-toggle", "ws-method-highlight", "data-open-niche-sandbox"):
