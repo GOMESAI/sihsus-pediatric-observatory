@@ -25,7 +25,10 @@ def test_single_source_of_truth_version_across_all_active_files() -> None:
     refs = re.findall(r'(?:href|src)="(assets/[^"]+)"', html)
     assert len(refs) >= 8
     for r in refs:
-        assert r.endswith(f"?v={ver}"), f"Out-of-sync cache-busting query string: {r}"
+        # panel-guide.js extra suffix: tour round-1 fix shipped under the
+        # unchanged ?v=5.7.2 and browsers kept the cached pre-fix asset.
+        suffix = f"?v={ver}-tour-return2" if r.startswith("assets/js/panel-guide.js") else f"?v={ver}"
+        assert r.endswith(suffix), f"Out-of-sync cache-busting query string: {r}"
 
 
 def test_no_stale_37_test_claims_and_no_active_outlier_references() -> None:

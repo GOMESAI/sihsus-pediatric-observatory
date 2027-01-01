@@ -562,7 +562,12 @@ def test_tour_end_returns_to_project_start() -> None:
     fechar retorna a capa/topo, preservando modo, sem foco no botao flutuante."""
     assert "function returnToProjectStart()" in GUIDE
     assert "global.WS_NAV.navigateTo('cover', { preserveLens: true })" in GUIDE
-    assert "global.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })" in GUIDE
+    assert "global.scrollTo({ top: 0, behavior: 'auto' })" in GUIDE
+    # Round 2: cleanup repeats after navigate/render; scroll settles on rAF.
+    assert "cleanupGuideOverlay();\n    global.scrollTo" in GUIDE
+    assert "requestAnimationFrame(settle)" in GUIDE
+    # Round 2 root cause: unchanged ?v=5.7.2 served the pre-fix cached JS.
+    assert "assets/js/panel-guide.js?v=5.7.2-tour-return2" in INDEX
     assert "closeAll(false);\n    returnToProjectStart();" in GUIDE
     assert "else if (action === 'tour-finish') endTour('completed');" in GUIDE
     assert "else if (action === 'tour-skip') endTour('skipped');" in GUIDE

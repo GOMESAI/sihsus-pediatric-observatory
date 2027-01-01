@@ -994,18 +994,33 @@
 
   function returnToProjectStart() {
     /* Tour end (finish, skip or close) always lands back at the project
-       start: cover route, top of page, current lens preserved. */
+       start: cover route, top of page, current lens preserved.
+       Round 2 (2027-01-01): live proof still failed with the round-1 code
+       because index.html kept panel-guide.js?v=5.7.2, so browsers reused
+       the pre-fix cached asset. The query is now cache-busted, and this
+       return is deterministic: cleanup runs again AFTER navigate/render
+       (a re-render must never resurrect backdrop/card/highlight), and the
+       scroll to top is immediate + repeated on the next frame instead of
+       a long smooth scroll that render/focus can cancel mid-page. */
     if (global.WS_NAV && typeof global.WS_NAV.navigateTo === 'function') {
       global.WS_NAV.navigateTo('cover', { preserveLens: true });
     }
-    global.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
-    setTimeout(() => {
+    cleanupGuideOverlay();
+    global.scrollTo({ top: 0, behavior: 'auto' });
+    const settle = () => {
+      cleanupGuideOverlay();
+      global.scrollTo({ top: 0, behavior: 'auto' });
       const title = doc.querySelector('#wsPageHeader h1, #wsMain h1, #wsMain h2');
       if (title) {
         title.setAttribute('tabindex', '-1');
         title.focus({ preventScroll: true });
       }
-    }, 30);
+    };
+    if (typeof global.requestAnimationFrame === 'function') {
+      global.requestAnimationFrame(settle);
+    } else {
+      setTimeout(settle, 30);
+    }
   }
 
   function endTour(status) {

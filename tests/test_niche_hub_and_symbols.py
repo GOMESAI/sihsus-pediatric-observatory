@@ -62,7 +62,10 @@ def test_v520_cache_busting_lens_portal_and_per_niche_sandbox_order() -> None:
     assert len(asset_refs) >= 8
     guide_assets = ("assets/css/workspace.css", "assets/js/search-index.js", "assets/js/panel-guide.js")
     for ref in asset_refs:
-        expected = "?v=5.7.2"
+        # panel-guide.js carries an extra suffix: round-1 tour fix shipped
+        # under the unchanged ?v=5.7.2 and browsers kept the cached old
+        # asset, so the live tour still failed (2027-01-01 round 2).
+        expected = "?v=5.7.2-tour-return2" if ref.startswith("assets/js/panel-guide.js") else "?v=5.7.2"
         assert ref.endswith(expected), f"Asset missing {expected} cache-busting query string: {ref}"
 
     for marker in ("data-cover-lens", "data-niche-lens-toggle", "ws-method-highlight", "data-open-niche-sandbox"):

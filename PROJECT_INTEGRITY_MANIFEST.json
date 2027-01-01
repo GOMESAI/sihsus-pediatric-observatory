@@ -250,8 +250,8 @@
     },
     {
       "path": "assets/js/panel-guide.js",
-      "size_bytes": 60886,
-      "sha256": "fc24f3172a0e0f32d3c7ab416b67e040c41c52a4e95567bfe97eb7ca91a1ccec"
+      "size_bytes": 61631,
+      "sha256": "2dea2a764b5f60d41e76a422dddb400facb0a8b3366a06c8e590c7191e3b0a82"
     },
     {
       "path": "assets/js/project-profile.js",
@@ -760,8 +760,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 712822,
-      "sha256": "3f4dedbbc55705e7bdb564f9cbc80c3f65bed79bb335a7ba5d3474f8ef3c31f3"
+      "size_bytes": 712835,
+      "sha256": "9d88ce9213f659c4f529e7a1f8eed1d2d93fff8684e7a3a073ec94765a6cf6bf"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "tests/test_niche_hub_and_symbols.py",
-      "size_bytes": 5887,
-      "sha256": "742be40626fa9f578a3d14debbb15311693a51dd33d07998d731f0a4d9ed776b"
+      "size_bytes": 6178,
+      "sha256": "d93d812d0c188b6eafde2094eb79e0aa4da26b3062c114888230c47175806a20"
     },
     {
       "path": "tests/test_operational_truth_sync.py",
@@ -1115,8 +1115,8 @@
     },
     {
       "path": "tests/test_p0_ssot_and_privacy.py",
-      "size_bytes": 4047,
-      "sha256": "cdc591f8b7fd07de6a2494f3d5821e06b64c8569ad64c4e25bd3541e48276cf5"
+      "size_bytes": 4292,
+      "sha256": "df398e256542ecf9833f4921fd54216e22c446af58b692a324f6c65294a5b8ac"
     },
     {
       "path": "tests/test_p1_closure.py",
@@ -1130,8 +1130,8 @@
     },
     {
       "path": "tests/test_panel_guide_triad.py",
-      "size_bytes": 28407,
-      "sha256": "aca3eb4ab4a143f092b4b0eb68c378c54a8e7f1ff9a4218263634127512b6270"
+      "size_bytes": 28716,
+      "sha256": "f1f9e85f9dca0626d1e66d465ed7c55185fbe58d3f7292baaee568a11ae14207"
     },
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
