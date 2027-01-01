@@ -113,7 +113,7 @@
     const cfg = global.PROJECT_PROFILE_CONFIG || {};
     const testTotal = cfg.automatedTestCount != null ? Number(cfg.automatedTestCount) : 'N/A';
     const shaTotal = cfg.manifestArtifactCount != null ? Number(cfg.manifestArtifactCount) : 'N/A';
-    const ver = esc(cfg.releaseVersion || 'v5.7.1');
+    const ver = esc(cfg.releaseVersion || 'v5.7.2');
     return `
       <div class="ws-search-backdrop" id="wsTriadSealModal" role="dialog" aria-modal="true" aria-labelledby="wsTriadSealModalTitle">
         <div class="ws-search-modal" style="max-width:640px; padding:18px 20px;">

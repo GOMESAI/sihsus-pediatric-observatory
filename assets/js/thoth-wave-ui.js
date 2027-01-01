@@ -1244,7 +1244,7 @@
           'period,indicator,basis,numeric_value,value_display,ci95_low,ci95_high,suppressed,denominator_scope,suppression_rule,extraction_ref,version',
         ];
         const denomStr = studyId === 'study_a_pediatric_mh' ? 'IBGE_2022_MOC_97905' : 'IBGE_2022_MG_4517400';
-        const relVer = (global.PROJECT_PROFILE_CONFIG && global.PROJECT_PROFILE_CONFIG.releaseVersion) || 'v5.7.1';
+        const relVer = (global.PROJECT_PROFILE_CONFIG && global.PROJECT_PROFILE_CONFIG.releaseVersion) || 'v5.7.2';
         pts.forEach(p => {
           const basisStr = studyId === 'study_a_pediatric_mh'
             ? 'resident_MOC_treated_in_MG'
