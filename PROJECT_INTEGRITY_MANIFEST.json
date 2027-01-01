@@ -241,7 +241,7 @@
     {
       "path": "assets/js/navigation-schema.js",
       "size_bytes": 31238,
-      "sha256": "7a7c91948a0fd94da3142b995beeb1f3f9f225ee04cc7617c208e09e7dc1ecbc"
+      "sha256": "4a3940faa612f4ce2159b116e3dae49ce6f9cc8c48a2520828a1df07c0584a95"
     },
     {
       "path": "assets/js/niche-icons.js",
@@ -390,8 +390,8 @@
     },
     {
       "path": "docs/AUTHOR_DEVELOPMENT_DIARY.md",
-      "size_bytes": 421918,
-      "sha256": "8ddc25ec11d961824e6a0874d81cc5ed236befa9d418c8c50c192a10d3dae809"
+      "size_bytes": 421952,
+      "sha256": "c6949c0f9f7df239f0897527aa39973525685b2fc8c196a2e39b38fe3ecbec6c"
     },
     {
       "path": "docs/BUILD_JOURNAL.md",
