@@ -992,11 +992,29 @@
     renderDialog('#wsGuideTitle');
   }
 
+  function sweepResidualVeils() {
+    /* Round 3 live proof (2027-01-01): top return worked but a strong
+       veil persisted on every exit path, below the topbar/guide button.
+       The only fixed veils in the codebase are the guide backdrop
+       (z880), drawer (z940), search/seal (z970), pin modal (z9999) and
+       epi-audit modal (z80, rgba .86 on mobile -- the one layer that
+       sits under topbar z800 and guide button z860, matching the live
+       screenshot). Sweep every known veil class so no stale modal layer
+       can leave the cover unreadable after the tour. */
+    doc.querySelectorAll(
+      '.ws-guide-backdrop, .ws-drawer-backdrop, .ws-search-backdrop,'
+      + ' .epi-audit-modal-backdrop, .pin-modal-backdrop'
+    ).forEach((el) => el.remove());
+    const drawerWrap = doc.getElementById('wsMobileDrawerWrap');
+    if (drawerWrap) drawerWrap.innerHTML = '';
+    if (doc.body) doc.body.style.overflow = '';
+  }
+
   function returnToProjectStart() {
     /* Tour end (finish, skip or close) always lands back at the project
        start: cover route, top of page, current lens preserved.
        Round 2 (2027-01-01): live proof still failed with the round-1 code
-       because index.html kept panel-guide.js?v=5.7.2, so browsers reused
+       because index.html kept panel-guide.js query, so browsers reused
        the pre-fix cached asset. The query is now cache-busted, and this
        return is deterministic: cleanup runs again AFTER navigate/render
        (a re-render must never resurrect backdrop/card/highlight), and the
@@ -1005,9 +1023,11 @@
     if (global.WS_NAV && typeof global.WS_NAV.navigateTo === 'function') {
       global.WS_NAV.navigateTo('cover', { preserveLens: true });
     }
+    sweepResidualVeils();
     cleanupGuideOverlay();
     global.scrollTo({ top: 0, behavior: 'auto' });
     const settle = () => {
+      sweepResidualVeils();
       cleanupGuideOverlay();
       global.scrollTo({ top: 0, behavior: 'auto' });
       const title = doc.querySelector('#wsPageHeader h1, #wsMain h1, #wsMain h2');

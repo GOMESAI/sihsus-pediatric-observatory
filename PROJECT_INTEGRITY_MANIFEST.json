@@ -250,8 +250,8 @@
     },
     {
       "path": "assets/js/panel-guide.js",
-      "size_bytes": 61631,
-      "sha256": "2dea2a764b5f60d41e76a422dddb400facb0a8b3366a06c8e590c7191e3b0a82"
+      "size_bytes": 62626,
+      "sha256": "685954591f41721e83d027e6f49707316a8f36aaba9beaba800915b02d70bc54"
     },
     {
       "path": "assets/js/project-profile.js",
@@ -760,8 +760,8 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 712835,
-      "sha256": "9d88ce9213f659c4f529e7a1f8eed1d2d93fff8684e7a3a073ec94765a6cf6bf"
+      "size_bytes": 712874,
+      "sha256": "f0a489c201ad52c6ffa98e2323227e956e90ab146a8196a8c500e30d32f7199a"
     },
     {
       "path": "manifests/auditable_files_inventory.json",
@@ -810,8 +810,8 @@
     },
     {
       "path": "scripts/verify_release_gates.py",
-      "size_bytes": 17039,
-      "sha256": "87ddd30de317ccb77a327605d437013d62ac4101568f6f16445a8393e709bd3b"
+      "size_bytes": 17692,
+      "sha256": "50bd979cd372ca3f387555f565709208097a55a184fe51bf7e90e53eaf5c0736"
     },
     {
       "path": "sql/epidemiological_queries.sql",
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "tests/test_niche_hub_and_symbols.py",
-      "size_bytes": 6178,
-      "sha256": "d93d812d0c188b6eafde2094eb79e0aa4da26b3062c114888230c47175806a20"
+      "size_bytes": 6310,
+      "sha256": "0ce54a110a3d7d382ad6568c46b333d7cfcefdb785ee2b8d6a82410ca9bf7437"
     },
     {
       "path": "tests/test_operational_truth_sync.py",
@@ -1115,8 +1115,8 @@
     },
     {
       "path": "tests/test_p0_ssot_and_privacy.py",
-      "size_bytes": 4292,
-      "sha256": "df398e256542ecf9833f4921fd54216e22c446af58b692a324f6c65294a5b8ac"
+      "size_bytes": 4424,
+      "sha256": "722cf1a334ad74410cf5d3ad4f0a3cc8df01820a1af1e2b0e578b1a83a452336"
     },
     {
       "path": "tests/test_p1_closure.py",
@@ -1130,8 +1130,8 @@
     },
     {
       "path": "tests/test_panel_guide_triad.py",
-      "size_bytes": 28716,
-      "sha256": "f1f9e85f9dca0626d1e66d465ed7c55185fbe58d3f7292baaee568a11ae14207"
+      "size_bytes": 29143,
+      "sha256": "99a0997e8181efe53c0b4452190913bba6662bf51b83b420f5ed148ce4ce3125"
     },
     {
       "path": "tests/test_part2_numbers_scope_audit.py",
@@ -1155,8 +1155,8 @@
     },
     {
       "path": "tests/test_part4_engineering_gates_a11y.py",
-      "size_bytes": 7132,
-      "sha256": "7054cfc23bc1beeebd07ba29c311ef681feea304b4576e0308300dbc550ecf8f"
+      "size_bytes": 7145,
+      "sha256": "7e50eb21b7cf6fe7eabcd5b36d65ce41e9489d55790a6d6af56607c1f1230392"
     },
     {
       "path": "tests/test_part4_governance_and_provenance.py",
@@ -1175,8 +1175,8 @@
     },
     {
       "path": "tests/test_platform_redesign.py",
-      "size_bytes": 4846,
-      "sha256": "f2a9c5345cf13129ba0d07c1ae1d09a67ddabef1bae1a9a3e18481c6e333cd41"
+      "size_bytes": 4872,
+      "sha256": "7a141fbd5d65ec2b5b461be82b60847e7cc2749db1b637e3d94040f6505e5374"
     },
     {
       "path": "tests/test_plausibility_and_surveillance.py",

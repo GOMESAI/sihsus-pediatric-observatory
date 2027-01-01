@@ -27,7 +27,9 @@ def test_single_source_of_truth_version_across_all_active_files() -> None:
     for r in refs:
         # panel-guide.js extra suffix: tour round-1 fix shipped under the
         # unchanged ?v=5.7.2 and browsers kept the cached pre-fix asset.
-        suffix = f"?v={ver}-tour-return2" if r.startswith("assets/js/panel-guide.js") else f"?v={ver}"
+        bust = {"assets/js/panel-guide.js", "assets/css/index-core.css",
+                "assets/css/design-system.css", "assets/css/workspace.css"}
+        suffix = f"?v={ver}-tour-return3" if r.split("?")[0] in bust else f"?v={ver}"
         assert r.endswith(suffix), f"Out-of-sync cache-busting query string: {r}"
 
 

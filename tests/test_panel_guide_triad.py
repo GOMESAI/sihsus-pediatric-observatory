@@ -567,7 +567,7 @@ def test_tour_end_returns_to_project_start() -> None:
     assert "cleanupGuideOverlay();\n    global.scrollTo" in GUIDE
     assert "requestAnimationFrame(settle)" in GUIDE
     # Round 2 root cause: unchanged ?v=5.7.2 served the pre-fix cached JS.
-    assert "assets/js/panel-guide.js?v=5.7.2-tour-return2" in INDEX
+    assert "assets/js/panel-guide.js?v=5.7.2-tour-return3" in INDEX
     assert "closeAll(false);\n    returnToProjectStart();" in GUIDE
     assert "else if (action === 'tour-finish') endTour('completed');" in GUIDE
     assert "else if (action === 'tour-skip') endTour('skipped');" in GUIDE
@@ -583,5 +583,12 @@ def test_tour_end_cleans_overlay_darkening() -> None:
     assert "doc.body.style.overflow = ''" in GUIDE
     assert "cleanupGuideOverlay();" in GUIDE
     assert "doc.querySelectorAll('.ws-guide-backdrop').forEach((el) => el.remove());" in GUIDE
+    # Round 3: strong veil persisted below topbar/guide button on every
+    # exit; sweep every known fixed veil class, not only ws-guide.
+    assert "function sweepResidualVeils()" in GUIDE
+    for cls in (".ws-drawer-backdrop", ".ws-search-backdrop",
+                ".epi-audit-modal-backdrop", ".pin-modal-backdrop"):
+        assert cls in GUIDE, cls
+    assert "sweepResidualVeils();\n    cleanupGuideOverlay();" in GUIDE
     assert "else if (view === 'welcome') skipWelcome();" in GUIDE
     assert "closeAll(false);\n    returnToProjectStart();" in GUIDE
