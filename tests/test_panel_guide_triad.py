@@ -555,3 +555,18 @@ def test_botao_buscar_ativo_e_enter_executam_busca() -> None:
     assert "else runSearch();" in GUIDE  # Enter sem foco em resultado
     assert "is-active" in GUIDE and "is-active" in CSS
     assert 'enterkeyhint="search"' in GUIDE
+
+
+def test_tour_concluido_retorna_inicio_sem_mexer_pular_fechar() -> None:
+    """Novo caminho pos-revert: concluir volta a capa/topo preservando o
+    modo; pular/fechar (skipped) nao ganham navegacao nova."""
+    end = GUIDE[GUIDE.index("function endTour(status)"):]
+    end = end[: end.index("function skipWelcome")]
+    assert "closeAll(true);" in end
+    assert "if (status === 'completed')" in end
+    assert "navigateTo('cover', { preserveLens: true })" in end
+    assert "global.scrollTo({ top: 0" in end
+    # A navegacao fica dentro do ramo completed, depois do fechamento.
+    assert end.index("closeAll(true);") < end.index("if (status === 'completed')")
+    assert "cleanupGuideOverlay" not in GUIDE
+    assert "sweepResidualVeils" not in GUIDE

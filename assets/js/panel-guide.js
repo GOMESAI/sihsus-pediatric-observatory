@@ -979,6 +979,12 @@
   function endTour(status) {
     markTour(tourLens, status);
     closeAll(true);
+    if (status === 'completed') {
+      if (global.WS_NAV && typeof global.WS_NAV.navigateTo === 'function') {
+        global.WS_NAV.navigateTo('cover', { preserveLens: true });
+      }
+      global.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
   }
 
   function skipWelcome() {
