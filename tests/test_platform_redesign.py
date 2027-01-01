@@ -24,8 +24,8 @@ def test_html_parity_classic_scripts_and_csp() -> None:
 
     for expected in (
         'http-equiv="Content-Security-Policy"',
-        'href="assets/css/design-system.css?v=5.7.2-tour-return3"',
-        'href="assets/css/workspace.css?v=5.7.2-tour-return3"',
+        'href="assets/css/design-system.css?v=5.7.2-revert-tour1"',
+        'href="assets/css/workspace.css?v=5.7.2-revert-tour1"',
         'src="assets/js/project-profile.js?v=5.7.2"',
         'src="assets/js/navigation-schema.js?v=5.7.2"',
         'src="assets/js/scroll-manager.js?v=5.7.2"',

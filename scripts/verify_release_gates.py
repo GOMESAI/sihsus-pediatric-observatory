@@ -81,11 +81,12 @@ def check_ssot_version_and_lock(root: Path) -> list[str]:
     if f"version: {ver}" not in cff:
         errs.append(f"CITATION.cff missing version: {ver}")
     html = (root / "index.html").read_text(encoding="utf-8")
-    # Named cache-bust exception (tour return fix, 2027-01-01): the guide
-    # JS and the three stylesheets ship under ?v=<ver>-tour-return3 so
-    # browsers cannot reuse the pre-fix cached asset/CSS. Every other
-    # asset must still carry exactly ?v=<ver>; the exception is a fixed
-    # allowlist with an exact suffix, not a wildcard.
+    # Named cache-bust exception (tour revert, 2027-01-01): rounds 1-3 of
+    # the tour fix left a residual veil live, so the panel reverted to the
+    # pre-tour dbc53a0 state. The guide JS and the three stylesheets ship
+    # under ?v=<ver>-revert-tour1 (a query never used before) so browsers
+    # cannot reuse the round-3 cached asset/CSS. Every other asset must
+    # still carry exactly ?v=<ver>; fixed allowlist, exact suffix.
     cache_bust_allowlist = {
         "assets/js/panel-guide.js",
         "assets/css/index-core.css",
@@ -94,7 +95,7 @@ def check_ssot_version_and_lock(root: Path) -> list[str]:
     }
     for ref in re.findall(r'(?:href|src)="(assets/[^"]+)"', html):
         path = ref.split("?", 1)[0]
-        expected = f"?v={ver}-tour-return3" if path in cache_bust_allowlist else f"?v={ver}"
+        expected = f"?v={ver}-revert-tour1" if path in cache_bust_allowlist else f"?v={ver}"
         if not ref.endswith(expected):
             errs.append(f"index.html asset missing {expected}: {ref}")
 

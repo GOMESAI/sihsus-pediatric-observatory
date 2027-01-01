@@ -882,8 +882,6 @@
   }
 
   function applyTourHighlight() {
-    /* Tour is non-modal: no welcome/panel backdrop may darken it. */
-    doc.querySelectorAll('.ws-guide-backdrop').forEach((el) => el.remove());
     clearHighlight();
     if (view !== 'tour' || tourConfirmSwitch) { positionTourCard(); return; }
     const step = TOURS[tourLens][tourIdx];
@@ -951,26 +949,12 @@
     renderDialog(tab === 'search' && !mobile ? '#wsGuideSearchInput' : '#wsGuideTitle');
   }
 
-  function cleanupGuideOverlay() {
-    /* Live failure 2027-01-01: darkening/highlight survived tour end.
-       Sweep the whole document, not only the tracked nodes, so a stale
-       backdrop/card/highlight can never leave the page unreadable. */
-    clearHighlight();
-    doc.querySelectorAll('.ws-guide-highlight, .ws-guide-arrived')
-      .forEach((el) => el.classList.remove('ws-guide-highlight', 'ws-guide-arrived'));
-    doc.querySelectorAll('.ws-guide-backdrop, .ws-guide-tour-card, .ws-guide-pop')
-      .forEach((el) => el.remove());
-    if (dialogWrapEl) dialogWrapEl.innerHTML = '';
-    if (doc.body) doc.body.style.overflow = '';
-  }
-
   function closeAll(returnFocus) {
     view = null;
     tourConfirmSwitch = false;
     notice = '';
     setScrollLock(false);
     renderDialog(null);
-    cleanupGuideOverlay();
     if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
     if (returnFocus && btnEl) setTimeout(() => btnEl.focus(), 20);
   }
@@ -992,68 +976,15 @@
     renderDialog('#wsGuideTitle');
   }
 
-  function sweepResidualVeils() {
-    /* Round 3 live proof (2027-01-01): top return worked but a strong
-       veil persisted on every exit path, below the topbar/guide button.
-       The only fixed veils in the codebase are the guide backdrop
-       (z880), drawer (z940), search/seal (z970), pin modal (z9999) and
-       epi-audit modal (z80, rgba .86 on mobile -- the one layer that
-       sits under topbar z800 and guide button z860, matching the live
-       screenshot). Sweep every known veil class so no stale modal layer
-       can leave the cover unreadable after the tour. */
-    doc.querySelectorAll(
-      '.ws-guide-backdrop, .ws-drawer-backdrop, .ws-search-backdrop,'
-      + ' .epi-audit-modal-backdrop, .pin-modal-backdrop'
-    ).forEach((el) => el.remove());
-    const drawerWrap = doc.getElementById('wsMobileDrawerWrap');
-    if (drawerWrap) drawerWrap.innerHTML = '';
-    if (doc.body) doc.body.style.overflow = '';
-  }
-
-  function returnToProjectStart() {
-    /* Tour end (finish, skip or close) always lands back at the project
-       start: cover route, top of page, current lens preserved.
-       Round 2 (2027-01-01): live proof still failed with the round-1 code
-       because index.html kept panel-guide.js query, so browsers reused
-       the pre-fix cached asset. The query is now cache-busted, and this
-       return is deterministic: cleanup runs again AFTER navigate/render
-       (a re-render must never resurrect backdrop/card/highlight), and the
-       scroll to top is immediate + repeated on the next frame instead of
-       a long smooth scroll that render/focus can cancel mid-page. */
-    if (global.WS_NAV && typeof global.WS_NAV.navigateTo === 'function') {
-      global.WS_NAV.navigateTo('cover', { preserveLens: true });
-    }
-    sweepResidualVeils();
-    cleanupGuideOverlay();
-    global.scrollTo({ top: 0, behavior: 'auto' });
-    const settle = () => {
-      sweepResidualVeils();
-      cleanupGuideOverlay();
-      global.scrollTo({ top: 0, behavior: 'auto' });
-      const title = doc.querySelector('#wsPageHeader h1, #wsMain h1, #wsMain h2');
-      if (title) {
-        title.setAttribute('tabindex', '-1');
-        title.focus({ preventScroll: true });
-      }
-    };
-    if (typeof global.requestAnimationFrame === 'function') {
-      global.requestAnimationFrame(settle);
-    } else {
-      setTimeout(settle, 30);
-    }
-  }
-
   function endTour(status) {
     markTour(tourLens, status);
-    closeAll(false);
-    returnToProjectStart();
+    closeAll(true);
   }
 
   function skipWelcome() {
     prefs = applySkipWelcome(prefs, stateLens());
     savePrefs();
-    closeAll(false);
-    returnToProjectStart();
+    closeAll(true);
   }
 
   function chooseResult(routeId) {
@@ -1106,7 +1037,6 @@
         const other = last === 'technical' ? 'executive' : 'technical';
         if (action === 'close') {
           if (view === 'tour') endTour('skipped');
-          else if (view === 'welcome') skipWelcome();
           else closeAll(true);
         } else if (action === 'clear-search') {
           query = ''; focusIdx = -1; renderDialog('#wsGuideSearchInput');
